@@ -144,7 +144,7 @@ The portfolio server is read-only and exposes 18 tools. All read data except `re
 - `list_supported_brokerages` — list the brokerages the user can connect
 - `request_connection_link` — generate a one-time URL the user opens to connect a new brokerage. The link is single-use and expires after 5 minutes. The assistant cannot complete the connection itself; only the user's browser session can.
 
-Account-list and order-list responses use `accounts` and `orders` instead of the REST API's `results` key. Account numbers (including masked numbers) and institution account identifiers are removed from MCP responses. The v3 order endpoints remain in beta.
+Account-list and order-list responses use `accounts` and `orders` instead of the REST API's `results` key. Account numbers (including masked numbers) and institution account identifiers are removed from MCP responses.
 
 The separate realtime recent-orders tool is not exposed. Use `AccountInformation_getAllAccountOrders` for order history and `AccountInformation_getAccountOrder` for the status of an order placed through SnapTrade.
 
