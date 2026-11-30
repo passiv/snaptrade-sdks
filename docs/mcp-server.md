@@ -32,7 +32,7 @@ With the SnapTrade connector enabled, an AI assistant can:
 - List the brokerages a user is connected to and the accounts under each connection
 - Retrieve account details, balances, and buying power
 - Retrieve positions and holdings across accounts
-- Review orders, recent orders, and order details
+- Review order history and details of orders placed through SnapTrade
 - Review historical account activity such as deposits, dividends, and fees
 - Summarize portfolio value, allocation, and unrealized gains and losses across accounts
 - Summarize dividends, interest, fees, and contributions for a period
@@ -109,7 +109,7 @@ On the trading server:
 
 ### Portfolio server
 
-The portfolio server is read-only and exposes 19 tools. All read data except `request_connection_link`, which generates a connection link for the user to open.
+The portfolio server is read-only and exposes 18 tools. All read data except `request_connection_link`, which generates a connection link for the user to open.
 
 **Connections**
 
@@ -124,9 +124,8 @@ The portfolio server is read-only and exposes 19 tools. All read data except `re
 - `AccountInformation_getAllAccountPositions` — positions and holdings for an account
 - `AccountInformation_getAccountBalanceHistory` — historical account balances
 - `AccountInformation_getAllAccountOrders` — orders for an account in the v3 format, returned in an `orders` array
-- `AccountInformation_getAllAccountRecentOrders` — realtime orders from the last 24 hours, returned in an `orders` array; set `only_executed=false` to include unfilled orders
 - `AccountInformation_getAccountOrder` — v3 details for a single order placed through SnapTrade, identified by its brokerage order ID
-- `AccountInformation_getAccountActivities` — historical account activity such as deposits, dividends, and fees
+- `AccountInformation_getAccountTransactions` — historical transactions such as deposits, dividends, and fees, returned with `data` and `pagination`
 
 **Portfolio summaries**
 
@@ -147,9 +146,13 @@ The portfolio server is read-only and exposes 19 tools. All read data except `re
 
 Account-list and order-list responses use `accounts` and `orders` instead of the REST API's `results` key. Account numbers (including masked numbers) and institution account identifiers are removed from MCP responses. The v3 order endpoints remain in beta.
 
+The separate realtime recent-orders tool is not exposed. Use `AccountInformation_getAllAccountOrders` for order history and `AccountInformation_getAccountOrder` for the status of an order placed through SnapTrade.
+
+After a server tool migration, refresh the client's tool inventory and update saved task instructions to use the available names and response schemas. Renamed tools do not by themselves require brokerage reauthorization.
+
 ### Trading server
 
-The trading server exposes 22 tools: all 19 portfolio tools, including the same v3 order list, realtime recent-order, and order-detail tools, plus:
+The trading server exposes 21 tools: all 18 portfolio tools, including the same v3 order-list, order-detail, and transaction tools, plus:
 
 - `Trading_previewSimpleOrder` — validate an order and estimate its cost against the account's quote and cash balance, without placing it. Returns a `preview_token` valid for 5 minutes.
 - `Trading_placeSimpleOrder` — submit an order. Requires the `preview_token` from a preview of the same order, so an order cannot be placed without a matching preview. The token does not prove the user saw or confirmed the preview; the tool instructions tell the assistant to show it and wait for confirmation, and that depends on the client following them.
