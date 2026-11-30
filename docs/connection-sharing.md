@@ -60,7 +60,6 @@ The user sees the access level before confirming. Sharing never changes the type
 
 ### What Works Differently
 
-- **Refresh, disable, and transaction sync:** :api[Connections_refreshBrokerageAuthorization], :api[Connections_disableBrokerageAuthorization], and :api[Connections_syncBrokerageAuthorizationTransactions] are owner-only and return a not found error on a shared connection. Since the API doesn't mark connections as shared, don't treat this error as meaning the connection was deleted. You'll receive `CONNECTION_DELETED` when a share ends.
 - **Connection `type`:** This field shows the type of the owner's connection, not your access. A read-only share of a trading connection still shows `trade`, and trading requests on it return a not found error.
 - **Tax lots:** These may be missing on shared connections, even if you have the add-on.
 
