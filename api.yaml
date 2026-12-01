@@ -7790,6 +7790,7 @@ components:
         - website
         - logo_url
         - square_logo_url
+        - square_logo_thumbnail_url
         - release_stage
         - is_paper
         - regions
@@ -7829,6 +7830,12 @@ components:
           format: url
           nullable: true
           example: https://passiv-brokerage-logos.s3.ca-central-1.amazonaws.com/alpaca-logo-square.png
+        square_logo_thumbnail_url:
+          description: URL of a small (at most 160px) version of the square logo, for lists and icons. The same as `square_logo_url` when no smaller version exists.
+          type: string
+          format: url
+          nullable: true
+          example: https://passiv-brokerage-logos.s3.ca-central-1.amazonaws.com/alpaca-9fce2db91b8f401380cda9cebfec09af-thumb.png
         release_stage:
           description: |
             How mature the integration is.

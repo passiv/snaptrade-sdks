@@ -122,11 +122,12 @@ namespace SnapTrade.Net.Model
         /// <param name="website">URL of the institution&#39;s website. (required).</param>
         /// <param name="logoUrl">URL of the institution&#39;s rectangular logo. (required).</param>
         /// <param name="squareLogoUrl">URL of the institution&#39;s square logo. (required).</param>
+        /// <param name="squareLogoThumbnailUrl">URL of a small (at most 160px) version of the square logo, for lists and icons. The same as &#x60;square_logo_url&#x60; when no smaller version exists. (required).</param>
         /// <param name="releaseStage">How mature the integration is. - &#x60;GENERALLY_AVAILABLE&#x60;: fully supported and validated for production use. - &#x60;BETA&#x60;: production-ready, with ongoing validation and improvements. - &#x60;ALPHA&#x60;: early access with limited validation. Expect issues and incomplete functionality.  (required).</param>
         /// <param name="isPaper">Whether this is a paper-trading, practice or simulated-trading variant of a brokerage rather than real accounts. Filter these out to list real brokerages only. (required).</param>
         /// <param name="regions">Regions where end users can connect to this institution. - &#x60;US&#x60;: United States - &#x60;CA&#x60;: Canada - &#x60;EUROPE&#x60;: Europe, including the United Kingdom - &#x60;AU&#x60;: Australia - &#x60;IN&#x60;: India  (required).</param>
         /// <param name="connection">connection (required).</param>
-        public Institution(string slug = default(string), string name = default(string), string displayName = default(string), string description = default(string), string website = default(string), string logoUrl = default(string), string squareLogoUrl = default(string), ReleaseStageEnum releaseStage = default(ReleaseStageEnum), bool isPaper = default(bool), List<RegionsEnum> regions = default(List<RegionsEnum>), InstitutionConnectionNullable connection = default(InstitutionConnectionNullable)) : base()
+        public Institution(string slug = default(string), string name = default(string), string displayName = default(string), string description = default(string), string website = default(string), string logoUrl = default(string), string squareLogoUrl = default(string), string squareLogoThumbnailUrl = default(string), ReleaseStageEnum releaseStage = default(ReleaseStageEnum), bool isPaper = default(bool), List<RegionsEnum> regions = default(List<RegionsEnum>), InstitutionConnectionNullable connection = default(InstitutionConnectionNullable)) : base()
         {
             // to ensure "slug" is required (not null)
             if (slug == null)
@@ -170,6 +171,12 @@ namespace SnapTrade.Net.Model
                 throw new ArgumentNullException("squareLogoUrl is a required property for Institution and cannot be null");
             }
             this.SquareLogoUrl = squareLogoUrl;
+            // to ensure "squareLogoThumbnailUrl" is required (not null)
+            if (squareLogoThumbnailUrl == null)
+            {
+                throw new ArgumentNullException("squareLogoThumbnailUrl is a required property for Institution and cannot be null");
+            }
+            this.SquareLogoThumbnailUrl = squareLogoThumbnailUrl;
             this.ReleaseStage = releaseStage;
             this.IsPaper = isPaper;
             // to ensure "regions" is required (not null)
@@ -237,6 +244,13 @@ namespace SnapTrade.Net.Model
         public string SquareLogoUrl { get; set; }
 
         /// <summary>
+        /// URL of a small (at most 160px) version of the square logo, for lists and icons. The same as &#x60;square_logo_url&#x60; when no smaller version exists.
+        /// </summary>
+        /// <value>URL of a small (at most 160px) version of the square logo, for lists and icons. The same as &#x60;square_logo_url&#x60; when no smaller version exists.</value>
+        [DataMember(Name = "square_logo_thumbnail_url", IsRequired = true, EmitDefaultValue = true)]
+        public string SquareLogoThumbnailUrl { get; set; }
+
+        /// <summary>
         /// Whether this is a paper-trading, practice or simulated-trading variant of a brokerage rather than real accounts. Filter these out to list real brokerages only.
         /// </summary>
         /// <value>Whether this is a paper-trading, practice or simulated-trading variant of a brokerage rather than real accounts. Filter these out to list real brokerages only.</value>
@@ -278,6 +292,7 @@ namespace SnapTrade.Net.Model
             sb.Append("  Website: ").Append(Website).Append("\n");
             sb.Append("  LogoUrl: ").Append(LogoUrl).Append("\n");
             sb.Append("  SquareLogoUrl: ").Append(SquareLogoUrl).Append("\n");
+            sb.Append("  SquareLogoThumbnailUrl: ").Append(SquareLogoThumbnailUrl).Append("\n");
             sb.Append("  ReleaseStage: ").Append(ReleaseStage).Append("\n");
             sb.Append("  IsPaper: ").Append(IsPaper).Append("\n");
             sb.Append("  Regions: ").Append(Regions).Append("\n");
@@ -354,6 +369,11 @@ namespace SnapTrade.Net.Model
                     this.SquareLogoUrl.Equals(input.SquareLogoUrl))
                 ) && base.Equals(input) && 
                 (
+                    this.SquareLogoThumbnailUrl == input.SquareLogoThumbnailUrl ||
+                    (this.SquareLogoThumbnailUrl != null &&
+                    this.SquareLogoThumbnailUrl.Equals(input.SquareLogoThumbnailUrl))
+                ) && base.Equals(input) && 
+                (
                     this.ReleaseStage == input.ReleaseStage ||
                     this.ReleaseStage.Equals(input.ReleaseStage)
                 ) && base.Equals(input) && 
@@ -411,6 +431,10 @@ namespace SnapTrade.Net.Model
                 if (this.SquareLogoUrl != null)
                 {
                     hashCode = (hashCode * 59) + this.SquareLogoUrl.GetHashCode();
+                }
+                if (this.SquareLogoThumbnailUrl != null)
+                {
+                    hashCode = (hashCode * 59) + this.SquareLogoThumbnailUrl.GetHashCode();
                 }
                 hashCode = (hashCode * 59) + this.ReleaseStage.GetHashCode();
                 hashCode = (hashCode * 59) + this.IsPaper.GetHashCode();

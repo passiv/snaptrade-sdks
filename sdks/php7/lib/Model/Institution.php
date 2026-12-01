@@ -58,6 +58,7 @@ class Institution implements ModelInterface, ArrayAccess, \JsonSerializable
         'website' => 'string',
         'logo_url' => 'string',
         'square_logo_url' => 'string',
+        'square_logo_thumbnail_url' => 'string',
         'release_stage' => 'string',
         'is_paper' => 'bool',
         'regions' => 'string[]',
@@ -79,6 +80,7 @@ class Institution implements ModelInterface, ArrayAccess, \JsonSerializable
         'website' => 'url',
         'logo_url' => 'url',
         'square_logo_url' => 'url',
+        'square_logo_thumbnail_url' => 'url',
         'release_stage' => null,
         'is_paper' => null,
         'regions' => null,
@@ -98,6 +100,7 @@ class Institution implements ModelInterface, ArrayAccess, \JsonSerializable
 		'website' => true,
 		'logo_url' => false,
 		'square_logo_url' => true,
+		'square_logo_thumbnail_url' => true,
 		'release_stage' => false,
 		'is_paper' => false,
 		'regions' => true,
@@ -197,6 +200,7 @@ class Institution implements ModelInterface, ArrayAccess, \JsonSerializable
         'website' => 'website',
         'logo_url' => 'logo_url',
         'square_logo_url' => 'square_logo_url',
+        'square_logo_thumbnail_url' => 'square_logo_thumbnail_url',
         'release_stage' => 'release_stage',
         'is_paper' => 'is_paper',
         'regions' => 'regions',
@@ -216,6 +220,7 @@ class Institution implements ModelInterface, ArrayAccess, \JsonSerializable
         'website' => 'setWebsite',
         'logo_url' => 'setLogoUrl',
         'square_logo_url' => 'setSquareLogoUrl',
+        'square_logo_thumbnail_url' => 'setSquareLogoThumbnailUrl',
         'release_stage' => 'setReleaseStage',
         'is_paper' => 'setIsPaper',
         'regions' => 'setRegions',
@@ -235,6 +240,7 @@ class Institution implements ModelInterface, ArrayAccess, \JsonSerializable
         'website' => 'getWebsite',
         'logo_url' => 'getLogoUrl',
         'square_logo_url' => 'getSquareLogoUrl',
+        'square_logo_thumbnail_url' => 'getSquareLogoThumbnailUrl',
         'release_stage' => 'getReleaseStage',
         'is_paper' => 'getIsPaper',
         'regions' => 'getRegions',
@@ -343,6 +349,7 @@ class Institution implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('website', $data ?? [], null);
         $this->setIfExists('logo_url', $data ?? [], null);
         $this->setIfExists('square_logo_url', $data ?? [], null);
+        $this->setIfExists('square_logo_thumbnail_url', $data ?? [], null);
         $this->setIfExists('release_stage', $data ?? [], null);
         $this->setIfExists('is_paper', $data ?? [], null);
         $this->setIfExists('regions', $data ?? [], null);
@@ -396,6 +403,9 @@ class Institution implements ModelInterface, ArrayAccess, \JsonSerializable
         }
         if ($this->container['square_logo_url'] === null) {
             $invalidProperties[] = "'square_logo_url' can't be null";
+        }
+        if ($this->container['square_logo_thumbnail_url'] === null) {
+            $invalidProperties[] = "'square_logo_thumbnail_url' can't be null";
         }
         if ($this->container['release_stage'] === null) {
             $invalidProperties[] = "'release_stage' can't be null";
@@ -653,6 +663,42 @@ class Institution implements ModelInterface, ArrayAccess, \JsonSerializable
         }
 
         $this->container['square_logo_url'] = $square_logo_url;
+
+        return $this;
+    }
+
+    /**
+     * Gets square_logo_thumbnail_url
+     *
+     * @return string
+     */
+    public function getSquareLogoThumbnailUrl()
+    {
+        return $this->container['square_logo_thumbnail_url'];
+    }
+
+    /**
+     * Sets square_logo_thumbnail_url
+     *
+     * @param string $square_logo_thumbnail_url URL of a small (at most 160px) version of the square logo, for lists and icons. The same as `square_logo_url` when no smaller version exists.
+     *
+     * @return self
+     */
+    public function setSquareLogoThumbnailUrl($square_logo_thumbnail_url)
+    {
+
+        if (is_null($square_logo_thumbnail_url)) {
+            array_push($this->openAPINullablesSetToNull, 'square_logo_thumbnail_url');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('square_logo_thumbnail_url', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+
+        $this->container['square_logo_thumbnail_url'] = $square_logo_thumbnail_url;
 
         return $this;
     }

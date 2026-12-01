@@ -98,6 +98,14 @@ public class InstitutionTest {
     }
 
     /**
+     * Test the property 'squareLogoThumbnailUrl'
+     */
+    @Test
+    public void squareLogoThumbnailUrlTest() {
+        // TODO: test squareLogoThumbnailUrl
+    }
+
+    /**
      * Test the property 'releaseStage'
      */
     @Test

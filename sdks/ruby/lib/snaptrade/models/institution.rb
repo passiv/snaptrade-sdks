@@ -34,6 +34,9 @@ module SnapTrade
     # URL of the institution's square logo.
     attr_accessor :square_logo_url
 
+    # URL of a small (at most 160px) version of the square logo, for lists and icons. The same as `square_logo_url` when no smaller version exists.
+    attr_accessor :square_logo_thumbnail_url
+
     # How mature the integration is. - `GENERALLY_AVAILABLE`: fully supported and validated for production use. - `BETA`: production-ready, with ongoing validation and improvements. - `ALPHA`: early access with limited validation. Expect issues and incomplete functionality. 
     attr_accessor :release_stage
 
@@ -77,6 +80,7 @@ module SnapTrade
         :'website' => :'website',
         :'logo_url' => :'logo_url',
         :'square_logo_url' => :'square_logo_url',
+        :'square_logo_thumbnail_url' => :'square_logo_thumbnail_url',
         :'release_stage' => :'release_stage',
         :'is_paper' => :'is_paper',
         :'regions' => :'regions',
@@ -99,6 +103,7 @@ module SnapTrade
         :'website' => :'String',
         :'logo_url' => :'String',
         :'square_logo_url' => :'String',
+        :'square_logo_thumbnail_url' => :'String',
         :'release_stage' => :'ReleaseStage',
         :'is_paper' => :'Boolean',
         :'regions' => :'Array<String>',
@@ -112,6 +117,7 @@ module SnapTrade
         :'description',
         :'website',
         :'square_logo_url',
+        :'square_logo_thumbnail_url',
         :'regions',
         :'connection'
       ])
@@ -158,6 +164,10 @@ module SnapTrade
 
       if attributes.key?(:'square_logo_url')
         self.square_logo_url = attributes[:'square_logo_url']
+      end
+
+      if attributes.key?(:'square_logo_thumbnail_url')
+        self.square_logo_thumbnail_url = attributes[:'square_logo_thumbnail_url']
       end
 
       if attributes.key?(:'release_stage')
@@ -234,6 +244,7 @@ module SnapTrade
           website == o.website &&
           logo_url == o.logo_url &&
           square_logo_url == o.square_logo_url &&
+          square_logo_thumbnail_url == o.square_logo_thumbnail_url &&
           release_stage == o.release_stage &&
           is_paper == o.is_paper &&
           regions == o.regions &&
@@ -249,7 +260,7 @@ module SnapTrade
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [slug, name, display_name, description, website, logo_url, square_logo_url, release_stage, is_paper, regions, connection].hash
+      [slug, name, display_name, description, website, logo_url, square_logo_url, square_logo_thumbnail_url, release_stage, is_paper, regions, connection].hash
     end
 
     # Builds the object from hash

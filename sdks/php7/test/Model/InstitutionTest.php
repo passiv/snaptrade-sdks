@@ -136,6 +136,15 @@ class InstitutionTest extends TestCase
     }
 
     /**
+     * Test attribute "square_logo_thumbnail_url"
+     */
+    public function testPropertySquareLogoThumbnailUrl()
+    {
+        // TODO: implement
+        $this->markTestIncomplete('Not implemented');
+    }
+
+    /**
      * Test attribute "release_stage"
      */
     public function testPropertyReleaseStage()

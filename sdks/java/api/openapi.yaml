@@ -11932,6 +11932,7 @@ components:
         regions:
         - US
         logo_url: https://passiv-brokerage-logos.s3.ca-central-1.amazonaws.com/alpaca-logo.png
+        square_logo_thumbnail_url: https://passiv-brokerage-logos.s3.ca-central-1.amazonaws.com/alpaca-9fce2db91b8f401380cda9cebfec09af-thumb.png
         name: Alpaca
         description: Alpaca is a commission-free API-first brokerage servicing the
           USA and beyond.
@@ -11997,6 +11998,16 @@ components:
           type: string
           x-konfig-original-example: https://passiv-brokerage-logos.s3.ca-central-1.amazonaws.com/alpaca-logo-square.png
           x-konfig-generated-schema: konfig-generated-schema-components-schemas-Institution-properties-square_logo_url
+        square_logo_thumbnail_url:
+          description: "URL of a small (at most 160px) version of the square logo,\
+            \ for lists and icons. The same as `square_logo_url` when no smaller version\
+            \ exists."
+          example: https://passiv-brokerage-logos.s3.ca-central-1.amazonaws.com/alpaca-9fce2db91b8f401380cda9cebfec09af-thumb.png
+          format: url
+          nullable: true
+          type: string
+          x-konfig-original-example: https://passiv-brokerage-logos.s3.ca-central-1.amazonaws.com/alpaca-9fce2db91b8f401380cda9cebfec09af-thumb.png
+          x-konfig-generated-schema: konfig-generated-schema-components-schemas-Institution-properties-square_logo_thumbnail_url
         release_stage:
           description: |
             How mature the integration is.
@@ -12054,6 +12065,7 @@ components:
       - regions
       - release_stage
       - slug
+      - square_logo_thumbnail_url
       - square_logo_url
       - website
       type: object
@@ -18378,6 +18390,10 @@ components:
       x-do-not-generate: true
     konfig-generated-schema-components-schemas-Institution-properties-square_logo_url:
       example: https://passiv-brokerage-logos.s3.ca-central-1.amazonaws.com/alpaca-logo-square.png
+      type: string
+      x-do-not-generate: true
+    konfig-generated-schema-components-schemas-Institution-properties-square_logo_thumbnail_url:
+      example: https://passiv-brokerage-logos.s3.ca-central-1.amazonaws.com/alpaca-9fce2db91b8f401380cda9cebfec09af-thumb.png
       type: string
       x-do-not-generate: true
     konfig-generated-schema-components-schemas-Institution-properties-release_stage:

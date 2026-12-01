@@ -40,6 +40,9 @@ class RequiredInstitution(TypedDict):
     # URL of the institution's square logo.
     square_logo_url: typing.Optional[str]
 
+    # URL of a small (at most 160px) version of the square logo, for lists and icons. The same as `square_logo_url` when no smaller version exists.
+    square_logo_thumbnail_url: typing.Optional[str]
+
     # How mature the integration is. - `GENERALLY_AVAILABLE`: fully supported and validated for production use. - `BETA`: production-ready, with ongoing validation and improvements. - `ALPHA`: early access with limited validation. Expect issues and incomplete functionality. 
     release_stage: Literal["GENERALLY_AVAILABLE", "BETA", "ALPHA"]
 

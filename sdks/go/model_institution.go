@@ -31,6 +31,8 @@ type Institution struct {
 	LogoUrl string `json:"logo_url"`
 	// URL of the institution's square logo.
 	SquareLogoUrl NullableString `json:"square_logo_url"`
+	// URL of a small (at most 160px) version of the square logo, for lists and icons. The same as `square_logo_url` when no smaller version exists.
+	SquareLogoThumbnailUrl NullableString `json:"square_logo_thumbnail_url"`
 	// How mature the integration is. - `GENERALLY_AVAILABLE`: fully supported and validated for production use. - `BETA`: production-ready, with ongoing validation and improvements. - `ALPHA`: early access with limited validation. Expect issues and incomplete functionality. 
 	ReleaseStage string `json:"release_stage"`
 	// Whether this is a paper-trading, practice or simulated-trading variant of a brokerage rather than real accounts. Filter these out to list real brokerages only.
@@ -47,7 +49,7 @@ type _Institution Institution
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewInstitution(slug string, name string, displayName string, description NullableString, website NullableString, logoUrl string, squareLogoUrl NullableString, releaseStage string, isPaper bool, regions []string, connection NullableInstitutionConnectionNullable) *Institution {
+func NewInstitution(slug string, name string, displayName string, description NullableString, website NullableString, logoUrl string, squareLogoUrl NullableString, squareLogoThumbnailUrl NullableString, releaseStage string, isPaper bool, regions []string, connection NullableInstitutionConnectionNullable) *Institution {
 	this := Institution{}
 	this.Slug = slug
 	this.Name = name
@@ -56,6 +58,7 @@ func NewInstitution(slug string, name string, displayName string, description Nu
 	this.Website = website
 	this.LogoUrl = logoUrl
 	this.SquareLogoUrl = squareLogoUrl
+	this.SquareLogoThumbnailUrl = squareLogoThumbnailUrl
 	this.ReleaseStage = releaseStage
 	this.IsPaper = isPaper
 	this.Regions = regions
@@ -245,6 +248,32 @@ func (o *Institution) SetSquareLogoUrl(v string) {
 	o.SquareLogoUrl.Set(&v)
 }
 
+// GetSquareLogoThumbnailUrl returns the SquareLogoThumbnailUrl field value
+// If the value is explicit nil, the zero value for string will be returned
+func (o *Institution) GetSquareLogoThumbnailUrl() string {
+	if o == nil || o.SquareLogoThumbnailUrl.Get() == nil {
+		var ret string
+		return ret
+	}
+
+	return *o.SquareLogoThumbnailUrl.Get()
+}
+
+// GetSquareLogoThumbnailUrlOk returns a tuple with the SquareLogoThumbnailUrl field value
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *Institution) GetSquareLogoThumbnailUrlOk() (*string, bool) {
+	if o == nil {
+    return nil, false
+	}
+	return o.SquareLogoThumbnailUrl.Get(), o.SquareLogoThumbnailUrl.IsSet()
+}
+
+// SetSquareLogoThumbnailUrl sets field value
+func (o *Institution) SetSquareLogoThumbnailUrl(v string) {
+	o.SquareLogoThumbnailUrl.Set(&v)
+}
+
 // GetReleaseStage returns the ReleaseStage field value
 func (o *Institution) GetReleaseStage() string {
 	if o == nil {
@@ -369,6 +398,9 @@ func (o Institution) MarshalJSON() ([]byte, error) {
 		toSerialize["square_logo_url"] = o.SquareLogoUrl.Get()
 	}
 	if true {
+		toSerialize["square_logo_thumbnail_url"] = o.SquareLogoThumbnailUrl.Get()
+	}
+	if true {
 		toSerialize["release_stage"] = o.ReleaseStage
 	}
 	if true {
@@ -405,6 +437,7 @@ func (o *Institution) UnmarshalJSON(bytes []byte) error {
 	delete(additionalProperties, "website")
 	delete(additionalProperties, "logo_url")
 	delete(additionalProperties, "square_logo_url")
+	delete(additionalProperties, "square_logo_thumbnail_url")
 	delete(additionalProperties, "release_stage")
 	delete(additionalProperties, "is_paper")
 	delete(additionalProperties, "regions")
