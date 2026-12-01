@@ -120,6 +120,12 @@ export interface Institution {
      */
     'square_logo_url': string | null;
     /**
+     * URL of a small (at most 160px) version of the square logo, for lists and icons. The same as `square_logo_url` when no smaller version exists.
+     * @type {string}
+     * @memberof Institution
+     */
+    'square_logo_thumbnail_url': string | null;
+    /**
      * How mature the integration is. - `GENERALLY_AVAILABLE`: fully supported and validated for production use. - `BETA`: production-ready, with ongoing validation and improvements. - `ALPHA`: early access with limited validation. Expect issues and incomplete functionality. 
      * @type {string}
      * @memberof Institution

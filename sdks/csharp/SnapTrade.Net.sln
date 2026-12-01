@@ -2,7 +2,7 @@ Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio 14
 VisualStudioVersion = 14.0.25420.1
 MinimumVisualStudioVersion = 10.0.40219.1
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SnapTrade.Net", "src\SnapTrade.Net\SnapTrade.Net.csproj", "{466EE2FA-3378-4145-8D97-EC32BDC3887C}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SnapTrade.Net", "src\SnapTrade.Net\SnapTrade.Net.csproj", "{69B77C6C-A430-448E-8C7B-36F96BD3675B}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SnapTrade.Net.Test", "src\SnapTrade.Net.Test\SnapTrade.Net.Test.csproj", "{19F1DEBC-DE5E-4517-8062-F000CD499087}"
 EndProject
@@ -12,10 +12,10 @@ Global
 		Release|Any CPU = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(ProjectConfigurationPlatforms) = postSolution
-		{466EE2FA-3378-4145-8D97-EC32BDC3887C}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{466EE2FA-3378-4145-8D97-EC32BDC3887C}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{466EE2FA-3378-4145-8D97-EC32BDC3887C}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{466EE2FA-3378-4145-8D97-EC32BDC3887C}.Release|Any CPU.Build.0 = Release|Any CPU
+		{69B77C6C-A430-448E-8C7B-36F96BD3675B}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{69B77C6C-A430-448E-8C7B-36F96BD3675B}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{69B77C6C-A430-448E-8C7B-36F96BD3675B}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{69B77C6C-A430-448E-8C7B-36F96BD3675B}.Release|Any CPU.Build.0 = Release|Any CPU
 		{19F1DEBC-DE5E-4517-8062-F000CD499087}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
 		{19F1DEBC-DE5E-4517-8062-F000CD499087}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{19F1DEBC-DE5E-4517-8062-F000CD499087}.Release|Any CPU.ActiveCfg = Release|Any CPU

@@ -41,6 +41,7 @@ class Institution(
             "regions",
             "release_stage",
             "logo_url",
+            "square_logo_thumbnail_url",
             "name",
             "description",
             "connection",
@@ -124,6 +125,30 @@ class Institution(
                     )
             
             
+            class square_logo_thumbnail_url(
+                schemas.StrBase,
+                schemas.NoneBase,
+                schemas.Schema,
+                schemas.NoneStrMixin
+            ):
+            
+            
+                class MetaOapg:
+                    format = 'url'
+            
+            
+                def __new__(
+                    cls,
+                    *args: typing.Union[None, str, ],
+                    _configuration: typing.Optional[schemas.Configuration] = None,
+                ) -> 'square_logo_thumbnail_url':
+                    return super().__new__(
+                        cls,
+                        *args,
+                        _configuration=_configuration,
+                    )
+            
+            
             class release_stage(
                 schemas.EnumBase,
                 schemas.StrSchema
@@ -165,6 +190,7 @@ class Institution(
                 "website": website,
                 "logo_url": logo_url,
                 "square_logo_url": square_logo_url,
+                "square_logo_thumbnail_url": square_logo_thumbnail_url,
                 "release_stage": release_stage,
                 "is_paper": is_paper,
                 "regions": regions,
@@ -177,6 +203,7 @@ class Institution(
     regions: 'InstitutionRegions'
     release_stage: MetaOapg.properties.release_stage
     logo_url: MetaOapg.properties.logo_url
+    square_logo_thumbnail_url: MetaOapg.properties.square_logo_thumbnail_url
     name: MetaOapg.properties.name
     description: MetaOapg.properties.description
     connection: 'InstitutionConnectionNullable'
@@ -200,6 +227,9 @@ class Institution(
     def __getitem__(self, name: typing_extensions.Literal["logo_url"]) -> MetaOapg.properties.logo_url: ...
     
     @typing.overload
+    def __getitem__(self, name: typing_extensions.Literal["square_logo_thumbnail_url"]) -> MetaOapg.properties.square_logo_thumbnail_url: ...
+    
+    @typing.overload
     def __getitem__(self, name: typing_extensions.Literal["name"]) -> MetaOapg.properties.name: ...
     
     @typing.overload
@@ -220,7 +250,7 @@ class Institution(
     @typing.overload
     def __getitem__(self, name: str) -> MetaOapg.additional_properties: ...
     
-    def __getitem__(self, name: typing.Union[typing_extensions.Literal["square_logo_url"], typing_extensions.Literal["website"], typing_extensions.Literal["regions"], typing_extensions.Literal["release_stage"], typing_extensions.Literal["logo_url"], typing_extensions.Literal["name"], typing_extensions.Literal["description"], typing_extensions.Literal["connection"], typing_extensions.Literal["is_paper"], typing_extensions.Literal["display_name"], typing_extensions.Literal["slug"], str, ]):
+    def __getitem__(self, name: typing.Union[typing_extensions.Literal["square_logo_url"], typing_extensions.Literal["website"], typing_extensions.Literal["regions"], typing_extensions.Literal["release_stage"], typing_extensions.Literal["logo_url"], typing_extensions.Literal["square_logo_thumbnail_url"], typing_extensions.Literal["name"], typing_extensions.Literal["description"], typing_extensions.Literal["connection"], typing_extensions.Literal["is_paper"], typing_extensions.Literal["display_name"], typing_extensions.Literal["slug"], str, ]):
         # dict_instance[name] accessor
         return super().__getitem__(name)
     
@@ -238,6 +268,9 @@ class Institution(
     
     @typing.overload
     def get_item_oapg(self, name: typing_extensions.Literal["logo_url"]) -> MetaOapg.properties.logo_url: ...
+    
+    @typing.overload
+    def get_item_oapg(self, name: typing_extensions.Literal["square_logo_thumbnail_url"]) -> MetaOapg.properties.square_logo_thumbnail_url: ...
     
     @typing.overload
     def get_item_oapg(self, name: typing_extensions.Literal["name"]) -> MetaOapg.properties.name: ...
@@ -260,7 +293,7 @@ class Institution(
     @typing.overload
     def get_item_oapg(self, name: str) -> typing.Union[MetaOapg.additional_properties, schemas.Unset]: ...
     
-    def get_item_oapg(self, name: typing.Union[typing_extensions.Literal["square_logo_url"], typing_extensions.Literal["website"], typing_extensions.Literal["regions"], typing_extensions.Literal["release_stage"], typing_extensions.Literal["logo_url"], typing_extensions.Literal["name"], typing_extensions.Literal["description"], typing_extensions.Literal["connection"], typing_extensions.Literal["is_paper"], typing_extensions.Literal["display_name"], typing_extensions.Literal["slug"], str, ]):
+    def get_item_oapg(self, name: typing.Union[typing_extensions.Literal["square_logo_url"], typing_extensions.Literal["website"], typing_extensions.Literal["regions"], typing_extensions.Literal["release_stage"], typing_extensions.Literal["logo_url"], typing_extensions.Literal["square_logo_thumbnail_url"], typing_extensions.Literal["name"], typing_extensions.Literal["description"], typing_extensions.Literal["connection"], typing_extensions.Literal["is_paper"], typing_extensions.Literal["display_name"], typing_extensions.Literal["slug"], str, ]):
         return super().get_item_oapg(name)
 
     def __new__(
@@ -271,6 +304,7 @@ class Institution(
         regions: 'InstitutionRegions',
         release_stage: typing.Union[MetaOapg.properties.release_stage, str, ],
         logo_url: typing.Union[MetaOapg.properties.logo_url, str, ],
+        square_logo_thumbnail_url: typing.Union[MetaOapg.properties.square_logo_thumbnail_url, None, str, ],
         name: typing.Union[MetaOapg.properties.name, str, ],
         description: typing.Union[MetaOapg.properties.description, None, str, ],
         connection: 'InstitutionConnectionNullable',
@@ -288,6 +322,7 @@ class Institution(
             regions=regions,
             release_stage=release_stage,
             logo_url=logo_url,
+            square_logo_thumbnail_url=square_logo_thumbnail_url,
             name=name,
             description=description,
             connection=connection,

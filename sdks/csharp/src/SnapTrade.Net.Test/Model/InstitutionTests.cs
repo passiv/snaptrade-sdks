@@ -114,6 +114,14 @@ namespace SnapTrade.Net.Test.Model
             // TODO unit test for the property 'SquareLogoUrl'
         }
         /// <summary>
+        /// Test the property 'SquareLogoThumbnailUrl'
+        /// </summary>
+        [Fact]
+        public void SquareLogoThumbnailUrlTest()
+        {
+            // TODO unit test for the property 'SquareLogoThumbnailUrl'
+        }
+        /// <summary>
         /// Test the property 'ReleaseStage'
         /// </summary>
         [Fact]

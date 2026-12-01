@@ -62,6 +62,12 @@ describe SnapTrade::Institution do
     end
   end
 
+  describe 'test attribute "square_logo_thumbnail_url"' do
+    it 'should work' do
+      # assertion here. ref: https://www.relishapp.com/rspec/rspec-expectations/docs/built-in-matchers
+    end
+  end
+
   describe 'test attribute "release_stage"' do
     it 'should work' do
       # assertion here. ref: https://www.relishapp.com/rspec/rspec-expectations/docs/built-in-matchers

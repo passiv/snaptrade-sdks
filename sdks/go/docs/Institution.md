@@ -11,6 +11,7 @@ Name | Type | Description | Notes
 **Website** | **NullableString** | URL of the institution&#39;s website. | 
 **LogoUrl** | **string** | URL of the institution&#39;s rectangular logo. | 
 **SquareLogoUrl** | **NullableString** | URL of the institution&#39;s square logo. | 
+**SquareLogoThumbnailUrl** | **NullableString** | URL of a small (at most 160px) version of the square logo, for lists and icons. The same as &#x60;square_logo_url&#x60; when no smaller version exists. | 
 **ReleaseStage** | **string** | How mature the integration is. - &#x60;GENERALLY_AVAILABLE&#x60;: fully supported and validated for production use. - &#x60;BETA&#x60;: production-ready, with ongoing validation and improvements. - &#x60;ALPHA&#x60;: early access with limited validation. Expect issues and incomplete functionality.  | 
 **IsPaper** | **bool** | Whether this is a paper-trading, practice or simulated-trading variant of a brokerage rather than real accounts. Filter these out to list real brokerages only. | 
 **Regions** | **[]string** | Regions where end users can connect to this institution. - &#x60;US&#x60;: United States - &#x60;CA&#x60;: Canada - &#x60;EUROPE&#x60;: Europe, including the United Kingdom - &#x60;AU&#x60;: Australia - &#x60;IN&#x60;: India  | 
@@ -20,7 +21,7 @@ Name | Type | Description | Notes
 
 ### NewInstitution
 
-`func NewInstitution(slug string, name string, displayName string, description NullableString, website NullableString, logoUrl string, squareLogoUrl NullableString, releaseStage string, isPaper bool, regions []string, connection NullableInstitutionConnectionNullable, ) *Institution`
+`func NewInstitution(slug string, name string, displayName string, description NullableString, website NullableString, logoUrl string, squareLogoUrl NullableString, squareLogoThumbnailUrl NullableString, releaseStage string, isPaper bool, regions []string, connection NullableInstitutionConnectionNullable, ) *Institution`
 
 NewInstitution instantiates a new Institution object
 This constructor will assign default values to properties that have it defined,
@@ -205,6 +206,36 @@ SetSquareLogoUrl sets SquareLogoUrl field to given value.
 `func (o *Institution) UnsetSquareLogoUrl()`
 
 UnsetSquareLogoUrl ensures that no value is present for SquareLogoUrl, not even an explicit nil
+### GetSquareLogoThumbnailUrl
+
+`func (o *Institution) GetSquareLogoThumbnailUrl() string`
+
+GetSquareLogoThumbnailUrl returns the SquareLogoThumbnailUrl field if non-nil, zero value otherwise.
+
+### GetSquareLogoThumbnailUrlOk
+
+`func (o *Institution) GetSquareLogoThumbnailUrlOk() (*string, bool)`
+
+GetSquareLogoThumbnailUrlOk returns a tuple with the SquareLogoThumbnailUrl field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetSquareLogoThumbnailUrl
+
+`func (o *Institution) SetSquareLogoThumbnailUrl(v string)`
+
+SetSquareLogoThumbnailUrl sets SquareLogoThumbnailUrl field to given value.
+
+
+### SetSquareLogoThumbnailUrlNil
+
+`func (o *Institution) SetSquareLogoThumbnailUrlNil(b bool)`
+
+ SetSquareLogoThumbnailUrlNil sets the value for SquareLogoThumbnailUrl to be an explicit nil
+
+### UnsetSquareLogoThumbnailUrl
+`func (o *Institution) UnsetSquareLogoThumbnailUrl()`
+
+UnsetSquareLogoThumbnailUrl ensures that no value is present for SquareLogoThumbnailUrl, not even an explicit nil
 ### GetReleaseStage
 
 `func (o *Institution) GetReleaseStage() string`

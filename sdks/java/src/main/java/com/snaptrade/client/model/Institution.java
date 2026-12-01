@@ -81,6 +81,10 @@ public class Institution {
   @SerializedName(SERIALIZED_NAME_SQUARE_LOGO_URL)
   private String squareLogoUrl;
 
+  public static final String SERIALIZED_NAME_SQUARE_LOGO_THUMBNAIL_URL = "square_logo_thumbnail_url";
+  @SerializedName(SERIALIZED_NAME_SQUARE_LOGO_THUMBNAIL_URL)
+  private String squareLogoThumbnailUrl;
+
   /**
    * How mature the integration is. - &#x60;GENERALLY_AVAILABLE&#x60;: fully supported and validated for production use. - &#x60;BETA&#x60;: production-ready, with ongoing validation and improvements. - &#x60;ALPHA&#x60;: early access with limited validation. Expect issues and incomplete functionality. 
    */
@@ -405,6 +409,35 @@ public class Institution {
   }
 
 
+  public Institution squareLogoThumbnailUrl(String squareLogoThumbnailUrl) {
+    
+    
+    
+    
+    this.squareLogoThumbnailUrl = squareLogoThumbnailUrl;
+    return this;
+  }
+
+   /**
+   * URL of a small (at most 160px) version of the square logo, for lists and icons. The same as &#x60;square_logo_url&#x60; when no smaller version exists.
+   * @return squareLogoThumbnailUrl
+  **/
+  @javax.annotation.Nullable
+  @ApiModelProperty(example = "https://passiv-brokerage-logos.s3.ca-central-1.amazonaws.com/alpaca-9fce2db91b8f401380cda9cebfec09af-thumb.png", required = true, value = "URL of a small (at most 160px) version of the square logo, for lists and icons. The same as `square_logo_url` when no smaller version exists.")
+
+  public String getSquareLogoThumbnailUrl() {
+    return squareLogoThumbnailUrl;
+  }
+
+
+  public void setSquareLogoThumbnailUrl(String squareLogoThumbnailUrl) {
+    
+    
+    
+    this.squareLogoThumbnailUrl = squareLogoThumbnailUrl;
+  }
+
+
   public Institution releaseStage(ReleaseStageEnum releaseStage) {
     
     
@@ -587,6 +620,7 @@ public class Institution {
         Objects.equals(this.website, institution.website) &&
         Objects.equals(this.logoUrl, institution.logoUrl) &&
         Objects.equals(this.squareLogoUrl, institution.squareLogoUrl) &&
+        Objects.equals(this.squareLogoThumbnailUrl, institution.squareLogoThumbnailUrl) &&
         Objects.equals(this.releaseStage, institution.releaseStage) &&
         Objects.equals(this.isPaper, institution.isPaper) &&
         Objects.equals(this.regions, institution.regions) &&
@@ -596,7 +630,7 @@ public class Institution {
 
   @Override
   public int hashCode() {
-    return Objects.hash(slug, name, displayName, description, website, logoUrl, squareLogoUrl, releaseStage, isPaper, regions, connection, additionalProperties);
+    return Objects.hash(slug, name, displayName, description, website, logoUrl, squareLogoUrl, squareLogoThumbnailUrl, releaseStage, isPaper, regions, connection, additionalProperties);
   }
 
   @Override
@@ -610,6 +644,7 @@ public class Institution {
     sb.append("    website: ").append(toIndentedString(website)).append("\n");
     sb.append("    logoUrl: ").append(toIndentedString(logoUrl)).append("\n");
     sb.append("    squareLogoUrl: ").append(toIndentedString(squareLogoUrl)).append("\n");
+    sb.append("    squareLogoThumbnailUrl: ").append(toIndentedString(squareLogoThumbnailUrl)).append("\n");
     sb.append("    releaseStage: ").append(toIndentedString(releaseStage)).append("\n");
     sb.append("    isPaper: ").append(toIndentedString(isPaper)).append("\n");
     sb.append("    regions: ").append(toIndentedString(regions)).append("\n");
@@ -645,6 +680,7 @@ public class Institution {
     openapiFields.add("website");
     openapiFields.add("logo_url");
     openapiFields.add("square_logo_url");
+    openapiFields.add("square_logo_thumbnail_url");
     openapiFields.add("release_stage");
     openapiFields.add("is_paper");
     openapiFields.add("regions");
@@ -659,6 +695,7 @@ public class Institution {
     openapiRequiredFields.add("website");
     openapiRequiredFields.add("logo_url");
     openapiRequiredFields.add("square_logo_url");
+    openapiRequiredFields.add("square_logo_thumbnail_url");
     openapiRequiredFields.add("release_stage");
     openapiRequiredFields.add("is_paper");
     openapiRequiredFields.add("regions");
@@ -704,6 +741,9 @@ public class Institution {
       }
       if (!jsonObj.get("square_logo_url").isJsonNull() && !jsonObj.get("square_logo_url").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format("Expected the field `square_logo_url` to be a primitive type in the JSON string but got `%s`", jsonObj.get("square_logo_url").toString()));
+      }
+      if (!jsonObj.get("square_logo_thumbnail_url").isJsonNull() && !jsonObj.get("square_logo_thumbnail_url").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format("Expected the field `square_logo_thumbnail_url` to be a primitive type in the JSON string but got `%s`", jsonObj.get("square_logo_thumbnail_url").toString()));
       }
       if (!jsonObj.get("release_stage").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format("Expected the field `release_stage` to be a primitive type in the JSON string but got `%s`", jsonObj.get("release_stage").toString()));

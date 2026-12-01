@@ -2,12 +2,12 @@
 
 | SDK Name | Lines of Code |
 | -------- | ------------- |
-| java | 186226 |
-| ruby | 100270 |
-| python | 173876 |
-| typescript | 58879 |
-| csharp | 126851 |
-| php | 215529 |
-| go | 163002 |
-| php7 | 215734 |
-| **Total** | 1240367 |
+| java | 186291 |
+| ruby | 100287 |
+| python | 173949 |
+| typescript | 58885 |
+| csharp | 126884 |
+| php | 215584 |
+| go | 163083 |
+| php7 | 215789 |
+| **Total** | 1240752 |
