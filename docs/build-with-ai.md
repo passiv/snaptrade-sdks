@@ -103,8 +103,8 @@ Build a dashboard that:
 - Retrieves balances for every account and unified positions for investment
   accounts.
 - Shows portfolio value, cash, positions, and allocation by account.
-- Shows recent orders for investment accounts and recent account activity in
-  separate sections.
+- Shows recent orders for investment accounts and recent account transactions
+  in separate sections.
 - Shows loading, empty, partial-data, stale-data, and error states.
 - Displays when the data was retrieved.
 - Formats currencies using the currency reported by the API instead of assuming
@@ -115,9 +115,11 @@ Implementation requirements:
 - First inspect the installed SDK's TypeScript types and method signatures. Do
   not guess response shapes.
 - Use listAllUserAccounts and read accounts from data.results. Use
-  getUserAccountBalance, getAllAccountPositions, and
-  getAccountActivities where appropriate. Use getAllAccountRecentOrders for
-  recent orders and listBrokerageAuthorizations for connection status.
+  getUserAccountBalance for balances, getAllAccountPositions for positions,
+  getAllAccountRecentOrders for recent orders, and listBrokerageAuthorizations
+  for connection status.
+- Use getAccountTransactions for recent transactions. Read the transaction rows
+  from data.data and page information from data.pagination.
 - Only call position and recent-order endpoints for accounts whose kind is
   "investment".
 - Keep data fetching on the server.
