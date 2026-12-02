@@ -428,6 +428,7 @@ Class | Method | HTTP request | Description
  - [SimpleTradeInstrument](docs/SimpleTradeInstrument.md)
  - [SimpleTradeLeg](docs/SimpleTradeLeg.md)
  - [SimpleTradeResponse](docs/SimpleTradeResponse.md)
+ - [SimpleTradeResponseOrder](docs/SimpleTradeResponseOrder.md)
  - [SnapTradeHoldingsAccount](docs/SnapTradeHoldingsAccount.md)
  - [SnapTradeHoldingsTotalValue](docs/SnapTradeHoldingsTotalValue.md)
  - [SnapTradeLoginUserRequestBody](docs/SnapTradeLoginUserRequestBody.md)

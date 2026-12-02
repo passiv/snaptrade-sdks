@@ -80,4 +80,13 @@ class SimpleTradeResponseTest extends TestCase
         // TODO: implement
         $this->markTestIncomplete('Not implemented');
     }
+
+    /**
+     * Test attribute "order"
+     */
+    public function testPropertyOrder()
+    {
+        // TODO: implement
+        $this->markTestIncomplete('Not implemented');
+    }
 }

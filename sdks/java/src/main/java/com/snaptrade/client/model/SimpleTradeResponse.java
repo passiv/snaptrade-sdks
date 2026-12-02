@@ -19,6 +19,7 @@ import com.google.gson.annotations.JsonAdapter;
 import com.google.gson.annotations.SerializedName;
 import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
+import com.snaptrade.client.model.SimpleTradeResponseOrder;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
@@ -53,6 +54,10 @@ public class SimpleTradeResponse {
   @SerializedName(SERIALIZED_NAME_BROKERAGE_ORDER_ID)
   private String brokerageOrderId;
 
+  public static final String SERIALIZED_NAME_ORDER = "order";
+  @SerializedName(SERIALIZED_NAME_ORDER)
+  private SimpleTradeResponseOrder order;
+
   public SimpleTradeResponse() {
   }
 
@@ -82,6 +87,35 @@ public class SimpleTradeResponse {
     
     
     this.brokerageOrderId = brokerageOrderId;
+  }
+
+
+  public SimpleTradeResponse order(SimpleTradeResponseOrder order) {
+    
+    
+    
+    
+    this.order = order;
+    return this;
+  }
+
+   /**
+   * Get order
+   * @return order
+  **/
+  @javax.annotation.Nullable
+  @ApiModelProperty(value = "")
+
+  public SimpleTradeResponseOrder getOrder() {
+    return order;
+  }
+
+
+  public void setOrder(SimpleTradeResponseOrder order) {
+    
+    
+    
+    this.order = order;
   }
 
   /**
@@ -139,13 +173,14 @@ public class SimpleTradeResponse {
       return false;
     }
     SimpleTradeResponse simpleTradeResponse = (SimpleTradeResponse) o;
-    return Objects.equals(this.brokerageOrderId, simpleTradeResponse.brokerageOrderId)&&
+    return Objects.equals(this.brokerageOrderId, simpleTradeResponse.brokerageOrderId) &&
+        Objects.equals(this.order, simpleTradeResponse.order)&&
         Objects.equals(this.additionalProperties, simpleTradeResponse.additionalProperties);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(brokerageOrderId, additionalProperties);
+    return Objects.hash(brokerageOrderId, order, additionalProperties);
   }
 
   @Override
@@ -153,6 +188,7 @@ public class SimpleTradeResponse {
     StringBuilder sb = new StringBuilder();
     sb.append("class SimpleTradeResponse {\n");
     sb.append("    brokerageOrderId: ").append(toIndentedString(brokerageOrderId)).append("\n");
+    sb.append("    order: ").append(toIndentedString(order)).append("\n");
     sb.append("    additionalProperties: ").append(toIndentedString(additionalProperties)).append("\n");
     sb.append("}");
     return sb.toString();
@@ -178,6 +214,7 @@ public class SimpleTradeResponse {
     // a set of all properties/fields (JSON key names)
     openapiFields = new HashSet<String>();
     openapiFields.add("brokerage_order_id");
+    openapiFields.add("order");
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>();
@@ -205,6 +242,10 @@ public class SimpleTradeResponse {
       }
       if (!jsonObj.get("brokerage_order_id").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format("Expected the field `brokerage_order_id` to be a primitive type in the JSON string but got `%s`", jsonObj.get("brokerage_order_id").toString()));
+      }
+      // validate the optional field `order`
+      if (jsonObj.get("order") != null && !jsonObj.get("order").isJsonNull()) {
+        SimpleTradeResponseOrder.validateJsonObject(jsonObj.getAsJsonObject("order"));
       }
   }
 

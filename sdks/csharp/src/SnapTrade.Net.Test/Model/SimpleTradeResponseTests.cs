@@ -65,6 +65,14 @@ namespace SnapTrade.Net.Test.Model
         {
             // TODO unit test for the property 'BrokerageOrderId'
         }
+        /// <summary>
+        /// Test the property 'Order'
+        /// </summary>
+        [Fact]
+        public void OrderTest()
+        {
+            // TODO unit test for the property 'Order'
+        }
 
     }
 

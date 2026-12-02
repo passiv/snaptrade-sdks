@@ -15,10 +15,13 @@ module SnapTrade
     # The brokerage-assigned ID of the submitted order.
     attr_accessor :brokerage_order_id
 
+    attr_accessor :order
+
     # Attribute mapping from ruby-style variable name to JSON key.
     def self.attribute_map
       {
-        :'brokerage_order_id' => :'brokerage_order_id'
+        :'brokerage_order_id' => :'brokerage_order_id',
+        :'order' => :'order'
       }
     end
 
@@ -30,7 +33,8 @@ module SnapTrade
     # Attribute type mapping.
     def self.openapi_types
       {
-        :'brokerage_order_id' => :'String'
+        :'brokerage_order_id' => :'String',
+        :'order' => :'SimpleTradeResponseOrder'
       }
     end
 
@@ -58,6 +62,10 @@ module SnapTrade
       if attributes.key?(:'brokerage_order_id')
         self.brokerage_order_id = attributes[:'brokerage_order_id']
       end
+
+      if attributes.key?(:'order')
+        self.order = attributes[:'order']
+      end
     end
 
     # Show invalid properties with the reasons. Usually used together with valid?
@@ -83,7 +91,8 @@ module SnapTrade
     def ==(o)
       return true if self.equal?(o)
       self.class == o.class &&
-          brokerage_order_id == o.brokerage_order_id
+          brokerage_order_id == o.brokerage_order_id &&
+          order == o.order
     end
 
     # @see the `==` method
@@ -95,7 +104,7 @@ module SnapTrade
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [brokerage_order_id].hash
+      [brokerage_order_id, order].hash
     end
 
     # Builds the object from hash
