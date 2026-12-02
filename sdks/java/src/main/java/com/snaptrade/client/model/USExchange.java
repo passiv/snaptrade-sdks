@@ -279,7 +279,7 @@ public class USExchange {
    * @return closeTime
   **/
   @javax.annotation.Nullable
-  @ApiModelProperty(example = "57600", value = "")
+  @ApiModelProperty(example = "16:00:00", value = "")
 
   public String getCloseTime() {
     return closeTime;
