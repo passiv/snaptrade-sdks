@@ -183,7 +183,7 @@ export class Configuration<TAuth extends ClientAuth> {
         }
         this.basePath = param.basePath;
         this.baseOptions = param.baseOptions ?? {};
-        this.userAgent = param.userAgent === undefined ? "Konfig/13.4.15/typescript" : param.userAgent;
+        this.userAgent = param.userAgent === undefined ? "Konfig/13.4.16/typescript" : param.userAgent;
         this.formDataCtor = param.formDataCtor;
     }
 
