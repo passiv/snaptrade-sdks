@@ -16,7 +16,7 @@ See a list of our SDKs below, or visit any of our additional resources to learn 
 - [Terminology](https://docs.snaptrade.com/docs/terminology) – definitions for commonly used SnapTrade terms
 - [Full API Reference](https://docs.snaptrade.com/reference) – in depth reference to take full advantage of our API
 - [Test keys](mailto:api@snaptrade.com?subject=Test%20key%20request&body=Name%20of%20company:%0DUse%20case:%20trading%20or%20read-only%0DPhone%20number:) – request your own test keys once you're ready to give us a try
-- [Demo](https://docs.snaptrade.com/demo/getting-started) – useful to quickly take our API for a spin once you have access keys
+- [Demo](https://docs.snaptrade.com/demo/getting-started) – try SnapTrade in your browser using API key or OAuth authentication
 
 ## SDKs
 
