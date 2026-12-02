@@ -51,12 +51,12 @@ print("Successfully initiated client")
 
 ## 2. Get user's accounts
 
-First, let's get a list of the user's connected accounts to select one for fetching transactions.
+First, list the user's connected accounts and select an account ID from the response's `results` array for fetching transactions.
 
 :::form
 
 ```python
-accounts = snaptrade.account_information.list_user_accounts(
+accounts = snaptrade.account_information.list_all_user_accounts(
   user_id=user_id,
   user_secret=user_secret
 )
@@ -71,7 +71,7 @@ print(json.dumps(accounts.body, indent=2))
 
 ## 3. Retrieve historical transactions
 
-Once you have the account ID from the previous step, you can retrieve historical transactions using the [Account Activities](https://docs.snaptrade.com/reference/Account%20Information/AccountInformation_getAccountActivities) endpoint. This endpoint is paginated with a default page size of 1000 transactions and returns them in reverse chronological order.
+Once you have the account ID from the previous step, you can retrieve historical transactions using the [Account Transactions](https://docs.snaptrade.com/reference/Account%20Information/AccountInformation_getAccountTransactions) endpoint. This endpoint is paginated with a default page size of 1000 transactions and returns them in reverse chronological order. The response contains transaction rows in `data` and page information in `pagination`.
 
 Please note for accounts with a large number of transactions, it could take a significant amount of time for SnapTrade to initially retrieve and index the data. If you don't see any transactions now, please try again later.
 
@@ -86,7 +86,7 @@ Please note for accounts with a large number of transactions, it could take a si
 ::input{name=LIMIT label="Limit" placeholder="1000" description="Maximum number of transactions to return (default: 1000)" optional}
 
 ```python
-activities = snaptrade.account_information.get_account_activities(
+transactions = snaptrade.account_information.get_account_transactions(
   account_id=ACCOUNT_ID,
   user_id=user_id,
   user_secret=user_secret,
@@ -96,7 +96,7 @@ activities = snaptrade.account_information.get_account_activities(
   offset=OFFSET if "OFFSET" in globals() else None,
   limit=LIMIT if "LIMIT" in globals() else None
 )
-print(json.dumps(activities.body, indent=2))
+print(json.dumps(transactions.body, indent=2))
 ```
 
 ::button[Get Transactions]

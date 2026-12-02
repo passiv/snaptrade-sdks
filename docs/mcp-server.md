@@ -105,21 +105,21 @@ On the trading server:
 - *"Buy 5 shares of AAPL in my Alpaca account at market."* — the assistant previews the order, shows the estimate and any warnings, and asks the user to confirm before placing it.
 - *"Cancel my open limit order for VTI."*
 
-## Available tools
+## Recommended tools
 
 ### Portfolio server
 
-The portfolio server is read-only and exposes 18 tools. All read data except `request_connection_link`, which generates a connection link for the user to open.
+Use the following tools for new portfolio integrations and saved assistant instructions. The portfolio server is read-only; `request_connection_link` generates a connection link for the user to open.
 
 **Connections**
 
 - `Connections_listBrokerageAuthorizations` — list the user's brokerage connections
-- `Connections_listBrokerageAuthorizationAccounts` — list the accounts under a connection
+- `Connections_listConnectionAccounts` — list the accounts under a connection
 
 **Account information**
 
 - `AccountInformation_listAllUserAccounts` — list all of the user's accounts in an `accounts` array. Each account has a `kind`; select `investment` for holdings and trading. Other kinds include deposit, line of credit, annuity, and mortgage.
-- `AccountInformation_getUserAccountDetails` — account details, including institution name and total value
+- `AccountInformation_getAccountDetails` — account details, including institution name and total value
 - `AccountInformation_getUserAccountBalance` — cash balances and buying power
 - `AccountInformation_getAllAccountPositions` — positions and holdings for an account
 - `AccountInformation_getAccountBalanceHistory` — historical account balances
@@ -146,13 +146,13 @@ The portfolio server is read-only and exposes 18 tools. All read data except `re
 
 Account-list and order-list responses use `accounts` and `orders` instead of the REST API's `results` key. Account numbers (including masked numbers) and institution account identifiers are removed from MCP responses.
 
-The separate realtime recent-orders tool is not exposed. Use `AccountInformation_getAllAccountOrders` for order history and `AccountInformation_getAccountOrder` for the status of an order placed through SnapTrade.
+Use `AccountInformation_getAllAccountOrders` for order history and `AccountInformation_getAccountOrder` for the status of an order placed through SnapTrade.
 
-After a server tool migration, refresh the client's tool inventory and update saved task instructions to use the available names and response schemas. Renamed tools do not by themselves require brokerage reauthorization.
+Both servers continue to accept legacy tool calls for compatibility with existing clients. For new integrations, use the recommended tools above. This is a recommended tool list, not the full compatibility inventory; clients should discover available tools and their schemas through `tools/list`. Existing clients do not need brokerage reauthorization solely because a tool has a newer replacement.
 
 ### Trading server
 
-The trading server exposes 21 tools: all 18 portfolio tools, including the same v3 order-list, order-detail, and transaction tools, plus:
+For new trading integrations, use the same recommended portfolio tools, including the v3 order-list, order-detail, and transaction tools, plus:
 
 - `Trading_previewSimpleOrder` — validate an order and estimate its cost against the account's quote and cash balance, without placing it. Returns a `preview_token` valid for 5 minutes.
 - `Trading_placeSimpleOrder` — submit an order. Requires the `preview_token` from a preview of the same order, so an order cannot be placed without a matching preview. The token does not prove the user saw or confirmed the preview; the tool instructions tell the assistant to show it and wait for confirmation, and that depends on the client following them.
