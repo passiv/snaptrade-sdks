@@ -44,7 +44,8 @@ namespace SnapTrade.Net.Model
         /// Initializes a new instance of the <see cref="SimpleTradeResponse" /> class.
         /// </summary>
         /// <param name="brokerageOrderId">The brokerage-assigned ID of the submitted order. (required).</param>
-        public SimpleTradeResponse(string brokerageOrderId = default(string)) : base()
+        /// <param name="order">order.</param>
+        public SimpleTradeResponse(string brokerageOrderId = default(string), SimpleTradeResponseOrder order = default(SimpleTradeResponseOrder)) : base()
         {
             // to ensure "brokerageOrderId" is required (not null)
             if (brokerageOrderId == null)
@@ -52,6 +53,7 @@ namespace SnapTrade.Net.Model
                 throw new ArgumentNullException("brokerageOrderId is a required property for SimpleTradeResponse and cannot be null");
             }
             this.BrokerageOrderId = brokerageOrderId;
+            this.Order = order;
             this.AdditionalProperties = new Dictionary<string, object>();
         }
 
@@ -61,6 +63,12 @@ namespace SnapTrade.Net.Model
         /// <value>The brokerage-assigned ID of the submitted order.</value>
         [DataMember(Name = "brokerage_order_id", IsRequired = true, EmitDefaultValue = true)]
         public string BrokerageOrderId { get; set; }
+
+        /// <summary>
+        /// Gets or Sets Order
+        /// </summary>
+        [DataMember(Name = "order", EmitDefaultValue = false)]
+        public SimpleTradeResponseOrder Order { get; set; }
 
         /// <summary>
         /// Gets or Sets additional properties
@@ -78,6 +86,7 @@ namespace SnapTrade.Net.Model
             sb.Append("class SimpleTradeResponse {\n");
             sb.Append("  ").Append(base.ToString().Replace("\n", "\n  ")).Append("\n");
             sb.Append("  BrokerageOrderId: ").Append(BrokerageOrderId).Append("\n");
+            sb.Append("  Order: ").Append(Order).Append("\n");
             sb.Append("  AdditionalProperties: ").Append(AdditionalProperties).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
@@ -118,6 +127,11 @@ namespace SnapTrade.Net.Model
                     this.BrokerageOrderId == input.BrokerageOrderId ||
                     (this.BrokerageOrderId != null &&
                     this.BrokerageOrderId.Equals(input.BrokerageOrderId))
+                ) && base.Equals(input) && 
+                (
+                    this.Order == input.Order ||
+                    (this.Order != null &&
+                    this.Order.Equals(input.Order))
                 )
                 && (this.AdditionalProperties.Count == input.AdditionalProperties.Count && !this.AdditionalProperties.Except(input.AdditionalProperties).Any());
         }
@@ -134,6 +148,10 @@ namespace SnapTrade.Net.Model
                 if (this.BrokerageOrderId != null)
                 {
                     hashCode = (hashCode * 59) + this.BrokerageOrderId.GetHashCode();
+                }
+                if (this.Order != null)
+                {
+                    hashCode = (hashCode * 59) + this.Order.GetHashCode();
                 }
                 if (this.AdditionalProperties != null)
                 {

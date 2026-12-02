@@ -15,13 +15,16 @@ import typing
 from enum import Enum
 from typing_extensions import TypedDict, Literal, TYPE_CHECKING
 
+from snaptrade_client.type.account_order import AccountOrder
 
 class RequiredSimpleTradeResponse(TypedDict):
     # The brokerage-assigned ID of the submitted order.
     brokerage_order_id: str
 
+
 class OptionalSimpleTradeResponse(TypedDict, total=False):
-    pass
+    # Submission-time snapshot, included when all legs can be represented.
+    order: AccountOrder
 
 class SimpleTradeResponse(RequiredSimpleTradeResponse, OptionalSimpleTradeResponse):
     pass

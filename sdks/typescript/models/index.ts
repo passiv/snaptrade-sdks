@@ -201,6 +201,7 @@ export * from './simple-trade-form';
 export * from './simple-trade-instrument';
 export * from './simple-trade-leg';
 export * from './simple-trade-response';
+export * from './simple-trade-response-order';
 export * from './snap-trade-holdings-account';
 export * from './snap-trade-holdings-total-value';
 export * from './snap-trade-login-user-request-body';

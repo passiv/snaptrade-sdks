@@ -748,6 +748,7 @@ func main() {
     // response from `PlaceSimpleOrder`: SimpleTradeResponse
     fmt.Fprintf(os.Stdout, "Response from `TradingApi.PlaceSimpleOrder`: %v\n", resp)
     fmt.Fprintf(os.Stdout, "Response from `SimpleTradeResponse.PlaceSimpleOrder.BrokerageOrderId`: %v\n", resp.BrokerageOrderId)
+    fmt.Fprintf(os.Stdout, "Response from `SimpleTradeResponse.PlaceSimpleOrder.Order`: %v\n", *resp.Order)
 }
 ```
 

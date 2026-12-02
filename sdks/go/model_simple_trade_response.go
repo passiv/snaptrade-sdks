@@ -19,6 +19,7 @@ import (
 type SimpleTradeResponse struct {
 	// The brokerage-assigned ID of the submitted order.
 	BrokerageOrderId string `json:"brokerage_order_id"`
+	Order *SimpleTradeResponseOrder `json:"order,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -66,10 +67,45 @@ func (o *SimpleTradeResponse) SetBrokerageOrderId(v string) {
 	o.BrokerageOrderId = v
 }
 
+// GetOrder returns the Order field value if set, zero value otherwise.
+func (o *SimpleTradeResponse) GetOrder() SimpleTradeResponseOrder {
+	if o == nil || isNil(o.Order) {
+		var ret SimpleTradeResponseOrder
+		return ret
+	}
+	return *o.Order
+}
+
+// GetOrderOk returns a tuple with the Order field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *SimpleTradeResponse) GetOrderOk() (*SimpleTradeResponseOrder, bool) {
+	if o == nil || isNil(o.Order) {
+    return nil, false
+	}
+	return o.Order, true
+}
+
+// HasOrder returns a boolean if a field has been set.
+func (o *SimpleTradeResponse) HasOrder() bool {
+	if o != nil && !isNil(o.Order) {
+		return true
+	}
+
+	return false
+}
+
+// SetOrder gets a reference to the given SimpleTradeResponseOrder and assigns it to the Order field.
+func (o *SimpleTradeResponse) SetOrder(v SimpleTradeResponseOrder) {
+	o.Order = &v
+}
+
 func (o SimpleTradeResponse) MarshalJSON() ([]byte, error) {
 	toSerialize := map[string]interface{}{}
 	if true {
 		toSerialize["brokerage_order_id"] = o.BrokerageOrderId
+	}
+	if !isNil(o.Order) {
+		toSerialize["order"] = o.Order
 	}
 
 	for key, value := range o.AdditionalProperties {
@@ -90,6 +126,7 @@ func (o *SimpleTradeResponse) UnmarshalJSON(bytes []byte) error {
 		return err
 	}
 	delete(additionalProperties, "brokerage_order_id")
+	delete(additionalProperties, "order")
 	decoded.AdditionalProperties = additionalProperties
 	// Commit the complete result only after typed fields and additional properties
 	// succeed; a failed decode must not partially replace an existing value.

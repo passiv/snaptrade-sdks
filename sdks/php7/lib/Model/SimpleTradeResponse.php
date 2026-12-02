@@ -50,7 +50,8 @@ class SimpleTradeResponse implements ModelInterface, ArrayAccess, \JsonSerializa
       * @var string[]
       */
     protected static $openAPITypes = [
-        'brokerage_order_id' => 'string'
+        'brokerage_order_id' => 'string',
+        'order' => '\SnapTrade\Model\SimpleTradeResponseOrder'
     ];
 
     /**
@@ -61,7 +62,8 @@ class SimpleTradeResponse implements ModelInterface, ArrayAccess, \JsonSerializa
       * @psalm-var array<string, string|null>
       */
     protected static $openAPIFormats = [
-        'brokerage_order_id' => null
+        'brokerage_order_id' => null,
+        'order' => null
     ];
 
     /**
@@ -70,7 +72,8 @@ class SimpleTradeResponse implements ModelInterface, ArrayAccess, \JsonSerializa
       * @var boolean[]
       */
     protected static $openAPINullables = [
-        'brokerage_order_id' => false
+        'brokerage_order_id' => false,
+		'order' => false
     ];
 
     /**
@@ -159,7 +162,8 @@ class SimpleTradeResponse implements ModelInterface, ArrayAccess, \JsonSerializa
      * @var string[]
      */
     protected static $attributeMap = [
-        'brokerage_order_id' => 'brokerage_order_id'
+        'brokerage_order_id' => 'brokerage_order_id',
+        'order' => 'order'
     ];
 
     /**
@@ -168,7 +172,8 @@ class SimpleTradeResponse implements ModelInterface, ArrayAccess, \JsonSerializa
      * @var string[]
      */
     protected static $setters = [
-        'brokerage_order_id' => 'setBrokerageOrderId'
+        'brokerage_order_id' => 'setBrokerageOrderId',
+        'order' => 'setOrder'
     ];
 
     /**
@@ -177,7 +182,8 @@ class SimpleTradeResponse implements ModelInterface, ArrayAccess, \JsonSerializa
      * @var string[]
      */
     protected static $getters = [
-        'brokerage_order_id' => 'getBrokerageOrderId'
+        'brokerage_order_id' => 'getBrokerageOrderId',
+        'order' => 'getOrder'
     ];
 
     /**
@@ -238,6 +244,7 @@ class SimpleTradeResponse implements ModelInterface, ArrayAccess, \JsonSerializa
     public function __construct($data = null)
     {
         $this->setIfExists('brokerage_order_id', $data ?? [], null);
+        $this->setIfExists('order', $data ?? [], null);
     }
 
     /**
@@ -310,6 +317,35 @@ class SimpleTradeResponse implements ModelInterface, ArrayAccess, \JsonSerializa
         }
 
         $this->container['brokerage_order_id'] = $brokerage_order_id;
+
+        return $this;
+    }
+
+    /**
+     * Gets order
+     *
+     * @return \SnapTrade\Model\SimpleTradeResponseOrder|null
+     */
+    public function getOrder()
+    {
+        return $this->container['order'];
+    }
+
+    /**
+     * Sets order
+     *
+     * @param \SnapTrade\Model\SimpleTradeResponseOrder|null $order order
+     *
+     * @return self
+     */
+    public function setOrder($order)
+    {
+
+        if (is_null($order)) {
+            throw new \InvalidArgumentException('non-nullable order cannot be null');
+        }
+
+        $this->container['order'] = $order;
 
         return $this;
     }
