@@ -275,7 +275,7 @@ public class Exchange {
    * @return closeTime
   **/
   @javax.annotation.Nullable
-  @ApiModelProperty(example = "57600", value = "The time when the exchange closes for trading.")
+  @ApiModelProperty(example = "16:00:00", value = "The time when the exchange closes for trading.")
 
   public String getCloseTime() {
     return closeTime;
