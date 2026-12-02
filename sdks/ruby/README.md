@@ -485,9 +485,10 @@ First date to include (UTC). Defaults to the earliest available transaction.
 Last date to include (UTC). Defaults to the latest available transaction.
 
 ##### type: `String`<a id="type-string"></a>
-Optional comma separated list of transaction types to filter by. SnapTrade does
-a best effort to categorize brokerage transaction types into a common set of
-values. Here are some of the most popular values: - `BUY` - Asset bought. -
+Optional comma separated list of transaction types to filter by. BUY and SELL
+each include their corresponding opening and closing option trades. SnapTrade
+does a best effort to categorize brokerage transaction types into a common set
+of values. Here are some of the most popular values: - `BUY` - Asset bought. -
 `SELL` - Asset sold. - `BUY_TO_OPEN` - Option bought to open a long position. -
 `BUY_TO_CLOSE` - Option bought to close a short position. - `SELL_TO_OPEN` -
 Option sold to open a short position. - `SELL_TO_CLOSE` - Option sold to close a

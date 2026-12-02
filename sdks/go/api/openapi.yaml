@@ -2561,7 +2561,7 @@ paths:
           $ref: '#/components/schemas/ReportingDate'
         style: form
       - description: |
-          Optional comma separated list of transaction types to filter by. SnapTrade does a best effort to categorize brokerage transaction types into a common set of values. Here are some of the most popular values:
+          Optional comma separated list of transaction types to filter by. BUY and SELL each include their corresponding opening and closing option trades. SnapTrade does a best effort to categorize brokerage transaction types into a common set of values. Here are some of the most popular values:
             - `BUY` - Asset bought.
             - `SELL` - Asset sold.
             - `BUY_TO_OPEN` - Option bought to open a long position.
