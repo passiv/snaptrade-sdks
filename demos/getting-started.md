@@ -119,16 +119,20 @@ If you don't have a live brokerage account to test with, you can create a Paper 
 
 Once the end user makes a successful connection, SnapTrade will retrieve all the brokerage accounts that the user has granted access to. You can use the <a href="https://docs.snaptrade.com/reference/Account%20Information/AccountInformation_listAllUserAccounts" target="_blank">List Accounts</a> endpoint to retrieve all connected accounts. For each account, the `id` field uniquely identifies the account within SnapTrade and needs to be passed in for all subsequent account-related API calls.
 
+The response contains accounts in `results`. The following steps use investment accounts for positions and trading.
+
 :::form
 
 ```python
-accounts = snaptrade.account_information.list_user_accounts(
+accounts = snaptrade.account_information.list_all_user_accounts(
     user_id=user_id,
     user_secret=user_secret
 )
 print(json.dumps(accounts.body, indent=2))
 
-for account in accounts.body:
+for account in accounts.body["results"]:
+    if account["kind"] != "investment":
+        continue
     print("::SAVE[ACCOUNTS]/{}".format(account["id"]))
 ```
 
@@ -148,7 +152,7 @@ Select a connected account below to retrieve the account detail.
 
 ```python
 account_id = ACCOUNT_ID
-account_detail = snaptrade.account_information.get_user_account_details(
+account_detail = snaptrade.account_information.get_account_details(
     account_id=account_id, user_id=user_id, user_secret=user_secret
 )
 print(json.dumps(account_detail.body, indent=2))
