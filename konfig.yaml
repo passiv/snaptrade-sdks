@@ -136,8 +136,6 @@ portal:
   betaOperations:
     /accounts/{accountId}/trading/simple:
       post: true
-    /accounts/{accountId}/balances/v2:
-      get: true
     /accounts/{accountId}/balanceHistory:
       get: true
     /management/stats:
@@ -149,6 +147,8 @@ portal:
       get: true
     /accounts/{accountId}:
       put: true
+      get: true
+    /accounts/{accountId}/balances:
       get: true
     /accounts/{accountId}/holdings:
       get: true

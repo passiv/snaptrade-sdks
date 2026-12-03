@@ -16,9 +16,9 @@ Positions are the current holdings of the account excluding cash. This includes 
 
 ## Balances
 
-:api[AccountInformation_getUserAccountBalance]
+:api[AccountInformation_getAccountBalancesV2]
 
-Balances are the current cash holdings and buying power of the account. In some cases, brokerages will allow holding many currencies in an account and these will be returned as separate balances.
+Balances are the account's total value, cash, buying power, and margin details for margin accounts. Some brokerages allow holding several currencies in one account; cash is returned per currency.
 
 ## Orders
 
