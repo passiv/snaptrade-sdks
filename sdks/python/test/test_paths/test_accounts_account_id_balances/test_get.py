@@ -25,7 +25,7 @@ from .. import ApiTestMixin
 class TestAccountsAccountIdBalances(ApiTestMixin, unittest.TestCase):
     """
     AccountsAccountIdBalances unit test stubs
-        List account balances
+        List account balances (deprecated)
     """
 
     def setUp(self):

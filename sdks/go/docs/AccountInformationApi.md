@@ -6,14 +6,14 @@ Method | Path | Description
 ------------- | ------------- | -------------
 [**GetAccountActivities**](AccountInformationApi.md#GetAccountActivities) | **Get** /accounts/{accountId}/activities | List account activities
 [**GetAccountBalanceHistory**](AccountInformationApi.md#GetAccountBalanceHistory) | **Get** /accounts/{accountId}/balanceHistory | List historical account total value
-[**GetAccountBalancesV2**](AccountInformationApi.md#GetAccountBalancesV2) | **Get** /accounts/{accountId}/balances/v2 | List account balances (V2)
+[**GetAccountBalancesV2**](AccountInformationApi.md#GetAccountBalancesV2) | **Get** /accounts/{accountId}/balances/v2 | List account balances
 [**GetAccountDetails**](AccountInformationApi.md#GetAccountDetails) | **Get** /accounts/{accountId}/details | Get account details
 [**GetAccountOrder**](AccountInformationApi.md#GetAccountOrder) | **Get** /accounts/{accountId}/orders/{brokerageOrderId} | Get account order detail
 [**GetAccountTransactions**](AccountInformationApi.md#GetAccountTransactions) | **Get** /accounts/{accountId}/transactions | List account transactions
 [**GetAllAccountOrders**](AccountInformationApi.md#GetAllAccountOrders) | **Get** /accounts/{accountId}/orders/all | List all account orders
 [**GetAllAccountPositions**](AccountInformationApi.md#GetAllAccountPositions) | **Get** /accounts/{accountId}/positions/all | List all account positions
 [**GetAllAccountRecentOrders**](AccountInformationApi.md#GetAllAccountRecentOrders) | **Get** /accounts/{accountId}/orders/recent | List all account recent orders (last 24 hours only)
-[**GetUserAccountBalance**](AccountInformationApi.md#GetUserAccountBalance) | **Get** /accounts/{accountId}/balances | List account balances
+[**GetUserAccountBalance**](AccountInformationApi.md#GetUserAccountBalance) | **Get** /accounts/{accountId}/balances | List account balances (deprecated)
 [**GetUserAccountDetails**](AccountInformationApi.md#GetUserAccountDetails) | **Get** /accounts/{accountId} | Get account detail
 [**GetUserAccountOrderDetail**](AccountInformationApi.md#GetUserAccountOrderDetail) | **Post** /accounts/{accountId}/orders/details | Get account order detail
 [**GetUserAccountOrders**](AccountInformationApi.md#GetUserAccountOrders) | **Get** /accounts/{accountId}/orders | List account orders
@@ -129,7 +129,7 @@ func main() {
 
 ## GetAccountBalancesV2
 
-List account balances (V2)
+List account balances
 
 
 
@@ -503,8 +503,9 @@ func main() {
 
 
 ## GetUserAccountBalance
+![Deprecated](https://img.shields.io/badge/deprecated-yellow)
 
-List account balances
+List account balances (deprecated)
 
 
 
