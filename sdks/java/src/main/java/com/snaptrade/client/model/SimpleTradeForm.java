@@ -246,7 +246,7 @@ public class SimpleTradeForm {
   private BigDecimal notionalValue;
 
   /**
-   * extended uses existing single-leg equity/option brokerage support and requires extended-hours enablement. Futures and multi-leg orders only accept regular.
+   * For eligible US equities, extended selects the brokerage session active when the order is submitted, including overnight where supported. Order eligibility, lifetime and handling outside an active session depend on the brokerage. Extended requires extended-hours enablement. Futures and multi-leg orders only accept regular.
    */
   @JsonAdapter(TradingSessionEnum.Adapter.class)
  public enum TradingSessionEnum {
@@ -517,11 +517,11 @@ public class SimpleTradeForm {
   }
 
    /**
-   * ISO 8601 expiry timestamp, required for gtd and invalid with other durations. A missing timezone is treated as UTC. Supported only through existing single-leg Public and Sandbox execution paths.
+   * ISO 8601 expiry timestamp, required for gtd and invalid with other durations. A missing timezone is treated as UTC. Availability depends on the brokerage. TradeStation accepts it for extended-session equity orders.
    * @return expiryDate
   **/
   @javax.annotation.Nullable
-  @ApiModelProperty(example = "2026-12-18T20:00Z", value = "ISO 8601 expiry timestamp, required for gtd and invalid with other durations. A missing timezone is treated as UTC. Supported only through existing single-leg Public and Sandbox execution paths.")
+  @ApiModelProperty(example = "2026-12-18T20:00Z", value = "ISO 8601 expiry timestamp, required for gtd and invalid with other durations. A missing timezone is treated as UTC. Availability depends on the brokerage. TradeStation accepts it for extended-session equity orders.")
 
   public OffsetDateTime getExpiryDate() {
     return expiryDate;
@@ -575,11 +575,11 @@ public class SimpleTradeForm {
   }
 
    /**
-   * extended uses existing single-leg equity/option brokerage support and requires extended-hours enablement. Futures and multi-leg orders only accept regular.
+   * For eligible US equities, extended selects the brokerage session active when the order is submitted, including overnight where supported. Order eligibility, lifetime and handling outside an active session depend on the brokerage. Extended requires extended-hours enablement. Futures and multi-leg orders only accept regular.
    * @return tradingSession
   **/
   @javax.annotation.Nullable
-  @ApiModelProperty(example = "REGULAR", value = "extended uses existing single-leg equity/option brokerage support and requires extended-hours enablement. Futures and multi-leg orders only accept regular.")
+  @ApiModelProperty(example = "REGULAR", value = "For eligible US equities, extended selects the brokerage session active when the order is submitted, including overnight where supported. Order eligibility, lifetime and handling outside an active session depend on the brokerage. Extended requires extended-hours enablement. Futures and multi-leg orders only accept regular.")
 
   public TradingSessionEnum getTradingSession() {
     return tradingSession;

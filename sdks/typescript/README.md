@@ -4526,7 +4526,7 @@ The security\\\'s trading ticker symbol. If \\\'symbol\\\' is provided, then \\\
 
 ##### trading_session: [`TradingSession`](./models/trading-session.ts)<a id="trading_session-tradingsessionmodelstrading-sessionts"></a>
 
-The trading session for the order. This field indicates which market session the order will be placed in. This is only available for certain brokerages. Defaults to REGULAR. Here are the supported values:   - `REGULAR` - Regular trading hours.   - `EXTENDED` - Extended trading hours. 
+The trading session for the order. This field indicates which market session the order will be placed in. This is only available for certain brokerages. Defaults to REGULAR. Here are the supported values:   - `REGULAR` - Regular trading hours.   - `EXTENDED` - For eligible US equities, SnapTrade selects the brokerage\\\'s extended or overnight session at submission. Each brokerage determines eligible symbols, order types, time in force and whether an unfilled order expires or continues into another session. Brokers without an overnight route retain their existing handling, which can include queuing or rejection. 
 
 ##### expiry_date: `string`<a id="expiry_date-string"></a>
 
@@ -4913,7 +4913,7 @@ Caller-supplied canonical 36-character UUID. Required for Wealthsimple multi-leg
 
 ##### expiry_date: `string`<a id="expiry_date-string"></a>
 
-ISO 8601 expiry timestamp, required for gtd and invalid with other durations. A missing timezone is treated as UTC. Supported only through existing single-leg Public and Sandbox execution paths.
+ISO 8601 expiry timestamp, required for gtd and invalid with other durations. A missing timezone is treated as UTC. Availability depends on the brokerage. TradeStation accepts it for extended-session equity orders.
 
 ##### notional_value: [`string`](./models/model-string.ts)<a id="notional_value-stringmodelsmodel-stringts"></a>
 
@@ -4921,7 +4921,7 @@ Positive order value, supported only for a single-equity market order on eligibl
 
 ##### trading_session: `string`<a id="trading_session-string"></a>
 
-extended uses existing single-leg equity/option brokerage support and requires extended-hours enablement. Futures and multi-leg orders only accept regular.
+For eligible US equities, extended selects the brokerage session active when the order is submitted, including overnight where supported. Order eligibility, lifetime and handling outside an active session depend on the brokerage. Extended requires extended-hours enablement. Futures and multi-leg orders only accept regular.
 
 #### 🔄 Return<a id="🔄-return"></a>
 

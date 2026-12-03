@@ -3019,7 +3019,7 @@ public class TradingApiGenerated {
         
         /**
          * Set expiryDate
-         * @param expiryDate ISO 8601 expiry timestamp, required for gtd and invalid with other durations. A missing timezone is treated as UTC. Supported only through existing single-leg Public and Sandbox execution paths. (optional)
+         * @param expiryDate ISO 8601 expiry timestamp, required for gtd and invalid with other durations. A missing timezone is treated as UTC. Availability depends on the brokerage. TradeStation accepts it for extended-session equity orders. (optional)
          * @return TradingApi.PlaceSimpleOrderRequestBuilder
          */
         public TradingApi.PlaceSimpleOrderRequestBuilder expiryDate(OffsetDateTime expiryDate) {
@@ -3039,7 +3039,7 @@ public class TradingApiGenerated {
         
         /**
          * Set tradingSession
-         * @param tradingSession extended uses existing single-leg equity/option brokerage support and requires extended-hours enablement. Futures and multi-leg orders only accept regular. (optional, default to regular)
+         * @param tradingSession For eligible US equities, extended selects the brokerage session active when the order is submitted, including overnight where supported. Order eligibility, lifetime and handling outside an active session depend on the brokerage. Extended requires extended-hours enablement. Futures and multi-leg orders only accept regular. (optional, default to regular)
          * @return TradingApi.PlaceSimpleOrderRequestBuilder
          */
         public TradingApi.PlaceSimpleOrderRequestBuilder tradingSession(String tradingSession) {

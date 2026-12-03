@@ -2820,7 +2820,11 @@ The security's trading ticker symbol. If 'symbol' is provided, then
 The trading session for the order. This field indicates which market session the
 order will be placed in. This is only available for certain brokerages. Defaults
 to REGULAR. Here are the supported values: - `REGULAR` - Regular trading hours.
-- `EXTENDED` - Extended trading hours.
+- `EXTENDED` - For eligible US equities, SnapTrade selects the brokerage's
+extended or overnight session at submission. Each brokerage determines eligible
+symbols, order types, time in force and whether an unfilled order expires or
+continues into another session. Brokers without an overnight route retain their
+existing handling, which can include queuing or rejection.
 
 ##### expiry_date: `Time`<a id="expiry_date-time"></a>
 Timestamp in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) format
@@ -3075,8 +3079,8 @@ submission.
 
 ##### expiry_date: `Time`<a id="expiry_date-time"></a>
 ISO 8601 expiry timestamp, required for gtd and invalid with other durations. A
-missing timezone is treated as UTC. Supported only through existing single-leg
-Public and Sandbox execution paths.
+missing timezone is treated as UTC. Availability depends on the brokerage.
+TradeStation accepts it for extended-session equity orders.
 
 ##### notional_value: [`Float`](./lib/snaptrade/models/float.rb)<a id="notional_value-floatlibsnaptrademodelsfloatrb"></a>
 Positive order value, supported only for a single-equity market order on
@@ -3084,8 +3088,11 @@ eligible brokerages and partners. Mutually exclusive with leg units. Omit or set
 units to null when supplied.
 
 ##### trading_session: [`SimpleTradeFormTradingSession`](./lib/snaptrade/models/simple_trade_form_trading_session.rb)<a id="trading_session-simpletradeformtradingsessionlibsnaptrademodelssimple_trade_form_trading_sessionrb"></a>
-extended uses existing single-leg equity/option brokerage support and requires
-extended-hours enablement. Futures and multi-leg orders only accept regular.
+For eligible US equities, extended selects the brokerage session active when the
+order is submitted, including overnight where supported. Order eligibility,
+lifetime and handling outside an active session depend on the brokerage.
+Extended requires extended-hours enablement. Futures and multi-leg orders only
+accept regular.
 
 #### 🔄 Return<a id="🔄-return"></a>
 
