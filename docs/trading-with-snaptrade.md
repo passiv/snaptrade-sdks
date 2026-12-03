@@ -123,7 +123,9 @@ Futures and futures options trading is rolling out one brokerage at a time, and 
    - `legs`: one entry per leg, each with an `instrument`, an `action`, and `units`
 4. Validate the order details in your application before submission.
 5. Submit the order with :api[Trading_placeSimpleOrder].
-6. Store the `brokerage_order_id` from the response. It is the only field returned, so use it to [check the order's status](#monitor-and-manage-orders).
+6. Store the `brokerage_order_id` from the response and use it to [check the order's latest status](#monitor-and-manage-orders).
+
+The response may also include an `order` snapshot when SnapTrade can identify the instrument for every order leg. It contains submitted order details and any status or fill information available during placement. If the snapshot is omitted, the order was still submitted successfully.
 
 All string values in the request are lower snake_case and case-sensitive, and prices and quantities are sent as decimal strings.
 
