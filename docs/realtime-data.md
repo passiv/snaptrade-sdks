@@ -14,7 +14,7 @@ Holdings data includes positions, balances, orders, and account details. Data av
 
 ### Real-time
 
-When a user logs in to your application, request the holdings data needed for their current view. Common endpoints include [List all account positions](https://docs.snaptrade.com/reference/Account%20Information/AccountInformation_getAllAccountPositions) and [List account balances](https://docs.snaptrade.com/reference/Account%20Information/AccountInformation_getUserAccountBalance).
+When a user logs in to your application, request the holdings data needed for their current view. Common endpoints include [List all account positions](https://docs.snaptrade.com/reference/Account%20Information/AccountInformation_getAllAccountPositions) and [List account balances](https://docs.snaptrade.com/reference/Account%20Information/AccountInformation_getAccountBalancesV2).
 
 While the user remains active, request the data again as needed. To avoid SnapTrade and brokerage rate limits, we recommend polling no more often than once every 10 minutes per account.
 
@@ -31,7 +31,7 @@ Transactions are cached, updated once per day, and delayed by one day on both Re
 ## Relevant endpoints
 
 - [List all account positions](https://docs.snaptrade.com/reference/Account%20Information/AccountInformation_getAllAccountPositions)
-- [List account balances](https://docs.snaptrade.com/reference/Account%20Information/AccountInformation_getUserAccountBalance)
+- [List account balances](https://docs.snaptrade.com/reference/Account%20Information/AccountInformation_getAccountBalancesV2)
 - [List all account orders](https://docs.snaptrade.com/reference/Account%20Information/AccountInformation_getAllAccountOrders)
 - [List all account recent orders](https://docs.snaptrade.com/reference/Account%20Information/AccountInformation_getAllAccountRecentOrders)
 - [Get account details](https://docs.snaptrade.com/reference/Account%20Information/AccountInformation_getAccountDetails)
