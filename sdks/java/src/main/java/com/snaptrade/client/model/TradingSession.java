@@ -24,7 +24,7 @@ import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
 
 /**
- * The trading session for the order. This field indicates which market session the order will be placed in. This is only available for certain brokerages. Defaults to REGULAR. Here are the supported values:   - &#x60;REGULAR&#x60; - Regular trading hours.   - &#x60;EXTENDED&#x60; - Extended trading hours. 
+ * The trading session for the order. This field indicates which market session the order will be placed in. This is only available for certain brokerages. Defaults to REGULAR. Here are the supported values:   - &#x60;REGULAR&#x60; - Regular trading hours.   - &#x60;EXTENDED&#x60; - For eligible US equities, SnapTrade selects the brokerage&#39;s extended or overnight session at submission. Each brokerage determines eligible symbols, order types, time in force and whether an unfilled order expires or continues into another session. Brokers without an overnight route retain their existing handling, which can include queuing or rejection. 
  */
 @JsonAdapter(TradingSession.Adapter.class)public enum TradingSession {
   

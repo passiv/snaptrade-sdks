@@ -42,13 +42,13 @@ class OptionalSimpleTradeForm(TypedDict, total=False):
     # Caller-supplied canonical 36-character UUID. Required for Wealthsimple multi-leg placement and optional for other orders. SnapTrade rejects reuse by the same user for Wealthsimple multi-leg placement and OAuth requests. Otherwise, forwarding and duplicate prevention depend on the endpoint and brokerage. Refer to the request schema and per-brokerage documentation for behavior on duplicate submission.
     client_order_id: ClientOrderID
 
-    # ISO 8601 expiry timestamp, required for gtd and invalid with other durations. A missing timezone is treated as UTC. Supported only through existing single-leg Public and Sandbox execution paths.
+    # ISO 8601 expiry timestamp, required for gtd and invalid with other durations. A missing timezone is treated as UTC. Availability depends on the brokerage. TradeStation accepts it for extended-session equity orders.
     expiry_date: typing.Optional[datetime]
 
     # Positive order value, supported only for a single-equity market order on eligible brokerages and partners. Mutually exclusive with leg units. Omit or set units to null when supplied.
     notional_value: SimpleTradeDecimal
 
-    # extended uses existing single-leg equity/option brokerage support and requires extended-hours enablement. Futures and multi-leg orders only accept regular.
+    # For eligible US equities, extended selects the brokerage session active when the order is submitted, including overnight where supported. Order eligibility, lifetime and handling outside an active session depend on the brokerage. Extended requires extended-hours enablement. Futures and multi-leg orders only accept regular.
     trading_session: Literal["regular", "extended"]
 
 class SimpleTradeForm(RequiredSimpleTradeForm, OptionalSimpleTradeForm):

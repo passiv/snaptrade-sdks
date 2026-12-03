@@ -13336,8 +13336,9 @@ components:
             \ documentation for behavior on duplicate submission."
         expiry_date:
           description: "ISO 8601 expiry timestamp, required for gtd and invalid with\
-            \ other durations. A missing timezone is treated as UTC. Supported only\
-            \ through existing single-leg Public and Sandbox execution paths."
+            \ other durations. A missing timezone is treated as UTC. Availability\
+            \ depends on the brokerage. TradeStation accepts it for extended-session\
+            \ equity orders."
           example: 2026-12-18T20:00:00Z
           format: date-time
           nullable: true
@@ -13352,9 +13353,11 @@ components:
             \ units. Omit or set units to null when supplied."
         trading_session:
           default: regular
-          description: extended uses existing single-leg equity/option brokerage support
-            and requires extended-hours enablement. Futures and multi-leg orders only
-            accept regular.
+          description: "For eligible US equities, extended selects the brokerage session\
+            \ active when the order is submitted, including overnight where supported.\
+            \ Order eligibility, lifetime and handling outside an active session depend\
+            \ on the brokerage. Extended requires extended-hours enablement. Futures\
+            \ and multi-leg orders only accept regular."
           enum:
           - regular
           - extended
@@ -14075,7 +14078,7 @@ components:
       description: |
         The trading session for the order. This field indicates which market session the order will be placed in. This is only available for certain brokerages. Defaults to REGULAR. Here are the supported values:
           - `REGULAR` - Regular trading hours.
-          - `EXTENDED` - Extended trading hours.
+          - `EXTENDED` - For eligible US equities, SnapTrade selects the brokerage's extended or overnight session at submission. Each brokerage determines eligible symbols, order types, time in force and whether an unfilled order expires or continues into another session. Brokers without an overnight route retain their existing handling, which can include queuing or rejection.
       enum:
       - REGULAR
       - EXTENDED
@@ -20427,8 +20430,9 @@ components:
             \ documentation for behavior on duplicate submission."
         expiry_date:
           description: "ISO 8601 expiry timestamp, required for gtd and invalid with\
-            \ other durations. A missing timezone is treated as UTC. Supported only\
-            \ through existing single-leg Public and Sandbox execution paths."
+            \ other durations. A missing timezone is treated as UTC. Availability\
+            \ depends on the brokerage. TradeStation accepts it for extended-session\
+            \ equity orders."
           example: 2026-12-18T20:00:00Z
           format: date-time
           nullable: true
@@ -20443,9 +20447,11 @@ components:
             \ units. Omit or set units to null when supplied."
         trading_session:
           default: regular
-          description: extended uses existing single-leg equity/option brokerage support
-            and requires extended-hours enablement. Futures and multi-leg orders only
-            accept regular.
+          description: "For eligible US equities, extended selects the brokerage session\
+            \ active when the order is submitted, including overnight where supported.\
+            \ Order eligibility, lifetime and handling outside an active session depend\
+            \ on the brokerage. Extended requires extended-hours enablement. Futures\
+            \ and multi-leg orders only accept regular."
           enum:
           - regular
           - extended

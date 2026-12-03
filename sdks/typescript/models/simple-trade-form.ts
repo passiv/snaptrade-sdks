@@ -118,7 +118,7 @@ export interface SimpleTradeForm {
      */
     'client_order_id'?: string;
     /**
-     * ISO 8601 expiry timestamp, required for gtd and invalid with other durations. A missing timezone is treated as UTC. Supported only through existing single-leg Public and Sandbox execution paths.
+     * ISO 8601 expiry timestamp, required for gtd and invalid with other durations. A missing timezone is treated as UTC. Availability depends on the brokerage. TradeStation accepts it for extended-session equity orders.
      * @type {string}
      * @memberof SimpleTradeForm
      */
@@ -130,7 +130,7 @@ export interface SimpleTradeForm {
      */
     'notional_value'?: string;
     /**
-     * extended uses existing single-leg equity/option brokerage support and requires extended-hours enablement. Futures and multi-leg orders only accept regular.
+     * For eligible US equities, extended selects the brokerage session active when the order is submitted, including overnight where supported. Order eligibility, lifetime and handling outside an active session depend on the brokerage. Extended requires extended-hours enablement. Futures and multi-leg orders only accept regular.
      * @type {string}
      * @memberof SimpleTradeForm
      */

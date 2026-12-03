@@ -151,9 +151,9 @@ namespace SnapTrade.Net.Model
         [DataMember(Name = "price_effect", EmitDefaultValue = true)]
         public PriceEffectEnum? PriceEffect { get; set; }
         /// <summary>
-        /// extended uses existing single-leg equity/option brokerage support and requires extended-hours enablement. Futures and multi-leg orders only accept regular.
+        /// For eligible US equities, extended selects the brokerage session active when the order is submitted, including overnight where supported. Order eligibility, lifetime and handling outside an active session depend on the brokerage. Extended requires extended-hours enablement. Futures and multi-leg orders only accept regular.
         /// </summary>
-        /// <value>extended uses existing single-leg equity/option brokerage support and requires extended-hours enablement. Futures and multi-leg orders only accept regular.</value>
+        /// <value>For eligible US equities, extended selects the brokerage session active when the order is submitted, including overnight where supported. Order eligibility, lifetime and handling outside an active session depend on the brokerage. Extended requires extended-hours enablement. Futures and multi-leg orders only accept regular.</value>
         [JsonConverter(typeof(StringEnumConverter))]
         public enum TradingSessionEnum
         {
@@ -173,9 +173,9 @@ namespace SnapTrade.Net.Model
 
 
         /// <summary>
-        /// extended uses existing single-leg equity/option brokerage support and requires extended-hours enablement. Futures and multi-leg orders only accept regular.
+        /// For eligible US equities, extended selects the brokerage session active when the order is submitted, including overnight where supported. Order eligibility, lifetime and handling outside an active session depend on the brokerage. Extended requires extended-hours enablement. Futures and multi-leg orders only accept regular.
         /// </summary>
-        /// <value>extended uses existing single-leg equity/option brokerage support and requires extended-hours enablement. Futures and multi-leg orders only accept regular.</value>
+        /// <value>For eligible US equities, extended selects the brokerage session active when the order is submitted, including overnight where supported. Order eligibility, lifetime and handling outside an active session depend on the brokerage. Extended requires extended-hours enablement. Futures and multi-leg orders only accept regular.</value>
         [DataMember(Name = "trading_session", EmitDefaultValue = false)]
         public TradingSessionEnum? TradingSession { get; set; }
         /// <summary>
@@ -193,9 +193,9 @@ namespace SnapTrade.Net.Model
         /// <param name="stopPrice">Required for stop and stop_limit orders. Must be omitted or null for market and limit orders. Must be positive for equity/option orders; futures-family trigger prices are subject to brokerage support..</param>
         /// <param name="priceEffect">Only applicable to multi-leg limit and stop_limit orders. Requirements and supported values depend on the brokerage; tastytrade requires credit or debit. even implies a zero limit_price, which may be omitted and must be zero if supplied. Single-leg price effects are derived from the action..</param>
         /// <param name="clientOrderId">Caller-supplied canonical 36-character UUID. Required for Wealthsimple multi-leg placement and optional for other orders. SnapTrade rejects reuse by the same user for Wealthsimple multi-leg placement and OAuth requests. Otherwise, forwarding and duplicate prevention depend on the endpoint and brokerage. Refer to the request schema and per-brokerage documentation for behavior on duplicate submission..</param>
-        /// <param name="expiryDate">ISO 8601 expiry timestamp, required for gtd and invalid with other durations. A missing timezone is treated as UTC. Supported only through existing single-leg Public and Sandbox execution paths..</param>
+        /// <param name="expiryDate">ISO 8601 expiry timestamp, required for gtd and invalid with other durations. A missing timezone is treated as UTC. Availability depends on the brokerage. TradeStation accepts it for extended-session equity orders..</param>
         /// <param name="notionalValue">Positive order value, supported only for a single-equity market order on eligible brokerages and partners. Mutually exclusive with leg units. Omit or set units to null when supplied..</param>
-        /// <param name="tradingSession">extended uses existing single-leg equity/option brokerage support and requires extended-hours enablement. Futures and multi-leg orders only accept regular. (default to TradingSessionEnum.Regular).</param>
+        /// <param name="tradingSession">For eligible US equities, extended selects the brokerage session active when the order is submitted, including overnight where supported. Order eligibility, lifetime and handling outside an active session depend on the brokerage. Extended requires extended-hours enablement. Futures and multi-leg orders only accept regular. (default to TradingSessionEnum.Regular).</param>
         public SimpleTradeForm(OrderTypeEnum orderType = default(OrderTypeEnum), TimeInForceEnum timeInForce = default(TimeInForceEnum), List<SimpleTradeLeg> legs = default(List<SimpleTradeLeg>), decimal limitPrice = default(decimal), decimal stopPrice = default(decimal), PriceEffectEnum? priceEffect = default(PriceEffectEnum?), string clientOrderId = default(string), DateTime? expiryDate = default(DateTime?), decimal notionalValue = default(decimal), TradingSessionEnum? tradingSession = TradingSessionEnum.Regular)
         {
             this.OrderType = orderType;
@@ -244,9 +244,9 @@ namespace SnapTrade.Net.Model
         public string ClientOrderId { get; set; }
 
         /// <summary>
-        /// ISO 8601 expiry timestamp, required for gtd and invalid with other durations. A missing timezone is treated as UTC. Supported only through existing single-leg Public and Sandbox execution paths.
+        /// ISO 8601 expiry timestamp, required for gtd and invalid with other durations. A missing timezone is treated as UTC. Availability depends on the brokerage. TradeStation accepts it for extended-session equity orders.
         /// </summary>
-        /// <value>ISO 8601 expiry timestamp, required for gtd and invalid with other durations. A missing timezone is treated as UTC. Supported only through existing single-leg Public and Sandbox execution paths.</value>
+        /// <value>ISO 8601 expiry timestamp, required for gtd and invalid with other durations. A missing timezone is treated as UTC. Availability depends on the brokerage. TradeStation accepts it for extended-session equity orders.</value>
         [DataMember(Name = "expiry_date", EmitDefaultValue = true)]
         public DateTime? ExpiryDate { get; set; }
 

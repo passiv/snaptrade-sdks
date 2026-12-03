@@ -3169,7 +3169,7 @@ Caller-supplied canonical 36-character UUID. Required for Wealthsimple multi-leg
 
 ##### expiry_date: `\DateTime`<a id="expiry_date-datetime"></a>
 
-ISO 8601 expiry timestamp, required for gtd and invalid with other durations. A missing timezone is treated as UTC. Supported only through existing single-leg Public and Sandbox execution paths.
+ISO 8601 expiry timestamp, required for gtd and invalid with other durations. A missing timezone is treated as UTC. Availability depends on the brokerage. TradeStation accepts it for extended-session equity orders.
 
 ##### notional_value: [`float`](./lib/Model/float.php)<a id="notional_value-floatlibmodelfloatphp"></a>
 
@@ -3177,7 +3177,7 @@ Positive order value, supported only for a single-equity market order on eligibl
 
 ##### trading_session: `string`<a id="trading_session-string"></a>
 
-extended uses existing single-leg equity/option brokerage support and requires extended-hours enablement. Futures and multi-leg orders only accept regular.
+For eligible US equities, extended selects the brokerage session active when the order is submitted, including overnight where supported. Order eligibility, lifetime and handling outside an active session depend on the brokerage. Extended requires extended-hours enablement. Futures and multi-leg orders only accept regular.
 
 
 #### 🔄 Return<a id="🔄-return"></a>
