@@ -123,7 +123,7 @@ namespace SnapTrade.Net.Test.Api
             
             try
             {
-                // List account balances (V2)
+                // List account balances
                 AccountBalancesV2Response result = client.AccountInformation.GetAccountBalancesV2(userId, userSecret, accountId);
                 Console.WriteLine(result);
             }
@@ -342,7 +342,7 @@ namespace SnapTrade.Net.Test.Api
             
             try
             {
-                // List account balances
+                // List account balances (deprecated)
                 List<Balance> result = client.AccountInformation.GetUserAccountBalance(userId, userSecret, accountId);
                 Console.WriteLine(result);
             }

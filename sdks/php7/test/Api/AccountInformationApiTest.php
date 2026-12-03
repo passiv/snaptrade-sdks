@@ -85,7 +85,7 @@ class AccountInformationApiTest extends TestCase
     /**
      * Test case for getAccountBalancesV2
      *
-     * List account balances (V2).
+     * List account balances.
      *
      */
     public function testGetAccountBalancesV2()
@@ -169,7 +169,7 @@ class AccountInformationApiTest extends TestCase
     /**
      * Test case for getUserAccountBalance
      *
-     * List account balances.
+     * List account balances (deprecated).
      *
      */
     public function testGetUserAccountBalance()

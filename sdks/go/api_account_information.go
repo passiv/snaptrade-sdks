@@ -451,11 +451,9 @@ func (r AccountInformationApiGetAccountBalancesV2Request) Execute() (*AccountBal
 }
 
 /*
-GetAccountBalancesV2 List account balances (V2)
+GetAccountBalancesV2 List account balances
 
 Returns the account's balances in a single snapshot: total net value, cash per currency, buying power, and margin details for margin accounts. Every field is always present and is `null` when the institution doesn't report it.
-
-**Beta:** this endpoint is only available for partners it has been enabled for. Please contact the SnapTrade team to enable it. The response schema may change.
 
 Check your API key on the [Customer Dashboard billing page](https://dashboard.snaptrade.com/settings/billing) to see if you have real-time data access:
   - If you do, this endpoint returns real-time data.
@@ -1987,7 +1985,9 @@ func (r AccountInformationApiGetUserAccountBalanceRequest) Execute() ([]Balance,
 }
 
 /*
-GetUserAccountBalance List account balances
+GetUserAccountBalance List account balances (deprecated)
+
+**Deprecated.** Use the [list account balances](/reference/Account%20Information/AccountInformation_getAccountBalancesV2) endpoint instead. This endpoint currently has no planned sunset.
 
 Returns a list of balances for the account. Each element of the list has a distinct currency. Some brokerages like Questrade [allows holding multiple currencies in the same account](https://www.questrade.com/learning/questrade-basics/balances-and-reports/understanding-your-account-balances).
 
@@ -2003,6 +2003,8 @@ If the connection has become disabled, it can no longer access the latest data f
  @param userSecret
  @param accountId
  @return AccountInformationApiGetUserAccountBalanceRequest
+
+Deprecated
 */
 func (a *AccountInformationApiService) GetUserAccountBalance(userId string, userSecret string, accountId string) AccountInformationApiGetUserAccountBalanceRequest {
 	return AccountInformationApiGetUserAccountBalanceRequest{
@@ -2016,6 +2018,7 @@ func (a *AccountInformationApiService) GetUserAccountBalance(userId string, user
 
 // Execute executes the request
 //  @return []Balance
+// Deprecated
 func (a *AccountInformationApiService) GetUserAccountBalanceExecute(r AccountInformationApiGetUserAccountBalanceRequest) ([]Balance, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
@@ -3289,7 +3292,7 @@ func (r AccountInformationApiGetUserHoldingsRequest) Execute() (*AccountHoldings
 /*
 GetUserHoldings List account holdings
 
-**Deprecated.** Use the finer-grained account data endpoints instead: [balances](/reference/Account%20Information/AccountInformation_getUserAccountBalance), [positions](/reference/Account%20Information/AccountInformation_getAllAccountPositions), and [orders](/reference/Account%20Information/AccountInformation_getAllAccountOrders).
+**Deprecated.** Use the finer-grained account data endpoints instead: [balances](/reference/Account%20Information/AccountInformation_getAccountBalancesV2), [positions](/reference/Account%20Information/AccountInformation_getAllAccountPositions), and [orders](/reference/Account%20Information/AccountInformation_getAllAccountOrders).
 
 This endpoint will return HTTP 410 Gone for all customers that sign up after May 11, 2026.
 
