@@ -63,13 +63,12 @@ For most use cases, it is better to validate the order in your own application a
 
 ### Extended-Hours Equity Trading
 
-Extended-hours trading is brokerage-specific and only available when both the account and the instrument support it.
+Overnight trading lets you trade eligible US equities up to 23 hours a day, five days a week (23/5). The connection must have extended-hours trading enabled, and both the account and the symbol must support the session.
 
-To request extended-hours execution:
+- Set `trading_session="EXTENDED"` in the equity order payload for pre-market, after-hours, or overnight trading. SnapTrade selects the session based on the brokerage's trading hours when you submit the order.
+- For a day limit order, set `order_type="Limit"`, specify the limit price in `price`, and set `time_in_force="Day"`. Supported durations vary by brokerage.
 
-- Set `trading_session="EXTENDED"` in the order payload.
-- Use a `LIMIT` order with an appropriate time-in-force.
-- Expect brokerage-specific restrictions. Many brokerages only allow `DAY` orders for extended-hours trading, while some also allow `GTC`.
+Outside a supported session, the brokerage may queue or reject the order. The brokerage also determines whether an unfilled order expires at the end of a session or carries into the next one.
 
 ## Options
 
