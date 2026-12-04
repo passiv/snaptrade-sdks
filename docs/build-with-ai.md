@@ -115,9 +115,12 @@ Implementation requirements:
 - First inspect the installed SDK's TypeScript types and method signatures. Do
   not guess response shapes.
 - Use listAllUserAccounts and read accounts from data.results. Use
-  getUserAccountBalance for balances, getAllAccountPositions for positions,
+  getAccountBalancesV2 for balances, getAllAccountPositions for positions,
   getAllAccountRecentOrders for recent orders, and listBrokerageAuthorizations
   for connection status.
+- Read balances from data as a single snapshot object, with net_value, cash,
+  buying_power, margin, and data_freshness. Keep per-currency amounts separate
+  and handle nullable buying_power and margin.
 - Use getAccountTransactions for recent transactions. Read the transaction rows
   from data.data and page information from data.pagination.
 - Only call position and recent-order endpoints for accounts whose kind is
@@ -183,7 +186,7 @@ const accountData = await Promise.allSettled(
       const accountId = account.id;
 
       const [balances, positions] = await Promise.all([
-        snaptrade.accountInformation.getUserAccountBalance({ accountId }),
+        snaptrade.accountInformation.getAccountBalancesV2({ accountId }),
         snaptrade.accountInformation.getAllAccountPositions({ accountId }),
       ]);
 
@@ -195,6 +198,8 @@ const accountData = await Promise.allSettled(
     }),
 );
 ```
+
+`balances.data` is a single balance snapshot, not an array. It includes `net_value`, per-currency `cash`, `buying_power`, `margin`, and `data_freshness`. Buying power and margin can be `null`; handle those values explicitly in your view models.
 
 `Promise.allSettled` is useful for a multi-account dashboard because one brokerage or endpoint can fail without hiding data from every other account. Your application should still report the partial failure rather than silently omitting it.
 
