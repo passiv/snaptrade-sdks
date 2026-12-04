@@ -126,13 +126,6 @@ portal:
               path: docs/faq.md
             - id: sandbox
               path: docs/sandbox.md
-  demos:
-    - id: getting-started
-      path: demos/getting-started.md
-    - id: get-transactions
-      path: demos/get-transactions.md
-    - id: placing-trades
-      path: demos/placing-trades.md
   betaOperations:
     /accounts/{accountId}/trading/simple:
       post: true
