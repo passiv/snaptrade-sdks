@@ -148,7 +148,7 @@ Account-list and order-list responses use `accounts` and `orders` instead of the
 
 Use `AccountInformation_getAllAccountOrders` for order history and `AccountInformation_getAccountOrder` for the status of an order placed through SnapTrade.
 
-Both servers continue to accept legacy tool calls, including `AccountInformation_getUserAccountBalance` for V1 balances, for compatibility with existing clients. For new integrations, use the recommended tools above. This is a recommended tool list, not the full compatibility inventory; clients should discover available tools and their schemas through `tools/list`. Existing clients do not need brokerage reauthorization solely because a tool has a newer replacement.
+Both servers continue to accept legacy tool calls for compatibility with existing clients. For new integrations, use the recommended tools above. This is a recommended tool list, not the full compatibility inventory; clients should discover available tools and their schemas through `tools/list`. Existing clients do not need brokerage reauthorization solely because a tool has a newer replacement.
 
 ### Trading server
 
