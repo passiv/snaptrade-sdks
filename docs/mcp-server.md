@@ -120,7 +120,7 @@ Use the following tools for new portfolio integrations and saved assistant instr
 
 - `AccountInformation_listAllUserAccounts` — list all of the user's accounts in an `accounts` array. Each account has a `kind`; select `investment` for holdings and trading. Other kinds include deposit, line of credit, annuity, and mortgage.
 - `AccountInformation_getAccountDetails` — account details, including institution name and total value
-- `AccountInformation_getUserAccountBalance` — cash balances and buying power
+- `AccountInformation_getAccountBalancesV2` — a single balance snapshot with net value, cash amounts as decimal strings per currency, and buying power (which can be `null`)
 - `AccountInformation_getAllAccountPositions` — positions and holdings for an account
 - `AccountInformation_getAccountBalanceHistory` — historical account balances
 - `AccountInformation_getAllAccountOrders` — orders for an account in the v3 format, returned in an `orders` array
