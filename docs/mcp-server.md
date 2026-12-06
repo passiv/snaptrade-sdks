@@ -120,7 +120,7 @@ Use the following tools for new portfolio integrations and saved assistant instr
 
 - `AccountInformation_listAllUserAccounts` — list all of the user's accounts in an `accounts` array. Each account has a `kind`; select `investment` for holdings and trading. Other kinds include deposit, line of credit, annuity, and mortgage.
 - `AccountInformation_getAccountDetails` — account details, including institution name and total value
-- `AccountInformation_getUserAccountBalance` — cash balances and buying power
+- `AccountInformation_getAccountBalancesV2` — a single balance snapshot with net value, cash amounts as decimal strings per currency, and buying power (which can be `null`)
 - `AccountInformation_getAllAccountPositions` — positions and holdings for an account
 - `AccountInformation_getAccountBalanceHistory` — historical account balances
 - `AccountInformation_getAllAccountOrders` — orders for an account in the v3 format, returned in an `orders` array
@@ -148,7 +148,7 @@ Account-list and order-list responses use `accounts` and `orders` instead of the
 
 Use `AccountInformation_getAllAccountOrders` for order history and `AccountInformation_getAccountOrder` for the status of an order placed through SnapTrade.
 
-Both servers continue to accept legacy tool calls for compatibility with existing clients. For new integrations, use the recommended tools above. This is a recommended tool list, not the full compatibility inventory; clients should discover available tools and their schemas through `tools/list`. Existing clients do not need brokerage reauthorization solely because a tool has a newer replacement.
+Both servers continue to accept legacy tool calls, including `AccountInformation_getUserAccountBalance` for V1 balances, for compatibility with existing clients. For new integrations, use the recommended tools above. This is a recommended tool list, not the full compatibility inventory; clients should discover available tools and their schemas through `tools/list`. Existing clients do not need brokerage reauthorization solely because a tool has a newer replacement.
 
 ### Trading server
 
