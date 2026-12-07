@@ -47,12 +47,13 @@ Account-level rate limiting is scoped to the combination of your `clientId` and 
 Account-level rate limiting applies to the following endpoints:
 
 - :api[AccountInformation_getAccountDetails]
-- :api[AccountInformation_getUserAccountBalance]
 - :api[AccountInformation_getAccountBalancesV2]
+- :api[AccountInformation_getUserAccountBalance]
 - :api[AccountInformation_getAllAccountPositions]
 - :api[AccountInformation_getAllAccountOrders]
 - :api[AccountInformation_getAllAccountRecentOrders]
 - :api[AccountInformation_getAccountOrder]
+- :api[AccountInformation_getAccountTransactions]
 - :api[AccountInformation_getAccountActivities]
 - :api[Trading_getUserAccountQuotes]
 
