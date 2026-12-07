@@ -53,7 +53,8 @@ Account-level rate limiting applies to the following endpoints:
 - :api[AccountInformation_getAllAccountOrders]
 - :api[AccountInformation_getAllAccountRecentOrders]
 - :api[AccountInformation_getAccountOrder]
-- :api[AccountInformation_getAccountActivities]
+- :api[AccountInformation_getAccountTransactions]
+- :api[AccountInformation_getAccountActivities] — **Deprecated.** Use :api[AccountInformation_getAccountTransactions] for new integrations.
 - :api[Trading_getUserAccountQuotes]
 
 > **Note:** While the per-account rate limit allows up to 10 requests per minute, these endpoints should not be polled at this frequency. See [API Polling Patterns](https://docs.snaptrade.com/docs/launch-guide#launch-guide-2-api-polling-patterns) for recommended usage patterns.
