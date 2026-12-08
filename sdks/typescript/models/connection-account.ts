@@ -75,14 +75,15 @@ import { LineOfCreditAccount } from './line-of-credit-account';
 import { LineOfCreditAccountAvailableCredit } from './line-of-credit-account-available-credit';
 import { LineOfCreditAccountMinimumPaymentAmount } from './line-of-credit-account-minimum-payment-amount';
 import { MortgageAccount } from './mortgage-account';
-import { MortgageAccountNetValue } from './mortgage-account-net-value';
-import { MortgageAccountSyncStatus } from './mortgage-account-sync-status';
+import { StockPlanAccount } from './stock-plan-account';
+import { StockPlanAccountNetValue } from './stock-plan-account-net-value';
+import { StockPlanAccountSyncStatus } from './stock-plan-account-sync-status';
 
 /**
  * @type ConnectionAccount
- * A single account under a connection, from the `kind`-discriminated union used by `Connections_listConnectionAccounts` and `AccountInformation_listAllUserAccounts`. Use `kind` to determine which schema is present.  `investment`, `deposit`, `line_of_credit`, `annuity`, and `mortgage` are implemented today. 
+ * A single account under a connection, from the `kind`-discriminated union used by `Connections_listConnectionAccounts` and `AccountInformation_listAllUserAccounts`. Use `kind` to determine which schema is present.  `investment`, `deposit`, `line_of_credit`, `annuity`, `mortgage`, and `stock_plan` are implemented today.  **Beta:** `stock_plan` is returned only for partners it has been enabled for -- please contact the SnapTrade team to enable it. Until then, stock plan accounts are returned as `investment`. 
  * @export
  */
-export type ConnectionAccount = { kind: 'annuity' } & AnnuityAccount | { kind: 'deposit' } & DepositAccount | { kind: 'investment' } & InvestmentAccount | { kind: 'line_of_credit' } & LineOfCreditAccount | { kind: 'mortgage' } & MortgageAccount;
+export type ConnectionAccount = { kind: 'annuity' } & AnnuityAccount | { kind: 'deposit' } & DepositAccount | { kind: 'investment' } & InvestmentAccount | { kind: 'line_of_credit' } & LineOfCreditAccount | { kind: 'mortgage' } & MortgageAccount | { kind: 'stock_plan' } & StockPlanAccount;
 
 

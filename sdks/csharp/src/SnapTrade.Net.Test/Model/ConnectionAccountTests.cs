@@ -201,6 +201,14 @@ namespace SnapTrade.Net.Test.Model
         {
             // TODO unit test for the property 'NextPaymentDate'
         }
+        /// <summary>
+        /// Test the property 'PlanType'
+        /// </summary>
+        [Fact]
+        public void PlanTypeTest()
+        {
+            // TODO unit test for the property 'PlanType'
+        }
 
     }
 

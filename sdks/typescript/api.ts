@@ -327,7 +327,6 @@ export type {
     ConnectionsApiDisableBrokerageAuthorizationBaseRequest,
     ConnectionsApiDisableBrokerageAuthorizationcommercialApiKeyRequest,
     ConnectionsApiDisableBrokerageAuthorizationpersonalApiKeyRequest,
-    ConnectionsApiDisableBrokerageAuthorizationoauthRequest,
     ConnectionsApiDisableBrokerageAuthorizationRequestByAuthMode,
     ConnectionsApiDisableBrokerageAuthorizationRequest,
     ConnectionsApiDisableBrokerageAuthorizationArgs,

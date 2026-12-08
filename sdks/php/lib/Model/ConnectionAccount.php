@@ -30,7 +30,7 @@ use \SnapTrade\ObjectSerializer;
  * ConnectionAccount Class Doc Comment
  *
  * @category Class
- * @description A single account under a connection, from the &#x60;kind&#x60;-discriminated union used by &#x60;Connections_listConnectionAccounts&#x60; and &#x60;AccountInformation_listAllUserAccounts&#x60;. Use &#x60;kind&#x60; to determine which schema is present.  &#x60;investment&#x60;, &#x60;deposit&#x60;, &#x60;line_of_credit&#x60;, &#x60;annuity&#x60;, and &#x60;mortgage&#x60; are implemented today.
+ * @description A single account under a connection, from the &#x60;kind&#x60;-discriminated union used by &#x60;Connections_listConnectionAccounts&#x60; and &#x60;AccountInformation_listAllUserAccounts&#x60;. Use &#x60;kind&#x60; to determine which schema is present.  &#x60;investment&#x60;, &#x60;deposit&#x60;, &#x60;line_of_credit&#x60;, &#x60;annuity&#x60;, &#x60;mortgage&#x60;, and &#x60;stock_plan&#x60; are implemented today.  **Beta:** &#x60;stock_plan&#x60; is returned only for partners it has been enabled for -- please contact the SnapTrade team to enable it. Until then, stock plan accounts are returned as &#x60;investment&#x60;.
  * @package  SnapTrade
  * @implements \ArrayAccess<string, mixed>
  */
@@ -49,6 +49,7 @@ class ConnectionAccount implements ModelInterface, ArrayAccess, \JsonSerializabl
         'investment' => \SnapTrade\Model\InvestmentAccount::class,
         'line_of_credit' => \SnapTrade\Model\LineOfCreditAccount::class,
         'mortgage' => \SnapTrade\Model\MortgageAccount::class,
+        'stock_plan' => \SnapTrade\Model\StockPlanAccount::class,
     ];
 
     /**
@@ -74,14 +75,15 @@ class ConnectionAccount implements ModelInterface, ArrayAccess, \JsonSerializabl
         'institution_id' => 'string',
         'opening_date' => '\DateTime',
         'funding_date' => '\DateTime',
-        'sync_status' => '\SnapTrade\Model\MortgageAccountSyncStatus',
+        'sync_status' => '\SnapTrade\Model\StockPlanAccountSyncStatus',
         'raw_type' => 'string',
         'cash_or_margin' => 'string',
         'is_paper' => 'bool',
-        'net_value' => '\SnapTrade\Model\MortgageAccountNetValue',
+        'net_value' => '\SnapTrade\Model\StockPlanAccountNetValue',
         'minimum_payment_amount' => '\SnapTrade\Model\LineOfCreditAccountMinimumPaymentAmount',
         'available_credit' => '\SnapTrade\Model\LineOfCreditAccountAvailableCredit',
-        'next_payment_date' => '\DateTime'
+        'next_payment_date' => '\DateTime',
+        'plan_type' => 'string'
     ];
 
     /**
@@ -109,7 +111,8 @@ class ConnectionAccount implements ModelInterface, ArrayAccess, \JsonSerializabl
         'net_value' => null,
         'minimum_payment_amount' => null,
         'available_credit' => null,
-        'next_payment_date' => 'date'
+        'next_payment_date' => 'date',
+        'plan_type' => null
     ];
 
     /**
@@ -135,7 +138,8 @@ class ConnectionAccount implements ModelInterface, ArrayAccess, \JsonSerializabl
 		'net_value' => true,
 		'minimum_payment_amount' => true,
 		'available_credit' => true,
-		'next_payment_date' => true
+		'next_payment_date' => true,
+		'plan_type' => false
     ];
 
     /**
@@ -241,7 +245,8 @@ class ConnectionAccount implements ModelInterface, ArrayAccess, \JsonSerializabl
         'net_value' => 'net_value',
         'minimum_payment_amount' => 'minimum_payment_amount',
         'available_credit' => 'available_credit',
-        'next_payment_date' => 'next_payment_date'
+        'next_payment_date' => 'next_payment_date',
+        'plan_type' => 'plan_type'
     ];
 
     /**
@@ -267,7 +272,8 @@ class ConnectionAccount implements ModelInterface, ArrayAccess, \JsonSerializabl
         'net_value' => 'setNetValue',
         'minimum_payment_amount' => 'setMinimumPaymentAmount',
         'available_credit' => 'setAvailableCredit',
-        'next_payment_date' => 'setNextPaymentDate'
+        'next_payment_date' => 'setNextPaymentDate',
+        'plan_type' => 'setPlanType'
     ];
 
     /**
@@ -293,7 +299,8 @@ class ConnectionAccount implements ModelInterface, ArrayAccess, \JsonSerializabl
         'net_value' => 'getNetValue',
         'minimum_payment_amount' => 'getMinimumPaymentAmount',
         'available_credit' => 'getAvailableCredit',
-        'next_payment_date' => 'getNextPaymentDate'
+        'next_payment_date' => 'getNextPaymentDate',
+        'plan_type' => 'getPlanType'
     ];
 
     /**
@@ -337,10 +344,17 @@ class ConnectionAccount implements ModelInterface, ArrayAccess, \JsonSerializabl
         return self::$openAPIModelName;
     }
 
-    public const KIND_MORTGAGE = 'mortgage';
+    public const KIND_STOCK_PLAN = 'stock_plan';
     public const CASH_OR_MARGIN_CASH = 'cash';
     public const CASH_OR_MARGIN_MARGIN = 'margin';
     public const CASH_OR_MARGIN_UNKNOWN = 'unknown';
+    public const PLAN_TYPE_RESTRICTED_STOCK_UNIT = 'restricted_stock_unit';
+    public const PLAN_TYPE_EMPLOYEE_STOCK_OPTION = 'employee_stock_option';
+    public const PLAN_TYPE_STOCK_APPRECIATION_RIGHT = 'stock_appreciation_right';
+    public const PLAN_TYPE_RESTRICTED_STOCK_AWARD = 'restricted_stock_award';
+    public const PLAN_TYPE_PERFORMANCE_AWARD = 'performance_award';
+    public const PLAN_TYPE_ESPP = 'espp';
+    public const PLAN_TYPE_OTHER = 'other';
 
     /**
      * Gets allowable values of the enum
@@ -350,7 +364,7 @@ class ConnectionAccount implements ModelInterface, ArrayAccess, \JsonSerializabl
     public function getKindAllowableValues()
     {
         return [
-            self::KIND_MORTGAGE,
+            self::KIND_STOCK_PLAN,
         ];
     }
 
@@ -365,6 +379,24 @@ class ConnectionAccount implements ModelInterface, ArrayAccess, \JsonSerializabl
             self::CASH_OR_MARGIN_CASH,
             self::CASH_OR_MARGIN_MARGIN,
             self::CASH_OR_MARGIN_UNKNOWN,
+        ];
+    }
+
+    /**
+     * Gets allowable values of the enum
+     *
+     * @return string[]
+     */
+    public function getPlanTypeAllowableValues()
+    {
+        return [
+            self::PLAN_TYPE_RESTRICTED_STOCK_UNIT,
+            self::PLAN_TYPE_EMPLOYEE_STOCK_OPTION,
+            self::PLAN_TYPE_STOCK_APPRECIATION_RIGHT,
+            self::PLAN_TYPE_RESTRICTED_STOCK_AWARD,
+            self::PLAN_TYPE_PERFORMANCE_AWARD,
+            self::PLAN_TYPE_ESPP,
+            self::PLAN_TYPE_OTHER,
         ];
     }
 
@@ -401,6 +433,7 @@ class ConnectionAccount implements ModelInterface, ArrayAccess, \JsonSerializabl
         $this->setIfExists('minimum_payment_amount', $data ?? [], null);
         $this->setIfExists('available_credit', $data ?? [], null);
         $this->setIfExists('next_payment_date', $data ?? [], null);
+        $this->setIfExists('plan_type', $data ?? [], null);
 
         // Initialize discriminator property with the model name.
         $this->container['kind'] = static::$openAPIModelName;
@@ -469,6 +502,15 @@ class ConnectionAccount implements ModelInterface, ArrayAccess, \JsonSerializabl
         if ($this->container['is_paper'] === null) {
             $invalidProperties[] = "'is_paper' can't be null";
         }
+        $allowedValues = $this->getPlanTypeAllowableValues();
+        if (!is_null($this->container['plan_type']) && !in_array($this->container['plan_type'], $allowedValues, true)) {
+            $invalidProperties[] = sprintf(
+                "invalid value '%s' for 'plan_type', must be one of '%s'",
+                $this->container['plan_type'],
+                implode("', '", $allowedValues)
+            );
+        }
+
         return $invalidProperties;
     }
 
@@ -659,7 +701,7 @@ class ConnectionAccount implements ModelInterface, ArrayAccess, \JsonSerializabl
     /**
      * Sets masked_account_number
      *
-     * @param string $masked_account_number The account number assigned by the institution, masked to the last 4 characters (e.g. `****4821`).
+     * @param string $masked_account_number The account number assigned by the institution, masked to the last 4 characters (e.g. `****4821`). Omitted when the institution does not provide an account number.
      *
      * @return self
      */
@@ -815,7 +857,7 @@ class ConnectionAccount implements ModelInterface, ArrayAccess, \JsonSerializabl
     /**
      * Gets sync_status
      *
-     * @return \SnapTrade\Model\MortgageAccountSyncStatus
+     * @return \SnapTrade\Model\StockPlanAccountSyncStatus
      */
     public function getSyncStatus()
     {
@@ -825,7 +867,7 @@ class ConnectionAccount implements ModelInterface, ArrayAccess, \JsonSerializabl
     /**
      * Sets sync_status
      *
-     * @param \SnapTrade\Model\MortgageAccountSyncStatus $sync_status sync_status
+     * @param \SnapTrade\Model\StockPlanAccountSyncStatus $sync_status sync_status
      *
      * @return self
      */
@@ -948,7 +990,7 @@ class ConnectionAccount implements ModelInterface, ArrayAccess, \JsonSerializabl
     /**
      * Gets net_value
      *
-     * @return \SnapTrade\Model\MortgageAccountNetValue|null
+     * @return \SnapTrade\Model\StockPlanAccountNetValue|null
      */
     public function getNetValue()
     {
@@ -958,7 +1000,7 @@ class ConnectionAccount implements ModelInterface, ArrayAccess, \JsonSerializabl
     /**
      * Sets net_value
      *
-     * @param \SnapTrade\Model\MortgageAccountNetValue|null $net_value net_value
+     * @param \SnapTrade\Model\StockPlanAccountNetValue|null $net_value net_value
      *
      * @return self
      */
@@ -1085,6 +1127,45 @@ class ConnectionAccount implements ModelInterface, ArrayAccess, \JsonSerializabl
         }
 
         $this->container['next_payment_date'] = $next_payment_date;
+
+        return $this;
+    }
+
+    /**
+     * Gets plan_type
+     *
+     * @return string|null
+     */
+    public function getPlanType()
+    {
+        return $this->container['plan_type'];
+    }
+
+    /**
+     * Sets plan_type
+     *
+     * @param string|null $plan_type The kind of award plan the account holds, normalized across institutions. Omitted when the institution reports every plan in one account. - `restricted_stock_unit`: Restricted stock units. - `employee_stock_option`: Employee stock options. - `stock_appreciation_right`: Stock appreciation rights. - `restricted_stock_award`: Restricted stock awards. - `performance_award`: Performance awards. - `espp`: An employee stock purchase plan. - `other`: Another kind of plan.
+     *
+     * @return self
+     */
+    public function setPlanType($plan_type)
+    {
+        $allowedValues = $this->getPlanTypeAllowableValues();
+        if (!is_null($plan_type) && !in_array($plan_type, $allowedValues, true)) {
+            throw new \InvalidArgumentException(
+                sprintf(
+                    "Invalid value '%s' for 'plan_type', must be one of '%s'",
+                    $plan_type,
+                    implode("', '", $allowedValues)
+                )
+            );
+        }
+
+        if (is_null($plan_type)) {
+            throw new \InvalidArgumentException('non-nullable plan_type cannot be null');
+        }
+
+        $this->container['plan_type'] = $plan_type;
 
         return $this;
     }

@@ -20,5 +20,6 @@ from snaptrade_client.type.deposit_account import DepositAccount
 from snaptrade_client.type.investment_account import InvestmentAccount
 from snaptrade_client.type.line_of_credit_account import LineOfCreditAccount
 from snaptrade_client.type.mortgage_account import MortgageAccount
+from snaptrade_client.type.stock_plan_account import StockPlanAccount
 
-ConnectionAccount = typing.Union[InvestmentAccount,DepositAccount,LineOfCreditAccount,AnnuityAccount,MortgageAccount]
+ConnectionAccount = typing.Union[InvestmentAccount,DepositAccount,LineOfCreditAccount,AnnuityAccount,MortgageAccount,StockPlanAccount]

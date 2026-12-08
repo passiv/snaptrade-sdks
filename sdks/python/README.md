@@ -2323,18 +2323,6 @@ disable_brokerage_authorization_response = (
 
 The client identifies the user in this mode. Do not pass `user_id` `user_secret` to this method.
 
-##### OAuth Auth<a id="oauth-auth"></a>
-
-```python
-disable_brokerage_authorization_response = (
-    oauth_client.connections.disable_brokerage_authorization(
-        authorization_id="87b24961-b51e-4db8-9226-f198f6518a89",
-    )
-)
-```
-
-The client identifies the user in this mode. Do not pass `user_id` `user_secret` to this method.
-
 
 #### ⚙️ Parameters<a id="⚙️-parameters"></a>
 

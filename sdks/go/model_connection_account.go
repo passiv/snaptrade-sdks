@@ -16,13 +16,14 @@ import (
 	"fmt"
 )
 
-// ConnectionAccount - A single account under a connection, from the `kind`-discriminated union used by `Connections_listConnectionAccounts` and `AccountInformation_listAllUserAccounts`. Use `kind` to determine which schema is present.  `investment`, `deposit`, `line_of_credit`, `annuity`, and `mortgage` are implemented today. 
+// ConnectionAccount - A single account under a connection, from the `kind`-discriminated union used by `Connections_listConnectionAccounts` and `AccountInformation_listAllUserAccounts`. Use `kind` to determine which schema is present.  `investment`, `deposit`, `line_of_credit`, `annuity`, `mortgage`, and `stock_plan` are implemented today.  **Beta:** `stock_plan` is returned only for partners it has been enabled for -- please contact the SnapTrade team to enable it. Until then, stock plan accounts are returned as `investment`. 
 type ConnectionAccount struct {
 	AnnuityAccount *AnnuityAccount
 	DepositAccount *DepositAccount
 	InvestmentAccount *InvestmentAccount
 	LineOfCreditAccount *LineOfCreditAccount
 	MortgageAccount *MortgageAccount
+	StockPlanAccount *StockPlanAccount
 }
 
 // AnnuityAccountAsConnectionAccount is a convenience function that returns AnnuityAccount wrapped in ConnectionAccount
@@ -57,6 +58,13 @@ func LineOfCreditAccountAsConnectionAccount(v *LineOfCreditAccount) ConnectionAc
 func MortgageAccountAsConnectionAccount(v *MortgageAccount) ConnectionAccount {
 	return ConnectionAccount{
 		MortgageAccount: v,
+	}
+}
+
+// StockPlanAccountAsConnectionAccount is a convenience function that returns StockPlanAccount wrapped in ConnectionAccount
+func StockPlanAccountAsConnectionAccount(v *StockPlanAccount) ConnectionAccount {
+	return ConnectionAccount{
+		StockPlanAccount: v,
 	}
 }
 
@@ -115,6 +123,12 @@ func (dst *ConnectionAccount) UnmarshalJSON(data []byte) error {
 			return fmt.Errorf("failed to unmarshal ConnectionAccount as MortgageAccount: %w", err)
 		}
 		dst.MortgageAccount = &value
+	case "stock_plan":
+		var value StockPlanAccount
+		if err := json.Unmarshal(data, &value); err != nil {
+			return fmt.Errorf("failed to unmarshal ConnectionAccount as StockPlanAccount: %w", err)
+		}
+		dst.StockPlanAccount = &value
 	default:
 		return fmt.Errorf("unknown ConnectionAccount discriminator kind: %q", *kind)
 	}
@@ -143,6 +157,10 @@ func (src ConnectionAccount) MarshalJSON() ([]byte, error) {
 		return json.Marshal(&src.MortgageAccount)
 	}
 
+	if src.StockPlanAccount != nil {
+		return json.Marshal(&src.StockPlanAccount)
+	}
+
 	return nil, nil // no data in oneOf schemas
 }
 
@@ -169,6 +187,10 @@ func (obj *ConnectionAccount) GetActualInstance() (interface{}) {
 
 	if obj.MortgageAccount != nil {
 		return obj.MortgageAccount
+	}
+
+	if obj.StockPlanAccount != nil {
+		return obj.StockPlanAccount
 	}
 
 	// all schemas are nil

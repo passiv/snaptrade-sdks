@@ -29,7 +29,7 @@ use PHPUnit\Framework\TestCase;
  * ConnectionAccountTest Class Doc Comment
  *
  * @category    Class
- * @description A single account under a connection, from the &#x60;kind&#x60;-discriminated union used by &#x60;Connections_listConnectionAccounts&#x60; and &#x60;AccountInformation_listAllUserAccounts&#x60;. Use &#x60;kind&#x60; to determine which schema is present.  &#x60;investment&#x60;, &#x60;deposit&#x60;, &#x60;line_of_credit&#x60;, &#x60;annuity&#x60;, and &#x60;mortgage&#x60; are implemented today.
+ * @description A single account under a connection, from the &#x60;kind&#x60;-discriminated union used by &#x60;Connections_listConnectionAccounts&#x60; and &#x60;AccountInformation_listAllUserAccounts&#x60;. Use &#x60;kind&#x60; to determine which schema is present.  &#x60;investment&#x60;, &#x60;deposit&#x60;, &#x60;line_of_credit&#x60;, &#x60;annuity&#x60;, &#x60;mortgage&#x60;, and &#x60;stock_plan&#x60; are implemented today.  **Beta:** &#x60;stock_plan&#x60; is returned only for partners it has been enabled for -- please contact the SnapTrade team to enable it. Until then, stock plan accounts are returned as &#x60;investment&#x60;.
  * @package     SnapTrade
  */
 class ConnectionAccountTest extends TestCase
@@ -229,6 +229,15 @@ class ConnectionAccountTest extends TestCase
      * Test attribute "next_payment_date"
      */
     public function testPropertyNextPaymentDate()
+    {
+        // TODO: implement
+        $this->markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test attribute "plan_type"
+     */
+    public function testPropertyPlanType()
     {
         // TODO: implement
         $this->markTestIncomplete('Not implemented');
