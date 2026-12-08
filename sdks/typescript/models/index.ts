@@ -211,6 +211,8 @@ export * from './stock-instrument';
 export * from './stock-plan-account';
 export * from './stock-plan-account-net-value';
 export * from './stock-plan-account-sync-status';
+export * from './stock-plan-account-unvested-value';
+export * from './stock-plan-account-vested-value';
 export * from './stop-limit-order-type';
 export * from './stop-loss';
 export * from './stop-order-type';

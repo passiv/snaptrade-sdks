@@ -20,6 +20,8 @@ import com.google.gson.stream.JsonWriter;
 import com.snaptrade.client.model.ConnectionAccountStatus;
 import com.snaptrade.client.model.StockPlanAccountNetValue;
 import com.snaptrade.client.model.StockPlanAccountSyncStatus;
+import com.snaptrade.client.model.StockPlanAccountUnvestedValue;
+import com.snaptrade.client.model.StockPlanAccountVestedValue;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
@@ -138,6 +140,22 @@ public class StockPlanAccountTest {
     @Test
     public void planTypeTest() {
         // TODO: test planType
+    }
+
+    /**
+     * Test the property 'vestedValue'
+     */
+    @Test
+    public void vestedValueTest() {
+        // TODO: test vestedValue
+    }
+
+    /**
+     * Test the property 'unvestedValue'
+     */
+    @Test
+    public void unvestedValueTest() {
+        // TODO: test unvestedValue
     }
 
     /**

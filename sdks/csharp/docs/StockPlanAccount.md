@@ -17,6 +17,8 @@ Name | Type | Description | Notes
 **SyncStatus** | [**StockPlanAccountSyncStatus**](StockPlanAccountSyncStatus.md) |  | 
 **RawType** | **string** | The account type as provided by the institution. | [optional] 
 **PlanType** | **string** | The kind of award plan the account holds, normalized across institutions. Omitted when the institution reports every plan in one account. - &#x60;restricted_stock_unit&#x60;: Restricted stock units. - &#x60;employee_stock_option&#x60;: Employee stock options. - &#x60;stock_appreciation_right&#x60;: Stock appreciation rights. - &#x60;restricted_stock_award&#x60;: Restricted stock awards. - &#x60;performance_award&#x60;: Performance awards. - &#x60;espp&#x60;: An employee stock purchase plan. - &#x60;other&#x60;: Another kind of plan.  | [optional] 
+**VestedValue** | [**StockPlanAccountVestedValue**](StockPlanAccountVestedValue.md) |  | [optional] 
+**UnvestedValue** | [**StockPlanAccountUnvestedValue**](StockPlanAccountUnvestedValue.md) |  | [optional] 
 **NetValue** | [**StockPlanAccountNetValue**](StockPlanAccountNetValue.md) |  | [optional] 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

@@ -70,6 +70,8 @@ import type * as buffer from "buffer"
 import { ConnectionAccountStatus } from './connection-account-status';
 import { StockPlanAccountNetValue } from './stock-plan-account-net-value';
 import { StockPlanAccountSyncStatus } from './stock-plan-account-sync-status';
+import { StockPlanAccountUnvestedValue } from './stock-plan-account-unvested-value';
+import { StockPlanAccountVestedValue } from './stock-plan-account-vested-value';
 
 /**
  * An equity compensation account under a connection, holding awards such as restricted stock units, employee stock options or an employee stock purchase plan. Stock plan accounts do not place orders. `net_value` is real-time or cached depending on the caller\'s plan, and always cached on `AccountInformation_listAllUserAccounts`.  **Beta:** stock plan accounts are currently identified only for Fidelity and Schwab connections, and returned with this kind only for partners it has been enabled for -- please contact the SnapTrade team to enable it. Until then, these accounts are returned as `investment`. This schema may change. 
@@ -151,6 +153,18 @@ export interface StockPlanAccount {
      * @memberof StockPlanAccount
      */
     'plan_type'?: StockPlanAccountPlanTypeEnum;
+    /**
+     * 
+     * @type {StockPlanAccountVestedValue}
+     * @memberof StockPlanAccount
+     */
+    'vested_value'?: StockPlanAccountVestedValue | null;
+    /**
+     * 
+     * @type {StockPlanAccountUnvestedValue}
+     * @memberof StockPlanAccount
+     */
+    'unvested_value'?: StockPlanAccountUnvestedValue | null;
     /**
      * 
      * @type {StockPlanAccountNetValue}

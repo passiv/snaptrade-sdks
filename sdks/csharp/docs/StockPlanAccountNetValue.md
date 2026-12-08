@@ -1,5 +1,5 @@
 # SnapTrade.Net.Model.StockPlanAccountNetValue
-Value of the account as reported by the institution. Omitted when unknown (e.g. a real-time fetch failed and no cached value exists).
+Value of the account as reported by the institution, vested and unvested awards included. Omitted when unknown (e.g. a real-time fetch failed and no cached value exists).
 
 ## Properties
 

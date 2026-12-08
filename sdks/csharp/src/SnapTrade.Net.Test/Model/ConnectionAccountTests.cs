@@ -209,6 +209,22 @@ namespace SnapTrade.Net.Test.Model
         {
             // TODO unit test for the property 'PlanType'
         }
+        /// <summary>
+        /// Test the property 'VestedValue'
+        /// </summary>
+        [Fact]
+        public void VestedValueTest()
+        {
+            // TODO unit test for the property 'VestedValue'
+        }
+        /// <summary>
+        /// Test the property 'UnvestedValue'
+        /// </summary>
+        [Fact]
+        public void UnvestedValueTest()
+        {
+            // TODO unit test for the property 'UnvestedValue'
+        }
 
     }
 

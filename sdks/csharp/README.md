@@ -438,6 +438,8 @@ Class | Method | HTTP request | Description
  - [StockPlanAccount](docs/StockPlanAccount.md)
  - [StockPlanAccountNetValue](docs/StockPlanAccountNetValue.md)
  - [StockPlanAccountSyncStatus](docs/StockPlanAccountSyncStatus.md)
+ - [StockPlanAccountUnvestedValue](docs/StockPlanAccountUnvestedValue.md)
+ - [StockPlanAccountVestedValue](docs/StockPlanAccountVestedValue.md)
  - [StopLimitOrderType](docs/StopLimitOrderType.md)
  - [StopLoss](docs/StopLoss.md)
  - [StopOrderType](docs/StopOrderType.md)

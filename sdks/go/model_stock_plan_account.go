@@ -40,6 +40,8 @@ type StockPlanAccount struct {
 	RawType NullableString `json:"raw_type,omitempty"`
 	// The kind of award plan the account holds, normalized across institutions. Omitted when the institution reports every plan in one account. - `restricted_stock_unit`: Restricted stock units. - `employee_stock_option`: Employee stock options. - `stock_appreciation_right`: Stock appreciation rights. - `restricted_stock_award`: Restricted stock awards. - `performance_award`: Performance awards. - `espp`: An employee stock purchase plan. - `other`: Another kind of plan. 
 	PlanType *string `json:"plan_type,omitempty"`
+	VestedValue NullableStockPlanAccountVestedValue `json:"vested_value,omitempty"`
+	UnvestedValue NullableStockPlanAccountUnvestedValue `json:"unvested_value,omitempty"`
 	NetValue NullableStockPlanAccountNetValue `json:"net_value,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
@@ -459,6 +461,90 @@ func (o *StockPlanAccount) SetPlanType(v string) {
 	o.PlanType = &v
 }
 
+// GetVestedValue returns the VestedValue field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *StockPlanAccount) GetVestedValue() StockPlanAccountVestedValue {
+	if o == nil || isNil(o.VestedValue.Get()) {
+		var ret StockPlanAccountVestedValue
+		return ret
+	}
+	return *o.VestedValue.Get()
+}
+
+// GetVestedValueOk returns a tuple with the VestedValue field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *StockPlanAccount) GetVestedValueOk() (*StockPlanAccountVestedValue, bool) {
+	if o == nil {
+    return nil, false
+	}
+	return o.VestedValue.Get(), o.VestedValue.IsSet()
+}
+
+// HasVestedValue returns a boolean if a field has been set.
+func (o *StockPlanAccount) HasVestedValue() bool {
+	if o != nil && o.VestedValue.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetVestedValue gets a reference to the given NullableStockPlanAccountVestedValue and assigns it to the VestedValue field.
+func (o *StockPlanAccount) SetVestedValue(v StockPlanAccountVestedValue) {
+	o.VestedValue.Set(&v)
+}
+// SetVestedValueNil sets the value for VestedValue to be an explicit nil
+func (o *StockPlanAccount) SetVestedValueNil() {
+	o.VestedValue.Set(nil)
+}
+
+// UnsetVestedValue ensures that no value is present for VestedValue, not even an explicit nil
+func (o *StockPlanAccount) UnsetVestedValue() {
+	o.VestedValue.Unset()
+}
+
+// GetUnvestedValue returns the UnvestedValue field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *StockPlanAccount) GetUnvestedValue() StockPlanAccountUnvestedValue {
+	if o == nil || isNil(o.UnvestedValue.Get()) {
+		var ret StockPlanAccountUnvestedValue
+		return ret
+	}
+	return *o.UnvestedValue.Get()
+}
+
+// GetUnvestedValueOk returns a tuple with the UnvestedValue field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *StockPlanAccount) GetUnvestedValueOk() (*StockPlanAccountUnvestedValue, bool) {
+	if o == nil {
+    return nil, false
+	}
+	return o.UnvestedValue.Get(), o.UnvestedValue.IsSet()
+}
+
+// HasUnvestedValue returns a boolean if a field has been set.
+func (o *StockPlanAccount) HasUnvestedValue() bool {
+	if o != nil && o.UnvestedValue.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetUnvestedValue gets a reference to the given NullableStockPlanAccountUnvestedValue and assigns it to the UnvestedValue field.
+func (o *StockPlanAccount) SetUnvestedValue(v StockPlanAccountUnvestedValue) {
+	o.UnvestedValue.Set(&v)
+}
+// SetUnvestedValueNil sets the value for UnvestedValue to be an explicit nil
+func (o *StockPlanAccount) SetUnvestedValueNil() {
+	o.UnvestedValue.Set(nil)
+}
+
+// UnsetUnvestedValue ensures that no value is present for UnvestedValue, not even an explicit nil
+func (o *StockPlanAccount) UnsetUnvestedValue() {
+	o.UnvestedValue.Unset()
+}
+
 // GetNetValue returns the NetValue field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *StockPlanAccount) GetNetValue() StockPlanAccountNetValue {
 	if o == nil || isNil(o.NetValue.Get()) {
@@ -539,6 +625,12 @@ func (o StockPlanAccount) MarshalJSON() ([]byte, error) {
 	if !isNil(o.PlanType) {
 		toSerialize["plan_type"] = o.PlanType
 	}
+	if o.VestedValue.IsSet() {
+		toSerialize["vested_value"] = o.VestedValue.Get()
+	}
+	if o.UnvestedValue.IsSet() {
+		toSerialize["unvested_value"] = o.UnvestedValue.Get()
+	}
 	if o.NetValue.IsSet() {
 		toSerialize["net_value"] = o.NetValue.Get()
 	}
@@ -572,6 +664,8 @@ func (o *StockPlanAccount) UnmarshalJSON(bytes []byte) error {
 	delete(additionalProperties, "sync_status")
 	delete(additionalProperties, "raw_type")
 	delete(additionalProperties, "plan_type")
+	delete(additionalProperties, "vested_value")
+	delete(additionalProperties, "unvested_value")
 	delete(additionalProperties, "net_value")
 	decoded.AdditionalProperties = additionalProperties
 	// Commit the complete result only after typed fields and additional properties

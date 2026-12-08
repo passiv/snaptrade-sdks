@@ -23,6 +23,8 @@ Name | Type | Description | Notes
 **AvailableCredit** | Pointer to [**NullableLineOfCreditAccountAvailableCredit**](LineOfCreditAccountAvailableCredit.md) |  | [optional] 
 **NextPaymentDate** | Pointer to **NullableString** | The date the account&#39;s next payment is due, in &#x60;YYYY-MM-DD&#x60; format. Omitted when no such data is available. | [optional] 
 **PlanType** | Pointer to **string** | The kind of award plan the account holds, normalized across institutions. Omitted when the institution reports every plan in one account. - &#x60;restricted_stock_unit&#x60;: Restricted stock units. - &#x60;employee_stock_option&#x60;: Employee stock options. - &#x60;stock_appreciation_right&#x60;: Stock appreciation rights. - &#x60;restricted_stock_award&#x60;: Restricted stock awards. - &#x60;performance_award&#x60;: Performance awards. - &#x60;espp&#x60;: An employee stock purchase plan. - &#x60;other&#x60;: Another kind of plan.  | [optional] 
+**VestedValue** | Pointer to [**NullableStockPlanAccountVestedValue**](StockPlanAccountVestedValue.md) |  | [optional] 
+**UnvestedValue** | Pointer to [**NullableStockPlanAccountUnvestedValue**](StockPlanAccountUnvestedValue.md) |  | [optional] 
 
 ## Methods
 
@@ -578,6 +580,76 @@ SetPlanType sets PlanType field to given value.
 
 HasPlanType returns a boolean if a field has been set.
 
+### GetVestedValue
+
+`func (o *ConnectionAccount) GetVestedValue() StockPlanAccountVestedValue`
+
+GetVestedValue returns the VestedValue field if non-nil, zero value otherwise.
+
+### GetVestedValueOk
+
+`func (o *ConnectionAccount) GetVestedValueOk() (*StockPlanAccountVestedValue, bool)`
+
+GetVestedValueOk returns a tuple with the VestedValue field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetVestedValue
+
+`func (o *ConnectionAccount) SetVestedValue(v StockPlanAccountVestedValue)`
+
+SetVestedValue sets VestedValue field to given value.
+
+### HasVestedValue
+
+`func (o *ConnectionAccount) HasVestedValue() bool`
+
+HasVestedValue returns a boolean if a field has been set.
+
+### SetVestedValueNil
+
+`func (o *ConnectionAccount) SetVestedValueNil(b bool)`
+
+ SetVestedValueNil sets the value for VestedValue to be an explicit nil
+
+### UnsetVestedValue
+`func (o *ConnectionAccount) UnsetVestedValue()`
+
+UnsetVestedValue ensures that no value is present for VestedValue, not even an explicit nil
+### GetUnvestedValue
+
+`func (o *ConnectionAccount) GetUnvestedValue() StockPlanAccountUnvestedValue`
+
+GetUnvestedValue returns the UnvestedValue field if non-nil, zero value otherwise.
+
+### GetUnvestedValueOk
+
+`func (o *ConnectionAccount) GetUnvestedValueOk() (*StockPlanAccountUnvestedValue, bool)`
+
+GetUnvestedValueOk returns a tuple with the UnvestedValue field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetUnvestedValue
+
+`func (o *ConnectionAccount) SetUnvestedValue(v StockPlanAccountUnvestedValue)`
+
+SetUnvestedValue sets UnvestedValue field to given value.
+
+### HasUnvestedValue
+
+`func (o *ConnectionAccount) HasUnvestedValue() bool`
+
+HasUnvestedValue returns a boolean if a field has been set.
+
+### SetUnvestedValueNil
+
+`func (o *ConnectionAccount) SetUnvestedValueNil(b bool)`
+
+ SetUnvestedValueNil sets the value for UnvestedValue to be an explicit nil
+
+### UnsetUnvestedValue
+`func (o *ConnectionAccount) UnsetUnvestedValue()`
+
+UnsetUnvestedValue ensures that no value is present for UnvestedValue, not even an explicit nil
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

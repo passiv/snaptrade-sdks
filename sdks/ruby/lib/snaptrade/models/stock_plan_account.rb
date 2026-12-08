@@ -48,6 +48,10 @@ module SnapTrade
     # The kind of award plan the account holds, normalized across institutions. Omitted when the institution reports every plan in one account. - `restricted_stock_unit`: Restricted stock units. - `employee_stock_option`: Employee stock options. - `stock_appreciation_right`: Stock appreciation rights. - `restricted_stock_award`: Restricted stock awards. - `performance_award`: Performance awards. - `espp`: An employee stock purchase plan. - `other`: Another kind of plan. 
     attr_accessor :plan_type
 
+    attr_accessor :vested_value
+
+    attr_accessor :unvested_value
+
     attr_accessor :net_value
 
     # Attribute mapping from ruby-style variable name to JSON key.
@@ -65,6 +69,8 @@ module SnapTrade
         :'sync_status' => :'sync_status',
         :'raw_type' => :'raw_type',
         :'plan_type' => :'plan_type',
+        :'vested_value' => :'vested_value',
+        :'unvested_value' => :'unvested_value',
         :'net_value' => :'net_value'
       }
     end
@@ -89,6 +95,8 @@ module SnapTrade
         :'sync_status' => :'StockPlanAccountSyncStatus',
         :'raw_type' => :'String',
         :'plan_type' => :'PlanType',
+        :'vested_value' => :'StockPlanAccountVestedValue',
+        :'unvested_value' => :'StockPlanAccountUnvestedValue',
         :'net_value' => :'StockPlanAccountNetValue'
       }
     end
@@ -100,6 +108,8 @@ module SnapTrade
         :'institution_account_id',
         :'opening_date',
         :'raw_type',
+        :'vested_value',
+        :'unvested_value',
         :'net_value'
       ])
     end
@@ -167,6 +177,14 @@ module SnapTrade
         self.plan_type = attributes[:'plan_type']
       end
 
+      if attributes.key?(:'vested_value')
+        self.vested_value = attributes[:'vested_value']
+      end
+
+      if attributes.key?(:'unvested_value')
+        self.unvested_value = attributes[:'unvested_value']
+      end
+
       if attributes.key?(:'net_value')
         self.net_value = attributes[:'net_value']
       end
@@ -222,6 +240,8 @@ module SnapTrade
           sync_status == o.sync_status &&
           raw_type == o.raw_type &&
           plan_type == o.plan_type &&
+          vested_value == o.vested_value &&
+          unvested_value == o.unvested_value &&
           net_value == o.net_value
     end
 
@@ -234,7 +254,7 @@ module SnapTrade
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [kind, id, connection_id, status, display_name, masked_account_number, institution_account_id, institution_id, opening_date, sync_status, raw_type, plan_type, net_value].hash
+      [kind, id, connection_id, status, display_name, masked_account_number, institution_account_id, institution_id, opening_date, sync_status, raw_type, plan_type, vested_value, unvested_value, net_value].hash
     end
 
     # Builds the object from hash

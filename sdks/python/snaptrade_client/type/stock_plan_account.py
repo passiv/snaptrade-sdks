@@ -18,6 +18,8 @@ from typing_extensions import TypedDict, Literal, TYPE_CHECKING
 from snaptrade_client.type.connection_account_status import ConnectionAccountStatus
 from snaptrade_client.type.stock_plan_account_net_value import StockPlanAccountNetValue
 from snaptrade_client.type.stock_plan_account_sync_status import StockPlanAccountSyncStatus
+from snaptrade_client.type.stock_plan_account_unvested_value import StockPlanAccountUnvestedValue
+from snaptrade_client.type.stock_plan_account_vested_value import StockPlanAccountVestedValue
 
 class RequiredStockPlanAccount(TypedDict):
     # Discriminator for the account kind.
@@ -55,6 +57,10 @@ class OptionalStockPlanAccount(TypedDict, total=False):
 
     # The kind of award plan the account holds, normalized across institutions. Omitted when the institution reports every plan in one account. - `restricted_stock_unit`: Restricted stock units. - `employee_stock_option`: Employee stock options. - `stock_appreciation_right`: Stock appreciation rights. - `restricted_stock_award`: Restricted stock awards. - `performance_award`: Performance awards. - `espp`: An employee stock purchase plan. - `other`: Another kind of plan. 
     plan_type: Literal["restricted_stock_unit", "employee_stock_option", "stock_appreciation_right", "restricted_stock_award", "performance_award", "espp", "other"]
+
+    vested_value: typing.Optional[StockPlanAccountVestedValue]
+
+    unvested_value: typing.Optional[StockPlanAccountUnvestedValue]
 
     net_value: typing.Optional[StockPlanAccountNetValue]
 

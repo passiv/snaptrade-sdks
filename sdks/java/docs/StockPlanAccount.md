@@ -20,6 +20,8 @@ An equity compensation account under a connection, holding awards such as restri
 |**syncStatus** | [**StockPlanAccountSyncStatus**](StockPlanAccountSyncStatus.md) |  |  |
 |**rawType** | **String** | The account type as provided by the institution. |  [optional] |
 |**planType** | [**PlanTypeEnum**](#PlanTypeEnum) | The kind of award plan the account holds, normalized across institutions. Omitted when the institution reports every plan in one account. - &#x60;restricted_stock_unit&#x60;: Restricted stock units. - &#x60;employee_stock_option&#x60;: Employee stock options. - &#x60;stock_appreciation_right&#x60;: Stock appreciation rights. - &#x60;restricted_stock_award&#x60;: Restricted stock awards. - &#x60;performance_award&#x60;: Performance awards. - &#x60;espp&#x60;: An employee stock purchase plan. - &#x60;other&#x60;: Another kind of plan.  |  [optional] |
+|**vestedValue** | [**StockPlanAccountVestedValue**](StockPlanAccountVestedValue.md) |  |  [optional] |
+|**unvestedValue** | [**StockPlanAccountUnvestedValue**](StockPlanAccountUnvestedValue.md) |  |  [optional] |
 |**netValue** | [**StockPlanAccountNetValue**](StockPlanAccountNetValue.md) |  |  [optional] |
 
 

@@ -27,7 +27,7 @@ using OpenAPIDateConverter = SnapTrade.Net.Client.OpenAPIDateConverter;
 namespace SnapTrade.Net.Model
 {
     /// <summary>
-    /// Value of the account as reported by the institution. Omitted when unknown (e.g. a real-time fetch failed and no cached value exists).
+    /// Value of the account as reported by the institution, vested and unvested awards included. Omitted when unknown (e.g. a real-time fetch failed and no cached value exists).
     /// </summary>
     [DataContract(Name = "StockPlanAccount_net_value")]
     public partial class StockPlanAccountNetValue : IEquatable<StockPlanAccountNetValue>, IValidatableObject

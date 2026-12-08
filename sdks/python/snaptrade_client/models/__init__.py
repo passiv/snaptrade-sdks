@@ -261,6 +261,8 @@ from snaptrade_client.model.stock_instrument import StockInstrument
 from snaptrade_client.model.stock_plan_account import StockPlanAccount
 from snaptrade_client.model.stock_plan_account_net_value import StockPlanAccountNetValue
 from snaptrade_client.model.stock_plan_account_sync_status import StockPlanAccountSyncStatus
+from snaptrade_client.model.stock_plan_account_unvested_value import StockPlanAccountUnvestedValue
+from snaptrade_client.model.stock_plan_account_vested_value import StockPlanAccountVestedValue
 from snaptrade_client.model.stop_limit_order_type import StopLimitOrderType
 from snaptrade_client.model.stop_loss import StopLoss
 from snaptrade_client.model.stop_order_type import StopOrderType

@@ -235,6 +235,8 @@ func main() {
     fmt.Fprintf(os.Stdout, "Response from `ConnectionAccount.GetAccountDetails.AvailableCredit`: %v\n", *resp.AvailableCredit)
     fmt.Fprintf(os.Stdout, "Response from `ConnectionAccount.GetAccountDetails.NextPaymentDate`: %v\n", *resp.NextPaymentDate)
     fmt.Fprintf(os.Stdout, "Response from `ConnectionAccount.GetAccountDetails.PlanType`: %v\n", *resp.PlanType)
+    fmt.Fprintf(os.Stdout, "Response from `ConnectionAccount.GetAccountDetails.VestedValue`: %v\n", *resp.VestedValue)
+    fmt.Fprintf(os.Stdout, "Response from `ConnectionAccount.GetAccountDetails.UnvestedValue`: %v\n", *resp.UnvestedValue)
 }
 ```
 

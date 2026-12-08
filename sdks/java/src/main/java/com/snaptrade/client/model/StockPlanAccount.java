@@ -22,6 +22,8 @@ import com.google.gson.stream.JsonWriter;
 import com.snaptrade.client.model.ConnectionAccountStatus;
 import com.snaptrade.client.model.StockPlanAccountNetValue;
 import com.snaptrade.client.model.StockPlanAccountSyncStatus;
+import com.snaptrade.client.model.StockPlanAccountUnvestedValue;
+import com.snaptrade.client.model.StockPlanAccountVestedValue;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
@@ -205,6 +207,14 @@ public class StockPlanAccount {
   public static final String SERIALIZED_NAME_PLAN_TYPE = "plan_type";
   @SerializedName(SERIALIZED_NAME_PLAN_TYPE)
   private PlanTypeEnum planType;
+
+  public static final String SERIALIZED_NAME_VESTED_VALUE = "vested_value";
+  @SerializedName(SERIALIZED_NAME_VESTED_VALUE)
+  private StockPlanAccountVestedValue vestedValue;
+
+  public static final String SERIALIZED_NAME_UNVESTED_VALUE = "unvested_value";
+  @SerializedName(SERIALIZED_NAME_UNVESTED_VALUE)
+  private StockPlanAccountUnvestedValue unvestedValue;
 
   public static final String SERIALIZED_NAME_NET_VALUE = "net_value";
   @SerializedName(SERIALIZED_NAME_NET_VALUE)
@@ -561,6 +571,64 @@ public class StockPlanAccount {
   }
 
 
+  public StockPlanAccount vestedValue(StockPlanAccountVestedValue vestedValue) {
+    
+    
+    
+    
+    this.vestedValue = vestedValue;
+    return this;
+  }
+
+   /**
+   * Get vestedValue
+   * @return vestedValue
+  **/
+  @javax.annotation.Nullable
+  @ApiModelProperty(value = "")
+
+  public StockPlanAccountVestedValue getVestedValue() {
+    return vestedValue;
+  }
+
+
+  public void setVestedValue(StockPlanAccountVestedValue vestedValue) {
+    
+    
+    
+    this.vestedValue = vestedValue;
+  }
+
+
+  public StockPlanAccount unvestedValue(StockPlanAccountUnvestedValue unvestedValue) {
+    
+    
+    
+    
+    this.unvestedValue = unvestedValue;
+    return this;
+  }
+
+   /**
+   * Get unvestedValue
+   * @return unvestedValue
+  **/
+  @javax.annotation.Nullable
+  @ApiModelProperty(value = "")
+
+  public StockPlanAccountUnvestedValue getUnvestedValue() {
+    return unvestedValue;
+  }
+
+
+  public void setUnvestedValue(StockPlanAccountUnvestedValue unvestedValue) {
+    
+    
+    
+    this.unvestedValue = unvestedValue;
+  }
+
+
   public StockPlanAccount netValue(StockPlanAccountNetValue netValue) {
     
     
@@ -656,6 +724,8 @@ public class StockPlanAccount {
         Objects.equals(this.syncStatus, stockPlanAccount.syncStatus) &&
         Objects.equals(this.rawType, stockPlanAccount.rawType) &&
         Objects.equals(this.planType, stockPlanAccount.planType) &&
+        Objects.equals(this.vestedValue, stockPlanAccount.vestedValue) &&
+        Objects.equals(this.unvestedValue, stockPlanAccount.unvestedValue) &&
         Objects.equals(this.netValue, stockPlanAccount.netValue)&&
         Objects.equals(this.additionalProperties, stockPlanAccount.additionalProperties);
   }
@@ -666,7 +736,7 @@ public class StockPlanAccount {
 
   @Override
   public int hashCode() {
-    return Objects.hash(kind, id, connectionId, status, displayName, maskedAccountNumber, institutionAccountId, institutionId, openingDate, syncStatus, rawType, planType, netValue, additionalProperties);
+    return Objects.hash(kind, id, connectionId, status, displayName, maskedAccountNumber, institutionAccountId, institutionId, openingDate, syncStatus, rawType, planType, vestedValue, unvestedValue, netValue, additionalProperties);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -692,6 +762,8 @@ public class StockPlanAccount {
     sb.append("    syncStatus: ").append(toIndentedString(syncStatus)).append("\n");
     sb.append("    rawType: ").append(toIndentedString(rawType)).append("\n");
     sb.append("    planType: ").append(toIndentedString(planType)).append("\n");
+    sb.append("    vestedValue: ").append(toIndentedString(vestedValue)).append("\n");
+    sb.append("    unvestedValue: ").append(toIndentedString(unvestedValue)).append("\n");
     sb.append("    netValue: ").append(toIndentedString(netValue)).append("\n");
     sb.append("    additionalProperties: ").append(toIndentedString(additionalProperties)).append("\n");
     sb.append("}");
@@ -729,6 +801,8 @@ public class StockPlanAccount {
     openapiFields.add("sync_status");
     openapiFields.add("raw_type");
     openapiFields.add("plan_type");
+    openapiFields.add("vested_value");
+    openapiFields.add("unvested_value");
     openapiFields.add("net_value");
 
     // a set of required properties/fields (JSON key names)
@@ -783,6 +857,14 @@ public class StockPlanAccount {
       }
       if ((jsonObj.get("plan_type") != null && !jsonObj.get("plan_type").isJsonNull()) && !jsonObj.get("plan_type").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format("Expected the field `plan_type` to be a primitive type in the JSON string but got `%s`", jsonObj.get("plan_type").toString()));
+      }
+      // validate the optional field `vested_value`
+      if (jsonObj.get("vested_value") != null && !jsonObj.get("vested_value").isJsonNull()) {
+        StockPlanAccountVestedValue.validateJsonObject(jsonObj.getAsJsonObject("vested_value"));
+      }
+      // validate the optional field `unvested_value`
+      if (jsonObj.get("unvested_value") != null && !jsonObj.get("unvested_value").isJsonNull()) {
+        StockPlanAccountUnvestedValue.validateJsonObject(jsonObj.getAsJsonObject("unvested_value"));
       }
       // validate the optional field `net_value`
       if (jsonObj.get("net_value") != null && !jsonObj.get("net_value").isJsonNull()) {

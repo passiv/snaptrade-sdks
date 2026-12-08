@@ -63,6 +63,8 @@ class StockPlanAccount implements ModelInterface, ArrayAccess, \JsonSerializable
         'sync_status' => '\SnapTrade\Model\StockPlanAccountSyncStatus',
         'raw_type' => 'string',
         'plan_type' => 'string',
+        'vested_value' => '\SnapTrade\Model\StockPlanAccountVestedValue',
+        'unvested_value' => '\SnapTrade\Model\StockPlanAccountUnvestedValue',
         'net_value' => '\SnapTrade\Model\StockPlanAccountNetValue'
     ];
 
@@ -86,6 +88,8 @@ class StockPlanAccount implements ModelInterface, ArrayAccess, \JsonSerializable
         'sync_status' => null,
         'raw_type' => null,
         'plan_type' => null,
+        'vested_value' => null,
+        'unvested_value' => null,
         'net_value' => null
     ];
 
@@ -107,6 +111,8 @@ class StockPlanAccount implements ModelInterface, ArrayAccess, \JsonSerializable
 		'sync_status' => false,
 		'raw_type' => true,
 		'plan_type' => false,
+		'vested_value' => true,
+		'unvested_value' => true,
 		'net_value' => true
     ];
 
@@ -208,6 +214,8 @@ class StockPlanAccount implements ModelInterface, ArrayAccess, \JsonSerializable
         'sync_status' => 'sync_status',
         'raw_type' => 'raw_type',
         'plan_type' => 'plan_type',
+        'vested_value' => 'vested_value',
+        'unvested_value' => 'unvested_value',
         'net_value' => 'net_value'
     ];
 
@@ -229,6 +237,8 @@ class StockPlanAccount implements ModelInterface, ArrayAccess, \JsonSerializable
         'sync_status' => 'setSyncStatus',
         'raw_type' => 'setRawType',
         'plan_type' => 'setPlanType',
+        'vested_value' => 'setVestedValue',
+        'unvested_value' => 'setUnvestedValue',
         'net_value' => 'setNetValue'
     ];
 
@@ -250,6 +260,8 @@ class StockPlanAccount implements ModelInterface, ArrayAccess, \JsonSerializable
         'sync_status' => 'getSyncStatus',
         'raw_type' => 'getRawType',
         'plan_type' => 'getPlanType',
+        'vested_value' => 'getVestedValue',
+        'unvested_value' => 'getUnvestedValue',
         'net_value' => 'getNetValue'
     ];
 
@@ -360,6 +372,8 @@ class StockPlanAccount implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('sync_status', $data ?? [], null);
         $this->setIfExists('raw_type', $data ?? [], null);
         $this->setIfExists('plan_type', $data ?? [], null);
+        $this->setIfExists('vested_value', $data ?? [], null);
+        $this->setIfExists('unvested_value', $data ?? [], null);
         $this->setIfExists('net_value', $data ?? [], null);
     }
 
@@ -827,6 +841,78 @@ class StockPlanAccount implements ModelInterface, ArrayAccess, \JsonSerializable
         }
 
         $this->container['plan_type'] = $plan_type;
+
+        return $this;
+    }
+
+    /**
+     * Gets vested_value
+     *
+     * @return \SnapTrade\Model\StockPlanAccountVestedValue|null
+     */
+    public function getVestedValue()
+    {
+        return $this->container['vested_value'];
+    }
+
+    /**
+     * Sets vested_value
+     *
+     * @param \SnapTrade\Model\StockPlanAccountVestedValue|null $vested_value vested_value
+     *
+     * @return self
+     */
+    public function setVestedValue($vested_value)
+    {
+
+        if (is_null($vested_value)) {
+            array_push($this->openAPINullablesSetToNull, 'vested_value');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('vested_value', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+
+        $this->container['vested_value'] = $vested_value;
+
+        return $this;
+    }
+
+    /**
+     * Gets unvested_value
+     *
+     * @return \SnapTrade\Model\StockPlanAccountUnvestedValue|null
+     */
+    public function getUnvestedValue()
+    {
+        return $this->container['unvested_value'];
+    }
+
+    /**
+     * Sets unvested_value
+     *
+     * @param \SnapTrade\Model\StockPlanAccountUnvestedValue|null $unvested_value unvested_value
+     *
+     * @return self
+     */
+    public function setUnvestedValue($unvested_value)
+    {
+
+        if (is_null($unvested_value)) {
+            array_push($this->openAPINullablesSetToNull, 'unvested_value');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('unvested_value', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+
+        $this->container['unvested_value'] = $unvested_value;
 
         return $this;
     }
