@@ -30,7 +30,7 @@ use \SnapTrade\ObjectSerializer;
  * StockPlanAccountNetValue Class Doc Comment
  *
  * @category Class
- * @description Value of the account as reported by the institution. Omitted when unknown (e.g. a real-time fetch failed and no cached value exists).
+ * @description Value of the account as reported by the institution, vested and unvested awards included. Omitted when unknown (e.g. a real-time fetch failed and no cached value exists).
  * @package  SnapTrade
  * @implements \ArrayAccess<string, mixed>
  */

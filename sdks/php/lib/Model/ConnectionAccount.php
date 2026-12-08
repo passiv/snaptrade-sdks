@@ -83,7 +83,9 @@ class ConnectionAccount implements ModelInterface, ArrayAccess, \JsonSerializabl
         'minimum_payment_amount' => '\SnapTrade\Model\LineOfCreditAccountMinimumPaymentAmount',
         'available_credit' => '\SnapTrade\Model\LineOfCreditAccountAvailableCredit',
         'next_payment_date' => '\DateTime',
-        'plan_type' => 'string'
+        'plan_type' => 'string',
+        'vested_value' => '\SnapTrade\Model\StockPlanAccountVestedValue',
+        'unvested_value' => '\SnapTrade\Model\StockPlanAccountUnvestedValue'
     ];
 
     /**
@@ -112,7 +114,9 @@ class ConnectionAccount implements ModelInterface, ArrayAccess, \JsonSerializabl
         'minimum_payment_amount' => null,
         'available_credit' => null,
         'next_payment_date' => 'date',
-        'plan_type' => null
+        'plan_type' => null,
+        'vested_value' => null,
+        'unvested_value' => null
     ];
 
     /**
@@ -139,7 +143,9 @@ class ConnectionAccount implements ModelInterface, ArrayAccess, \JsonSerializabl
 		'minimum_payment_amount' => true,
 		'available_credit' => true,
 		'next_payment_date' => true,
-		'plan_type' => false
+		'plan_type' => false,
+		'vested_value' => true,
+		'unvested_value' => true
     ];
 
     /**
@@ -246,7 +252,9 @@ class ConnectionAccount implements ModelInterface, ArrayAccess, \JsonSerializabl
         'minimum_payment_amount' => 'minimum_payment_amount',
         'available_credit' => 'available_credit',
         'next_payment_date' => 'next_payment_date',
-        'plan_type' => 'plan_type'
+        'plan_type' => 'plan_type',
+        'vested_value' => 'vested_value',
+        'unvested_value' => 'unvested_value'
     ];
 
     /**
@@ -273,7 +281,9 @@ class ConnectionAccount implements ModelInterface, ArrayAccess, \JsonSerializabl
         'minimum_payment_amount' => 'setMinimumPaymentAmount',
         'available_credit' => 'setAvailableCredit',
         'next_payment_date' => 'setNextPaymentDate',
-        'plan_type' => 'setPlanType'
+        'plan_type' => 'setPlanType',
+        'vested_value' => 'setVestedValue',
+        'unvested_value' => 'setUnvestedValue'
     ];
 
     /**
@@ -300,7 +310,9 @@ class ConnectionAccount implements ModelInterface, ArrayAccess, \JsonSerializabl
         'minimum_payment_amount' => 'getMinimumPaymentAmount',
         'available_credit' => 'getAvailableCredit',
         'next_payment_date' => 'getNextPaymentDate',
-        'plan_type' => 'getPlanType'
+        'plan_type' => 'getPlanType',
+        'vested_value' => 'getVestedValue',
+        'unvested_value' => 'getUnvestedValue'
     ];
 
     /**
@@ -434,6 +446,8 @@ class ConnectionAccount implements ModelInterface, ArrayAccess, \JsonSerializabl
         $this->setIfExists('available_credit', $data ?? [], null);
         $this->setIfExists('next_payment_date', $data ?? [], null);
         $this->setIfExists('plan_type', $data ?? [], null);
+        $this->setIfExists('vested_value', $data ?? [], null);
+        $this->setIfExists('unvested_value', $data ?? [], null);
 
         // Initialize discriminator property with the model name.
         $this->container['kind'] = static::$openAPIModelName;
@@ -1166,6 +1180,78 @@ class ConnectionAccount implements ModelInterface, ArrayAccess, \JsonSerializabl
         }
 
         $this->container['plan_type'] = $plan_type;
+
+        return $this;
+    }
+
+    /**
+     * Gets vested_value
+     *
+     * @return \SnapTrade\Model\StockPlanAccountVestedValue|null
+     */
+    public function getVestedValue()
+    {
+        return $this->container['vested_value'];
+    }
+
+    /**
+     * Sets vested_value
+     *
+     * @param \SnapTrade\Model\StockPlanAccountVestedValue|null $vested_value vested_value
+     *
+     * @return self
+     */
+    public function setVestedValue($vested_value)
+    {
+
+        if (is_null($vested_value)) {
+            array_push($this->openAPINullablesSetToNull, 'vested_value');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('vested_value', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+
+        $this->container['vested_value'] = $vested_value;
+
+        return $this;
+    }
+
+    /**
+     * Gets unvested_value
+     *
+     * @return \SnapTrade\Model\StockPlanAccountUnvestedValue|null
+     */
+    public function getUnvestedValue()
+    {
+        return $this->container['unvested_value'];
+    }
+
+    /**
+     * Sets unvested_value
+     *
+     * @param \SnapTrade\Model\StockPlanAccountUnvestedValue|null $unvested_value unvested_value
+     *
+     * @return self
+     */
+    public function setUnvestedValue($unvested_value)
+    {
+
+        if (is_null($unvested_value)) {
+            array_push($this->openAPINullablesSetToNull, 'unvested_value');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('unvested_value', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+
+        $this->container['unvested_value'] = $unvested_value;
 
         return $this;
     }

@@ -78,6 +78,8 @@ import { MortgageAccount } from './mortgage-account';
 import { StockPlanAccount } from './stock-plan-account';
 import { StockPlanAccountNetValue } from './stock-plan-account-net-value';
 import { StockPlanAccountSyncStatus } from './stock-plan-account-sync-status';
+import { StockPlanAccountUnvestedValue } from './stock-plan-account-unvested-value';
+import { StockPlanAccountVestedValue } from './stock-plan-account-vested-value';
 
 /**
  * @type ConnectionAccount

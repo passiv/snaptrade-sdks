@@ -231,6 +231,14 @@ schema may change.
                     return cls("other")
         
             @staticmethod
+            def vested_value() -> typing.Type['StockPlanAccountVestedValue']:
+                return StockPlanAccountVestedValue
+        
+            @staticmethod
+            def unvested_value() -> typing.Type['StockPlanAccountUnvestedValue']:
+                return StockPlanAccountUnvestedValue
+        
+            @staticmethod
             def net_value() -> typing.Type['StockPlanAccountNetValue']:
                 return StockPlanAccountNetValue
             __annotations__ = {
@@ -246,6 +254,8 @@ schema may change.
                 "opening_date": opening_date,
                 "raw_type": raw_type,
                 "plan_type": plan_type,
+                "vested_value": vested_value,
+                "unvested_value": unvested_value,
                 "net_value": net_value,
             }
         additional_properties = schemas.AnyTypeSchema
@@ -292,12 +302,18 @@ schema may change.
     def __getitem__(self, name: typing_extensions.Literal["plan_type"]) -> MetaOapg.properties.plan_type: ...
     
     @typing.overload
+    def __getitem__(self, name: typing_extensions.Literal["vested_value"]) -> 'StockPlanAccountVestedValue': ...
+    
+    @typing.overload
+    def __getitem__(self, name: typing_extensions.Literal["unvested_value"]) -> 'StockPlanAccountUnvestedValue': ...
+    
+    @typing.overload
     def __getitem__(self, name: typing_extensions.Literal["net_value"]) -> 'StockPlanAccountNetValue': ...
     
     @typing.overload
     def __getitem__(self, name: str) -> MetaOapg.additional_properties: ...
     
-    def __getitem__(self, name: typing.Union[typing_extensions.Literal["connection_id"], typing_extensions.Literal["kind"], typing_extensions.Literal["sync_status"], typing_extensions.Literal["id"], typing_extensions.Literal["status"], typing_extensions.Literal["display_name"], typing_extensions.Literal["masked_account_number"], typing_extensions.Literal["institution_account_id"], typing_extensions.Literal["institution_id"], typing_extensions.Literal["opening_date"], typing_extensions.Literal["raw_type"], typing_extensions.Literal["plan_type"], typing_extensions.Literal["net_value"], str, ]):
+    def __getitem__(self, name: typing.Union[typing_extensions.Literal["connection_id"], typing_extensions.Literal["kind"], typing_extensions.Literal["sync_status"], typing_extensions.Literal["id"], typing_extensions.Literal["status"], typing_extensions.Literal["display_name"], typing_extensions.Literal["masked_account_number"], typing_extensions.Literal["institution_account_id"], typing_extensions.Literal["institution_id"], typing_extensions.Literal["opening_date"], typing_extensions.Literal["raw_type"], typing_extensions.Literal["plan_type"], typing_extensions.Literal["vested_value"], typing_extensions.Literal["unvested_value"], typing_extensions.Literal["net_value"], str, ]):
         # dict_instance[name] accessor
         return super().__getitem__(name)
     
@@ -338,12 +354,18 @@ schema may change.
     def get_item_oapg(self, name: typing_extensions.Literal["plan_type"]) -> typing.Union[MetaOapg.properties.plan_type, schemas.Unset]: ...
     
     @typing.overload
+    def get_item_oapg(self, name: typing_extensions.Literal["vested_value"]) -> typing.Union['StockPlanAccountVestedValue', schemas.Unset]: ...
+    
+    @typing.overload
+    def get_item_oapg(self, name: typing_extensions.Literal["unvested_value"]) -> typing.Union['StockPlanAccountUnvestedValue', schemas.Unset]: ...
+    
+    @typing.overload
     def get_item_oapg(self, name: typing_extensions.Literal["net_value"]) -> typing.Union['StockPlanAccountNetValue', schemas.Unset]: ...
     
     @typing.overload
     def get_item_oapg(self, name: str) -> typing.Union[MetaOapg.additional_properties, schemas.Unset]: ...
     
-    def get_item_oapg(self, name: typing.Union[typing_extensions.Literal["connection_id"], typing_extensions.Literal["kind"], typing_extensions.Literal["sync_status"], typing_extensions.Literal["id"], typing_extensions.Literal["status"], typing_extensions.Literal["display_name"], typing_extensions.Literal["masked_account_number"], typing_extensions.Literal["institution_account_id"], typing_extensions.Literal["institution_id"], typing_extensions.Literal["opening_date"], typing_extensions.Literal["raw_type"], typing_extensions.Literal["plan_type"], typing_extensions.Literal["net_value"], str, ]):
+    def get_item_oapg(self, name: typing.Union[typing_extensions.Literal["connection_id"], typing_extensions.Literal["kind"], typing_extensions.Literal["sync_status"], typing_extensions.Literal["id"], typing_extensions.Literal["status"], typing_extensions.Literal["display_name"], typing_extensions.Literal["masked_account_number"], typing_extensions.Literal["institution_account_id"], typing_extensions.Literal["institution_id"], typing_extensions.Literal["opening_date"], typing_extensions.Literal["raw_type"], typing_extensions.Literal["plan_type"], typing_extensions.Literal["vested_value"], typing_extensions.Literal["unvested_value"], typing_extensions.Literal["net_value"], str, ]):
         return super().get_item_oapg(name)
 
     def __new__(
@@ -361,6 +383,8 @@ schema may change.
         opening_date: typing.Union[MetaOapg.properties.opening_date, None, str, datetime, schemas.Unset] = schemas.unset,
         raw_type: typing.Union[MetaOapg.properties.raw_type, None, str, schemas.Unset] = schemas.unset,
         plan_type: typing.Union[MetaOapg.properties.plan_type, str, schemas.Unset] = schemas.unset,
+        vested_value: typing.Union['StockPlanAccountVestedValue', schemas.Unset] = schemas.unset,
+        unvested_value: typing.Union['StockPlanAccountUnvestedValue', schemas.Unset] = schemas.unset,
         net_value: typing.Union['StockPlanAccountNetValue', schemas.Unset] = schemas.unset,
         _configuration: typing.Optional[schemas.Configuration] = None,
         **kwargs: typing.Union[MetaOapg.additional_properties, dict, frozendict.frozendict, str, date, datetime, uuid.UUID, int, float, decimal.Decimal, bool, None, list, tuple, bytes, io.FileIO, io.BufferedReader, ],
@@ -380,6 +404,8 @@ schema may change.
             opening_date=opening_date,
             raw_type=raw_type,
             plan_type=plan_type,
+            vested_value=vested_value,
+            unvested_value=unvested_value,
             net_value=net_value,
             _configuration=_configuration,
             **kwargs,
@@ -388,3 +414,5 @@ schema may change.
 from snaptrade_client.model.connection_account_status import ConnectionAccountStatus
 from snaptrade_client.model.stock_plan_account_net_value import StockPlanAccountNetValue
 from snaptrade_client.model.stock_plan_account_sync_status import StockPlanAccountSyncStatus
+from snaptrade_client.model.stock_plan_account_unvested_value import StockPlanAccountUnvestedValue
+from snaptrade_client.model.stock_plan_account_vested_value import StockPlanAccountVestedValue

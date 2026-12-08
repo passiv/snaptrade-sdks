@@ -181,6 +181,24 @@ class StockPlanAccountTest extends TestCase
     }
 
     /**
+     * Test attribute "vested_value"
+     */
+    public function testPropertyVestedValue()
+    {
+        // TODO: implement
+        $this->markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test attribute "unvested_value"
+     */
+    public function testPropertyUnvestedValue()
+    {
+        // TODO: implement
+        $this->markTestIncomplete('Not implemented');
+    }
+
+    /**
      * Test attribute "net_value"
      */
     public function testPropertyNetValue()

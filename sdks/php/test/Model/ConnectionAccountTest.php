@@ -242,4 +242,22 @@ class ConnectionAccountTest extends TestCase
         // TODO: implement
         $this->markTestIncomplete('Not implemented');
     }
+
+    /**
+     * Test attribute "vested_value"
+     */
+    public function testPropertyVestedValue()
+    {
+        // TODO: implement
+        $this->markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test attribute "unvested_value"
+     */
+    public function testPropertyUnvestedValue()
+    {
+        // TODO: implement
+        $this->markTestIncomplete('Not implemented');
+    }
 }

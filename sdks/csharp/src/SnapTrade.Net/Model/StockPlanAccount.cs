@@ -141,8 +141,10 @@ namespace SnapTrade.Net.Model
         /// <param name="syncStatus">syncStatus (required).</param>
         /// <param name="rawType">The account type as provided by the institution..</param>
         /// <param name="planType">The kind of award plan the account holds, normalized across institutions. Omitted when the institution reports every plan in one account. - &#x60;restricted_stock_unit&#x60;: Restricted stock units. - &#x60;employee_stock_option&#x60;: Employee stock options. - &#x60;stock_appreciation_right&#x60;: Stock appreciation rights. - &#x60;restricted_stock_award&#x60;: Restricted stock awards. - &#x60;performance_award&#x60;: Performance awards. - &#x60;espp&#x60;: An employee stock purchase plan. - &#x60;other&#x60;: Another kind of plan. .</param>
+        /// <param name="vestedValue">vestedValue.</param>
+        /// <param name="unvestedValue">unvestedValue.</param>
         /// <param name="netValue">netValue.</param>
-        public StockPlanAccount(KindEnum kind = default(KindEnum), string id = default(string), string connectionId = default(string), ConnectionAccountStatus? status = default(ConnectionAccountStatus?), string displayName = default(string), string maskedAccountNumber = default(string), string institutionAccountId = default(string), string institutionId = default(string), DateTime? openingDate = default(DateTime?), StockPlanAccountSyncStatus syncStatus = default(StockPlanAccountSyncStatus), string rawType = default(string), PlanTypeEnum? planType = default(PlanTypeEnum?), StockPlanAccountNetValue netValue = default(StockPlanAccountNetValue)) : base()
+        public StockPlanAccount(KindEnum kind = default(KindEnum), string id = default(string), string connectionId = default(string), ConnectionAccountStatus? status = default(ConnectionAccountStatus?), string displayName = default(string), string maskedAccountNumber = default(string), string institutionAccountId = default(string), string institutionId = default(string), DateTime? openingDate = default(DateTime?), StockPlanAccountSyncStatus syncStatus = default(StockPlanAccountSyncStatus), string rawType = default(string), PlanTypeEnum? planType = default(PlanTypeEnum?), StockPlanAccountVestedValue vestedValue = default(StockPlanAccountVestedValue), StockPlanAccountUnvestedValue unvestedValue = default(StockPlanAccountUnvestedValue), StockPlanAccountNetValue netValue = default(StockPlanAccountNetValue)) : base()
         {
             this.Kind = kind;
             // to ensure "id" is required (not null)
@@ -171,6 +173,8 @@ namespace SnapTrade.Net.Model
             this.OpeningDate = openingDate;
             this.RawType = rawType;
             this.PlanType = planType;
+            this.VestedValue = vestedValue;
+            this.UnvestedValue = unvestedValue;
             this.NetValue = netValue;
             this.AdditionalProperties = new Dictionary<string, object>();
         }
@@ -238,6 +242,18 @@ namespace SnapTrade.Net.Model
         public string RawType { get; set; }
 
         /// <summary>
+        /// Gets or Sets VestedValue
+        /// </summary>
+        [DataMember(Name = "vested_value", EmitDefaultValue = true)]
+        public StockPlanAccountVestedValue VestedValue { get; set; }
+
+        /// <summary>
+        /// Gets or Sets UnvestedValue
+        /// </summary>
+        [DataMember(Name = "unvested_value", EmitDefaultValue = true)]
+        public StockPlanAccountUnvestedValue UnvestedValue { get; set; }
+
+        /// <summary>
         /// Gets or Sets NetValue
         /// </summary>
         [DataMember(Name = "net_value", EmitDefaultValue = true)]
@@ -270,6 +286,8 @@ namespace SnapTrade.Net.Model
             sb.Append("  SyncStatus: ").Append(SyncStatus).Append("\n");
             sb.Append("  RawType: ").Append(RawType).Append("\n");
             sb.Append("  PlanType: ").Append(PlanType).Append("\n");
+            sb.Append("  VestedValue: ").Append(VestedValue).Append("\n");
+            sb.Append("  UnvestedValue: ").Append(UnvestedValue).Append("\n");
             sb.Append("  NetValue: ").Append(NetValue).Append("\n");
             sb.Append("  AdditionalProperties: ").Append(AdditionalProperties).Append("\n");
             sb.Append("}\n");
@@ -365,6 +383,16 @@ namespace SnapTrade.Net.Model
                     this.PlanType.Equals(input.PlanType)
                 ) && base.Equals(input) && 
                 (
+                    this.VestedValue == input.VestedValue ||
+                    (this.VestedValue != null &&
+                    this.VestedValue.Equals(input.VestedValue))
+                ) && base.Equals(input) && 
+                (
+                    this.UnvestedValue == input.UnvestedValue ||
+                    (this.UnvestedValue != null &&
+                    this.UnvestedValue.Equals(input.UnvestedValue))
+                ) && base.Equals(input) && 
+                (
                     this.NetValue == input.NetValue ||
                     (this.NetValue != null &&
                     this.NetValue.Equals(input.NetValue))
@@ -420,6 +448,14 @@ namespace SnapTrade.Net.Model
                     hashCode = (hashCode * 59) + this.RawType.GetHashCode();
                 }
                 hashCode = (hashCode * 59) + this.PlanType.GetHashCode();
+                if (this.VestedValue != null)
+                {
+                    hashCode = (hashCode * 59) + this.VestedValue.GetHashCode();
+                }
+                if (this.UnvestedValue != null)
+                {
+                    hashCode = (hashCode * 59) + this.UnvestedValue.GetHashCode();
+                }
                 if (this.NetValue != null)
                 {
                     hashCode = (hashCode * 59) + this.NetValue.GetHashCode();
