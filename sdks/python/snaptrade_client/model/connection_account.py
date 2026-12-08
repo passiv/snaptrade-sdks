@@ -35,7 +35,10 @@ used by `Connections_listConnectionAccounts` and
 `AccountInformation_listAllUserAccounts`. Use `kind` to determine
 which schema is present.
 
-`investment`, `deposit`, `line_of_credit`, `annuity`, and `mortgage` are implemented today.
+`investment`, `deposit`, `line_of_credit`, `annuity`, `mortgage`, and `stock_plan` are implemented today.
+
+**Beta:** `stock_plan` is returned only for partners it has been enabled for -- please contact the
+SnapTrade team to enable it. Until then, stock plan accounts are returned as `investment`.
 
     """
 
@@ -51,11 +54,13 @@ which schema is present.
                     'InvestmentAccount': InvestmentAccount,
                     'LineOfCreditAccount': LineOfCreditAccount,
                     'MortgageAccount': MortgageAccount,
+                    'StockPlanAccount': StockPlanAccount,
                     'annuity': AnnuityAccount,
                     'deposit': DepositAccount,
                     'investment': InvestmentAccount,
                     'line_of_credit': LineOfCreditAccount,
                     'mortgage': MortgageAccount,
+                    'stock_plan': StockPlanAccount,
                 }
             }
         
@@ -75,6 +80,7 @@ which schema is present.
                 LineOfCreditAccount,
                 AnnuityAccount,
                 MortgageAccount,
+                StockPlanAccount,
             ]
 
 
@@ -96,3 +102,4 @@ from snaptrade_client.model.deposit_account import DepositAccount
 from snaptrade_client.model.investment_account import InvestmentAccount
 from snaptrade_client.model.line_of_credit_account import LineOfCreditAccount
 from snaptrade_client.model.mortgage_account import MortgageAccount
+from snaptrade_client.model.stock_plan_account import StockPlanAccount

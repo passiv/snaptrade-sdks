@@ -29,7 +29,7 @@ using System.Reflection;
 namespace SnapTrade.Net.Model
 {
     /// <summary>
-    /// A single account under a connection, from the &#x60;kind&#x60;-discriminated union used by &#x60;Connections_listConnectionAccounts&#x60; and &#x60;AccountInformation_listAllUserAccounts&#x60;. Use &#x60;kind&#x60; to determine which schema is present.  &#x60;investment&#x60;, &#x60;deposit&#x60;, &#x60;line_of_credit&#x60;, &#x60;annuity&#x60;, and &#x60;mortgage&#x60; are implemented today. 
+    /// A single account under a connection, from the &#x60;kind&#x60;-discriminated union used by &#x60;Connections_listConnectionAccounts&#x60; and &#x60;AccountInformation_listAllUserAccounts&#x60;. Use &#x60;kind&#x60; to determine which schema is present.  &#x60;investment&#x60;, &#x60;deposit&#x60;, &#x60;line_of_credit&#x60;, &#x60;annuity&#x60;, &#x60;mortgage&#x60;, and &#x60;stock_plan&#x60; are implemented today.  **Beta:** &#x60;stock_plan&#x60; is returned only for partners it has been enabled for - - please contact the SnapTrade team to enable it. Until then, stock plan accounts are returned as &#x60;investment&#x60;. 
     /// </summary>
     [JsonConverter(typeof(ConnectionAccountJsonConverter))]
     [DataContract(Name = "ConnectionAccount")]
@@ -95,6 +95,18 @@ namespace SnapTrade.Net.Model
             this.ActualInstance = actualInstance ?? throw new ArgumentException("Invalid instance found. Must not be null.");
         }
 
+        /// <summary>
+        /// Initializes a new instance of the <see cref="ConnectionAccount" /> class
+        /// with the <see cref="StockPlanAccount" /> class
+        /// </summary>
+        /// <param name="actualInstance">An instance of StockPlanAccount.</param>
+        public ConnectionAccount(StockPlanAccount actualInstance)
+        {
+            this.IsNullable = false;
+            this.SchemaType= "oneOf";
+            this.ActualInstance = actualInstance ?? throw new ArgumentException("Invalid instance found. Must not be null.");
+        }
+
 
         private Object _actualInstance;
 
@@ -129,9 +141,13 @@ namespace SnapTrade.Net.Model
                 {
                     this._actualInstance = value;
                 }
+                else if (value.GetType() == typeof(StockPlanAccount))
+                {
+                    this._actualInstance = value;
+                }
                 else
                 {
-                    throw new ArgumentException("Invalid instance found. Must be the following types: AnnuityAccount, DepositAccount, InvestmentAccount, LineOfCreditAccount, MortgageAccount");
+                    throw new ArgumentException("Invalid instance found. Must be the following types: AnnuityAccount, DepositAccount, InvestmentAccount, LineOfCreditAccount, MortgageAccount, StockPlanAccount");
                 }
             }
         }
@@ -184,6 +200,16 @@ namespace SnapTrade.Net.Model
         public MortgageAccount GetMortgageAccount()
         {
             return (MortgageAccount)this.ActualInstance;
+        }
+
+        /// <summary>
+        /// Get the actual instance of `StockPlanAccount`. If the actual instance is not `StockPlanAccount`,
+        /// the InvalidClassException will be thrown
+        /// </summary>
+        /// <returns>An instance of StockPlanAccount</returns>
+        public StockPlanAccount GetStockPlanAccount()
+        {
+            return (StockPlanAccount)this.ActualInstance;
         }
 
         /// <summary>
@@ -322,6 +348,26 @@ namespace SnapTrade.Net.Model
             {
                 // deserialization failed, try the next one
                 System.Diagnostics.Debug.WriteLine(string.Format("Failed to deserialize `{0}` into MortgageAccount: {1}", jsonString, exception.ToString()));
+            }
+
+            try
+            {
+                // if it does not contains "AdditionalProperties", use SerializerSettings to deserialize
+                if (typeof(StockPlanAccount).GetProperty("AdditionalProperties") == null)
+                {
+                    newConnectionAccount = new ConnectionAccount(JsonConvert.DeserializeObject<StockPlanAccount>(jsonString, ConnectionAccount.SerializerSettings));
+                }
+                else
+                {
+                    newConnectionAccount = new ConnectionAccount(JsonConvert.DeserializeObject<StockPlanAccount>(jsonString, ConnectionAccount.AdditionalPropertiesSerializerSettings));
+                }
+                matchedTypes.Add("StockPlanAccount");
+                match++;
+            }
+            catch (Exception exception)
+            {
+                // deserialization failed, try the next one
+                System.Diagnostics.Debug.WriteLine(string.Format("Failed to deserialize `{0}` into StockPlanAccount: {1}", jsonString, exception.ToString()));
             }
 
             if (match == 0)

@@ -2250,17 +2250,6 @@ const disableBrokerageAuthorizationResponse =
 
 The client identifies the user in this mode. Do not pass `userId` `userSecret` to this method.
 
-##### OAuth Auth<a id="oauth-auth"></a>
-
-```typescript
-const disableBrokerageAuthorizationResponse =
-  await oauthClient.connections.disableBrokerageAuthorization({
-    authorizationId: "87b24961-b51e-4db8-9226-f198f6518a89",
-  });
-```
-
-The client identifies the user in this mode. Do not pass `userId` `userSecret` to this method.
-
 
 #### ⚙️ Parameters<a id="⚙️-parameters"></a>
 
