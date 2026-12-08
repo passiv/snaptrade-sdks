@@ -2,7 +2,7 @@
 
 This notice explains how the SnapTrade MCP server (the "connector") handles data when you connect SnapTrade to an AI assistant such as Claude or ChatGPT. It supplements the [SnapTrade Privacy Policy](https://snaptrade.com/privacy-policy), which governs SnapTrade's services overall and applies in full. SnapTrade is operated by Passiv Inc.
 
-The connector is **read-only**: it can retrieve your account data and generate a link to connect a new brokerage, but it cannot place trades, move money, or change account settings.
+SnapTrade offers two MCP servers. **SnapTrade Portfolio** provides read-only account access and can generate a link to connect a new brokerage. It cannot place trades. The separate **SnapTrade Trading** server can also preview, place, and cancel orders on eligible accounts when trading access is enabled and you approve it. Neither server can transfer funds or change account settings.
 
 ## What data the connector accesses
 
@@ -18,11 +18,12 @@ When your AI assistant calls a connector tool in response to your prompt, the co
 
 The connector accesses this data **on demand**, only in direct response to a prompt you make through your AI assistant. It does not collect or retrieve data proactively.
 
+If you use the Trading server, it also sends the order details needed to preview, place, or cancel the order you requested and returns the result to your assistant.
+
 ## What the connector does not access
 
 - The connector never exposes your SnapTrade `userId` or `userSecret` to the AI assistant. These partner-level identifiers are stripped from every request before it reaches the assistant.
 - The connector never accesses your brokerage login credentials or passwords.
-- The connector cannot place trades, transfer funds, or change account settings. Access is limited to read-only scope.
 
 ## How the connector uses data
 
@@ -34,7 +35,7 @@ SnapTrade does not use connector data for advertising or profiling, and does not
 
 The connector is stateless. It does not maintain its own long-term store of your account data — each tool call retrieves data from the SnapTrade Partner API and returns it to your assistant.
 
-Retention of the underlying account data that SnapTrade holds is governed by the [SnapTrade Privacy Policy](https://snaptrade.com/privacy-policy). OAuth access tokens issued to your AI assistant are short-lived and scoped to `read`. Operational logs may be retained for security, reliability, and troubleshooting in line with SnapTrade's standard practices.
+Retention of the underlying account data that SnapTrade holds is governed by the [SnapTrade Privacy Policy](https://snaptrade.com/privacy-policy). OAuth access tokens issued to your AI assistant are short-lived. Portfolio tokens are scoped to `read`. Trading tokens include `trade` in addition to `read` only when you approve trading access. Operational logs may be retained for security, reliability, and troubleshooting in line with SnapTrade's standard practices.
 
 ## Third-party sharing
 
@@ -49,8 +50,8 @@ SnapTrade does not sell your personal data. For information on SnapTrade's servi
 
 The connector is designed to access the minimum data needed to answer your prompts:
 
-- It requests only `read` scope — it cannot write to your accounts.
-- It exposes only a curated set of read-only endpoints, not the full SnapTrade API.
+- Portfolio uses only the `read` scope. Trading uses `trade` for order actions only when you approve trading access.
+- Both servers expose a curated set of endpoints, not the full SnapTrade API.
 - It returns data only in direct response to a prompt. Nothing is collected "just in case."
 - Partner-level identifiers and credentials are removed from every request before the AI assistant sees it.
 
