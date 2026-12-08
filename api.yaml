@@ -70,10 +70,6 @@ info:
 servers:
   - description: SnapTrade Production API
     url: https://api.snaptrade.com
-security:
-  - PartnerSignature: []
-    PartnerClientId: []
-    PartnerTimestamp: []
 tags:
   - name: API Status
     description: Check whether the API is operational and verify timestamps.
@@ -117,6 +113,10 @@ paths:
         - Authentication
       summary: List all users
       operationId: Authentication_listSnapTradeUsers
+      security:
+        - PartnerSignature: []
+          PartnerClientId: []
+          PartnerTimestamp: []
       description: Returns a list of all registered user IDs. Please note that the response is not currently paginated.
       responses:
         "200":
@@ -152,6 +152,10 @@ paths:
         Registers a new SnapTrade user under your Client ID. A user secret will be automatically generated for you and must be properly stored in your system.
         Most SnapTrade operations require a user ID and user secret to be passed in as parameters.
       operationId: Authentication_registerSnapTradeUser
+      security:
+        - PartnerSignature: []
+          PartnerClientId: []
+          PartnerTimestamp: []
       requestBody:
         $ref: "#/components/requestBodies/RegisterUserRequestBody"
       responses:
@@ -185,13 +189,12 @@ paths:
         - Authentication
       summary: Delete user
       operationId: Authentication_deleteSnapTradeUser
+      security:
+        - PartnerSignature: []
+          PartnerClientId: []
+          PartnerTimestamp: []
+          userId: []
       description: Deletes a registered user and all associated data. This action is irreversible. This API is asynchronous and will return a 200 status code if the request is accepted. The user and all associated data will be queued for deletion. Once deleted, a `USER_DELETED` webhook will be sent.
-      parameters:
-        - in: query
-          required: true
-          name: userId
-          schema:
-            $ref: "#/components/schemas/UserID"
       responses:
         "200":
           description: OK
@@ -225,21 +228,21 @@ paths:
         - Authentication
       summary: Generate Connection Portal URL
       operationId: Authentication_loginSnapTradeUser
+      security:
+        - PartnerSignature: []
+          PartnerClientId: []
+          PartnerTimestamp: []
+          userId: []
+          userSecret: []
+        - PersonalSignature: []
+          PersonalClientId: []
+          PersonalTimestamp: []
+        - OAuthBearer:
+            - read
       description: |
         Authenticates a SnapTrade user and returns the Connection Portal URL used for connecting brokerage accounts. Please check [this guide](/docs/implement-connection-portal) for how to integrate the Connection Portal into your app.
 
         Please note that the returned URL expires in 5 minutes.
-      parameters:
-        - in: query
-          required: true
-          name: userId
-          schema:
-            $ref: "#/components/schemas/UserID"
-        - in: query
-          required: true
-          name: userSecret
-          schema:
-            $ref: "#/components/schemas/UserSecret"
       requestBody:
         $ref: "#/components/requestBodies/SnapTradeLoginUserRequestBody"
       responses:
@@ -279,6 +282,10 @@ paths:
       description: |
         Rotates the secret for a SnapTrade user. You might use this if `userSecret` is compromised. Please note that if you call this endpoint and fail to save the new secret, you'll no longer be able to access any data for this user, and your only option will be to delete and recreate the user, then ask them to reconnect.
       operationId: Authentication_resetSnapTradeUserSecret
+      security:
+        - PartnerSignature: []
+          PartnerClientId: []
+          PartnerTimestamp: []
       requestBody:
         $ref: "#/components/requestBodies/ResetUserSecretRequestBody"
       responses:
@@ -321,6 +328,15 @@ paths:
       summary: Get Client Info
       description: Returns configurations for your SnapTrade Client ID, including allowed brokerages and data access.
       operationId: ReferenceData_getPartnerInfo
+      security:
+        - PartnerSignature: []
+          PartnerClientId: []
+          PartnerTimestamp: []
+        - PersonalSignature: []
+          PersonalClientId: []
+          PersonalTimestamp: []
+        - OAuthBearer:
+            - read
       parameters: []
       responses:
         "200":
@@ -356,6 +372,13 @@ paths:
       summary: List active Trade Detection subscriptions
       description: Returns active Trade Detection subscriptions for your Client ID. Cancelled subscriptions are not returned.
       operationId: TradeDetection_listSubscriptions
+      security:
+        - PartnerSignature: []
+          PartnerClientId: []
+          PartnerTimestamp: []
+        - PersonalSignature: []
+          PersonalClientId: []
+          PersonalTimestamp: []
       responses:
         "200":
           description: Active Trade Detection subscriptions
@@ -399,17 +422,15 @@ paths:
         Adds or restores a Trade Detection subscription for a connected brokerage account.
         This endpoint requires `userId` and `userSecret` in addition to the partner signature.
       operationId: TradeDetection_addSubscription
-      parameters:
-        - in: query
-          required: true
-          name: userId
-          schema:
-            $ref: "#/components/schemas/UserID"
-        - in: query
-          required: true
-          name: userSecret
-          schema:
-            $ref: "#/components/schemas/UserSecret"
+      security:
+        - PartnerSignature: []
+          PartnerClientId: []
+          PartnerTimestamp: []
+          userId: []
+          userSecret: []
+        - PersonalSignature: []
+          PersonalClientId: []
+          PersonalTimestamp: []
       requestBody:
         $ref: "#/components/requestBodies/CreateTradeDetectionSubscriptionRequestBody"
       responses:
@@ -460,6 +481,13 @@ paths:
         Cancels a Trade Detection subscription for a connected brokerage account.
         This endpoint requires partner signature authentication only and does not require `userId` or `userSecret`.
       operationId: TradeDetection_cancelSubscription
+      security:
+        - PartnerSignature: []
+          PartnerClientId: []
+          PartnerTimestamp: []
+        - PersonalSignature: []
+          PersonalClientId: []
+          PersonalTimestamp: []
       requestBody:
         $ref: "#/components/requestBodies/CancelTradeDetectionSubscriptionRequestBody"
       responses:
@@ -507,6 +535,13 @@ paths:
 
         User and connection counts are cached for up to 5 minutes. Connected asset values come from a snapshot calculated once a day; `connected_assets_calculated_at` indicates when it was last calculated.
       operationId: Management_getStats
+      security:
+        - PartnerSignature: []
+          PartnerClientId: []
+          PartnerTimestamp: []
+        - PersonalSignature: []
+          PersonalClientId: []
+          PersonalTimestamp: []
       parameters:
         - in: query
           required: false
@@ -565,6 +600,13 @@ paths:
 
         User and connection counts are cached for up to 5 minutes. Connected asset values come from a snapshot calculated once a day; `assets_under_management_calculated_at` indicates when it was last calculated.
       operationId: Management_getStatsLegacy
+      security:
+        - PartnerSignature: []
+          PartnerClientId: []
+          PartnerTimestamp: []
+        - PersonalSignature: []
+          PersonalClientId: []
+          PersonalTimestamp: []
       parameters:
         - in: query
           required: false
@@ -632,22 +674,23 @@ paths:
         Concurrent live holdings requests for the same account fail immediately with HTTP 409 and error code `1166`. Wait for the in-flight request to complete before retrying.
 
       operationId: AccountInformation_getUserHoldings
+      security:
+        - PartnerSignature: []
+          PartnerClientId: []
+          PartnerTimestamp: []
+          userId: []
+          userSecret: []
+        - PersonalSignature: []
+          PersonalClientId: []
+          PersonalTimestamp: []
+        - OAuthBearer:
+            - read
       parameters:
         - in: path
           required: true
           name: accountId
           schema:
             $ref: "#/components/schemas/AccountID"
-        - in: query
-          required: true
-          name: userId
-          schema:
-            $ref: "#/components/schemas/UserID"
-        - in: query
-          required: true
-          name: userSecret
-          schema:
-            $ref: "#/components/schemas/UserSecret"
       responses:
         "200":
           description: OK
@@ -714,17 +757,17 @@ paths:
 
         This endpoint returns Daily data regardless of the customer's plan. Daily data is cached and refreshed once a day, which makes this endpoint fast and well-suited to listing accounts across all of a user's connections in a single call. Exact refresh timing may vary by brokerage. To get real-time data on Pay as you Go / Real-time, use the [list accounts for a connection endpoint](/reference/Connections/Connections_listConnectionAccounts). Customers on Pay as you Go / Daily can force a refresh with the [manual refresh endpoint](/reference/Connections/Connections_refreshBrokerageAuthorization).
       operationId: AccountInformation_listUserAccounts
-      parameters:
-        - in: query
-          required: true
-          name: userId
-          schema:
-            $ref: "#/components/schemas/UserID"
-        - in: query
-          required: true
-          name: userSecret
-          schema:
-            $ref: "#/components/schemas/UserSecret"
+      security:
+        - PartnerSignature: []
+          PartnerClientId: []
+          PartnerTimestamp: []
+          userId: []
+          userSecret: []
+        - PersonalSignature: []
+          PersonalClientId: []
+          PersonalTimestamp: []
+        - OAuthBearer:
+            - read
       responses:
         "200":
           description: OK
@@ -749,17 +792,17 @@ paths:
 
         This endpoint returns Daily data regardless of the customer's plan. Daily data is cached and refreshed once a day, which makes this endpoint fast and well-suited to listing accounts across all of a user's connections in a single call. Exact refresh timing may vary by institution. To get real-time data on Pay as you Go / Real-time, use the [list accounts for a connection endpoint](/reference/Connections/Connections_listConnectionAccounts). Customers on Pay as you Go / Daily can force a refresh with the [manual refresh endpoint](/reference/Connections/Connections_refreshBrokerageAuthorization).
       operationId: AccountInformation_listAllUserAccounts
-      parameters:
-        - in: query
-          required: true
-          name: userId
-          schema:
-            $ref: "#/components/schemas/UserID"
-        - in: query
-          required: true
-          name: userSecret
-          schema:
-            $ref: "#/components/schemas/UserSecret"
+      security:
+        - PartnerSignature: []
+          PartnerClientId: []
+          PartnerTimestamp: []
+          userId: []
+          userSecret: []
+        - PersonalSignature: []
+          PersonalClientId: []
+          PersonalTimestamp: []
+        - OAuthBearer:
+            - read
       responses:
         "200":
           description: OK
@@ -793,17 +836,18 @@ paths:
         If the connection has become disabled, it can no longer access the latest data from the brokerage, but will continue to return the last available cached state. Please see [this guide](/docs/fix-broken-connections) on how to fix a disabled connection.
 
       operationId: AccountInformation_getUserAccountDetails
+      security:
+        - PartnerSignature: []
+          PartnerClientId: []
+          PartnerTimestamp: []
+          userId: []
+          userSecret: []
+        - PersonalSignature: []
+          PersonalClientId: []
+          PersonalTimestamp: []
+        - OAuthBearer:
+            - read
       parameters:
-        - in: query
-          required: true
-          name: userId
-          schema:
-            $ref: "#/components/schemas/UserID"
-        - in: query
-          required: true
-          name: userSecret
-          schema:
-            $ref: "#/components/schemas/UserSecret"
         - in: path
           required: true
           name: accountId
@@ -826,17 +870,18 @@ paths:
       summary: Update details of an investment account
       description: Updates various properties of a specified account.
       operationId: AccountInformation_updateUserAccount
+      security:
+        - PartnerSignature: []
+          PartnerClientId: []
+          PartnerTimestamp: []
+          userId: []
+          userSecret: []
+        - PersonalSignature: []
+          PersonalClientId: []
+          PersonalTimestamp: []
+        - OAuthBearer:
+            - read
       parameters:
-        - in: query
-          required: true
-          name: userId
-          schema:
-            $ref: "#/components/schemas/UserID"
-        - in: query
-          required: true
-          name: userSecret
-          schema:
-            $ref: "#/components/schemas/UserSecret"
         - in: path
           name: accountId
           required: true
@@ -873,17 +918,18 @@ paths:
 
         If the connection has become disabled, it can no longer access the latest data from the institution, but will continue to return the last available cached state. Please see [this guide](/docs/fix-broken-connections) on how to fix a disabled connection.
       operationId: AccountInformation_getAccountDetails
+      security:
+        - PartnerSignature: []
+          PartnerClientId: []
+          PartnerTimestamp: []
+          userId: []
+          userSecret: []
+        - PersonalSignature: []
+          PersonalClientId: []
+          PersonalTimestamp: []
+        - OAuthBearer:
+            - read
       parameters:
-        - in: query
-          required: true
-          name: userId
-          schema:
-            $ref: "#/components/schemas/UserID"
-        - in: query
-          required: true
-          name: userSecret
-          schema:
-            $ref: "#/components/schemas/UserSecret"
         - in: path
           required: true
           name: accountId
@@ -916,6 +962,17 @@ paths:
         - Account Information
       summary: List account balances (deprecated)
       operationId: AccountInformation_getUserAccountBalance
+      security:
+        - PartnerSignature: []
+          PartnerClientId: []
+          PartnerTimestamp: []
+          userId: []
+          userSecret: []
+        - PersonalSignature: []
+          PersonalClientId: []
+          PersonalTimestamp: []
+        - OAuthBearer:
+            - read
       deprecated: true
       description: |
         **Deprecated.** Use the [list account balances](/reference/Account%20Information/AccountInformation_getAccountBalancesV2) endpoint instead. This endpoint currently has no planned sunset.
@@ -929,16 +986,6 @@ paths:
         If the connection has become disabled, it can no longer access the latest data from the brokerage, but will continue to return the last available cached state. Please see [this guide](/docs/fix-broken-connections) on how to fix a disabled connection.
 
       parameters:
-        - in: query
-          required: true
-          name: userId
-          schema:
-            $ref: "#/components/schemas/UserID"
-        - in: query
-          required: true
-          name: userSecret
-          schema:
-            $ref: "#/components/schemas/UserSecret"
         - in: path
           name: accountId
           required: true
@@ -969,6 +1016,17 @@ paths:
         - Account Information
       summary: List account balances
       operationId: AccountInformation_getAccountBalancesV2
+      security:
+        - PartnerSignature: []
+          PartnerClientId: []
+          PartnerTimestamp: []
+          userId: []
+          userSecret: []
+        - PersonalSignature: []
+          PersonalClientId: []
+          PersonalTimestamp: []
+        - OAuthBearer:
+            - read
       description: |
         Returns the account's balances in a single snapshot: total net value, cash per currency, buying power, and margin details for margin accounts. Every field is always present and is `null` when the institution doesn't report it.
 
@@ -980,16 +1038,6 @@ paths:
 
         If the connection has become disabled, it can no longer access the latest data from the institution, but will continue to return the last available cached state. Please see [this guide](/docs/fix-broken-connections) on how to fix a disabled connection.
       parameters:
-        - in: query
-          required: true
-          name: userId
-          schema:
-            $ref: "#/components/schemas/UserID"
-        - in: query
-          required: true
-          name: userSecret
-          schema:
-            $ref: "#/components/schemas/UserSecret"
         - in: path
           name: accountId
           required: true
@@ -1034,6 +1082,17 @@ paths:
         - Account Information
       summary: List all account positions
       operationId: AccountInformation_getAllAccountPositions
+      security:
+        - PartnerSignature: []
+          PartnerClientId: []
+          PartnerTimestamp: []
+          userId: []
+          userSecret: []
+        - PersonalSignature: []
+          PersonalClientId: []
+          PersonalTimestamp: []
+        - OAuthBearer:
+            - read
       description: |
         Returns a list of all positions in the specified account.
 
@@ -1045,16 +1104,6 @@ paths:
 
         If the connection has become disabled, it can no longer access the latest data from the brokerage, but will continue to return the last available cached state. Please see [this guide](/docs/fix-broken-connections) on how to fix a disabled connection.
       parameters:
-        - in: query
-          required: true
-          name: userId
-          schema:
-            $ref: "#/components/schemas/UserID"
-        - in: query
-          required: true
-          name: userSecret
-          schema:
-            $ref: "#/components/schemas/UserSecret"
         - in: path
           name: accountId
           required: true
@@ -1083,6 +1132,17 @@ paths:
         - Account Information
       summary: List account orders
       operationId: AccountInformation_getUserAccountOrders
+      security:
+        - PartnerSignature: []
+          PartnerClientId: []
+          PartnerTimestamp: []
+          userId: []
+          userSecret: []
+        - PersonalSignature: []
+          PersonalClientId: []
+          PersonalTimestamp: []
+        - OAuthBearer:
+            - read
       deprecated: true
       description: |
         **Deprecated.** Use the [list all account orders](/reference/Account%20Information/AccountInformation_getAllAccountOrders) endpoint instead.
@@ -1095,16 +1155,6 @@ paths:
 
         If the connection has become disabled, it can no longer access the latest data from the brokerage, but will continue to return the last available cached state. Please see [this guide](/docs/fix-broken-connections) on how to fix a disabled connection.
       parameters:
-        - in: query
-          required: true
-          name: userId
-          schema:
-            $ref: "#/components/schemas/UserID"
-        - in: query
-          required: true
-          name: userSecret
-          schema:
-            $ref: "#/components/schemas/UserSecret"
         - in: query
           name: state
           description: defaults to "all"
@@ -1169,6 +1219,17 @@ paths:
         - Experimental endpoints
       summary: List account orders v2
       operationId: AccountInformation_getUserAccountOrdersV2
+      security:
+        - PartnerSignature: []
+          PartnerClientId: []
+          PartnerTimestamp: []
+          userId: []
+          userSecret: []
+        - PersonalSignature: []
+          PersonalClientId: []
+          PersonalTimestamp: []
+        - OAuthBearer:
+            - read
       deprecated: true
       description: |
         **Deprecated.** Use the [list all account orders](/reference/Account%20Information/AccountInformation_getAllAccountOrders) endpoint instead.
@@ -1179,16 +1240,6 @@ paths:
 
         If the connection has become disabled, it can no longer access the latest data from the brokerage, but will continue to return the last available cached state. Please see [this guide](/docs/fix-broken-connections) on how to fix a disabled connection.
       parameters:
-        - in: query
-          required: true
-          name: userId
-          schema:
-            $ref: "#/components/schemas/UserID"
-        - in: query
-          required: true
-          name: userSecret
-          schema:
-            $ref: "#/components/schemas/UserSecret"
         - in: query
           name: state
           description: defaults to "all"
@@ -1239,6 +1290,17 @@ paths:
         - Account Information
       summary: List all account orders
       operationId: AccountInformation_getAllAccountOrders
+      security:
+        - PartnerSignature: []
+          PartnerClientId: []
+          PartnerTimestamp: []
+          userId: []
+          userSecret: []
+        - PersonalSignature: []
+          PersonalClientId: []
+          PersonalTimestamp: []
+        - OAuthBearer:
+            - read
       description: |
         Returns a list of recent orders in the specified account, in the same `kind`-discriminated format as `/accounts/{accountId}/positions/all`.
 
@@ -1248,16 +1310,6 @@ paths:
 
         If the connection has become disabled, it can no longer access the latest data from the brokerage, but will continue to return the last available cached state. Please see [this guide](/docs/fix-broken-connections) on how to fix a disabled connection.
       parameters:
-        - in: query
-          required: true
-          name: userId
-          schema:
-            $ref: "#/components/schemas/UserID"
-        - in: query
-          required: true
-          name: userSecret
-          schema:
-            $ref: "#/components/schemas/UserSecret"
         - in: query
           name: state
           description: defaults to "all"
@@ -1308,21 +1360,22 @@ paths:
         - Account Information
       summary: List historical account total value
       operationId: AccountInformation_getAccountBalanceHistory
+      security:
+        - PartnerSignature: []
+          PartnerClientId: []
+          PartnerTimestamp: []
+          userId: []
+          userSecret: []
+        - PersonalSignature: []
+          PersonalClientId: []
+          PersonalTimestamp: []
+        - OAuthBearer:
+            - read
       description: |
         An experimental endpoint that returns estimated historical total account value for the specified account. Total account value is the sum of the market value of all positions and cash in the account at a given time. This endpoint is experimental, disabled by default, and has a maximum lookback of 1 year. Because the data is dynamically generated, we recommend replacing your dataset with each request as opposed to combining data from multiple requests. Enable this feature for free in the [Add-on page of the Customer Dashboard](https://dashboard.snaptrade.com/add-ons)
 
         The data may contain gaps and is best used for charting account value trends. It should not be relied on as a complete or exact record of historical account values.
       parameters:
-        - in: query
-          required: true
-          name: userId
-          schema:
-            $ref: "#/components/schemas/UserID"
-        - in: query
-          required: true
-          name: userSecret
-          schema:
-            $ref: "#/components/schemas/UserSecret"
         - in: path
           name: accountId
           required: true
@@ -1347,6 +1400,17 @@ paths:
         - Account Information
       summary: List account recent orders (last 24 hours only)
       operationId: AccountInformation_getUserAccountRecentOrders
+      security:
+        - PartnerSignature: []
+          PartnerClientId: []
+          PartnerTimestamp: []
+          userId: []
+          userSecret: []
+        - PersonalSignature: []
+          PersonalClientId: []
+          PersonalTimestamp: []
+        - OAuthBearer:
+            - read
       deprecated: true
       description: |
         **Deprecated.** Use the [list all account recent orders](/reference/Account%20Information/AccountInformation_getAllAccountRecentOrders) endpoint instead.
@@ -1356,16 +1420,6 @@ paths:
         Differs from /orders in that it is always realtime, and only checks the last 24 hours
         By default only returns executed orders, but that can be changed by setting *only_executed* to false
       parameters:
-        - in: query
-          required: true
-          name: userId
-          schema:
-            $ref: "#/components/schemas/UserID"
-        - in: query
-          required: true
-          name: userSecret
-          schema:
-            $ref: "#/components/schemas/UserSecret"
         - in: query
           name: only_executed
           description: Defaults to true. Indicates if request should fetch only executed orders. Set to false to retrieve non executed orders as well
@@ -1415,6 +1469,17 @@ paths:
         - Experimental endpoints
       summary: List account recent orders (V2, last 24 hours only)
       operationId: AccountInformation_getUserAccountRecentOrdersV2
+      security:
+        - PartnerSignature: []
+          PartnerClientId: []
+          PartnerTimestamp: []
+          userId: []
+          userSecret: []
+        - PersonalSignature: []
+          PersonalClientId: []
+          PersonalTimestamp: []
+        - OAuthBearer:
+            - read
       deprecated: true
       description: |
         **Deprecated.** Use the [list all account recent orders](/reference/Account%20Information/AccountInformation_getAllAccountRecentOrders) endpoint instead.
@@ -1424,16 +1489,6 @@ paths:
         Differs from /orders in that it is realtime, and only checks the last 24 hours as opposed to the last 30 days.
         By default only returns executed orders, but that can be changed by setting *only_executed* to false.
       parameters:
-        - in: query
-          required: true
-          name: userId
-          schema:
-            $ref: "#/components/schemas/UserID"
-        - in: query
-          required: true
-          name: userSecret
-          schema:
-            $ref: "#/components/schemas/UserSecret"
         - in: query
           name: only_executed
           description: Defaults to true. Indicates if request should fetch only executed orders. Set to false to retrieve non executed orders as well
@@ -1477,6 +1532,17 @@ paths:
         - Account Information
       summary: List all account recent orders (last 24 hours only)
       operationId: AccountInformation_getAllAccountRecentOrders
+      security:
+        - PartnerSignature: []
+          PartnerClientId: []
+          PartnerTimestamp: []
+          userId: []
+          userSecret: []
+        - PersonalSignature: []
+          PersonalClientId: []
+          PersonalTimestamp: []
+        - OAuthBearer:
+            - read
       description: |
         A lightweight endpoint that returns the latest page of orders placed in the last 24 hours in the specified account, in the same `kind`-discriminated format as `/accounts/{accountId}/orders/all`. For most brokerages, the default page size is 100 meaning the endpoint will return a max of 100 orders.
         This endpoint is realtime and can be used to quickly check if account state has recently changed due to an execution, or check status of recently placed orders.
@@ -1485,16 +1551,6 @@ paths:
 
         Every order carries a `legs` list with at least one leg; switch on `legs[].instrument.kind` and `order_type.kind` to know which fields are present. `data_freshness.as_of` is the time of this live request.
       parameters:
-        - in: query
-          required: true
-          name: userId
-          schema:
-            $ref: "#/components/schemas/UserID"
-        - in: query
-          required: true
-          name: userSecret
-          schema:
-            $ref: "#/components/schemas/UserSecret"
         - in: query
           name: only_executed
           description: Defaults to true. Indicates if request should fetch only executed orders. Set to false to retrieve non executed orders as well
@@ -1544,19 +1600,18 @@ paths:
         - Account Information
       summary: List account rate of returns
       operationId: AccountInformation_getUserAccountReturnRates
+      security:
+        - PartnerSignature: []
+          PartnerClientId: []
+          PartnerTimestamp: []
+          userId: []
+          userSecret: []
+        - PersonalSignature: []
+          PersonalClientId: []
+          PersonalTimestamp: []
       description: |
         DEPRECATED. Returns a list of rate of return percents for a given account.
       parameters:
-        - in: query
-          required: true
-          name: userId
-          schema:
-            $ref: "#/components/schemas/UserID"
-        - in: query
-          required: true
-          name: userSecret
-          schema:
-            $ref: "#/components/schemas/UserSecret"
         - in: path
           name: accountId
           required: true
@@ -1606,6 +1661,17 @@ paths:
         - Account Information
       summary: List account activities
       operationId: AccountInformation_getAccountActivities
+      security:
+        - PartnerSignature: []
+          PartnerClientId: []
+          PartnerTimestamp: []
+          userId: []
+          userSecret: []
+        - PersonalSignature: []
+          PersonalClientId: []
+          PersonalTimestamp: []
+        - OAuthBearer:
+            - read
       deprecated: true
       description: |
         **Deprecated.** Use the [list account transactions](/reference/Account%20Information/AccountInformation_getAccountTransactions) endpoint instead. This endpoint currently has no planned sunset.
@@ -1681,16 +1747,6 @@ paths:
           schema:
             type: string
             example: BUY,SELL,DIVIDEND
-        - in: query
-          required: true
-          name: userId
-          schema:
-            $ref: "#/components/schemas/UserID"
-        - in: query
-          required: true
-          name: userSecret
-          schema:
-            $ref: "#/components/schemas/UserSecret"
       responses:
         "200":
           description: OK
@@ -1708,6 +1764,17 @@ paths:
         - Account Information
       summary: List account transactions
       operationId: AccountInformation_getAccountTransactions
+      security:
+        - PartnerSignature: []
+          PartnerClientId: []
+          PartnerTimestamp: []
+          userId: []
+          userSecret: []
+        - PersonalSignature: []
+          PersonalClientId: []
+          PersonalTimestamp: []
+        - OAuthBearer:
+            - read
       description: |
         This endpoint replaces the deprecated [list account activities](/reference/Account%20Information/AccountInformation_getAccountActivities) endpoint.
 
@@ -1720,16 +1787,6 @@ paths:
           required: true
           schema:
             $ref: "#/components/schemas/AccountID"
-        - in: query
-          name: userId
-          required: true
-          schema:
-            $ref: "#/components/schemas/UserID"
-        - in: query
-          name: userSecret
-          required: true
-          schema:
-            $ref: "#/components/schemas/UserSecret"
         - in: query
           name: startDate
           description: First date to include (UTC). Defaults to the earliest available transaction.
@@ -1803,19 +1860,18 @@ paths:
         - Connections
       summary: List connection rate of returns
       operationId: Connections_returnRates
+      security:
+        - PartnerSignature: []
+          PartnerClientId: []
+          PartnerTimestamp: []
+          userId: []
+          userSecret: []
+        - PersonalSignature: []
+          PersonalClientId: []
+          PersonalTimestamp: []
       description: |
         DEPRECATED. Returns a list of rate of return percents for a given connection.
       parameters:
-        - in: query
-          required: true
-          name: userId
-          schema:
-            $ref: "#/components/schemas/UserID"
-        - in: query
-          required: true
-          name: userSecret
-          schema:
-            $ref: "#/components/schemas/UserSecret"
         - in: path
           name: authorizationId
           required: true
@@ -1874,17 +1930,18 @@ paths:
         This endpoint does not work for options quotes.
 
       operationId: Trading_getUserAccountQuotes
+      security:
+        - PartnerSignature: []
+          PartnerClientId: []
+          PartnerTimestamp: []
+          userId: []
+          userSecret: []
+        - PersonalSignature: []
+          PersonalClientId: []
+          PersonalTimestamp: []
+        - OAuthBearer:
+            - read
       parameters:
-        - in: query
-          required: true
-          name: userId
-          schema:
-            $ref: "#/components/schemas/UserID"
-        - in: query
-          required: true
-          name: userSecret
-          schema:
-            $ref: "#/components/schemas/UserSecret"
         - in: query
           name: symbols
           required: true
@@ -1928,17 +1985,16 @@ paths:
         Returns a quote for a single option contract. The option contract is specified using in the 21 character OCC format. For example `AAPL  251114C00240000` represents a call option on AAPL expiring on 2025-11-14 with a strike price of $240. For more information on the OCC format, see [here](https://en.wikipedia.org/wiki/Option_symbol#OCC_format)
         **Note:** These are derived values and are not suitable for trading purposes.
       operationId: Trading_getUserAccountOptionQuotes
+      security:
+        - PartnerSignature: []
+          PartnerClientId: []
+          PartnerTimestamp: []
+          userId: []
+          userSecret: []
+        - PersonalSignature: []
+          PersonalClientId: []
+          PersonalTimestamp: []
       parameters:
-        - in: query
-          required: true
-          name: userId
-          schema:
-            $ref: "#/components/schemas/UserID"
-        - in: query
-          required: true
-          name: userSecret
-          schema:
-            $ref: "#/components/schemas/UserSecret"
         - in: path
           name: accountId
           required: true
@@ -1990,17 +2046,18 @@ paths:
 
         The search results are further limited to the symbols supported by the brokerage for which the account is under.
       operationId: ReferenceData_symbolSearchUserAccount
+      security:
+        - PartnerSignature: []
+          PartnerClientId: []
+          PartnerTimestamp: []
+          userId: []
+          userSecret: []
+        - PersonalSignature: []
+          PersonalClientId: []
+          PersonalTimestamp: []
+        - OAuthBearer:
+            - read
       parameters:
-        - in: query
-          required: true
-          name: userId
-          schema:
-            $ref: "#/components/schemas/UserID"
-        - in: query
-          required: true
-          name: userSecret
-          schema:
-            $ref: "#/components/schemas/UserSecret"
         - in: path
           name: accountId
           required: true
@@ -2035,17 +2092,17 @@ paths:
 
         SnapTrade performs de-duping on connections for a given user. If the user has an existing connection with the brokerage, when connecting the brokerage with the same credentials, SnapTrade will return the existing connection instead of creating a new one.
       operationId: Connections_listBrokerageAuthorizations
-      parameters:
-        - in: query
-          required: true
-          name: userId
-          schema:
-            $ref: "#/components/schemas/UserID"
-        - in: query
-          required: true
-          name: userSecret
-          schema:
-            $ref: "#/components/schemas/UserSecret"
+      security:
+        - PartnerSignature: []
+          PartnerClientId: []
+          PartnerTimestamp: []
+          userId: []
+          userSecret: []
+        - PersonalSignature: []
+          PersonalClientId: []
+          PersonalTimestamp: []
+        - OAuthBearer:
+            - read
       responses:
         "200":
           description: OK
@@ -2065,22 +2122,23 @@ paths:
       summary: Get connection detail
       description: Returns a single connection for the specified ID.
       operationId: Connections_detailBrokerageAuthorization
+      security:
+        - PartnerSignature: []
+          PartnerClientId: []
+          PartnerTimestamp: []
+          userId: []
+          userSecret: []
+        - PersonalSignature: []
+          PersonalClientId: []
+          PersonalTimestamp: []
+        - OAuthBearer:
+            - read
       parameters:
         - in: path
           name: authorizationId
           required: true
           schema:
             $ref: "#/components/schemas/BrokerageAuthID"
-        - in: query
-          required: true
-          name: userId
-          schema:
-            $ref: "#/components/schemas/UserID"
-        - in: query
-          required: true
-          name: userSecret
-          schema:
-            $ref: "#/components/schemas/UserSecret"
       responses:
         "200":
           description: OK
@@ -2097,22 +2155,21 @@ paths:
       summary: Delete connection
       description: Deletes the SnapTrade connection specified by the ID. This will also remove the accounts and holdings data associated with the connection from SnapTrade. This action is irreversible. This endpoint is asynchronous, a 200 response indicates that a task has been queued to delete the connection. Listen for the [`CONNECTION_DELETED` webhook](https://docs.snaptrade.com/docs/webhooks#webhooks-connection_deleted) webhook to know when the deletion has been completed and the data has been removed.
       operationId: Connections_deleteConnection
+      security:
+        - PartnerSignature: []
+          PartnerClientId: []
+          PartnerTimestamp: []
+          userId: []
+          userSecret: []
+        - PersonalSignature: []
+          PersonalClientId: []
+          PersonalTimestamp: []
       parameters:
         - in: path
           name: connectionId
           required: true
           schema:
             $ref: "#/components/schemas/BrokerageAuthID"
-        - in: query
-          required: true
-          name: userId
-          schema:
-            $ref: "#/components/schemas/UserID"
-        - in: query
-          required: true
-          name: userSecret
-          schema:
-            $ref: "#/components/schemas/UserSecret"
       responses:
         "200":
           description: OK
@@ -2140,22 +2197,23 @@ paths:
         **Because of the cost of refreshing a connection, each call to this endpoint incurs an additional charge. You can find the exact cost for your API key on the [Customer Dashboard billing page](https://dashboard.snaptrade.com/settings/billing)**
         **Please note this endpoint is disabled for Real-time plans (Personal and Pay as you go) unless SnapTrade uses delayed data for the connection. Real-time connections do not benefit from this feature since data is refreshed when calls are made. Refer to `data_freshness_mode.snaptrade` on a connection to determine this.**
       operationId: Connections_refreshBrokerageAuthorization
+      security:
+        - PartnerSignature: []
+          PartnerClientId: []
+          PartnerTimestamp: []
+          userId: []
+          userSecret: []
+        - PersonalSignature: []
+          PersonalClientId: []
+          PersonalTimestamp: []
+        - OAuthBearer:
+            - read
       parameters:
         - in: path
           name: authorizationId
           required: true
           schema:
             $ref: "#/components/schemas/BrokerageAuthID"
-        - in: query
-          required: true
-          name: userId
-          schema:
-            $ref: "#/components/schemas/UserID"
-        - in: query
-          required: true
-          name: userSecret
-          schema:
-            $ref: "#/components/schemas/UserSecret"
       responses:
         "200":
           description: OK
@@ -2202,22 +2260,23 @@ paths:
       description: |
         Trigger a transactions sync for all accounts under this connection. Updates will be queued asynchronously. Transactions are not updated intra-day, but calling this endpoint can ensure that the previous day's transactions have been synced. For more information on sync behaviour, see: https://docs.snaptrade.com/docs/syncing
       operationId: Connections_syncBrokerageAuthorizationTransactions
+      security:
+        - PartnerSignature: []
+          PartnerClientId: []
+          PartnerTimestamp: []
+          userId: []
+          userSecret: []
+        - PersonalSignature: []
+          PersonalClientId: []
+          PersonalTimestamp: []
+        - OAuthBearer:
+            - read
       parameters:
         - in: path
           name: authorizationId
           required: true
           schema:
             $ref: "#/components/schemas/BrokerageAuthID"
-        - in: query
-          required: true
-          name: userId
-          schema:
-            $ref: "#/components/schemas/UserID"
-        - in: query
-          required: true
-          name: userSecret
-          schema:
-            $ref: "#/components/schemas/UserSecret"
       responses:
         "200":
           description: OK
@@ -2248,22 +2307,21 @@ paths:
 
         This endpoint is available on test keys. If you would like it enabled on production keys as well, please contact support as it is disabled by default.
       operationId: Connections_disableBrokerageAuthorization
+      security:
+        - PartnerSignature: []
+          PartnerClientId: []
+          PartnerTimestamp: []
+          userId: []
+          userSecret: []
+        - PersonalSignature: []
+          PersonalClientId: []
+          PersonalTimestamp: []
       parameters:
         - in: path
           name: authorizationId
           required: true
           schema:
             $ref: "#/components/schemas/BrokerageAuthID"
-        - in: query
-          required: true
-          name: userId
-          schema:
-            $ref: "#/components/schemas/UserID"
-        - in: query
-          required: true
-          name: userSecret
-          schema:
-            $ref: "#/components/schemas/UserSecret"
       responses:
         "200":
           description: OK
@@ -2314,22 +2372,23 @@ paths:
 
         Check your API key on the [Customer Dashboard billing page](https://dashboard.snaptrade.com/settings/billing) to see whether your plan includes real-time data.
       operationId: Connections_listBrokerageAuthorizationAccounts
+      security:
+        - PartnerSignature: []
+          PartnerClientId: []
+          PartnerTimestamp: []
+          userId: []
+          userSecret: []
+        - PersonalSignature: []
+          PersonalClientId: []
+          PersonalTimestamp: []
+        - OAuthBearer:
+            - read
       parameters:
         - in: path
           name: authorizationId
           required: true
           schema:
             $ref: "#/components/schemas/BrokerageAuthID"
-        - in: query
-          required: true
-          name: userId
-          schema:
-            $ref: "#/components/schemas/UserID"
-        - in: query
-          required: true
-          name: userSecret
-          schema:
-            $ref: "#/components/schemas/UserSecret"
       responses:
         "200":
           description: OK
@@ -2368,22 +2427,23 @@ paths:
 
         Check your API key on the [Customer Dashboard billing page](https://dashboard.snaptrade.com/settings/billing) to see whether your plan includes real-time data.
       operationId: Connections_listConnectionAccounts
+      security:
+        - PartnerSignature: []
+          PartnerClientId: []
+          PartnerTimestamp: []
+          userId: []
+          userSecret: []
+        - PersonalSignature: []
+          PersonalClientId: []
+          PersonalTimestamp: []
+        - OAuthBearer:
+            - read
       parameters:
         - in: path
           name: connectionId
           required: true
           schema:
             $ref: "#/components/schemas/BrokerageAuthID"
-        - in: query
-          required: true
-          name: userId
-          schema:
-            $ref: "#/components/schemas/UserID"
-        - in: query
-          required: true
-          name: userSecret
-          schema:
-            $ref: "#/components/schemas/UserSecret"
       responses:
         "200":
           description: OK
@@ -2411,6 +2471,15 @@ paths:
       summary: Get brokerages
       description: Returns a list of all defined Brokerage objects.
       operationId: ReferenceData_listAllBrokerages
+      security:
+        - PartnerSignature: []
+          PartnerClientId: []
+          PartnerTimestamp: []
+        - PersonalSignature: []
+          PersonalClientId: []
+          PersonalTimestamp: []
+        - OAuthBearer:
+            - read
       parameters: []
       responses:
         "200":
@@ -2452,6 +2521,15 @@ paths:
       summary: Get brokerage instruments
       description: Returns a list of all brokerage instruments available for a given brokerage. Not all brokerages support this. The ones that don't will return an empty list.
       operationId: ReferenceData_listAllBrokerageInstruments
+      security:
+        - PartnerSignature: []
+          PartnerClientId: []
+          PartnerTimestamp: []
+        - PersonalSignature: []
+          PersonalClientId: []
+          PersonalTimestamp: []
+        - OAuthBearer:
+            - read
       parameters:
         - in: path
           name: slug
@@ -2476,6 +2554,13 @@ paths:
       summary: Get all brokerage authorization types
       description: Returns a list of all defined Brokerage authorization Type objects.
       operationId: ReferenceData_listAllBrokerageAuthorizationType
+      security:
+        - PartnerSignature: []
+          PartnerClientId: []
+          PartnerTimestamp: []
+        - PersonalSignature: []
+          PersonalClientId: []
+          PersonalTimestamp: []
       parameters:
         - in: query
           required: false
@@ -2502,6 +2587,15 @@ paths:
       summary: Get exchanges
       description: Returns a list of all supported Exchanges.
       operationId: ReferenceData_getStockExchanges
+      security:
+        - PartnerSignature: []
+          PartnerClientId: []
+          PartnerTimestamp: []
+        - PersonalSignature: []
+          PersonalClientId: []
+          PersonalTimestamp: []
+        - OAuthBearer:
+            - read
       parameters: []
       responses:
         "200":
@@ -2520,6 +2614,15 @@ paths:
       description: |
         Returns a list of Universal Symbol objects that match the given query. The matching takes into consideration both the ticker and the name of the symbol. Only the first 20 results are returned.
       operationId: ReferenceData_getSymbols
+      security:
+        - PartnerSignature: []
+          PartnerClientId: []
+          PartnerTimestamp: []
+        - PersonalSignature: []
+          PersonalClientId: []
+          PersonalTimestamp: []
+        - OAuthBearer:
+            - read
       parameters: []
       responses:
         "200":
@@ -2546,6 +2649,15 @@ paths:
       description: |
         Returns the Universal Symbol object specified by the ticker or the Universal Symbol ID. When a ticker is specified, the first matching result is returned. We largely follow the [Yahoo Finance ticker format](https://help.yahoo.com/kb/SLN2310.html)(click on "Yahoo Finance Market Coverage and Data Delays"). For example, for securities traded on the Toronto Stock Exchange, the symbol has a '.TO' suffix. For securities traded on NASDAQ or NYSE, the symbol does not have a suffix. Share classes and preferred series use SnapTrade's canonical dotted form: use `HBND.U.TO` (not Yahoo's `HBND-U.TO`), `FTN.PR.A.TO` (not `FTN-PA.TO`), and `ECF.PRA` (not `ECF-P-A`). Please use the ticker with the proper suffix and canonical share-class notation for the best results.
       operationId: ReferenceData_getSymbolsByTicker
+      security:
+        - PartnerSignature: []
+          PartnerClientId: []
+          PartnerTimestamp: []
+        - PersonalSignature: []
+          PersonalClientId: []
+          PersonalTimestamp: []
+        - OAuthBearer:
+            - read
       parameters:
         - in: path
           name: query
@@ -2580,17 +2692,18 @@ paths:
 
         It's recommended to trigger a manual refresh of the account after placing an order to ensure the account is up to date. You can use the [manual refresh](/reference/Connections/Connections_refreshBrokerageAuthorization) endpoint for this.
       operationId: Trading_placeForceOrder
-      parameters:
-        - in: query
-          required: true
-          name: userId
-          schema:
-            $ref: "#/components/schemas/UserID"
-        - in: query
-          required: true
-          name: userSecret
-          schema:
-            $ref: "#/components/schemas/UserSecret"
+      security:
+        - PartnerSignature: []
+          PartnerClientId: []
+          PartnerTimestamp: []
+          userId: []
+          userSecret: []
+        - PersonalSignature: []
+          PersonalClientId: []
+          PersonalTimestamp: []
+        - OAuthBearer:
+            - read
+            - trade
       requestBody:
         $ref: "#/components/requestBodies/ManualTradeFormRequestBodyWithOptions"
       responses:
@@ -2626,6 +2739,18 @@ paths:
 
         A successful response contains `brokerage_order_id` and, when available, an `order` snapshot in the same format as one order from `/accounts/{accountId}/orders/all`. The snapshot reflects what is known at submission time. If it is omitted, the order was still submitted. Use the ID to [retrieve the latest order details](/reference/Account%20Information/AccountInformation_getAccountOrder).
       operationId: Trading_placeSimpleOrder
+      security:
+        - PartnerSignature: []
+          PartnerClientId: []
+          PartnerTimestamp: []
+          userId: []
+          userSecret: []
+        - PersonalSignature: []
+          PersonalClientId: []
+          PersonalTimestamp: []
+        - OAuthBearer:
+            - read
+            - trade
       parameters:
         - in: path
           name: accountId
@@ -2633,16 +2758,6 @@ paths:
           description: The ID of the account to execute the trade on.
           schema:
             $ref: "#/components/schemas/AccountID"
-        - in: query
-          name: userId
-          required: true
-          schema:
-            $ref: "#/components/schemas/UserID"
-        - in: query
-          name: userSecret
-          required: true
-          schema:
-            $ref: "#/components/schemas/UserSecret"
       requestBody:
         required: true
         content:
@@ -2805,6 +2920,18 @@ paths:
         Opening option OCOs, `BUY_TO_CLOSE`, `StopLimit`, and other option order pairs
         are not supported on Webull. Equity complex-order behavior is unchanged.
       operationId: Trading_placeComplexOrder
+      security:
+        - PartnerSignature: []
+          PartnerClientId: []
+          PartnerTimestamp: []
+          userId: []
+          userSecret: []
+        - PersonalSignature: []
+          PersonalClientId: []
+          PersonalTimestamp: []
+        - OAuthBearer:
+            - read
+            - trade
       parameters:
         - in: path
           name: accountId
@@ -2812,16 +2939,6 @@ paths:
           description: The ID of the account to execute the trade on.
           schema:
             $ref: "#/components/schemas/AccountID"
-        - in: query
-          required: true
-          name: userId
-          schema:
-            $ref: "#/components/schemas/UserID"
-        - in: query
-          required: true
-          name: userSecret
-          schema:
-            $ref: "#/components/schemas/UserSecret"
       requestBody:
         $ref: "#/components/requestBodies/ManualTradeFormComplexRequestBody"
       responses:
@@ -2855,6 +2972,18 @@ paths:
         the existing order and placing a new one. The order's brokerage_order_id may or may not change, be sure to use the one
         returned in the response going forward. Only supported on some brokerages
       operationId: Trading_replaceOrder
+      security:
+        - PartnerSignature: []
+          PartnerClientId: []
+          PartnerTimestamp: []
+          userId: []
+          userSecret: []
+        - PersonalSignature: []
+          PersonalClientId: []
+          PersonalTimestamp: []
+        - OAuthBearer:
+            - read
+            - trade
       parameters:
         - in: path
           name: accountId
@@ -2862,16 +2991,6 @@ paths:
           description: The ID of the account to execute the trade on.
           schema:
             $ref: "#/components/schemas/Id"
-        - in: query
-          required: true
-          name: userId
-          schema:
-            $ref: "#/components/schemas/UserID"
-        - in: query
-          required: true
-          name: userSecret
-          schema:
-            $ref: "#/components/schemas/UserSecret"
       requestBody:
         $ref: "#/components/requestBodies/ManualTradeReplaceFormRequestBody"
       responses:
@@ -2902,17 +3021,18 @@ paths:
       summary: Check equity order impact
       description: Simulates an order and its impact on the account. This endpoint does not place the order with the brokerage. If successful, it returns a `Trade` object and the ID of the object can be used to place the order with the brokerage using the [place checked order endpoint](/reference/Trading/Trading_placeOrder). Please note that the `Trade` object returned expires after 5 minutes. Any order placed using an expired `Trade` will be rejected.
       operationId: Trading_getOrderImpact
-      parameters:
-        - in: query
-          required: true
-          name: userId
-          schema:
-            $ref: "#/components/schemas/UserID"
-        - in: query
-          required: true
-          name: userSecret
-          schema:
-            $ref: "#/components/schemas/UserSecret"
+      security:
+        - PartnerSignature: []
+          PartnerClientId: []
+          PartnerTimestamp: []
+          userId: []
+          userSecret: []
+        - PersonalSignature: []
+          PersonalClientId: []
+          PersonalTimestamp: []
+        - OAuthBearer:
+            - read
+            - trade
       requestBody:
         $ref: "#/components/requestBodies/ManualTradeFormRequestBody"
       responses:
@@ -2946,6 +3066,18 @@ paths:
 
         It's recommended to trigger a manual refresh of the account after placing an order to ensure the account is up to date. You can use the [manual refresh](/reference/Connections/Connections_refreshBrokerageAuthorization) endpoint for this.
       operationId: Trading_placeOrder
+      security:
+        - PartnerSignature: []
+          PartnerClientId: []
+          PartnerTimestamp: []
+          userId: []
+          userSecret: []
+        - PersonalSignature: []
+          PersonalClientId: []
+          PersonalTimestamp: []
+        - OAuthBearer:
+            - read
+            - trade
       parameters:
         - in: path
           name: tradeId
@@ -2953,16 +3085,6 @@ paths:
           description: Obtained from calling the [check order impact endpoint](/reference/Trading/Trading_getOrderImpact)
           schema:
             $ref: "#/components/schemas/TradeID"
-        - in: query
-          required: true
-          name: userId
-          schema:
-            $ref: "#/components/schemas/UserID"
-        - in: query
-          required: true
-          name: userSecret
-          schema:
-            $ref: "#/components/schemas/UserSecret"
       requestBody:
         $ref: "#/components/requestBodies/ValidatedTradeRequestBody"
       responses:
@@ -2986,6 +3108,17 @@ paths:
         - Account Information
       summary: Get account order detail
       operationId: AccountInformation_getUserAccountOrderDetail
+      security:
+        - PartnerSignature: []
+          PartnerClientId: []
+          PartnerTimestamp: []
+          userId: []
+          userSecret: []
+        - PersonalSignature: []
+          PersonalClientId: []
+          PersonalTimestamp: []
+        - OAuthBearer:
+            - read
       deprecated: true
       description: |
         **Deprecated.** Use the [get account order detail](/reference/Account%20Information/AccountInformation_getAccountOrder) endpoint instead.
@@ -3003,16 +3136,6 @@ paths:
           required: true
           schema:
             $ref: "#/components/schemas/AccountID"
-        - in: query
-          required: true
-          name: userId
-          schema:
-            $ref: "#/components/schemas/UserID"
-        - in: query
-          required: true
-          name: userSecret
-          schema:
-            $ref: "#/components/schemas/UserSecret"
       requestBody:
         $ref: "#/components/requestBodies/OrderDetailRequestBody"
       responses:
@@ -3054,6 +3177,17 @@ paths:
         - Experimental endpoints
       summary: Get account order detail (V2)
       operationId: AccountInformation_getUserAccountOrderDetailV2
+      security:
+        - PartnerSignature: []
+          PartnerClientId: []
+          PartnerTimestamp: []
+          userId: []
+          userSecret: []
+        - PersonalSignature: []
+          PersonalClientId: []
+          PersonalTimestamp: []
+        - OAuthBearer:
+            - read
       deprecated: true
       description: |
         **Deprecated.** Use the [get account order detail](/reference/Account%20Information/AccountInformation_getAccountOrder) endpoint instead.
@@ -3077,16 +3211,6 @@ paths:
           required: true
           schema:
             $ref: "#/components/schemas/BrokerageOrderID"
-        - in: query
-          required: true
-          name: userId
-          schema:
-            $ref: "#/components/schemas/UserID"
-        - in: query
-          required: true
-          name: userSecret
-          schema:
-            $ref: "#/components/schemas/UserSecret"
       responses:
         "200":
           description: OK
@@ -3121,6 +3245,17 @@ paths:
         - Account Information
       summary: Get account order detail
       operationId: AccountInformation_getAccountOrder
+      security:
+        - PartnerSignature: []
+          PartnerClientId: []
+          PartnerTimestamp: []
+          userId: []
+          userSecret: []
+        - PersonalSignature: []
+          PersonalClientId: []
+          PersonalTimestamp: []
+        - OAuthBearer:
+            - read
       description: |
         Returns the detail of a single order, identified by the brokerage order ID in the path, in the same `kind`-discriminated format as `/accounts/{accountId}/orders/all`.
 
@@ -3140,16 +3275,6 @@ paths:
           required: true
           schema:
             $ref: "#/components/schemas/BrokerageOrderID"
-        - in: query
-          required: true
-          name: userId
-          schema:
-            $ref: "#/components/schemas/UserID"
-        - in: query
-          required: true
-          name: userSecret
-          schema:
-            $ref: "#/components/schemas/UserSecret"
       responses:
         "200":
           description: OK
@@ -3198,17 +3323,19 @@ paths:
         Places an order in the specified account.
         This endpoint does not compute the impact to the account balance from the order before submitting the order.
       operationId: Trading_placeCryptoOrder
+      security:
+        - PartnerSignature: []
+          PartnerClientId: []
+          PartnerTimestamp: []
+          userId: []
+          userSecret: []
+        - PersonalSignature: []
+          PersonalClientId: []
+          PersonalTimestamp: []
+        - OAuthBearer:
+            - read
+            - trade
       parameters:
-        - in: query
-          required: true
-          name: userId
-          schema:
-            $ref: "#/components/schemas/UserID"
-        - in: query
-          required: true
-          name: userSecret
-          schema:
-            $ref: "#/components/schemas/UserSecret"
         - in: path
           required: true
           name: accountId
@@ -3239,17 +3366,19 @@ paths:
       description: |
         Cancels an order in the specified account. Accepts order IDs for all asset types.
       operationId: Trading_cancelOrder
+      security:
+        - PartnerSignature: []
+          PartnerClientId: []
+          PartnerTimestamp: []
+          userId: []
+          userSecret: []
+        - PersonalSignature: []
+          PersonalClientId: []
+          PersonalTimestamp: []
+        - OAuthBearer:
+            - read
+            - trade
       parameters:
-        - in: query
-          required: true
-          name: userId
-          schema:
-            $ref: "#/components/schemas/UserID"
-        - in: query
-          required: true
-          name: userSecret
-          schema:
-            $ref: "#/components/schemas/UserSecret"
         - in: path
           required: true
           name: accountId
@@ -3280,17 +3409,19 @@ paths:
       description: |
         Previews an order using the specified account.
       operationId: Trading_previewCryptoOrder
+      security:
+        - PartnerSignature: []
+          PartnerClientId: []
+          PartnerTimestamp: []
+          userId: []
+          userSecret: []
+        - PersonalSignature: []
+          PersonalClientId: []
+          PersonalTimestamp: []
+        - OAuthBearer:
+            - read
+            - trade
       parameters:
-        - in: query
-          required: true
-          name: userId
-          schema:
-            $ref: "#/components/schemas/UserID"
-        - in: query
-          required: true
-          name: userSecret
-          schema:
-            $ref: "#/components/schemas/UserSecret"
         - in: path
           required: true
           name: accountId
@@ -3321,17 +3452,19 @@ paths:
       description: |
         Searches cryptocurrency pairs instruments accessible to the specified account. Both `base` and `quote` are optional. Omit both for a full list of cryptocurrency pairs.
       operationId: Trading_searchCryptocurrencyPairInstruments
+      security:
+        - PartnerSignature: []
+          PartnerClientId: []
+          PartnerTimestamp: []
+          userId: []
+          userSecret: []
+        - PersonalSignature: []
+          PersonalClientId: []
+          PersonalTimestamp: []
+        - OAuthBearer:
+            - read
+            - trade
       parameters:
-        - in: query
-          required: true
-          name: userId
-          schema:
-            $ref: "#/components/schemas/UserID"
-        - in: query
-          required: true
-          name: userSecret
-          schema:
-            $ref: "#/components/schemas/UserSecret"
         - in: path
           required: true
           name: accountId
@@ -3377,17 +3510,19 @@ paths:
       description: |
         Gets a quote for the specified account.
       operationId: Trading_getCryptocurrencyPairQuote
+      security:
+        - PartnerSignature: []
+          PartnerClientId: []
+          PartnerTimestamp: []
+          userId: []
+          userSecret: []
+        - PersonalSignature: []
+          PersonalClientId: []
+          PersonalTimestamp: []
+        - OAuthBearer:
+            - read
+            - trade
       parameters:
-        - in: query
-          required: true
-          name: userId
-          schema:
-            $ref: "#/components/schemas/UserID"
-        - in: query
-          required: true
-          name: userSecret
-          schema:
-            $ref: "#/components/schemas/UserSecret"
         - in: path
           required: true
           name: accountId
@@ -3424,17 +3559,19 @@ paths:
         Simulates an option order with up to 4 legs and returns the estimated cost and transaction fees without placing it.
         Only supported for certain enabled brokerages. Please refer to the [brokerage trading support page](https://support.snaptrade.com/brokerages) for more information on which brokerages support this endpoint.
       operationId: Trading_getOptionImpact
+      security:
+        - PartnerSignature: []
+          PartnerClientId: []
+          PartnerTimestamp: []
+          userId: []
+          userSecret: []
+        - PersonalSignature: []
+          PersonalClientId: []
+          PersonalTimestamp: []
+        - OAuthBearer:
+            - read
+            - trade
       parameters:
-        - in: query
-          required: true
-          name: userId
-          schema:
-            $ref: "#/components/schemas/UserID"
-        - in: query
-          required: true
-          name: userSecret
-          schema:
-            $ref: "#/components/schemas/UserSecret"
         - in: path
           required: true
           name: accountId
@@ -3477,17 +3614,19 @@ paths:
 
         Wealthsimple placement with two or more legs requires a canonical UUID `client_order_id`. Reuse it for retries of the same attempt. SnapTrade returns 409 for an ID already used by that user, including across accounts and after a lost placement response. Reconcile the original attempt before submitting a genuinely new order with a new ID.
       operationId: Trading_placeMlegOrder
+      security:
+        - PartnerSignature: []
+          PartnerClientId: []
+          PartnerTimestamp: []
+          userId: []
+          userSecret: []
+        - PersonalSignature: []
+          PersonalClientId: []
+          PersonalTimestamp: []
+        - OAuthBearer:
+            - read
+            - trade
       parameters:
-        - in: query
-          required: true
-          name: userId
-          schema:
-            $ref: "#/components/schemas/UserID"
-        - in: query
-          required: true
-          name: userSecret
-          schema:
-            $ref: "#/components/schemas/UserSecret"
         - in: path
           required: true
           name: accountId
@@ -3530,6 +3669,10 @@ paths:
       tags:
         - Webhooks
       operationId: Webhooks_connectionAdded
+      security:
+        - PartnerSignature: []
+          PartnerClientId: []
+          PartnerTimestamp: []
       description: A webhook that is sent whenever a new connection is added.
       requestBody:
         description: Information about a new connection in the system
@@ -3547,6 +3690,10 @@ paths:
       tags:
         - Webhooks
       operationId: Webhooks_connectionDeleted
+      security:
+        - PartnerSignature: []
+          PartnerClientId: []
+          PartnerTimestamp: []
       description: A webhook that is sent whenever an existing connection is deleted.
       requestBody:
         description: Information about the deleted connection
@@ -3566,6 +3713,10 @@ paths:
       tags:
         - Webhooks
       operationId: Webhooks_userRegistered
+      security:
+        - PartnerSignature: []
+          PartnerClientId: []
+          PartnerTimestamp: []
       description: A webhook that is sent whenever a user is newly registered.
       requestBody:
         description: Information about the newly registered user
@@ -3586,6 +3737,10 @@ paths:
       tags:
         - Webhooks
       operationId: Webhooks_userDeleted
+      security:
+        - PartnerSignature: []
+          PartnerClientId: []
+          PartnerTimestamp: []
       description: A webhook that is sent whenever an existing user is deleted.
       requestBody:
         description: Information about the deleted user
@@ -3604,6 +3759,10 @@ paths:
       tags:
         - Webhooks
       operationId: Webhooks_accountAdded
+      security:
+        - PartnerSignature: []
+          PartnerClientId: []
+          PartnerTimestamp: []
       description: A webhook that is sent whenever a new account is added to an existing brokerage authorization.
       requestBody:
         description: Information about the newly added account
@@ -3625,6 +3784,10 @@ paths:
       tags:
         - Webhooks
       operationId: Webhooks_accountDeleted
+      security:
+        - PartnerSignature: []
+          PartnerClientId: []
+          PartnerTimestamp: []
       description: A webhook that is sent whenever an existing account under a brokerage authorization is deleted.
       requestBody:
         description: Information about the deleted account
@@ -3646,6 +3809,10 @@ paths:
       tags:
         - Webhooks
       operationId: Webhooks_updatedTransactions
+      security:
+        - PartnerSignature: []
+          PartnerClientId: []
+          PartnerTimestamp: []
       description: A webhook that is sent whenever transactions have been updated for an account.
       requestBody:
         description: Information about the account for which transactions have been updated
@@ -3663,6 +3830,10 @@ paths:
       tags:
         - Webhooks
       operationId: Webhooks_accountBalanceHistoryUpdated
+      security:
+        - PartnerSignature: []
+          PartnerClientId: []
+          PartnerTimestamp: []
       description: Notifies when account balance history has been updated for an account.
       requestBody:
         description: Information about the account for which account value history has been updated
@@ -3753,14 +3924,62 @@ components:
       type: apiKey
       in: header
       name: Signature
+      description: HMAC signature made with the Commercial API key's consumerKey.
     PartnerClientId:
       type: apiKey
       in: query
       name: clientId
+      description: Client ID of the Commercial API key.
     PartnerTimestamp:
       type: apiKey
       in: query
       name: timestamp
+    userId:
+      x-value-type: string
+      x-example: snaptrade-user-123
+      in: query
+      name: userId
+      description: SnapTrade User ID. This is chosen by the API partner and can be any string that is a) unique to the user, and b) immutable for the user. It is recommended to NOT use email addresses for this property because they are usually not immutable.
+      type: apiKey
+    userSecret:
+      x-value-type: string
+      x-example: adf2aa34-8219-40f7-a6b3-60156985cc61
+      in: query
+      name: userSecret
+      description: SnapTrade User Secret. This is a randomly generated string and should be stored securely. If compromised, please rotate it via the [rotate user secret endpoint](/reference/Authentication/Authentication_resetSnapTradeUserSecret).
+      type: apiKey
+    PersonalSignature:
+      type: apiKey
+      in: header
+      name: Signature
+      description: HMAC signature made with the Personal API key's consumerKey.
+    PersonalClientId:
+      type: apiKey
+      in: query
+      name: clientId
+      description: Client ID of the Personal API key, which identifies its single user.
+    PersonalTimestamp:
+      type: apiKey
+      in: query
+      name: timestamp
+    OAuthBearer:
+      type: oauth2
+      description: >-
+        Authorize access to the user's SnapTrade connections. OAuth requests use only
+        an Authorization Bearer token, without API-key signing or user credentials.
+        The authorization-code flow requires PKCE using S256. Refresh tokens rotate;
+        save the replacement returned on each refresh. Use expires_in from the token
+        response to determine when the access token expires. See
+        [OAuth discovery metadata](https://api.snaptrade.com/.well-known/oauth-authorization-server)
+        for supported endpoints and capabilities.
+      flows:
+        authorizationCode:
+          authorizationUrl: https://dashboard.snaptrade.com/oauth/authorize
+          tokenUrl: https://api.snaptrade.com/oauth/token/
+          refreshUrl: https://api.snaptrade.com/oauth/token/
+          scopes:
+            read: Access account data and manage connections, excluding trading.
+            trade: Submit, modify and cancel orders; also requires read.
   requestBodies:
     RegisterUserRequestBody:
       required: true
