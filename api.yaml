@@ -4982,10 +4982,38 @@ components:
             - espp
             - other
           example: restricted_stock_unit
+        vested_value:
+          type: object
+          nullable: true
+          description: Value of the awards that have vested and are still held in the account. For option plans this is the value of the exercisable options. Omitted when the institution does not report a vested and unvested split.
+          properties:
+            amount:
+              type: number
+              nullable: true
+            currency:
+              type: string
+              nullable: true
+          example:
+            amount: 0.00
+            currency: USD
+        unvested_value:
+          type: object
+          nullable: true
+          description: Value of the awards that have not vested yet. Omitted when the institution does not report a vested and unvested split.
+          properties:
+            amount:
+              type: number
+              nullable: true
+            currency:
+              type: string
+              nullable: true
+          example:
+            amount: 152364.48
+            currency: USD
         net_value:
           type: object
           nullable: true
-          description: Value of the account as reported by the institution. Omitted when unknown (e.g. a real-time fetch failed and no cached value exists).
+          description: Value of the account as reported by the institution, vested and unvested awards included. Omitted when unknown (e.g. a real-time fetch failed and no cached value exists).
           properties:
             amount:
               type: number
