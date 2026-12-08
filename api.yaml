@@ -4454,13 +4454,17 @@ components:
         `AccountInformation_listAllUserAccounts`. Use `kind` to determine
         which schema is present.
 
-        `investment`, `deposit`, `line_of_credit`, `annuity`, and `mortgage` are implemented today.
+        `investment`, `deposit`, `line_of_credit`, `annuity`, `mortgage`, and `stock_plan` are implemented today.
+
+        **Beta:** `stock_plan` is returned only for partners it has been enabled for -- please contact the
+        SnapTrade team to enable it. Until then, stock plan accounts are returned as `investment`.
       oneOf:
         - $ref: "#/components/schemas/InvestmentAccount"
         - $ref: "#/components/schemas/DepositAccount"
         - $ref: "#/components/schemas/LineOfCreditAccount"
         - $ref: "#/components/schemas/AnnuityAccount"
         - $ref: "#/components/schemas/MortgageAccount"
+        - $ref: "#/components/schemas/StockPlanAccount"
       discriminator:
         propertyName: kind
         mapping:
@@ -4469,6 +4473,7 @@ components:
           line_of_credit: "#/components/schemas/LineOfCreditAccount"
           annuity: "#/components/schemas/AnnuityAccount"
           mortgage: "#/components/schemas/MortgageAccount"
+          stock_plan: "#/components/schemas/StockPlanAccount"
     InvestmentAccount:
       description: |
         An investment account under a connection. `opening_date`,
@@ -4893,6 +4898,104 @@ components:
           example:
             amount: -126000.00
             currency: USD
+    StockPlanAccount:
+      description: |
+        An equity compensation account under a connection, holding awards such as restricted
+        stock units, employee stock options or an employee stock purchase plan. Stock plan
+        accounts do not place orders. `net_value` is real-time or cached depending on the
+        caller's plan, and always cached on `AccountInformation_listAllUserAccounts`.
+
+        **Beta:** stock plan accounts are currently identified only for Fidelity and Schwab connections,
+        and returned with this kind only for partners it has been enabled for -- please contact the
+        SnapTrade team to enable it. Until then, these accounts are returned as `investment`. This
+        schema may change.
+      type: object
+      required:
+        - kind
+        - id
+        - connection_id
+        - sync_status
+      properties:
+        kind:
+          type: string
+          description: Discriminator for the account kind.
+          enum:
+            - stock_plan
+          example: stock_plan
+        id:
+          description: Unique identifier for the connected institution account. This is the UUID used to reference the account in SnapTrade.
+          allOf:
+            - $ref: "#/components/schemas/AccountID"
+        connection_id:
+          $ref: "#/components/schemas/BrokerageAuthID"
+        status:
+          $ref: "#/components/schemas/ConnectionAccountStatus"
+        display_name:
+          type: string
+          nullable: true
+          description: A display name for the account. Either assigned by the user or by the institution itself.
+          example: Restricted Stock Units
+        masked_account_number:
+          type: string
+          example: "****4821"
+          description: The account number assigned by the institution, masked to the last 4 characters (e.g. `****4821`). Omitted when the institution does not provide an account number.
+        institution_account_id:
+          type: string
+          nullable: true
+          example: "88213092"
+          description: A stable and unique account identifier provided by the institution. Will be set to null if not provided. When present, can be used to check if a user has connected the same institution account across multiple connections.
+        institution_id:
+          type: string
+          format: uuid
+          description: Unique identifier for the institution that holds the account.
+          example: a7f0c9d1-2b3e-4f5a-8c6d-9e0f1a2b3c4d
+        opening_date:
+          type: string
+          format: date-time
+          nullable: true
+          description: Timestamp in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) format indicating when the account was opened at the institution. Only populated for institutions that expose this data; `null` for all other institutions.
+          example: 2018-06-04T00:00:00.000000Z
+        sync_status:
+          $ref: "#/components/schemas/StockPlanAccountSyncStatus"
+        raw_type:
+          type: string
+          nullable: true
+          description: The account type as provided by the institution.
+          example: RSU
+        plan_type:
+          type: string
+          description: |
+            The kind of award plan the account holds, normalized across institutions. Omitted when the institution reports every plan in one account.
+            - `restricted_stock_unit`: Restricted stock units.
+            - `employee_stock_option`: Employee stock options.
+            - `stock_appreciation_right`: Stock appreciation rights.
+            - `restricted_stock_award`: Restricted stock awards.
+            - `performance_award`: Performance awards.
+            - `espp`: An employee stock purchase plan.
+            - `other`: Another kind of plan.
+          enum:
+            - restricted_stock_unit
+            - employee_stock_option
+            - stock_appreciation_right
+            - restricted_stock_award
+            - performance_award
+            - espp
+            - other
+          example: restricted_stock_unit
+        net_value:
+          type: object
+          nullable: true
+          description: Value of the account as reported by the institution. Omitted when unknown (e.g. a real-time fetch failed and no cached value exists).
+          properties:
+            amount:
+              type: number
+              nullable: true
+            currency:
+              type: string
+              nullable: true
+          example:
+            amount: 152364.48
+            currency: USD
     ConnectionAccountStatus:
       type: string
       description: |
@@ -4992,6 +5095,24 @@ components:
           $ref: "#/components/schemas/TransactionsStatus"
         balances:
           description: The last time the mortgage balance was successfully synced by SnapTrade.
+          nullable: true
+          allOf:
+            - $ref: "#/components/schemas/HoldingsSyncStatusDate"
+    StockPlanAccountSyncStatus:
+      description: |
+        Contains sync status for a stock plan account.
+        Orders are omitted since stock plan accounts don't place them.
+      type: object
+      properties:
+        transactions:
+          $ref: "#/components/schemas/TransactionsStatus"
+        positions:
+          description: The last time positions were successfully synced by SnapTrade.
+          nullable: true
+          allOf:
+            - $ref: "#/components/schemas/HoldingsSyncStatusDate"
+        balances:
+          description: The last time balances were successfully synced by SnapTrade.
           nullable: true
           allOf:
             - $ref: "#/components/schemas/HoldingsSyncStatusDate"
