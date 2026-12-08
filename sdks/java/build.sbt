@@ -2,7 +2,7 @@ lazy val root = (project in file(".")).
   settings(
     organization := "com.snaptrade",
     name := "snaptrade-java-sdk",
-    version := "6.0.78",
+    version := "6.0.79",
     scalaVersion := "2.11.4",
     scalacOptions ++= Seq("-feature"),
     javacOptions in compile ++= Seq("-Xlint:deprecation"),
