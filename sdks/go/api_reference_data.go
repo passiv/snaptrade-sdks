@@ -842,7 +842,9 @@ func (r ReferenceDataApiListAllBrokerageInstrumentsRequest) Execute() (*Brokerag
 /*
 ListAllBrokerageInstruments Get brokerage instruments
 
-Returns a list of all brokerage instruments available for a given brokerage. Not all brokerages support this. The ones that don't will return an empty list.
+Returns the instruments available for a given brokerage. Brokerages without a catalog return an empty list.
+Derivative listings can have a native contract ticker and a null `universal_symbol_id`. Use the exact native ticker when placing a futures order.
+
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param slug A short, unique identifier for the brokerage. It is usually the name of the brokerage in capital letters and will never change.

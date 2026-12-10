@@ -1928,7 +1928,7 @@ class ReferenceDataApi extends \SnapTrade\CustomApi
      *
      * Get brokerage instruments
      *
-     * Returns a list of all brokerage instruments available for a given brokerage. Not all brokerages support this. The ones that don&#39;t will return an empty list.
+     * Returns the instruments available for a given brokerage. Brokerages without a catalog return an empty list. Derivative listings can have a native contract ticker and a null &#x60;universal_symbol_id&#x60;. Use the exact native ticker when placing a futures order.
      *
      * @param  string $slug A short, unique identifier for the brokerage. It is usually the name of the brokerage in capital letters and will never change. (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listAllBrokerageInstruments'] to see the possible values for this operation
@@ -1953,7 +1953,7 @@ class ReferenceDataApi extends \SnapTrade\CustomApi
      *
      * Get brokerage instruments
      *
-     * Returns a list of all brokerage instruments available for a given brokerage. Not all brokerages support this. The ones that don&#39;t will return an empty list.
+     * Returns the instruments available for a given brokerage. Brokerages without a catalog return an empty list. Derivative listings can have a native contract ticker and a null &#x60;universal_symbol_id&#x60;. Use the exact native ticker when placing a futures order.
      *
      * @param  string $slug A short, unique identifier for the brokerage. It is usually the name of the brokerage in capital letters and will never change. (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listAllBrokerageInstruments'] to see the possible values for this operation
@@ -2070,7 +2070,7 @@ class ReferenceDataApi extends \SnapTrade\CustomApi
      *
      * Get brokerage instruments
      *
-     * Returns a list of all brokerage instruments available for a given brokerage. Not all brokerages support this. The ones that don&#39;t will return an empty list.
+     * Returns the instruments available for a given brokerage. Brokerages without a catalog return an empty list. Derivative listings can have a native contract ticker and a null &#x60;universal_symbol_id&#x60;. Use the exact native ticker when placing a futures order.
      *
      * @param  string $slug A short, unique identifier for the brokerage. It is usually the name of the brokerage in capital letters and will never change. (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listAllBrokerageInstruments'] to see the possible values for this operation
@@ -2098,7 +2098,7 @@ class ReferenceDataApi extends \SnapTrade\CustomApi
      *
      * Get brokerage instruments
      *
-     * Returns a list of all brokerage instruments available for a given brokerage. Not all brokerages support this. The ones that don&#39;t will return an empty list.
+     * Returns the instruments available for a given brokerage. Brokerages without a catalog return an empty list. Derivative listings can have a native contract ticker and a null &#x60;universal_symbol_id&#x60;. Use the exact native ticker when placing a futures order.
      *
      * @param  string $slug A short, unique identifier for the brokerage. It is usually the name of the brokerage in capital letters and will never change. (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listAllBrokerageInstruments'] to see the possible values for this operation

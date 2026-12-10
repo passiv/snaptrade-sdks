@@ -436,7 +436,8 @@ module SnapTrade
 
     # Get brokerage instruments
     #
-    # Returns a list of all brokerage instruments available for a given brokerage. Not all brokerages support this. The ones that don't will return an empty list.
+    # Returns the instruments available for a given brokerage. Brokerages without a catalog return an empty list.
+    # Derivative listings can have a native contract ticker and a null `universal_symbol_id`. Use the exact native ticker when placing a futures order.
     #
     # @param slug [String] A short, unique identifier for the brokerage. It is usually the name of the brokerage in capital letters and will never change.
     # @param [Hash] extra additional parameters to pass along through :header_params, :query_params, or parameter name
@@ -447,7 +448,8 @@ module SnapTrade
 
     # Get brokerage instruments
     #
-    # Returns a list of all brokerage instruments available for a given brokerage. Not all brokerages support this. The ones that don't will return an empty list.
+    # Returns the instruments available for a given brokerage. Brokerages without a catalog return an empty list.
+    # Derivative listings can have a native contract ticker and a null `universal_symbol_id`. Use the exact native ticker when placing a futures order.
     #
     # @param slug [String] A short, unique identifier for the brokerage. It is usually the name of the brokerage in capital letters and will never change.
     # @param [Hash] extra additional parameters to pass along through :header_params, :query_params, or parameter name
@@ -456,7 +458,7 @@ module SnapTrade
     end
 
     # Get brokerage instruments
-    # Returns a list of all brokerage instruments available for a given brokerage. Not all brokerages support this. The ones that don't will return an empty list.
+    # Returns the instruments available for a given brokerage. Brokerages without a catalog return an empty list. Derivative listings can have a native contract ticker and a null `universal_symbol_id`. Use the exact native ticker when placing a futures order. 
     # @param slug [String] A short, unique identifier for the brokerage. It is usually the name of the brokerage in capital letters and will never change.
     # @param [Hash] opts the optional parameters
     # @return [BrokerageInstrumentsResponse]
@@ -466,7 +468,7 @@ module SnapTrade
     end
 
     # Get brokerage instruments
-    # Returns a list of all brokerage instruments available for a given brokerage. Not all brokerages support this. The ones that don&#39;t will return an empty list.
+    # Returns the instruments available for a given brokerage. Brokerages without a catalog return an empty list. Derivative listings can have a native contract ticker and a null &#x60;universal_symbol_id&#x60;. Use the exact native ticker when placing a futures order. 
     # @param slug [String] A short, unique identifier for the brokerage. It is usually the name of the brokerage in capital letters and will never change.
     # @param [Hash] opts the optional parameters
     # @return [Array<(BrokerageInstrumentsResponse, Integer, Hash)>] BrokerageInstrumentsResponse data, response status code and response headers
