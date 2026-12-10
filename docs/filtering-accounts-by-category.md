@@ -44,7 +44,7 @@ The SDK examples use an empty `userCredentials` / `user_credentials` object for 
 
 In TypeScript, checking `kind` narrows the account to the matching schema, so kind-specific fields are type-safe after the check.
 
-```ts
+```typescript
 import type { ConnectionAccount, InvestmentAccount } from "snaptrade-typescript-sdk";
 
 const userCredentials = {};
