@@ -28,19 +28,27 @@ Use `raw_type` when you need finer-grained distinctions than `kind` provides - f
 
 ## Filtering in Your Code
 
-The examples below list accounts across all of a user's connections and keep only the investment accounts. The SDK snippets show the Commercial API key shape with `userId` and `userSecret`; Personal API key users should omit `userId` and `userSecret` for direct API calls. SDK support for Personal API key users is coming soon.
+The examples below list accounts across all of a user's connections and keep only the investment accounts. Both the TypeScript and Python SDKs support Personal API keys, Commercial API keys, and OAuth.
+
+Initialize `snaptrade` using the guide for your authentication mode before running the examples:
+
+| Authentication mode | Setup guide | User credentials on these calls |
+|---|---|---|
+| Personal API key | [Personal API Key](https://docs.snaptrade.com/docs/personal-api-key) | Omit `userId` / `userSecret`. |
+| Commercial API key | [Commercial API Key](https://docs.snaptrade.com/docs/commercial-api-key) | Include the user's stored `userId` / `userSecret`. |
+| OAuth | [OAuth Apps](https://docs.snaptrade.com/docs/oauth-apps) | Omit `userId` / `userSecret`; use a current access token with the `read` scope. |
+
+The SDK examples pass the user credentials for Commercial API keys. For Personal API keys and OAuth, omit the credentials variable and remove its uses as shown in the comments. The filtering logic is the same for all three modes.
 
 ### Node.js / TypeScript
 
 In TypeScript, checking `kind` narrows the account to the matching schema, so kind-specific fields are type-safe after the check.
 
-```ts
+```typescript
 import type { ConnectionAccount, InvestmentAccount } from "snaptrade-typescript-sdk";
 
-const { data: connections } = await snaptrade.connections.listBrokerageAuthorizations({
-  userId,
-  userSecret,
-});
+const userCredentials = { userId, userSecret };
+const { data: connections } = await snaptrade.connections.listBrokerageAuthorizations(userCredentials); // Personal / OAuth: omit the argument.
 
 const accounts: ConnectionAccount[] = (
   await Promise.all(
@@ -49,8 +57,7 @@ const accounts: ConnectionAccount[] = (
       .map((connection) =>
         snaptrade.connections.listConnectionAccounts({
           connectionId: connection.id!,
-          userId,
-          userSecret,
+          ...userCredentials, // Personal / OAuth: omit this line.
         })
       )
   )
@@ -81,18 +88,15 @@ for (const account of accounts) {
 ### Python
 
 ```python
-connections = snaptrade.connections.list_brokerage_authorizations(
-    user_id=user_id,
-    user_secret=user_secret,
-).body
+user_credentials = {"user_id": user_id, "user_secret": user_secret}
+connections = snaptrade.connections.list_brokerage_authorizations(**user_credentials).body  # Personal / OAuth: omit the argument.
 
 accounts = []
 for connection in connections:
     accounts.extend(
         snaptrade.connections.list_connection_accounts(
             connection_id=connection["id"],
-            user_id=user_id,
-            user_secret=user_secret,
+            **user_credentials,  # Personal / OAuth: omit this line.
         ).body["results"]
     )
 
@@ -109,16 +113,6 @@ for account in accounts:
             # Unrecognized kind - skip it.
             pass
 ```
-
-### cURL
-
-```bash
-# Replace <connectionId> with an id returned by /authorizations.
-# Commercial API key example. Personal API key requests omit userId and userSecret.
-curl 'https://api.snaptrade.com/connections/<connectionId>/accounts?userId=...&userSecret=...' \
-  | jq '[.results[] | select(.kind == "investment")]'
-```
-
 
 ---
 
