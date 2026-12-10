@@ -2219,7 +2219,9 @@ Comma separated value of brokerage slugs
 
 ### `snaptrade.referenceData.listAllBrokerageInstruments`<a id="snaptradereferencedatalistallbrokerageinstruments"></a>
 
-Returns a list of all brokerage instruments available for a given brokerage. Not all brokerages support this. The ones that don't will return an empty list.
+Returns the instruments available for a given brokerage. Brokerages without a catalog return an empty list.
+Derivative listings can have a native contract ticker and a null `universal_symbol_id`. Use the exact native ticker when placing a futures order.
+
 
 #### 🛠️ Usage<a id="🛠️-usage"></a>
 
