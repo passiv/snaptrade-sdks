@@ -1,6 +1,6 @@
 {
   "name": "snaptrade-typescript-sdk",
-  "version": "13.4.22",
+  "version": "13.4.23",
   "description": "Client for SnapTrade",
   "author": "Konfig",
   "engines": {
