@@ -114,18 +114,6 @@ for account in accounts:
             pass
 ```
 
-### cURL
-
-This example uses an OAuth access token with the `read` scope. Replace `<connectionId>` with an ID returned by :api[Connections_listBrokerageAuthorizations].
-
-```bash
-curl 'https://api.snaptrade.com/connections/<connectionId>/accounts' \
-  -H "Authorization: Bearer $SNAPTRADE_ACCESS_TOKEN" \
-  | jq '[.results[] | select(.kind == "investment")]'
-```
-
-For API-key requests, use [Request Signatures](https://docs.snaptrade.com/docs/request-signatures) to sign the request instead of sending a bearer token. Commercial API keys also require `userId` and `userSecret` in the query string; Personal API keys omit them. The `jq` filter is unchanged.
-
 ---
 
 See also:
