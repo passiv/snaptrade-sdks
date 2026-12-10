@@ -4,7 +4,7 @@ This document explains every component of SnapTrade's Commercial billing process
 
 Personal users are currently completely free. Commercial customers may be billed based on connected users, API usage, platform fees, or monthly minimums depending on their agreement. If you are deciding which customer model applies to your integration, start with [SnapTrade Personal vs Commercial](https://docs.snaptrade.com/docs/personal-vs-commercial).
 
-The Launch plan includes a **$100 USD monthly platform fee**. Personal/OAuth users currently have no per-user charge for a limited time; this does not waive the platform fee. The Build plan is free for development and testing, and Custom pricing depends on your agreement. See [Pricing](https://snaptrade.com/pricing) for current rates.
+The standard Launch plan has a **$100 USD monthly platform fee**. With Daily data, that fee includes your first **100 app-managed connected users** each month. The platform fee also applies to OAuth apps. For a limited time, users who connect through SnapTrade Personal via OAuth have no per-user charge. The Build plan is free for development and testing, and Custom pricing depends on your agreement. See [Pricing](https://snaptrade.com/pricing) for current rates.
 
 ---
 
@@ -32,11 +32,18 @@ A Commercial monthly invoice can include up to four types of charges:
 
 ### 1. Connected Users (Tiered Pricing)
 
-The primary component of a Commercial bill is based on the number of **unique users** who had an active or inactive brokerage connection during the billing period. A "user" is identified by the `user_id` assigned when creating users in your application. For more details on user creation, see the [SnapTrade user creation documentation](https://docs.snaptrade.com/docs/getting-started#getting-started-users).
+SnapTrade counts each **unique connected user** once per billing period, even if they have multiple brokerage connections. A user counts if they had a completed brokerage connection or a [periodic sync event](https://docs.snaptrade.com/docs/syncing) during the period, even if the connection later became inactive. Incomplete connections do not count. For app-managed users, SnapTrade uses the `user_id` assigned when you create the user. See the [SnapTrade user creation documentation](https://docs.snaptrade.com/docs/getting-started#getting-started-users).
 
-On Launch, app-managed users cost **$2.00 per connected user per month** with Real-time data or **$1.00 per connected user per month** with Daily data, in addition to the platform fee. As your business scales, you can negotiate volume-based tiered pricing where additional users above certain thresholds are charged at progressively lower rates. Contact support if you're interested in negotiating bulk tiered pricing.
+Monthly charges for app-managed connected users depend on the Launch data option.
 
-**Example of tiered pricing:**
+- **Daily data.** The platform fee covers users 1–100. Each additional connected user costs **$1.00 per month**, starting with user 101.
+- **Real-time data.** Each connected user costs **$2.00 per month** in addition to the platform fee, starting with the first user.
+
+For a full month of Launch Daily, 100 app-managed connected users cost $100. With 125 users, the 25 additional users cost $25, bringing the total to **$125**. Both totals exclude other usage charges, add-ons, and taxes.
+
+**Example of negotiated Custom pricing**
+
+Custom agreements can have progressively lower rates for users above agreed thresholds. Contact support to discuss volume pricing. The following table illustrates one such agreement.
 
 | Tier | User Range | Per-User Fee |
 |------|-----------|--------------|
@@ -48,8 +55,6 @@ With 250 connected users in this example, the connected-user charge would be:
 - 100 users x $2.00 = $200.00
 - 150 users x $1.75 = $262.50
 - **Connected-user subtotal: $462.50**, before any platform fee, other usage charges, or taxes.
-
-**What counts as a billable user:** A user is counted if they had at least one completed brokerage connection or [periodic sync event](https://docs.snaptrade.com/docs/syncing) during the billing period. Incomplete connections are not billed.
 
 ### 2. Manual Refreshes
 
@@ -88,7 +93,7 @@ Tax Lots charges are separate from standard plan charges. See the [Tax Lots guid
 A Commercial invoice total is calculated as:
 
 ```
-  Connected users charge (accounting for tiered pricing if applicable)
+  Connected-user charges after applying included users and any pricing tiers
 + Manual refresh charges (if applicable)
 + Recent orders API call charges (if applicable)
 ─────────────────────────────────────────

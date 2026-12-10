@@ -1,6 +1,8 @@
 # Real-time vs Daily plans
 
-SnapTrade offers two data freshness options for holdings data: **Real-time** and **Daily**. These names describe how data is refreshed; they are separate from your billing model. You can confirm which option your API key uses on the [Customer Dashboard billing page](https://dashboard.snaptrade.com/settings/billing).
+SnapTrade offers **Real-time** and **Daily** data for holdings. You can confirm your API key's data option on the [Customer Dashboard billing page](https://dashboard.snaptrade.com/settings/billing).
+
+On the standard Launch plan with Daily data, the monthly platform fee covers your first 100 app-managed connected users. See [Billing](https://docs.snaptrade.com/docs/billing) for additional-user and Real-time rates.
 
 | Behavior | Real-time | Daily |
 | --- | --- | --- |

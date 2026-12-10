@@ -13,7 +13,7 @@ To integrate, choose the authentication model, register your app, authorize a us
 - **Sign-in included:** SnapTrade is also an OpenID Connect provider, so the same authorization request that grants account access can sign the user in to your app and return a verified email address.
 - **A path to distribution:** Eligible OAuth apps may be featured to SnapTrade Personal users as SnapTrade expands app discovery and distribution.
 
-Because OAuth apps can reuse connections that users already maintain with SnapTrade, OAuth pricing is typically lower than traditional per-user Commercial API-key pricing.
+For a limited time, users who connect through SnapTrade Personal via OAuth have no per-user charge. The Launch monthly platform fee still applies to your app. See [Billing](https://docs.snaptrade.com/docs/billing) for Launch pricing.
 
 <a id="oauth-or-a-commercial-integration"></a>
 <a id="oauth-apps-oauth-or-a-commercial-integration"></a>
