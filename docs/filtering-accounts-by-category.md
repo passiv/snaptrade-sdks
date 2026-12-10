@@ -38,7 +38,7 @@ Initialize `snaptrade` using the guide for your authentication mode before runni
 | Commercial API key | [Commercial API Key](https://docs.snaptrade.com/docs/commercial-api-key) | Include the user's stored `userId` / `userSecret`. |
 | OAuth | [OAuth Apps](https://docs.snaptrade.com/docs/oauth-apps) | Omit `userId` / `userSecret`; use a current access token with the `read` scope. |
 
-The SDK examples use an empty `userCredentials` / `user_credentials` object for Personal API keys and OAuth. For Commercial API keys, replace that declaration with `{ userId, userSecret }` in TypeScript or `{"user_id": user_id, "user_secret": user_secret}` in Python. The filtering logic is the same for all three modes.
+The SDK examples pass the user credentials for Commercial API keys. For Personal API keys and OAuth, omit the credentials variable and remove its uses as shown in the comments. The filtering logic is the same for all three modes.
 
 ### Node.js / TypeScript
 
@@ -47,8 +47,8 @@ In TypeScript, checking `kind` narrows the account to the matching schema, so ki
 ```typescript
 import type { ConnectionAccount, InvestmentAccount } from "snaptrade-typescript-sdk";
 
-const userCredentials = {};
-const { data: connections } = await snaptrade.connections.listBrokerageAuthorizations(userCredentials);
+const userCredentials = { userId, userSecret };
+const { data: connections } = await snaptrade.connections.listBrokerageAuthorizations(userCredentials); // Personal / OAuth: omit the argument.
 
 const accounts: ConnectionAccount[] = (
   await Promise.all(
@@ -57,7 +57,7 @@ const accounts: ConnectionAccount[] = (
       .map((connection) =>
         snaptrade.connections.listConnectionAccounts({
           connectionId: connection.id!,
-          ...userCredentials,
+          ...userCredentials, // Personal / OAuth: omit this line.
         })
       )
   )
@@ -88,15 +88,15 @@ for (const account of accounts) {
 ### Python
 
 ```python
-user_credentials = {}
-connections = snaptrade.connections.list_brokerage_authorizations(**user_credentials).body
+user_credentials = {"user_id": user_id, "user_secret": user_secret}
+connections = snaptrade.connections.list_brokerage_authorizations(**user_credentials).body  # Personal / OAuth: omit the argument.
 
 accounts = []
 for connection in connections:
     accounts.extend(
         snaptrade.connections.list_connection_accounts(
             connection_id=connection["id"],
-            **user_credentials,
+            **user_credentials,  # Personal / OAuth: omit this line.
         ).body["results"]
     )
 
