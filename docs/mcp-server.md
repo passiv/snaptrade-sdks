@@ -94,7 +94,7 @@ For details on what data the connector accesses and how it is handled, see the [
 ## Set up the SnapTrade connector in Perplexity
 
 1. Open SnapTrade in the Perplexity connector store: [perplexity.ai/plugins/connectors/snaptrade](https://www.perplexity.ai/plugins/connectors/snaptrade).
-2. Click **Add connector** and follow the prompts to sign in to SnapTrade and review and approve the requested access.
+2. Click **Add connector**, sign in to SnapTrade, then review and approve the requested access.
 3. Once connected, ask Perplexity about your connected brokerage accounts.
 
 ## Example prompts
