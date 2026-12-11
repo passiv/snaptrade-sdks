@@ -93,11 +93,9 @@ For details on what data the connector accesses and how it is handled, see the [
 
 ## Set up the SnapTrade connector in Perplexity
 
-1. Go to [perplexity.ai/computer/connectors](https://www.perplexity.ai/computer/connectors).
-2. Click **Add custom connector**.
-3. Enter a name (for example, `SnapTrade`) and the MCP server URL: `https://mcp.snaptrade.com/mcp`.
-4. Complete the SnapTrade login flow if prompted and approve **read** access.
-5. After you approve, the SnapTrade tools become available in Perplexity.
+1. Open [SnapTrade in the Perplexity connector store](https://www.perplexity.ai/plugins/connectors/snaptrade) and sign in to Perplexity if prompted.
+2. Follow the prompts to connect SnapTrade, sign in to your SnapTrade account, and review and approve the requested permissions.
+3. Once connected, use SnapTrade tools in Perplexity to ask about your connected brokerage accounts.
 
 ## Example prompts
 
