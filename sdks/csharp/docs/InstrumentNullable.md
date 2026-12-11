@@ -7,10 +7,10 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Kind** | **string** | Type of security instrument. | 
 **Id** | **string** | Unique identifier for the instrument. | 
-**Symbol** | **string** | The formatted trading symbol for the security. | 
+**Symbol** | **string** | The formatted symbol for the index. | 
 **RawSymbol** | **string** | The raw symbol without any exchange suffix. | 
-**Description** | **string** | Human-readable description of the security. | [optional] 
-**Currency** | **string** | ISO-4217 currency code for the security listing. | [optional] 
+**Description** | **string** | Human-readable description of the index. | [optional] 
+**Currency** | **string** | ISO-4217 currency code the index is quoted in. | [optional] 
 **Exchange** | **string** | Exchange MIC code or exchange code for the security. | [optional] 
 **FigiInstrument** | [**FigiInstrumentNullable**](FigiInstrumentNullable.md) |  | [optional] 
 **OptionType** | **string** | Whether the contract is a call or put. | 

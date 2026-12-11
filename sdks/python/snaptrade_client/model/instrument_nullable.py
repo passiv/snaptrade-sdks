@@ -48,6 +48,7 @@ class InstrumentNullable(
                     'EtfInstrument': EtfInstrument,
                     'FutureInstrument': FutureInstrument,
                     'FutureOptionInstrument': FutureOptionInstrument,
+                    'IndexInstrument': IndexInstrument,
                     'MutualFundInstrument': MutualFundInstrument,
                     'OptionInstrument': OptionInstrument,
                     'OtherInstrument': OtherInstrument,
@@ -63,6 +64,7 @@ class InstrumentNullable(
                     'etf': EtfInstrument,
                     'future': FutureInstrument,
                     'future_option': FutureOptionInstrument,
+                    'index': IndexInstrument,
                     'mutualfund': MutualFundInstrument,
                     'option': OptionInstrument,
                     'other': OtherInstrument,
@@ -97,6 +99,7 @@ class InstrumentNullable(
                 OtherInstrument,
                 CashInstrument,
                 PreferredStockInstrument,
+                IndexInstrument,
             ]
 
 
@@ -121,6 +124,7 @@ from snaptrade_client.model.crypto_instrument import CryptoInstrument
 from snaptrade_client.model.etf_instrument import EtfInstrument
 from snaptrade_client.model.future_instrument import FutureInstrument
 from snaptrade_client.model.future_option_instrument import FutureOptionInstrument
+from snaptrade_client.model.index_instrument import IndexInstrument
 from snaptrade_client.model.mutual_fund_instrument import MutualFundInstrument
 from snaptrade_client.model.option_instrument import OptionInstrument
 from snaptrade_client.model.other_instrument import OtherInstrument

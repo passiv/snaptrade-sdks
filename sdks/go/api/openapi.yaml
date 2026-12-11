@@ -11419,6 +11419,7 @@ components:
           bond: "#/components/schemas/OtherInstrument"
           other: "#/components/schemas/OtherInstrument"
           preferred_stock: "#/components/schemas/PreferredStockInstrument"
+          index: "#/components/schemas/IndexInstrument"
         propertyName: kind
       oneOf:
       - $ref: "#/components/schemas/StockInstrument"
@@ -11435,6 +11436,7 @@ components:
       - $ref: "#/components/schemas/OtherInstrument"
       - $ref: "#/components/schemas/CashInstrument"
       - $ref: "#/components/schemas/PreferredStockInstrument"
+      - $ref: "#/components/schemas/IndexInstrument"
     UnderlyingOptionInstrument:
       description: The underlying instrument for an option.
       discriminator:
@@ -11448,6 +11450,7 @@ components:
           bond: "#/components/schemas/OtherInstrument"
           other: "#/components/schemas/OtherInstrument"
           preferred_stock: "#/components/schemas/PreferredStockInstrument"
+          index: "#/components/schemas/IndexInstrument"
         propertyName: kind
       oneOf:
       - $ref: "#/components/schemas/StockInstrument"
@@ -11458,6 +11461,7 @@ components:
       - $ref: "#/components/schemas/AdrInstrument"
       - $ref: "#/components/schemas/OtherInstrument"
       - $ref: "#/components/schemas/PreferredStockInstrument"
+      - $ref: "#/components/schemas/IndexInstrument"
     UnderlyingCfdInstrument:
       description: The underlying instrument referenced by a CFD contract.
       discriminator:
@@ -11471,6 +11475,7 @@ components:
           bond: "#/components/schemas/OtherInstrument"
           other: "#/components/schemas/OtherInstrument"
           preferred_stock: "#/components/schemas/PreferredStockInstrument"
+          index: "#/components/schemas/IndexInstrument"
         propertyName: kind
       oneOf:
       - $ref: "#/components/schemas/StockInstrument"
@@ -11481,6 +11486,7 @@ components:
       - $ref: "#/components/schemas/AdrInstrument"
       - $ref: "#/components/schemas/OtherInstrument"
       - $ref: "#/components/schemas/PreferredStockInstrument"
+      - $ref: "#/components/schemas/IndexInstrument"
     UnderlyingTokenizedAssetInstrument:
       description: The listed stock or ETF underlying a tokenized asset.
       discriminator:
@@ -11739,6 +11745,65 @@ components:
           type: string
           x-konfig-original-example: XASE
           x-konfig-generated-schema: konfig-generated-schema-components-schemas-PreferredStockInstrument-properties-exchange
+        figi_instrument:
+          $ref: "#/components/schemas/FigiInstrumentNullable"
+      required:
+      - id
+      - kind
+      - raw_symbol
+      - symbol
+      type: object
+      x-konfig-properties:
+        figi_instrument:
+          nullable: true
+    IndexInstrument:
+      additionalProperties: true
+      description: "Instrument metadata for a market index such as the S&P 500 (`SPX`).\
+        \ An index is not held directly; it appears as the underlying of index options\
+        \ and index CFDs. An index is calculated rather than listed, so it has no\
+        \ `exchange`."
+      properties:
+        kind:
+          description: Type of security instrument.
+          enum:
+          - index
+          example: index
+          type: string
+          x-konfig-original-example: index
+          x-konfig-generated-schema: konfig-generated-schema-components-schemas-IndexInstrument-properties-kind
+        id:
+          description: Unique identifier for the instrument.
+          example: 1ef3a5d3-4a9b-40b2-b8d1-cc35f74d6324
+          format: uuid
+          type: string
+          x-konfig-original-example: 1ef3a5d3-4a9b-40b2-b8d1-cc35f74d6324
+          x-konfig-generated-schema: konfig-generated-schema-components-schemas-IndexInstrument-properties-id
+        symbol:
+          description: The formatted symbol for the index.
+          example: SPX
+          type: string
+          x-konfig-original-example: SPX
+          x-konfig-generated-schema: konfig-generated-schema-components-schemas-IndexInstrument-properties-symbol
+        raw_symbol:
+          description: The raw symbol without any exchange suffix.
+          example: SPX
+          type: string
+          x-konfig-original-example: SPX
+          x-konfig-generated-schema: konfig-generated-schema-components-schemas-IndexInstrument-properties-raw_symbol
+        description:
+          description: Human-readable description of the index.
+          example: S&P 500 Index
+          nullable: true
+          type: string
+          x-konfig-original-example: S&P 500 Index
+          x-konfig-generated-schema: konfig-generated-schema-components-schemas-IndexInstrument-properties-description
+        currency:
+          description: ISO-4217 currency code the index is quoted in.
+          example: USD
+          nullable: true
+          type: string
+          x-konfig-original-example: USD
+          x-konfig-generated-schema: konfig-generated-schema-components-schemas-IndexInstrument-properties-currency
         figi_instrument:
           $ref: "#/components/schemas/FigiInstrumentNullable"
       required:
@@ -16799,6 +16864,7 @@ components:
               - `cef` - Closed End Fund
               - `crypto` - Cryptocurrency
               - `et` - ETF
+              - `index` - Index
               - `oef` - Open Ended Fund
               - `pm` - Precious Metals
               - `ps` - Preferred Stock
@@ -19309,6 +19375,30 @@ components:
       x-do-not-generate: true
     konfig-generated-schema-components-schemas-PreferredStockInstrument-properties-exchange:
       example: XASE
+      type: string
+      x-do-not-generate: true
+    konfig-generated-schema-components-schemas-IndexInstrument-properties-kind:
+      example: index
+      type: string
+      x-do-not-generate: true
+    konfig-generated-schema-components-schemas-IndexInstrument-properties-id:
+      example: 1ef3a5d3-4a9b-40b2-b8d1-cc35f74d6324
+      type: string
+      x-do-not-generate: true
+    konfig-generated-schema-components-schemas-IndexInstrument-properties-symbol:
+      example: SPX
+      type: string
+      x-do-not-generate: true
+    konfig-generated-schema-components-schemas-IndexInstrument-properties-raw_symbol:
+      example: SPX
+      type: string
+      x-do-not-generate: true
+    konfig-generated-schema-components-schemas-IndexInstrument-properties-description:
+      example: S&P 500 Index
+      type: string
+      x-do-not-generate: true
+    konfig-generated-schema-components-schemas-IndexInstrument-properties-currency:
+      example: USD
       type: string
       x-do-not-generate: true
     konfig-generated-schema-components-schemas-AdrInstrument-properties-kind:
@@ -24227,6 +24317,7 @@ components:
           bond: "#/components/schemas/OtherInstrument"
           other: "#/components/schemas/OtherInstrument"
           preferred_stock: "#/components/schemas/PreferredStockInstrument"
+          index: "#/components/schemas/IndexInstrument"
         propertyName: kind
       nullable: true
       oneOf:
@@ -24244,6 +24335,7 @@ components:
       - $ref: "#/components/schemas/OtherInstrument"
       - $ref: "#/components/schemas/CashInstrument"
       - $ref: "#/components/schemas/PreferredStockInstrument"
+      - $ref: "#/components/schemas/IndexInstrument"
     SymbolNullable:
       additionalProperties: true
       description: Uniquely describes a single security + exchange combination across

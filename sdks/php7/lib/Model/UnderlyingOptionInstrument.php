@@ -49,6 +49,7 @@ class UnderlyingOptionInstrument implements ModelInterface, ArrayAccess, \JsonSe
         'cef' => \SnapTrade\Model\CefInstrument::class,
         'crypto' => \SnapTrade\Model\CryptoInstrument::class,
         'etf' => \SnapTrade\Model\EtfInstrument::class,
+        'index' => \SnapTrade\Model\IndexInstrument::class,
         'mutualfund' => \SnapTrade\Model\MutualFundInstrument::class,
         'other' => \SnapTrade\Model\OtherInstrument::class,
         'preferred_stock' => \SnapTrade\Model\PreferredStockInstrument::class,
@@ -281,7 +282,7 @@ class UnderlyingOptionInstrument implements ModelInterface, ArrayAccess, \JsonSe
         return self::$openAPIModelName;
     }
 
-    public const KIND_PREFERRED_STOCK = 'preferred_stock';
+    public const KIND_INDEX = 'index';
 
     /**
      * Gets allowable values of the enum
@@ -291,7 +292,7 @@ class UnderlyingOptionInstrument implements ModelInterface, ArrayAccess, \JsonSe
     public function getKindAllowableValues()
     {
         return [
-            self::KIND_PREFERRED_STOCK,
+            self::KIND_INDEX,
         ];
     }
 
@@ -467,7 +468,7 @@ class UnderlyingOptionInstrument implements ModelInterface, ArrayAccess, \JsonSe
     /**
      * Sets symbol
      *
-     * @param string $symbol The formatted trading symbol for the security.
+     * @param string $symbol The formatted symbol for the index.
      *
      * @return self
      */
@@ -525,7 +526,7 @@ class UnderlyingOptionInstrument implements ModelInterface, ArrayAccess, \JsonSe
     /**
      * Sets description
      *
-     * @param string|null $description Human-readable description of the security.
+     * @param string|null $description Human-readable description of the index.
      *
      * @return self
      */
@@ -561,7 +562,7 @@ class UnderlyingOptionInstrument implements ModelInterface, ArrayAccess, \JsonSe
     /**
      * Sets currency
      *
-     * @param string|null $currency ISO-4217 currency code for the security listing.
+     * @param string|null $currency ISO-4217 currency code the index is quoted in.
      *
      * @return self
      */

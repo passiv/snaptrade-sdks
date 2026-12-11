@@ -22,6 +22,7 @@ type UnderlyingCfdInstrument struct {
 	CefInstrument *CefInstrument
 	CryptoInstrument *CryptoInstrument
 	EtfInstrument *EtfInstrument
+	IndexInstrument *IndexInstrument
 	MutualFundInstrument *MutualFundInstrument
 	OtherInstrument *OtherInstrument
 	PreferredStockInstrument *PreferredStockInstrument
@@ -53,6 +54,13 @@ func CryptoInstrumentAsUnderlyingCfdInstrument(v *CryptoInstrument) UnderlyingCf
 func EtfInstrumentAsUnderlyingCfdInstrument(v *EtfInstrument) UnderlyingCfdInstrument {
 	return UnderlyingCfdInstrument{
 		EtfInstrument: v,
+	}
+}
+
+// IndexInstrumentAsUnderlyingCfdInstrument is a convenience function that returns IndexInstrument wrapped in UnderlyingCfdInstrument
+func IndexInstrumentAsUnderlyingCfdInstrument(v *IndexInstrument) UnderlyingCfdInstrument {
+	return UnderlyingCfdInstrument{
+		IndexInstrument: v,
 	}
 }
 
@@ -139,6 +147,12 @@ func (dst *UnderlyingCfdInstrument) UnmarshalJSON(data []byte) error {
 			return fmt.Errorf("failed to unmarshal UnderlyingCfdInstrument as EtfInstrument: %w", err)
 		}
 		dst.EtfInstrument = &value
+	case "index":
+		var value IndexInstrument
+		if err := json.Unmarshal(data, &value); err != nil {
+			return fmt.Errorf("failed to unmarshal UnderlyingCfdInstrument as IndexInstrument: %w", err)
+		}
+		dst.IndexInstrument = &value
 	case "mutualfund":
 		var value MutualFundInstrument
 		if err := json.Unmarshal(data, &value); err != nil {
@@ -187,6 +201,10 @@ func (src UnderlyingCfdInstrument) MarshalJSON() ([]byte, error) {
 		return json.Marshal(&src.EtfInstrument)
 	}
 
+	if src.IndexInstrument != nil {
+		return json.Marshal(&src.IndexInstrument)
+	}
+
 	if src.MutualFundInstrument != nil {
 		return json.Marshal(&src.MutualFundInstrument)
 	}
@@ -225,6 +243,10 @@ func (obj *UnderlyingCfdInstrument) GetActualInstance() (interface{}) {
 
 	if obj.EtfInstrument != nil {
 		return obj.EtfInstrument
+	}
+
+	if obj.IndexInstrument != nil {
+		return obj.IndexInstrument
 	}
 
 	if obj.MutualFundInstrument != nil {

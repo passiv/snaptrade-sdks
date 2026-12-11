@@ -19,9 +19,10 @@ from snaptrade_client.type.adr_instrument import AdrInstrument
 from snaptrade_client.type.cef_instrument import CefInstrument
 from snaptrade_client.type.crypto_instrument import CryptoInstrument
 from snaptrade_client.type.etf_instrument import EtfInstrument
+from snaptrade_client.type.index_instrument import IndexInstrument
 from snaptrade_client.type.mutual_fund_instrument import MutualFundInstrument
 from snaptrade_client.type.other_instrument import OtherInstrument
 from snaptrade_client.type.preferred_stock_instrument import PreferredStockInstrument
 from snaptrade_client.type.stock_instrument import StockInstrument
 
-UnderlyingOptionInstrument = typing.Union[StockInstrument,CryptoInstrument,EtfInstrument,MutualFundInstrument,CefInstrument,AdrInstrument,OtherInstrument,PreferredStockInstrument]
+UnderlyingOptionInstrument = typing.Union[StockInstrument,CryptoInstrument,EtfInstrument,MutualFundInstrument,CefInstrument,AdrInstrument,OtherInstrument,PreferredStockInstrument,IndexInstrument]

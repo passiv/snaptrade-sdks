@@ -131,6 +131,18 @@ namespace SnapTrade.Net.Model
             this.ActualInstance = actualInstance ?? throw new ArgumentException("Invalid instance found. Must not be null.");
         }
 
+        /// <summary>
+        /// Initializes a new instance of the <see cref="UnderlyingCfdInstrument" /> class
+        /// with the <see cref="IndexInstrument" /> class
+        /// </summary>
+        /// <param name="actualInstance">An instance of IndexInstrument.</param>
+        public UnderlyingCfdInstrument(IndexInstrument actualInstance)
+        {
+            this.IsNullable = false;
+            this.SchemaType= "oneOf";
+            this.ActualInstance = actualInstance ?? throw new ArgumentException("Invalid instance found. Must not be null.");
+        }
+
 
         private Object _actualInstance;
 
@@ -161,6 +173,10 @@ namespace SnapTrade.Net.Model
                 {
                     this._actualInstance = value;
                 }
+                else if (value.GetType() == typeof(IndexInstrument))
+                {
+                    this._actualInstance = value;
+                }
                 else if (value.GetType() == typeof(MutualFundInstrument))
                 {
                     this._actualInstance = value;
@@ -179,7 +195,7 @@ namespace SnapTrade.Net.Model
                 }
                 else
                 {
-                    throw new ArgumentException("Invalid instance found. Must be the following types: AdrInstrument, CefInstrument, CryptoInstrument, EtfInstrument, MutualFundInstrument, OtherInstrument, PreferredStockInstrument, StockInstrument");
+                    throw new ArgumentException("Invalid instance found. Must be the following types: AdrInstrument, CefInstrument, CryptoInstrument, EtfInstrument, IndexInstrument, MutualFundInstrument, OtherInstrument, PreferredStockInstrument, StockInstrument");
                 }
             }
         }
@@ -262,6 +278,16 @@ namespace SnapTrade.Net.Model
         public PreferredStockInstrument GetPreferredStockInstrument()
         {
             return (PreferredStockInstrument)this.ActualInstance;
+        }
+
+        /// <summary>
+        /// Get the actual instance of `IndexInstrument`. If the actual instance is not `IndexInstrument`,
+        /// the InvalidClassException will be thrown
+        /// </summary>
+        /// <returns>An instance of IndexInstrument</returns>
+        public IndexInstrument GetIndexInstrument()
+        {
+            return (IndexInstrument)this.ActualInstance;
         }
 
         /// <summary>
@@ -380,6 +406,26 @@ namespace SnapTrade.Net.Model
             {
                 // deserialization failed, try the next one
                 System.Diagnostics.Debug.WriteLine(string.Format("Failed to deserialize `{0}` into EtfInstrument: {1}", jsonString, exception.ToString()));
+            }
+
+            try
+            {
+                // if it does not contains "AdditionalProperties", use SerializerSettings to deserialize
+                if (typeof(IndexInstrument).GetProperty("AdditionalProperties") == null)
+                {
+                    newUnderlyingCfdInstrument = new UnderlyingCfdInstrument(JsonConvert.DeserializeObject<IndexInstrument>(jsonString, UnderlyingCfdInstrument.SerializerSettings));
+                }
+                else
+                {
+                    newUnderlyingCfdInstrument = new UnderlyingCfdInstrument(JsonConvert.DeserializeObject<IndexInstrument>(jsonString, UnderlyingCfdInstrument.AdditionalPropertiesSerializerSettings));
+                }
+                matchedTypes.Add("IndexInstrument");
+                match++;
+            }
+            catch (Exception exception)
+            {
+                // deserialization failed, try the next one
+                System.Diagnostics.Debug.WriteLine(string.Format("Failed to deserialize `{0}` into IndexInstrument: {1}", jsonString, exception.ToString()));
             }
 
             try

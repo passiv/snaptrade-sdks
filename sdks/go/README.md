@@ -337,6 +337,7 @@ Class | Method | HTTP request | Description
  - [FutureInstrument](docs/FutureInstrument.md)
  - [FutureOptionInstrument](docs/FutureOptionInstrument.md)
  - [HoldingsStatus](docs/HoldingsStatus.md)
+ - [IndexInstrument](docs/IndexInstrument.md)
  - [Institution](docs/Institution.md)
  - [InstitutionConnection](docs/InstitutionConnection.md)
  - [InstitutionConnectionNullable](docs/InstitutionConnectionNullable.md)

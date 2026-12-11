@@ -7148,6 +7148,7 @@ components:
         # so inserting one mid-list reads as the shifted variant losing its properties.
         - $ref: "#/components/schemas/CashInstrument"
         - $ref: "#/components/schemas/PreferredStockInstrument"
+        - $ref: "#/components/schemas/IndexInstrument"
       discriminator:
         propertyName: kind
         mapping:
@@ -7166,6 +7167,7 @@ components:
           bond: "#/components/schemas/OtherInstrument"
           other: "#/components/schemas/OtherInstrument"
           preferred_stock: "#/components/schemas/PreferredStockInstrument"
+          index: "#/components/schemas/IndexInstrument"
     UnderlyingOptionInstrument:
       description: The underlying instrument for an option.
       oneOf:
@@ -7178,6 +7180,7 @@ components:
         - $ref: "#/components/schemas/OtherInstrument"
         # New variants go last: the breaking-change check pairs oneOf entries by position.
         - $ref: "#/components/schemas/PreferredStockInstrument"
+        - $ref: "#/components/schemas/IndexInstrument"
       discriminator:
         propertyName: kind
         mapping:
@@ -7190,6 +7193,7 @@ components:
           bond: "#/components/schemas/OtherInstrument"
           other: "#/components/schemas/OtherInstrument"
           preferred_stock: "#/components/schemas/PreferredStockInstrument"
+          index: "#/components/schemas/IndexInstrument"
     UnderlyingCfdInstrument:
       description: The underlying instrument referenced by a CFD contract.
       oneOf:
@@ -7202,6 +7206,7 @@ components:
         - $ref: "#/components/schemas/OtherInstrument"
         # New variants go last: the breaking-change check pairs oneOf entries by position.
         - $ref: "#/components/schemas/PreferredStockInstrument"
+        - $ref: "#/components/schemas/IndexInstrument"
       discriminator:
         propertyName: kind
         mapping:
@@ -7214,6 +7219,7 @@ components:
           bond: "#/components/schemas/OtherInstrument"
           other: "#/components/schemas/OtherInstrument"
           preferred_stock: "#/components/schemas/PreferredStockInstrument"
+          index: "#/components/schemas/IndexInstrument"
     UnderlyingTokenizedAssetInstrument:
       description: The listed stock or ETF underlying a tokenized asset.
       oneOf:
@@ -7406,6 +7412,48 @@ components:
           nullable: true
           description: Exchange MIC code or exchange code for the security.
           example: XASE
+        figi_instrument:
+          nullable: true
+          allOf:
+            - $ref: "#/components/schemas/FigiInstrument"
+      required:
+        - kind
+        - id
+        - symbol
+        - raw_symbol
+    IndexInstrument:
+      description: Instrument metadata for a market index such as the S&P 500 (`SPX`). An index is not held directly; it appears as the underlying of index options and index CFDs. An index is calculated rather than listed, so it has no `exchange`.
+      type: object
+      properties:
+        kind:
+          type: string
+          description: Type of security instrument.
+          enum:
+            - index
+          example: index
+        id:
+          type: string
+          format: uuid
+          description: Unique identifier for the instrument.
+          example: 1ef3a5d3-4a9b-40b2-b8d1-cc35f74d6324
+        symbol:
+          type: string
+          description: The formatted symbol for the index.
+          example: SPX
+        raw_symbol:
+          type: string
+          description: The raw symbol without any exchange suffix.
+          example: SPX
+        description:
+          type: string
+          nullable: true
+          description: Human-readable description of the index.
+          example: S&P 500 Index
+        currency:
+          type: string
+          nullable: true
+          description: ISO-4217 currency code the index is quoted in.
+          example: USD
         figi_instrument:
           nullable: true
           allOf:
@@ -10170,6 +10218,7 @@ components:
               - `cef` - Closed End Fund
               - `crypto` - Cryptocurrency
               - `et` - ETF
+              - `index` - Index
               - `oef` - Open Ended Fund
               - `pm` - Precious Metals
               - `ps` - Preferred Stock
