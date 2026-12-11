@@ -91,6 +91,14 @@ For details on what data the connector accesses and how it is handled, see the [
 4. Select **Create as a plugin**, then sign in to SnapTrade and approve access when prompted: **read** for the portfolio server, or **read** and **Place trades in your accounts** for the trading server.
 5. In a new chat, type **@** and pick **SnapTrade** to use your portfolio data.
 
+## Set up the SnapTrade connector in Perplexity
+
+1. Go to [perplexity.ai/computer/connectors](https://www.perplexity.ai/computer/connectors).
+2. Click **Add custom connector**.
+3. Enter a name (for example, `SnapTrade`) and the MCP server URL: `https://mcp.snaptrade.com/mcp`.
+4. Complete the SnapTrade login flow if prompted and approve **read** access.
+5. After you approve, the SnapTrade tools become available in Perplexity.
+
 ## Example prompts
 
 Once the connector is enabled, a user can ask their assistant questions like:
