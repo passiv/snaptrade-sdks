@@ -171,7 +171,7 @@ public class CryptocurrencyPairQuote {
    * @return timestamp
   **/
   @javax.annotation.Nullable
-  @ApiModelProperty(example = "2024-01-24T15:00Z", value = "The timestamp of the quote.")
+  @ApiModelProperty(example = "2024-01-24T15:00:00Z", value = "The timestamp of the quote.")
 
   public OffsetDateTime getTimestamp() {
     return timestamp;

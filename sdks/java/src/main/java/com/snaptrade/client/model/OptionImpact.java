@@ -104,6 +104,11 @@ public class OptionImpact {
         return CashChangeDirectionEnum.fromValue(value);
       }
     }
+
+    public static void validateJsonElement(JsonElement jsonElement) throws IOException {
+      String value = jsonElement.getAsString();
+      CashChangeDirectionEnum.fromValue(value);
+    }
   }
 
   public static final String SERIALIZED_NAME_CASH_CHANGE_DIRECTION = "cash_change_direction";

@@ -548,7 +548,7 @@ public class AccountUniversalActivity {
    * @return settlementDate
   **/
   @javax.annotation.Nullable
-  @ApiModelProperty(example = "2024-03-26T00:00Z", value = "The date on which the transaction is settled.")
+  @ApiModelProperty(example = "2024-03-26T00:00:00Z", value = "The date on which the transaction is settled.")
 
   public OffsetDateTime getSettlementDate() {
     return settlementDate;

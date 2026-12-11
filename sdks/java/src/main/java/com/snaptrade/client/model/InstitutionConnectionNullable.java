@@ -99,6 +99,11 @@ public class InstitutionConnectionNullable {
         return MethodsEnum.fromValue(value);
       }
     }
+
+    public static void validateJsonElement(JsonElement jsonElement) throws IOException {
+      String value = jsonElement.getAsString();
+      MethodsEnum.fromValue(value);
+    }
   }
 
   public static final String SERIALIZED_NAME_METHODS = "methods";
@@ -149,6 +154,11 @@ public class InstitutionConnectionNullable {
         String value =  jsonReader.nextString();
         return ScopesEnum.fromValue(value);
       }
+    }
+
+    public static void validateJsonElement(JsonElement jsonElement) throws IOException {
+      String value = jsonElement.getAsString();
+      ScopesEnum.fromValue(value);
     }
   }
 

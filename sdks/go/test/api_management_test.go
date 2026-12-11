@@ -30,7 +30,7 @@ func Test_snaptrade_ManagementApiService(t *testing.T) {
         /* TODO: ENG-1367 Fix parameter values for Go SDK generated tests
         request := client.ManagementApi.GetStats(
         )
-        request.Currency(""USD"")
+        request.Currency("USD")
         
         resp, httpRes, err := request.Execute()
 
@@ -44,7 +44,7 @@ func Test_snaptrade_ManagementApiService(t *testing.T) {
         /* TODO: ENG-1367 Fix parameter values for Go SDK generated tests
         request := client.ManagementApi.GetStatsLegacy(
         )
-        request.Currency(""USD"")
+        request.Currency("USD")
         
         resp, httpRes, err := request.Execute()
 

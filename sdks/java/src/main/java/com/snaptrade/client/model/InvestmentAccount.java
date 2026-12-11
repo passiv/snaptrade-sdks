@@ -99,6 +99,11 @@ public class InvestmentAccount {
         return KindEnum.fromValue(value);
       }
     }
+
+    public static void validateJsonElement(JsonElement jsonElement) throws IOException {
+      String value = jsonElement.getAsString();
+      KindEnum.fromValue(value);
+    }
   }
 
   public static final String SERIALIZED_NAME_KIND = "kind";
@@ -195,6 +200,11 @@ public class InvestmentAccount {
         String value =  jsonReader.nextString();
         return CashOrMarginEnum.fromValue(value);
       }
+    }
+
+    public static void validateJsonElement(JsonElement jsonElement) throws IOException {
+      String value = jsonElement.getAsString();
+      CashOrMarginEnum.fromValue(value);
     }
   }
 
@@ -459,7 +469,7 @@ public class InvestmentAccount {
    * @return openingDate
   **/
   @javax.annotation.Nullable
-  @ApiModelProperty(example = "2024-07-20T09:30Z", value = "Timestamp in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) format indicating when the account was opened at the institution. Only populated for institutions that expose this data; `null` for all other institutions. See [supported institutions](https://support.snaptrade.com/brokerages) for the full list.")
+  @ApiModelProperty(example = "2024-07-20T09:30:00.000000Z", value = "Timestamp in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) format indicating when the account was opened at the institution. Only populated for institutions that expose this data; `null` for all other institutions. See [supported institutions](https://support.snaptrade.com/brokerages) for the full list.")
 
   public OffsetDateTime getOpeningDate() {
     return openingDate;
@@ -488,7 +498,7 @@ public class InvestmentAccount {
    * @return fundingDate
   **/
   @javax.annotation.Nullable
-  @ApiModelProperty(example = "2024-07-25T12:00Z", value = "Timestamp in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) format indicating when the account was funded. Only populated for institutions that expose this data; `null` for all other institutions. See [supported institutions](https://support.snaptrade.com/brokerages) for the full list.")
+  @ApiModelProperty(example = "2024-07-25T12:00:00.000000Z", value = "Timestamp in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) format indicating when the account was funded. Only populated for institutions that expose this data; `null` for all other institutions. See [supported institutions](https://support.snaptrade.com/brokerages) for the full list.")
 
   public OffsetDateTime getFundingDate() {
     return fundingDate;

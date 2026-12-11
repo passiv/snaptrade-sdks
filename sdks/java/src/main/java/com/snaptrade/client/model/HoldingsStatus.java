@@ -110,7 +110,7 @@ public class HoldingsStatus {
    * @return lastSuccessfulSync
   **/
   @javax.annotation.Nullable
-  @ApiModelProperty(value = "Date in ISO 8601 format or null (YYYY-MM-DD HH:MM:SS.mmmmmmTZ)")
+  @ApiModelProperty(example = "2024-06-28 18:42:46.561408+00:00", value = "Date in ISO 8601 format or null (YYYY-MM-DD HH:MM:SS.mmmmmmTZ)")
 
   public OffsetDateTime getLastSuccessfulSync() {
     return lastSuccessfulSync;

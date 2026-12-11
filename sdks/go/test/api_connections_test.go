@@ -30,8 +30,8 @@ func Test_snaptrade_ConnectionsApiService(t *testing.T) {
         /* TODO: ENG-1367 Fix parameter values for Go SDK generated tests
         request := client.ConnectionsApi.DeleteConnection(
             "87b24961-b51e-4db8-9226-f198f6518a89",
-            ""snaptrade-user-123"",
-            ""adf2aa34-8219-40f7-a6b3-60156985cc61"",
+            "snaptrade-user-123",
+            "adf2aa34-8219-40f7-a6b3-60156985cc61",
         )
         
         resp, httpRes, err := request.Execute()
@@ -46,8 +46,8 @@ func Test_snaptrade_ConnectionsApiService(t *testing.T) {
         /* TODO: ENG-1367 Fix parameter values for Go SDK generated tests
         request := client.ConnectionsApi.DetailBrokerageAuthorization(
             "87b24961-b51e-4db8-9226-f198f6518a89",
-            ""snaptrade-user-123"",
-            ""adf2aa34-8219-40f7-a6b3-60156985cc61"",
+            "snaptrade-user-123",
+            "adf2aa34-8219-40f7-a6b3-60156985cc61",
         )
         
         resp, httpRes, err := request.Execute()
@@ -62,8 +62,8 @@ func Test_snaptrade_ConnectionsApiService(t *testing.T) {
         /* TODO: ENG-1367 Fix parameter values for Go SDK generated tests
         request := client.ConnectionsApi.DisableBrokerageAuthorization(
             "87b24961-b51e-4db8-9226-f198f6518a89",
-            ""snaptrade-user-123"",
-            ""adf2aa34-8219-40f7-a6b3-60156985cc61"",
+            "snaptrade-user-123",
+            "adf2aa34-8219-40f7-a6b3-60156985cc61",
         )
         
         resp, httpRes, err := request.Execute()
@@ -78,8 +78,8 @@ func Test_snaptrade_ConnectionsApiService(t *testing.T) {
         /* TODO: ENG-1367 Fix parameter values for Go SDK generated tests
         request := client.ConnectionsApi.ListBrokerageAuthorizationAccounts(
             "87b24961-b51e-4db8-9226-f198f6518a89",
-            ""snaptrade-user-123"",
-            ""adf2aa34-8219-40f7-a6b3-60156985cc61"",
+            "snaptrade-user-123",
+            "adf2aa34-8219-40f7-a6b3-60156985cc61",
         )
         
         resp, httpRes, err := request.Execute()
@@ -93,8 +93,8 @@ func Test_snaptrade_ConnectionsApiService(t *testing.T) {
     t.Run("Test ConnectionsApiService ListBrokerageAuthorizations", func(t *testing.T) {
         /* TODO: ENG-1367 Fix parameter values for Go SDK generated tests
         request := client.ConnectionsApi.ListBrokerageAuthorizations(
-            ""snaptrade-user-123"",
-            ""adf2aa34-8219-40f7-a6b3-60156985cc61"",
+            "snaptrade-user-123",
+            "adf2aa34-8219-40f7-a6b3-60156985cc61",
         )
         
         resp, httpRes, err := request.Execute()
@@ -109,8 +109,8 @@ func Test_snaptrade_ConnectionsApiService(t *testing.T) {
         /* TODO: ENG-1367 Fix parameter values for Go SDK generated tests
         request := client.ConnectionsApi.ListConnectionAccounts(
             "87b24961-b51e-4db8-9226-f198f6518a89",
-            ""snaptrade-user-123"",
-            ""adf2aa34-8219-40f7-a6b3-60156985cc61"",
+            "snaptrade-user-123",
+            "adf2aa34-8219-40f7-a6b3-60156985cc61",
         )
         
         resp, httpRes, err := request.Execute()
@@ -125,8 +125,8 @@ func Test_snaptrade_ConnectionsApiService(t *testing.T) {
         /* TODO: ENG-1367 Fix parameter values for Go SDK generated tests
         request := client.ConnectionsApi.RefreshBrokerageAuthorization(
             "87b24961-b51e-4db8-9226-f198f6518a89",
-            ""snaptrade-user-123"",
-            ""adf2aa34-8219-40f7-a6b3-60156985cc61"",
+            "snaptrade-user-123",
+            "adf2aa34-8219-40f7-a6b3-60156985cc61",
         )
         
         resp, httpRes, err := request.Execute()
@@ -140,11 +140,11 @@ func Test_snaptrade_ConnectionsApiService(t *testing.T) {
     t.Run("Test ConnectionsApiService ReturnRates", func(t *testing.T) {
         /* TODO: ENG-1367 Fix parameter values for Go SDK generated tests
         request := client.ConnectionsApi.ReturnRates(
-            ""snaptrade-user-123"",
-            ""adf2aa34-8219-40f7-a6b3-60156985cc61"",
+            "snaptrade-user-123",
+            "adf2aa34-8219-40f7-a6b3-60156985cc61",
             "87b24961-b51e-4db8-9226-f198f6518a89",
         )
-        request.Timeframes(""ALL,1Y"")
+        request.Timeframes("ALL,1Y")
         
         resp, httpRes, err := request.Execute()
 
@@ -158,8 +158,8 @@ func Test_snaptrade_ConnectionsApiService(t *testing.T) {
         /* TODO: ENG-1367 Fix parameter values for Go SDK generated tests
         request := client.ConnectionsApi.SyncBrokerageAuthorizationTransactions(
             "87b24961-b51e-4db8-9226-f198f6518a89",
-            ""snaptrade-user-123"",
-            ""adf2aa34-8219-40f7-a6b3-60156985cc61"",
+            "snaptrade-user-123",
+            "adf2aa34-8219-40f7-a6b3-60156985cc61",
         )
         
         resp, httpRes, err := request.Execute()

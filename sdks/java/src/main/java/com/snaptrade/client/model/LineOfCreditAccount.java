@@ -102,6 +102,11 @@ public class LineOfCreditAccount {
         return KindEnum.fromValue(value);
       }
     }
+
+    public static void validateJsonElement(JsonElement jsonElement) throws IOException {
+      String value = jsonElement.getAsString();
+      KindEnum.fromValue(value);
+    }
   }
 
   public static final String SERIALIZED_NAME_KIND = "kind";
@@ -413,7 +418,7 @@ public class LineOfCreditAccount {
    * @return openingDate
   **/
   @javax.annotation.Nullable
-  @ApiModelProperty(example = "2019-11-15T00:00Z", value = "Timestamp in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) format indicating when the account was opened at the institution. Only populated for institutions that expose this data; `null` for all other institutions.")
+  @ApiModelProperty(example = "2019-11-15T00:00:00.000000Z", value = "Timestamp in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) format indicating when the account was opened at the institution. Only populated for institutions that expose this data; `null` for all other institutions.")
 
   public OffsetDateTime getOpeningDate() {
     return openingDate;
@@ -587,7 +592,7 @@ public class LineOfCreditAccount {
    * @return nextPaymentDate
   **/
   @javax.annotation.Nullable
-  @ApiModelProperty(example = "Fri Sep 25 00:00:00 UTC 2026", value = "The date the account's next payment is due, in `YYYY-MM-DD` format. Omitted when no such data is available.")
+  @ApiModelProperty(example = "2026-09-25", value = "The date the account's next payment is due, in `YYYY-MM-DD` format. Omitted when no such data is available.")
 
   public LocalDate getNextPaymentDate() {
     return nextPaymentDate;

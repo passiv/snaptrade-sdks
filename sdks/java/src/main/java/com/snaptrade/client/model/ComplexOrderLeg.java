@@ -102,6 +102,11 @@ public class ComplexOrderLeg {
         return OrderRoleEnum.fromValue(value);
       }
     }
+
+    public static void validateJsonElement(JsonElement jsonElement) throws IOException {
+      String value = jsonElement.getAsString();
+      OrderRoleEnum.fromValue(value);
+    }
   }
 
   public static final String SERIALIZED_NAME_ORDER_ROLE = "order_role";

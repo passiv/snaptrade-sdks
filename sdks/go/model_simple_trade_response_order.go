@@ -13,8 +13,8 @@ package snaptrade
 
 import (
 	"encoding/json"
-	"fmt"
 	"time"
+	"fmt"
 )
 
 // SimpleTradeResponseOrder Submission-time snapshot, included when all legs can be represented.

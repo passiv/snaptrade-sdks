@@ -40,7 +40,10 @@ class AccountBalance(
             
             
             class total(
-                schemas.AnyTypeSchema,
+                schemas.DictBase,
+                schemas.NoneBase,
+                schemas.Schema,
+                schemas.NoneFrozenDictMixin
             ):
             
             
@@ -53,6 +56,7 @@ class AccountBalance(
                             "amount": amount,
                             "currency": currency,
                         }
+                    additional_properties = schemas.AnyTypeSchema
             
                 
                 @typing.overload
@@ -62,12 +66,11 @@ class AccountBalance(
                 def __getitem__(self, name: typing_extensions.Literal["currency"]) -> MetaOapg.properties.currency: ...
                 
                 @typing.overload
-                def __getitem__(self, name: str) -> schemas.UnsetAnyTypeSchema: ...
+                def __getitem__(self, name: str) -> MetaOapg.additional_properties: ...
                 
-                def __getitem__(self, name: typing.Union[typing_extensions.Literal["amount", "currency", ], str]):
+                def __getitem__(self, name: typing.Union[typing_extensions.Literal["amount"], typing_extensions.Literal["currency"], str, ]):
                     # dict_instance[name] accessor
                     return super().__getitem__(name)
-                
                 
                 @typing.overload
                 def get_item_oapg(self, name: typing_extensions.Literal["amount"]) -> typing.Union[MetaOapg.properties.amount, schemas.Unset]: ...
@@ -76,19 +79,18 @@ class AccountBalance(
                 def get_item_oapg(self, name: typing_extensions.Literal["currency"]) -> typing.Union[MetaOapg.properties.currency, schemas.Unset]: ...
                 
                 @typing.overload
-                def get_item_oapg(self, name: str) -> typing.Union[schemas.UnsetAnyTypeSchema, schemas.Unset]: ...
+                def get_item_oapg(self, name: str) -> typing.Union[MetaOapg.additional_properties, schemas.Unset]: ...
                 
-                def get_item_oapg(self, name: typing.Union[typing_extensions.Literal["amount", "currency", ], str]):
+                def get_item_oapg(self, name: typing.Union[typing_extensions.Literal["amount"], typing_extensions.Literal["currency"], str, ]):
                     return super().get_item_oapg(name)
-                
             
                 def __new__(
                     cls,
-                    *args: typing.Union[dict, frozendict.frozendict, str, date, datetime, uuid.UUID, int, float, decimal.Decimal, bool, None, list, tuple, bytes, io.FileIO, io.BufferedReader, ],
+                    *args: typing.Union[dict, frozendict.frozendict, None, ],
                     amount: typing.Union[MetaOapg.properties.amount, decimal.Decimal, int, float, schemas.Unset] = schemas.unset,
                     currency: typing.Union[MetaOapg.properties.currency, str, schemas.Unset] = schemas.unset,
                     _configuration: typing.Optional[schemas.Configuration] = None,
-                    **kwargs: typing.Union[schemas.AnyTypeSchema, dict, frozendict.frozendict, str, date, datetime, uuid.UUID, int, float, decimal.Decimal, None, list, tuple, bytes],
+                    **kwargs: typing.Union[MetaOapg.additional_properties, dict, frozendict.frozendict, str, date, datetime, uuid.UUID, int, float, decimal.Decimal, bool, None, list, tuple, bytes, io.FileIO, io.BufferedReader, ],
                 ) -> 'total':
                     return super().__new__(
                         cls,
@@ -127,7 +129,7 @@ class AccountBalance(
     def __new__(
         cls,
         *args: typing.Union[dict, frozendict.frozendict, str, date, datetime, uuid.UUID, int, float, decimal.Decimal, bool, None, list, tuple, bytes, io.FileIO, io.BufferedReader, ],
-        total: typing.Union[MetaOapg.properties.total, dict, frozendict.frozendict, str, date, datetime, uuid.UUID, int, float, decimal.Decimal, bool, None, list, tuple, bytes, io.FileIO, io.BufferedReader, schemas.Unset] = schemas.unset,
+        total: typing.Union[MetaOapg.properties.total, dict, frozendict.frozendict, None, schemas.Unset] = schemas.unset,
         _configuration: typing.Optional[schemas.Configuration] = None,
         **kwargs: typing.Union[schemas.AnyTypeSchema, dict, frozendict.frozendict, str, date, datetime, uuid.UUID, int, float, decimal.Decimal, None, list, tuple, bytes],
     ) -> 'AccountBalance':
