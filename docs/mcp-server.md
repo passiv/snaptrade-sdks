@@ -91,6 +91,12 @@ For details on what data the connector accesses and how it is handled, see the [
 4. Select **Create as a plugin**, then sign in to SnapTrade and approve access when prompted: **read** for the portfolio server, or **read** and **Place trades in your accounts** for the trading server.
 5. In a new chat, type **@** and pick **SnapTrade** to use your portfolio data.
 
+## Set up the SnapTrade connector in Perplexity
+
+1. Open [SnapTrade in the Perplexity connector store](https://www.perplexity.ai/plugins/connectors/snaptrade) and sign in to Perplexity if prompted.
+2. Follow the prompts to connect SnapTrade, sign in to your SnapTrade account, and review and approve the requested permissions.
+3. Once connected, use SnapTrade tools in Perplexity to ask about your connected brokerage accounts.
+
 ## Example prompts
 
 Once the connector is enabled, a user can ask their assistant questions like:
