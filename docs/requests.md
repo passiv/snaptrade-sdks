@@ -35,11 +35,11 @@ Each SnapTrade API request has an associated request identifier. If you need to 
 
 ### x-ratelimit-limit
 
-With each request, you will receive your ratelimit as a header. This denotes how many requests you can make in one minute before being throttled.
+On signed API-key responses where available, this header reports the customer-level request limit per minute. OAuth bearer responses do not include it.
 
 ### x-ratelimit-remaining
 
-Within each request, you will receive how many requests are remaining until SnapTrade begins throttling your requests. 
+On signed API-key responses where available, this header reports the remaining customer-level allowance. OAuth bearer responses do not include it. Other applicable limits can still return `429` while this count is positive. See [Rate Limiting](https://docs.snaptrade.com/docs/ratelimiting) for account-level headers and retry guidance.
 
 ---
 
