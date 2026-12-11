@@ -101,6 +101,11 @@ public class StockPlanAccount {
         return KindEnum.fromValue(value);
       }
     }
+
+    public static void validateJsonElement(JsonElement jsonElement) throws IOException {
+      String value = jsonElement.getAsString();
+      KindEnum.fromValue(value);
+    }
   }
 
   public static final String SERIALIZED_NAME_KIND = "kind";
@@ -201,6 +206,11 @@ public class StockPlanAccount {
         String value =  jsonReader.nextString();
         return PlanTypeEnum.fromValue(value);
       }
+    }
+
+    public static void validateJsonElement(JsonElement jsonElement) throws IOException {
+      String value = jsonElement.getAsString();
+      PlanTypeEnum.fromValue(value);
     }
   }
 
@@ -469,7 +479,7 @@ public class StockPlanAccount {
    * @return openingDate
   **/
   @javax.annotation.Nullable
-  @ApiModelProperty(example = "2018-06-04T00:00Z", value = "Timestamp in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) format indicating when the account was opened at the institution. Only populated for institutions that expose this data; `null` for all other institutions.")
+  @ApiModelProperty(example = "2018-06-04T00:00:00.000000Z", value = "Timestamp in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) format indicating when the account was opened at the institution. Only populated for institutions that expose this data; `null` for all other institutions.")
 
   public OffsetDateTime getOpeningDate() {
     return openingDate;

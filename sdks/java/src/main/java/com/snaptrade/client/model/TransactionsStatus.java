@@ -110,7 +110,7 @@ public class TransactionsStatus {
    * @return lastSuccessfulSync
   **/
   @javax.annotation.Nullable
-  @ApiModelProperty(example = "Mon Jan 24 00:00:00 UTC 2022", value = "Date in YYYY-MM-DD format or null")
+  @ApiModelProperty(example = "2022-01-24", value = "Date in YYYY-MM-DD format or null")
 
   public LocalDate getLastSuccessfulSync() {
     return lastSuccessfulSync;
@@ -139,7 +139,7 @@ public class TransactionsStatus {
    * @return firstTransactionDate
   **/
   @javax.annotation.Nullable
-  @ApiModelProperty(example = "Mon Jan 24 00:00:00 UTC 2022", value = "Date in YYYY-MM-DD format or null")
+  @ApiModelProperty(example = "2022-01-24", value = "Date in YYYY-MM-DD format or null")
 
   public LocalDate getFirstTransactionDate() {
     return firstTransactionDate;

@@ -115,6 +115,11 @@ public class AccountOrderRecord {
         return OrderRoleEnum.fromValue(value);
       }
     }
+
+    public static void validateJsonElement(JsonElement jsonElement) throws IOException {
+      String value = jsonElement.getAsString();
+      OrderRoleEnum.fromValue(value);
+    }
   }
 
   public static final String SERIALIZED_NAME_ORDER_ROLE = "order_role";
@@ -806,7 +811,7 @@ public class AccountOrderRecord {
    * @return timeUpdated
   **/
   @javax.annotation.Nullable
-  @ApiModelProperty(example = "2024-08-05T00:05:57.409Z", value = "The time the order was last updated in the brokerage system. This value is not always available from the brokerage.")
+  @ApiModelProperty(example = "2024-08-05T00:05:57.409000Z", value = "The time the order was last updated in the brokerage system. This value is not always available from the brokerage.")
 
   public OffsetDateTime getTimeUpdated() {
     return timeUpdated;
@@ -835,7 +840,7 @@ public class AccountOrderRecord {
    * @return timeExecuted
   **/
   @javax.annotation.Nullable
-  @ApiModelProperty(example = "2024-08-05T00:05:57.409Z", value = "The time the order was executed in the brokerage system. This value is not always available from the brokerage.")
+  @ApiModelProperty(example = "2024-08-05T00:05:57.409000Z", value = "The time the order was executed in the brokerage system. This value is not always available from the brokerage.")
 
   public OffsetDateTime getTimeExecuted() {
     return timeExecuted;
@@ -864,7 +869,7 @@ public class AccountOrderRecord {
    * @return expiryDate
   **/
   @javax.annotation.Nullable
-  @ApiModelProperty(example = "2024-08-05T00:05:57.409Z", value = "The time the order expires. This value is not always available from the brokerage.")
+  @ApiModelProperty(example = "2024-08-05T00:05:57.409000Z", value = "The time the order expires. This value is not always available from the brokerage.")
 
   public OffsetDateTime getExpiryDate() {
     return expiryDate;

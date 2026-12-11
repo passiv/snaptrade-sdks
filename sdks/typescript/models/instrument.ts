@@ -88,7 +88,6 @@ import { UnderlyingTokenizedAssetInstrument } from './underlying-tokenized-asset
 /**
  * @type Instrument
  * Instrument metadata for a V2 position. Use `kind` to determine which schema is present.
- * @export
  */
 export type Instrument = { kind: 'adr' } & AdrInstrument | { kind: 'bond' } & OtherInstrument | { kind: 'cash' } & CashInstrument | { kind: 'cef' } & CefInstrument | { kind: 'cfd' } & CfdInstrument | { kind: 'crypto' } & CryptoInstrument | { kind: 'etf' } & EtfInstrument | { kind: 'future' } & FutureInstrument | { kind: 'future_option' } & FutureOptionInstrument | { kind: 'index' } & IndexInstrument | { kind: 'mutualfund' } & MutualFundInstrument | { kind: 'option' } & OptionInstrument | { kind: 'other' } & OtherInstrument | { kind: 'preferred_stock' } & PreferredStockInstrument | { kind: 'stock' } & StockInstrument | { kind: 'tokenized_asset' } & TokenizedAssetInstrument;
 

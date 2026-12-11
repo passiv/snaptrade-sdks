@@ -79,7 +79,6 @@ import { TrailingStopOrderType } from './trailing-stop-order-type';
 /**
  * @type OrderTypeConfiguration
  * The order type and the prices that belong to it. Use `kind` to determine which fields are present.
- * @export
  */
 export type OrderTypeConfiguration = { kind: 'limit' } & LimitOrderType | { kind: 'market' } & MarketOrderType | { kind: 'other' } & OtherOrderType | { kind: 'stop' } & StopOrderType | { kind: 'stop_limit' } & StopLimitOrderType | { kind: 'trailing_stop' } & TrailingStopOrderType | { kind: 'trailing_stop_limit' } & TrailingStopLimitOrderType;
 

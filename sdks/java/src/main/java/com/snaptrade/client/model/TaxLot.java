@@ -97,7 +97,7 @@ public class TaxLot {
    * @return originalPurchaseDate
   **/
   @javax.annotation.Nullable
-  @ApiModelProperty(example = "2022-01-15T10:30Z", value = "The date and time of the purchase.")
+  @ApiModelProperty(example = "2022-01-15T10:30:00Z", value = "The date and time of the purchase.")
 
   public OffsetDateTime getOriginalPurchaseDate() {
     return originalPurchaseDate;

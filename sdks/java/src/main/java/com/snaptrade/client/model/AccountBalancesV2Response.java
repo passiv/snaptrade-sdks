@@ -109,6 +109,11 @@ public class AccountBalancesV2Response {
         return CashOrMarginEnum.fromValue(value);
       }
     }
+
+    public static void validateJsonElement(JsonElement jsonElement) throws IOException {
+      String value = jsonElement.getAsString();
+      CashOrMarginEnum.fromValue(value);
+    }
   }
 
   public static final String SERIALIZED_NAME_CASH_OR_MARGIN = "cash_or_margin";

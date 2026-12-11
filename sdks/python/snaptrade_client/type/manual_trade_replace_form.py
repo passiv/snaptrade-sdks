@@ -41,6 +41,7 @@ class OptionalManualTradeReplaceForm(TypedDict, total=False):
     # The price at which a stop order is triggered for `Stop` and `StopLimit` orders.
     stop: typing.Optional[typing.Union[int, float]]
 
+    # For Equity orders, this represents the number of shares for the order. This can be a decimal for fractional orders. Must be `null` if `notional_value` is provided. If placing an Option order, this field represents the number of contracts to buy or sell. (e.g., 1 contract = 100 shares).
     units: UnitsNullable
 
 class ManualTradeReplaceForm(RequiredManualTradeReplaceForm, OptionalManualTradeReplaceForm):

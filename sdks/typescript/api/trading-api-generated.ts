@@ -1412,7 +1412,7 @@ export const TradingApiFp = function<TAuth extends ClientAuth>(configuration?: C
          */
         async placeOrder(...args: TradingApiPlaceOrderArgs<TAuth>): Promise<(axios?: AxiosInstance, basePath?: string) => Promise<AxiosResponse<AccountOrderRecord, unknown>>> {
             const [requestParameters = {} as TradingApiPlaceOrderRequest<TAuth>, options] = args;
-            const validatedTradeBody: ValidatedTradeBody = {
+            const validatedTradeBody: ValidatedTradeBody | undefined = requestParameters === undefined ? undefined : {
                 wait_to_confirm: requestParameters.wait_to_confirm
             };
             const localVarAxiosArgs = await localVarAxiosParamCreator.placeOrder(requestParameters.tradeId, validatedTradeBody, requestParameters.userId, requestParameters.userSecret, options);

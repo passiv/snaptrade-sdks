@@ -406,7 +406,7 @@ export const AuthenticationApiFp = function<TAuth extends ClientAuth>(configurat
          */
         async loginSnapTradeUser(...args: AuthenticationApiLoginSnapTradeUserArgs<TAuth>): Promise<(axios?: AxiosInstance, basePath?: string) => Promise<AxiosResponse<AuthenticationLoginSnapTradeUser200Response, unknown>>> {
             const [requestParameters = {} as AuthenticationApiLoginSnapTradeUserRequest<TAuth>, options] = args;
-            const snapTradeLoginUserRequestBody: SnapTradeLoginUserRequestBody = {
+            const snapTradeLoginUserRequestBody: SnapTradeLoginUserRequestBody | undefined = requestParameters === undefined ? undefined : {
                 broker: requestParameters.broker,
                 immediateRedirect: requestParameters.immediateRedirect,
                 customRedirect: requestParameters.customRedirect,

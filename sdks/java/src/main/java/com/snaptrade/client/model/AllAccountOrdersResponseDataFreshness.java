@@ -72,7 +72,7 @@ public class AllAccountOrdersResponseDataFreshness {
    * @return asOf
   **/
   @javax.annotation.Nonnull
-  @ApiModelProperty(example = "2026-06-02T14:30Z", required = true, value = "The time the returned orders data was fetched from the brokerage.")
+  @ApiModelProperty(example = "2026-06-02T14:30:00Z", required = true, value = "The time the returned orders data was fetched from the brokerage.")
 
   public OffsetDateTime getAsOf() {
     return asOf;

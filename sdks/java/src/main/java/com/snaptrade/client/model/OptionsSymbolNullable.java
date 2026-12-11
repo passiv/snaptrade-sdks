@@ -106,6 +106,11 @@ public class OptionsSymbolNullable {
         return OptionTypeEnum.fromValue(value);
       }
     }
+
+    public static void validateJsonElement(JsonElement jsonElement) throws IOException {
+      String value = jsonElement.getAsString();
+      OptionTypeEnum.fromValue(value);
+    }
   }
 
   public static final String SERIALIZED_NAME_OPTION_TYPE = "option_type";
@@ -270,7 +275,7 @@ public class OptionsSymbolNullable {
    * @return expirationDate
   **/
   @javax.annotation.Nonnull
-  @ApiModelProperty(example = "Fri Dec 18 00:00:00 UTC 2026", required = true, value = "The option expiration date.")
+  @ApiModelProperty(example = "2026-12-18", required = true, value = "The option expiration date.")
 
   public LocalDate getExpirationDate() {
     return expirationDate;

@@ -43,8 +43,8 @@ func main() {
     )
     
     request := client.ExperimentalEndpointsApi.AddSubscription(
-        ""snaptrade-user-123"",
-        ""adf2aa34-8219-40f7-a6b3-60156985cc61"",
+        "snaptrade-user-123",
+        "adf2aa34-8219-40f7-a6b3-60156985cc61",
         tradeDetectionAddSubscriptionRequest,
     )
     
@@ -142,9 +142,9 @@ func main() {
 
     request := client.ExperimentalEndpointsApi.GetUserAccountOrderDetailV2(
         "917c8734-8470-4a3e-a18f-57c3f2ee6631",
-        ""66a033fa-da74-4fcf-b527-feefdec9257e"",
-        ""snaptrade-user-123"",
-        ""adf2aa34-8219-40f7-a6b3-60156985cc61"",
+        "66a033fa-da74-4fcf-b527-feefdec9257e",
+        "snaptrade-user-123",
+        "adf2aa34-8219-40f7-a6b3-60156985cc61",
     )
     
     resp, httpRes, err := request.Execute()
@@ -203,8 +203,8 @@ func main() {
     client := snaptrade.NewAPIClient(configuration)
 
     request := client.ExperimentalEndpointsApi.GetUserAccountOrdersV2(
-        ""snaptrade-user-123"",
-        ""adf2aa34-8219-40f7-a6b3-60156985cc61"",
+        "snaptrade-user-123",
+        "adf2aa34-8219-40f7-a6b3-60156985cc61",
         "917c8734-8470-4a3e-a18f-57c3f2ee6631",
     )
     request.State("state_example")
@@ -252,8 +252,8 @@ func main() {
     client := snaptrade.NewAPIClient(configuration)
 
     request := client.ExperimentalEndpointsApi.GetUserAccountRecentOrdersV2(
-        ""snaptrade-user-123"",
-        ""adf2aa34-8219-40f7-a6b3-60156985cc61"",
+        "snaptrade-user-123",
+        "adf2aa34-8219-40f7-a6b3-60156985cc61",
         "917c8734-8470-4a3e-a18f-57c3f2ee6631",
     )
     request.OnlyExecuted(true)

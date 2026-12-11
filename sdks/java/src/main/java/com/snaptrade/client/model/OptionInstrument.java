@@ -97,6 +97,11 @@ public class OptionInstrument {
         return KindEnum.fromValue(value);
       }
     }
+
+    public static void validateJsonElement(JsonElement jsonElement) throws IOException {
+      String value = jsonElement.getAsString();
+      KindEnum.fromValue(value);
+    }
   }
 
   public static final String SERIALIZED_NAME_KIND = "kind";
@@ -155,6 +160,11 @@ public class OptionInstrument {
         String value =  jsonReader.nextString();
         return OptionTypeEnum.fromValue(value);
       }
+    }
+
+    public static void validateJsonElement(JsonElement jsonElement) throws IOException {
+      String value = jsonElement.getAsString();
+      OptionTypeEnum.fromValue(value);
     }
   }
 
@@ -344,7 +354,7 @@ public class OptionInstrument {
    * @return expirationDate
   **/
   @javax.annotation.Nonnull
-  @ApiModelProperty(example = "Fri Dec 18 00:00:00 UTC 2026", required = true, value = "Expiration date of the option contract.")
+  @ApiModelProperty(example = "2026-12-18", required = true, value = "Expiration date of the option contract.")
 
   public LocalDate getExpirationDate() {
     return expirationDate;

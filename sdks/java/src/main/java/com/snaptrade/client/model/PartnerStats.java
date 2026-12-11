@@ -501,7 +501,7 @@ public class PartnerStats {
    * @return assetsUnderManagementCalculatedAt
   **/
   @javax.annotation.Nullable
-  @ApiModelProperty(example = "2026-10-08T02:47Z", required = true, value = "Timestamp in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) format indicating when the connected asset values were last calculated. `null` until the first daily snapshot has been calculated.")
+  @ApiModelProperty(example = "2026-10-08T02:47:00.000000Z", required = true, value = "Timestamp in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) format indicating when the connected asset values were last calculated. `null` until the first daily snapshot has been calculated.")
 
   public OffsetDateTime getAssetsUnderManagementCalculatedAt() {
     return assetsUnderManagementCalculatedAt;

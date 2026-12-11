@@ -195,7 +195,7 @@ public class OptionQuote {
    * @return timestamp
   **/
   @javax.annotation.Nullable
-  @ApiModelProperty(example = "2026-01-15T14:30Z", value = "The timestamp of the last update for the option quote.")
+  @ApiModelProperty(example = "2026-01-15T14:30:00Z", value = "The timestamp of the last update for the option quote.")
 
   public OffsetDateTime getTimestamp() {
     return timestamp;

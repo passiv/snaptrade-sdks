@@ -100,6 +100,11 @@ public class BrokerageAuthorizationTypeReadOnly {
         return TypeEnum.fromValue(value);
       }
     }
+
+    public static void validateJsonElement(JsonElement jsonElement) throws IOException {
+      String value = jsonElement.getAsString();
+      TypeEnum.fromValue(value);
+    }
   }
 
   public static final String SERIALIZED_NAME_TYPE = "type";
@@ -154,6 +159,11 @@ public class BrokerageAuthorizationTypeReadOnly {
         String value =  jsonReader.nextString();
         return AuthTypeEnum.fromValue(value);
       }
+    }
+
+    public static void validateJsonElement(JsonElement jsonElement) throws IOException {
+      String value = jsonElement.getAsString();
+      AuthTypeEnum.fromValue(value);
     }
   }
 

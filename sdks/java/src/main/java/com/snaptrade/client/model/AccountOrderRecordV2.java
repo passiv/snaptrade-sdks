@@ -144,6 +144,11 @@ public class AccountOrderRecordV2 {
         return PriceEffectEnum.fromValue(value);
       }
     }
+
+    public static void validateJsonElement(JsonElement jsonElement) throws IOException {
+      String value = jsonElement.getAsString();
+      PriceEffectEnum.fromValue(value);
+    }
   }
 
   public static final String SERIALIZED_NAME_PRICE_EFFECT = "price_effect";
@@ -390,7 +395,7 @@ public class AccountOrderRecordV2 {
    * @return timeExecuted
   **/
   @javax.annotation.Nullable
-  @ApiModelProperty(example = "2024-08-05T00:05:57.409Z", value = "The time the order was executed in the brokerage system. This value is not always available from the brokerage.")
+  @ApiModelProperty(example = "2024-08-05T00:05:57.409000Z", value = "The time the order was executed in the brokerage system. This value is not always available from the brokerage.")
 
   public OffsetDateTime getTimeExecuted() {
     return timeExecuted;

@@ -113,6 +113,11 @@ public class SnapTradeLoginUserRequestBody {
         return ConnectionTypeEnum.fromValue(value);
       }
     }
+
+    public static void validateJsonElement(JsonElement jsonElement) throws IOException {
+      String value = jsonElement.getAsString();
+      ConnectionTypeEnum.fromValue(value);
+    }
   }
 
   public static final String SERIALIZED_NAME_CONNECTION_TYPE = "connectionType";
@@ -177,6 +182,11 @@ public class SnapTradeLoginUserRequestBody {
         String value =  jsonReader.nextString();
         return ConnectionPortalVersionEnum.fromValue(value);
       }
+    }
+
+    public static void validateJsonElement(JsonElement jsonElement) throws IOException {
+      String value = jsonElement.getAsString();
+      ConnectionPortalVersionEnum.fromValue(value);
     }
   }
 

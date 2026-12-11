@@ -41,8 +41,8 @@ func main() {
 
     request := client.ConnectionsApi.DeleteConnection(
         "87b24961-b51e-4db8-9226-f198f6518a89",
-        ""snaptrade-user-123"",
-        ""adf2aa34-8219-40f7-a6b3-60156985cc61"",
+        "snaptrade-user-123",
+        "adf2aa34-8219-40f7-a6b3-60156985cc61",
     )
     
     resp, httpRes, err := request.Execute()
@@ -88,8 +88,8 @@ func main() {
 
     request := client.ConnectionsApi.DetailBrokerageAuthorization(
         "87b24961-b51e-4db8-9226-f198f6518a89",
-        ""snaptrade-user-123"",
-        ""adf2aa34-8219-40f7-a6b3-60156985cc61"",
+        "snaptrade-user-123",
+        "adf2aa34-8219-40f7-a6b3-60156985cc61",
     )
     
     resp, httpRes, err := request.Execute()
@@ -144,8 +144,8 @@ func main() {
 
     request := client.ConnectionsApi.DisableBrokerageAuthorization(
         "87b24961-b51e-4db8-9226-f198f6518a89",
-        ""snaptrade-user-123"",
-        ""adf2aa34-8219-40f7-a6b3-60156985cc61"",
+        "snaptrade-user-123",
+        "adf2aa34-8219-40f7-a6b3-60156985cc61",
     )
     
     resp, httpRes, err := request.Execute()
@@ -191,8 +191,8 @@ func main() {
 
     request := client.ConnectionsApi.ListBrokerageAuthorizationAccounts(
         "87b24961-b51e-4db8-9226-f198f6518a89",
-        ""snaptrade-user-123"",
-        ""adf2aa34-8219-40f7-a6b3-60156985cc61"",
+        "snaptrade-user-123",
+        "adf2aa34-8219-40f7-a6b3-60156985cc61",
     )
     
     resp, httpRes, err := request.Execute()
@@ -253,8 +253,8 @@ func main() {
     client := snaptrade.NewAPIClient(configuration)
 
     request := client.ConnectionsApi.ListBrokerageAuthorizations(
-        ""snaptrade-user-123"",
-        ""adf2aa34-8219-40f7-a6b3-60156985cc61"",
+        "snaptrade-user-123",
+        "adf2aa34-8219-40f7-a6b3-60156985cc61",
     )
     
     resp, httpRes, err := request.Execute()
@@ -309,8 +309,8 @@ func main() {
 
     request := client.ConnectionsApi.ListConnectionAccounts(
         "87b24961-b51e-4db8-9226-f198f6518a89",
-        ""snaptrade-user-123"",
-        ""adf2aa34-8219-40f7-a6b3-60156985cc61"",
+        "snaptrade-user-123",
+        "adf2aa34-8219-40f7-a6b3-60156985cc61",
     )
     
     resp, httpRes, err := request.Execute()
@@ -355,8 +355,8 @@ func main() {
 
     request := client.ConnectionsApi.RefreshBrokerageAuthorization(
         "87b24961-b51e-4db8-9226-f198f6518a89",
-        ""snaptrade-user-123"",
-        ""adf2aa34-8219-40f7-a6b3-60156985cc61"",
+        "snaptrade-user-123",
+        "adf2aa34-8219-40f7-a6b3-60156985cc61",
     )
     
     resp, httpRes, err := request.Execute()
@@ -400,11 +400,11 @@ func main() {
     client := snaptrade.NewAPIClient(configuration)
 
     request := client.ConnectionsApi.ReturnRates(
-        ""snaptrade-user-123"",
-        ""adf2aa34-8219-40f7-a6b3-60156985cc61"",
+        "snaptrade-user-123",
+        "adf2aa34-8219-40f7-a6b3-60156985cc61",
         "87b24961-b51e-4db8-9226-f198f6518a89",
     )
-    request.Timeframes(""ALL,1Y"")
+    request.Timeframes("ALL,1Y")
     
     resp, httpRes, err := request.Execute()
 
@@ -448,8 +448,8 @@ func main() {
 
     request := client.ConnectionsApi.SyncBrokerageAuthorizationTransactions(
         "87b24961-b51e-4db8-9226-f198f6518a89",
-        ""snaptrade-user-123"",
-        ""adf2aa34-8219-40f7-a6b3-60156985cc61"",
+        "snaptrade-user-123",
+        "adf2aa34-8219-40f7-a6b3-60156985cc61",
     )
     
     resp, httpRes, err := request.Execute()

@@ -84,7 +84,6 @@ import { StockPlanAccountVestedValue } from './stock-plan-account-vested-value';
 /**
  * @type ConnectionAccount
  * A single account under a connection, from the `kind`-discriminated union used by `Connections_listConnectionAccounts` and `AccountInformation_listAllUserAccounts`. Use `kind` to determine which schema is present.  `investment`, `deposit`, `line_of_credit`, `annuity`, `mortgage`, and `stock_plan` are implemented today.  **Beta:** `stock_plan` is returned only for partners it has been enabled for -- please contact the SnapTrade team to enable it. Until then, stock plan accounts are returned as `investment`. 
- * @export
  */
 export type ConnectionAccount = { kind: 'annuity' } & AnnuityAccount | { kind: 'deposit' } & DepositAccount | { kind: 'investment' } & InvestmentAccount | { kind: 'line_of_credit' } & LineOfCreditAccount | { kind: 'mortgage' } & MortgageAccount | { kind: 'stock_plan' } & StockPlanAccount;
 
