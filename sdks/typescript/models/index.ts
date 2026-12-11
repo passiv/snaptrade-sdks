@@ -101,6 +101,7 @@ export * from './figi-instrument-nullable';
 export * from './future-instrument';
 export * from './future-option-instrument';
 export * from './holdings-status';
+export * from './index-instrument';
 export * from './institution';
 export * from './institution-connection';
 export * from './institution-connection-nullable';

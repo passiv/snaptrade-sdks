@@ -136,6 +136,7 @@ from snaptrade_client.model.holdings_status import HoldingsStatus
 from snaptrade_client.model.holdings_sync_status_date import HoldingsSyncStatusDate
 from snaptrade_client.model.holdings_sync_status_date_nullable import HoldingsSyncStatusDateNullable
 from snaptrade_client.model.id import Id
+from snaptrade_client.model.index_instrument import IndexInstrument
 from snaptrade_client.model.institution import Institution
 from snaptrade_client.model.institution_connection import InstitutionConnection
 from snaptrade_client.model.institution_connection_methods import InstitutionConnectionMethods

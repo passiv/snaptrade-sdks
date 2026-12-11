@@ -76,6 +76,7 @@ import { EtfInstrument } from './etf-instrument';
 import { FigiInstrumentNullable } from './figi-instrument-nullable';
 import { FutureInstrument } from './future-instrument';
 import { FutureOptionInstrument } from './future-option-instrument';
+import { IndexInstrument } from './index-instrument';
 import { MutualFundInstrument } from './mutual-fund-instrument';
 import { OptionInstrument } from './option-instrument';
 import { OtherInstrument } from './other-instrument';
@@ -89,6 +90,6 @@ import { UnderlyingTokenizedAssetInstrument } from './underlying-tokenized-asset
  * Instrument metadata for a V2 position. Use `kind` to determine which schema is present.
  * @export
  */
-export type Instrument = { kind: 'adr' } & AdrInstrument | { kind: 'bond' } & OtherInstrument | { kind: 'cash' } & CashInstrument | { kind: 'cef' } & CefInstrument | { kind: 'cfd' } & CfdInstrument | { kind: 'crypto' } & CryptoInstrument | { kind: 'etf' } & EtfInstrument | { kind: 'future' } & FutureInstrument | { kind: 'future_option' } & FutureOptionInstrument | { kind: 'mutualfund' } & MutualFundInstrument | { kind: 'option' } & OptionInstrument | { kind: 'other' } & OtherInstrument | { kind: 'preferred_stock' } & PreferredStockInstrument | { kind: 'stock' } & StockInstrument | { kind: 'tokenized_asset' } & TokenizedAssetInstrument;
+export type Instrument = { kind: 'adr' } & AdrInstrument | { kind: 'bond' } & OtherInstrument | { kind: 'cash' } & CashInstrument | { kind: 'cef' } & CefInstrument | { kind: 'cfd' } & CfdInstrument | { kind: 'crypto' } & CryptoInstrument | { kind: 'etf' } & EtfInstrument | { kind: 'future' } & FutureInstrument | { kind: 'future_option' } & FutureOptionInstrument | { kind: 'index' } & IndexInstrument | { kind: 'mutualfund' } & MutualFundInstrument | { kind: 'option' } & OptionInstrument | { kind: 'other' } & OtherInstrument | { kind: 'preferred_stock' } & PreferredStockInstrument | { kind: 'stock' } & StockInstrument | { kind: 'tokenized_asset' } & TokenizedAssetInstrument;
 
 

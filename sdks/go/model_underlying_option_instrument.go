@@ -22,6 +22,7 @@ type UnderlyingOptionInstrument struct {
 	CefInstrument *CefInstrument
 	CryptoInstrument *CryptoInstrument
 	EtfInstrument *EtfInstrument
+	IndexInstrument *IndexInstrument
 	MutualFundInstrument *MutualFundInstrument
 	OtherInstrument *OtherInstrument
 	PreferredStockInstrument *PreferredStockInstrument
@@ -53,6 +54,13 @@ func CryptoInstrumentAsUnderlyingOptionInstrument(v *CryptoInstrument) Underlyin
 func EtfInstrumentAsUnderlyingOptionInstrument(v *EtfInstrument) UnderlyingOptionInstrument {
 	return UnderlyingOptionInstrument{
 		EtfInstrument: v,
+	}
+}
+
+// IndexInstrumentAsUnderlyingOptionInstrument is a convenience function that returns IndexInstrument wrapped in UnderlyingOptionInstrument
+func IndexInstrumentAsUnderlyingOptionInstrument(v *IndexInstrument) UnderlyingOptionInstrument {
+	return UnderlyingOptionInstrument{
+		IndexInstrument: v,
 	}
 }
 
@@ -139,6 +147,12 @@ func (dst *UnderlyingOptionInstrument) UnmarshalJSON(data []byte) error {
 			return fmt.Errorf("failed to unmarshal UnderlyingOptionInstrument as EtfInstrument: %w", err)
 		}
 		dst.EtfInstrument = &value
+	case "index":
+		var value IndexInstrument
+		if err := json.Unmarshal(data, &value); err != nil {
+			return fmt.Errorf("failed to unmarshal UnderlyingOptionInstrument as IndexInstrument: %w", err)
+		}
+		dst.IndexInstrument = &value
 	case "mutualfund":
 		var value MutualFundInstrument
 		if err := json.Unmarshal(data, &value); err != nil {
@@ -187,6 +201,10 @@ func (src UnderlyingOptionInstrument) MarshalJSON() ([]byte, error) {
 		return json.Marshal(&src.EtfInstrument)
 	}
 
+	if src.IndexInstrument != nil {
+		return json.Marshal(&src.IndexInstrument)
+	}
+
 	if src.MutualFundInstrument != nil {
 		return json.Marshal(&src.MutualFundInstrument)
 	}
@@ -225,6 +243,10 @@ func (obj *UnderlyingOptionInstrument) GetActualInstance() (interface{}) {
 
 	if obj.EtfInstrument != nil {
 		return obj.EtfInstrument
+	}
+
+	if obj.IndexInstrument != nil {
+		return obj.IndexInstrument
 	}
 
 	if obj.MutualFundInstrument != nil {

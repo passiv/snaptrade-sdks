@@ -44,6 +44,7 @@ class UnderlyingOptionInstrument(
                     'CefInstrument': CefInstrument,
                     'CryptoInstrument': CryptoInstrument,
                     'EtfInstrument': EtfInstrument,
+                    'IndexInstrument': IndexInstrument,
                     'MutualFundInstrument': MutualFundInstrument,
                     'OtherInstrument': OtherInstrument,
                     'PreferredStockInstrument': PreferredStockInstrument,
@@ -53,6 +54,7 @@ class UnderlyingOptionInstrument(
                     'cef': CefInstrument,
                     'crypto': CryptoInstrument,
                     'etf': EtfInstrument,
+                    'index': IndexInstrument,
                     'mutualfund': MutualFundInstrument,
                     'other': OtherInstrument,
                     'preferred_stock': PreferredStockInstrument,
@@ -79,6 +81,7 @@ class UnderlyingOptionInstrument(
                 AdrInstrument,
                 OtherInstrument,
                 PreferredStockInstrument,
+                IndexInstrument,
             ]
 
 
@@ -99,6 +102,7 @@ from snaptrade_client.model.adr_instrument import AdrInstrument
 from snaptrade_client.model.cef_instrument import CefInstrument
 from snaptrade_client.model.crypto_instrument import CryptoInstrument
 from snaptrade_client.model.etf_instrument import EtfInstrument
+from snaptrade_client.model.index_instrument import IndexInstrument
 from snaptrade_client.model.mutual_fund_instrument import MutualFundInstrument
 from snaptrade_client.model.other_instrument import OtherInstrument
 from snaptrade_client.model.preferred_stock_instrument import PreferredStockInstrument

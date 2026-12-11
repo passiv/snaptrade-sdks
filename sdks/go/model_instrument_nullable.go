@@ -26,6 +26,7 @@ type InstrumentNullable struct {
 	EtfInstrument *EtfInstrument
 	FutureInstrument *FutureInstrument
 	FutureOptionInstrument *FutureOptionInstrument
+	IndexInstrument *IndexInstrument
 	MutualFundInstrument *MutualFundInstrument
 	OptionInstrument *OptionInstrument
 	OtherInstrument *OtherInstrument
@@ -87,6 +88,13 @@ func FutureInstrumentAsInstrumentNullable(v *FutureInstrument) InstrumentNullabl
 func FutureOptionInstrumentAsInstrumentNullable(v *FutureOptionInstrument) InstrumentNullable {
 	return InstrumentNullable{
 		FutureOptionInstrument: v,
+	}
+}
+
+// IndexInstrumentAsInstrumentNullable is a convenience function that returns IndexInstrument wrapped in InstrumentNullable
+func IndexInstrumentAsInstrumentNullable(v *IndexInstrument) InstrumentNullable {
+	return InstrumentNullable{
+		IndexInstrument: v,
 	}
 }
 
@@ -211,6 +219,12 @@ func (dst *InstrumentNullable) UnmarshalJSON(data []byte) error {
 			return fmt.Errorf("failed to unmarshal InstrumentNullable as FutureOptionInstrument: %w", err)
 		}
 		dst.FutureOptionInstrument = &value
+	case "index":
+		var value IndexInstrument
+		if err := json.Unmarshal(data, &value); err != nil {
+			return fmt.Errorf("failed to unmarshal InstrumentNullable as IndexInstrument: %w", err)
+		}
+		dst.IndexInstrument = &value
 	case "mutualfund":
 		var value MutualFundInstrument
 		if err := json.Unmarshal(data, &value); err != nil {
@@ -287,6 +301,10 @@ func (src InstrumentNullable) MarshalJSON() ([]byte, error) {
 		return json.Marshal(&src.FutureOptionInstrument)
 	}
 
+	if src.IndexInstrument != nil {
+		return json.Marshal(&src.IndexInstrument)
+	}
+
 	if src.MutualFundInstrument != nil {
 		return json.Marshal(&src.MutualFundInstrument)
 	}
@@ -349,6 +367,10 @@ func (obj *InstrumentNullable) GetActualInstance() (interface{}) {
 
 	if obj.FutureOptionInstrument != nil {
 		return obj.FutureOptionInstrument
+	}
+
+	if obj.IndexInstrument != nil {
+		return obj.IndexInstrument
 	}
 
 	if obj.MutualFundInstrument != nil {

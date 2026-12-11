@@ -23,6 +23,7 @@ from snaptrade_client.type.crypto_instrument import CryptoInstrument
 from snaptrade_client.type.etf_instrument import EtfInstrument
 from snaptrade_client.type.future_instrument import FutureInstrument
 from snaptrade_client.type.future_option_instrument import FutureOptionInstrument
+from snaptrade_client.type.index_instrument import IndexInstrument
 from snaptrade_client.type.mutual_fund_instrument import MutualFundInstrument
 from snaptrade_client.type.option_instrument import OptionInstrument
 from snaptrade_client.type.other_instrument import OtherInstrument
@@ -30,4 +31,4 @@ from snaptrade_client.type.preferred_stock_instrument import PreferredStockInstr
 from snaptrade_client.type.stock_instrument import StockInstrument
 from snaptrade_client.type.tokenized_asset_instrument import TokenizedAssetInstrument
 
-Instrument = typing.Union[StockInstrument,OptionInstrument,CryptoInstrument,FutureInstrument,FutureOptionInstrument,EtfInstrument,MutualFundInstrument,CefInstrument,AdrInstrument,CfdInstrument,TokenizedAssetInstrument,OtherInstrument,CashInstrument,PreferredStockInstrument]
+Instrument = typing.Union[StockInstrument,OptionInstrument,CryptoInstrument,FutureInstrument,FutureOptionInstrument,EtfInstrument,MutualFundInstrument,CefInstrument,AdrInstrument,CfdInstrument,TokenizedAssetInstrument,OtherInstrument,CashInstrument,PreferredStockInstrument,IndexInstrument]

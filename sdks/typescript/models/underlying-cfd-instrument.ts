@@ -72,6 +72,7 @@ import { CefInstrument } from './cef-instrument';
 import { CryptoInstrument } from './crypto-instrument';
 import { EtfInstrument } from './etf-instrument';
 import { FigiInstrumentNullable } from './figi-instrument-nullable';
+import { IndexInstrument } from './index-instrument';
 import { MutualFundInstrument } from './mutual-fund-instrument';
 import { OtherInstrument } from './other-instrument';
 import { PreferredStockInstrument } from './preferred-stock-instrument';
@@ -82,6 +83,6 @@ import { StockInstrument } from './stock-instrument';
  * The underlying instrument referenced by a CFD contract.
  * @export
  */
-export type UnderlyingCfdInstrument = { kind: 'adr' } & AdrInstrument | { kind: 'bond' } & OtherInstrument | { kind: 'cef' } & CefInstrument | { kind: 'crypto' } & CryptoInstrument | { kind: 'etf' } & EtfInstrument | { kind: 'mutualfund' } & MutualFundInstrument | { kind: 'other' } & OtherInstrument | { kind: 'preferred_stock' } & PreferredStockInstrument | { kind: 'stock' } & StockInstrument;
+export type UnderlyingCfdInstrument = { kind: 'adr' } & AdrInstrument | { kind: 'bond' } & OtherInstrument | { kind: 'cef' } & CefInstrument | { kind: 'crypto' } & CryptoInstrument | { kind: 'etf' } & EtfInstrument | { kind: 'index' } & IndexInstrument | { kind: 'mutualfund' } & MutualFundInstrument | { kind: 'other' } & OtherInstrument | { kind: 'preferred_stock' } & PreferredStockInstrument | { kind: 'stock' } & StockInstrument;
 
 
