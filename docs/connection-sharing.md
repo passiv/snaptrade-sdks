@@ -2,7 +2,7 @@
 
 Users with a SnapTrade Personal account can sign in through your app's [Connection Portal](https://docs.snaptrade.com/docs/implement-connection-portal) and share an existing brokerage connection with your app, instead of connecting it again. Users new to SnapTrade can create an account and connect their brokerage there too.
 
-**Most integrations need no code changes.** Shared connections work through your existing API integration, and your current connection flows keep working as they do today. The exception: if your app automatically refreshes, disables, or syncs transactions on its connections, make sure it can [handle a not found error](#connection-sharing-what-works-differently) on those calls.
+**Most integrations need no code changes.** Shared connections work through your existing API integration, and your current connection flows keep working as they do today. The exception: if your app automatically disables its connections, make sure it can [handle a not found error](#connection-sharing-what-works-differently) on that call.
 
 ## How It Works
 
@@ -32,7 +32,7 @@ Users sign in with their SnapTrade email and password, plus a code if they have 
 
 ## What Your App Sees
 
-Shared connections and their accounts come back from the same endpoints, in the same shape, as connections your app created. The API doesn't mark them as shared. Your plan, add-ons, and trading permissions apply, not the owner's.
+Shared connections and their accounts come back from the same endpoints, in the same shape, as connections your app created. The API doesn't mark them as shared. Your plan, add-ons, and trading permissions apply, not the owner's. Shared connections are billed like any other: a user with a shared connection counts as one of your connected users for the month.
 
 ### Access Level
 
@@ -61,7 +61,7 @@ The user sees the access level before confirming. Sharing never changes the type
 ### What Works Differently
 
 - **Connection `type`:** This field shows the type of the owner's connection, not your access. A read-only share of a trading connection still shows `trade`, and trading requests on it return a not found error.
-- **Tax lots:** These may be missing on shared connections, even if you have the add-on.
+- **Tax lots:** With the [Tax Lots add-on](https://docs.snaptrade.com/docs/tax-lots), lots are returned on shared connections at supported brokerages, and those users count toward the add-on charge. Lots appear after the connection's next sync.
 
 ## Reconnecting and Upgrading
 
@@ -103,3 +103,6 @@ Your existing connections and flows stay as they are. Once connection sharing is
 
 **Can the same brokerage account appear twice for one user?**
 Yes. If a user already connected an account through your app and also shares their SnapTrade Personal connection to it, you see two separate connections with different connection and account IDs.
+
+**Am I billed for shared connections?**
+Yes, the same way as for connections your app created. A user counts once per month as a connected user, whether their connections are shared or created through your app.
