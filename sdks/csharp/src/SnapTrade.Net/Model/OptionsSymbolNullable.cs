@@ -78,7 +78,7 @@ namespace SnapTrade.Net.Model
         /// <param name="expirationDate">The option expiration date. (required).</param>
         /// <param name="isMiniOption">Whether the option is a mini option. Mini options have 10 underlying shares per contract instead of the standard 100..</param>
         /// <param name="underlyingSymbol">underlyingSymbol (required).</param>
-        public OptionsSymbolNullable(string id = default(string), string ticker = default(string), OptionTypeEnum optionType = default(OptionTypeEnum), double strikePrice = default(double), DateTime expirationDate = default(DateTime), bool isMiniOption = default(bool), UnderlyingSymbol underlyingSymbol = default(UnderlyingSymbol)) : base()
+        public OptionsSymbolNullable(string id = default(string), string ticker = default(string), OptionTypeEnum optionType = default(OptionTypeEnum), double strikePrice = default(double), DateTime expirationDate = default(DateTime), bool isMiniOption = default(bool), UnderlyingSymbol underlyingSymbol = default(UnderlyingSymbol))
         {
             // to ensure "id" is required (not null)
             if (id == null)
@@ -161,7 +161,6 @@ namespace SnapTrade.Net.Model
         {
             StringBuilder sb = new StringBuilder();
             sb.Append("class OptionsSymbolNullable {\n");
-            sb.Append("  ").Append(base.ToString().Replace("\n", "\n  ")).Append("\n");
             sb.Append("  Id: ").Append(Id).Append("\n");
             sb.Append("  Ticker: ").Append(Ticker).Append("\n");
             sb.Append("  OptionType: ").Append(OptionType).Append("\n");
@@ -178,7 +177,7 @@ namespace SnapTrade.Net.Model
         /// Returns the JSON string presentation of the object
         /// </summary>
         /// <returns>JSON string presentation of the object</returns>
-        public string ToJson()
+        public virtual string ToJson()
         {
             return Newtonsoft.Json.JsonConvert.SerializeObject(this, Newtonsoft.Json.Formatting.Indented);
         }
@@ -204,34 +203,34 @@ namespace SnapTrade.Net.Model
             {
                 return false;
             }
-            return base.Equals(input) && 
+            return 
                 (
                     this.Id == input.Id ||
                     (this.Id != null &&
                     this.Id.Equals(input.Id))
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.Ticker == input.Ticker ||
                     (this.Ticker != null &&
                     this.Ticker.Equals(input.Ticker))
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.OptionType == input.OptionType ||
                     this.OptionType.Equals(input.OptionType)
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.StrikePrice == input.StrikePrice ||
                     this.StrikePrice.Equals(input.StrikePrice)
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.ExpirationDate == input.ExpirationDate ||
                     (this.ExpirationDate != null &&
                     this.ExpirationDate.Equals(input.ExpirationDate))
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.IsMiniOption == input.IsMiniOption ||
                     this.IsMiniOption.Equals(input.IsMiniOption)
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.UnderlyingSymbol == input.UnderlyingSymbol ||
                     (this.UnderlyingSymbol != null &&
@@ -248,7 +247,7 @@ namespace SnapTrade.Net.Model
         {
             unchecked // Overflow is fine, just wrap
             {
-                int hashCode = base.GetHashCode();
+                int hashCode = 41;
                 if (this.Id != null)
                 {
                     hashCode = (hashCode * 59) + this.Id.GetHashCode();
@@ -267,10 +266,6 @@ namespace SnapTrade.Net.Model
                 if (this.UnderlyingSymbol != null)
                 {
                     hashCode = (hashCode * 59) + this.UnderlyingSymbol.GetHashCode();
-                }
-                if (this.AdditionalProperties != null)
-                {
-                    hashCode = (hashCode * 59) + this.AdditionalProperties.GetHashCode();
                 }
                 return hashCode;
             }

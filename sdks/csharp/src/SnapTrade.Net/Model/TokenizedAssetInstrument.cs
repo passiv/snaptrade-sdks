@@ -70,7 +70,7 @@ namespace SnapTrade.Net.Model
         /// <param name="symbol">Display symbol of the underlying stock or ETF, not a token-specific ticker. (required).</param>
         /// <param name="description">Display name of the underlying stock or ETF, when available..</param>
         /// <param name="underlyingInstrument">The listed stock or ETF underlying a tokenized asset. (required).</param>
-        public TokenizedAssetInstrument(KindEnum kind = default(KindEnum), string id = default(string), string symbol = default(string), string description = default(string), UnderlyingTokenizedAssetInstrument underlyingInstrument = default(UnderlyingTokenizedAssetInstrument)) : base()
+        public TokenizedAssetInstrument(KindEnum kind = default(KindEnum), string id = default(string), string symbol = default(string), string description = default(string), UnderlyingTokenizedAssetInstrument underlyingInstrument = default(UnderlyingTokenizedAssetInstrument))
         {
             this.Kind = kind;
             // to ensure "id" is required (not null)
@@ -137,7 +137,6 @@ namespace SnapTrade.Net.Model
         {
             StringBuilder sb = new StringBuilder();
             sb.Append("class TokenizedAssetInstrument {\n");
-            sb.Append("  ").Append(base.ToString().Replace("\n", "\n  ")).Append("\n");
             sb.Append("  Kind: ").Append(Kind).Append("\n");
             sb.Append("  Id: ").Append(Id).Append("\n");
             sb.Append("  Symbol: ").Append(Symbol).Append("\n");
@@ -152,7 +151,7 @@ namespace SnapTrade.Net.Model
         /// Returns the JSON string presentation of the object
         /// </summary>
         /// <returns>JSON string presentation of the object</returns>
-        public string ToJson()
+        public virtual string ToJson()
         {
             return Newtonsoft.Json.JsonConvert.SerializeObject(this, Newtonsoft.Json.Formatting.Indented);
         }
@@ -178,26 +177,26 @@ namespace SnapTrade.Net.Model
             {
                 return false;
             }
-            return base.Equals(input) && 
+            return 
                 (
                     this.Kind == input.Kind ||
                     this.Kind.Equals(input.Kind)
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.Id == input.Id ||
                     (this.Id != null &&
                     this.Id.Equals(input.Id))
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.Symbol == input.Symbol ||
                     (this.Symbol != null &&
                     this.Symbol.Equals(input.Symbol))
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.Description == input.Description ||
                     (this.Description != null &&
                     this.Description.Equals(input.Description))
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.UnderlyingInstrument == input.UnderlyingInstrument ||
                     (this.UnderlyingInstrument != null &&
@@ -214,7 +213,7 @@ namespace SnapTrade.Net.Model
         {
             unchecked // Overflow is fine, just wrap
             {
-                int hashCode = base.GetHashCode();
+                int hashCode = 41;
                 hashCode = (hashCode * 59) + this.Kind.GetHashCode();
                 if (this.Id != null)
                 {
@@ -231,10 +230,6 @@ namespace SnapTrade.Net.Model
                 if (this.UnderlyingInstrument != null)
                 {
                     hashCode = (hashCode * 59) + this.UnderlyingInstrument.GetHashCode();
-                }
-                if (this.AdditionalProperties != null)
-                {
-                    hashCode = (hashCode * 59) + this.AdditionalProperties.GetHashCode();
                 }
                 return hashCode;
             }

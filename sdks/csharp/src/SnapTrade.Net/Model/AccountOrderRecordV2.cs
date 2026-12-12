@@ -110,7 +110,7 @@ namespace SnapTrade.Net.Model
         /// <param name="stopPrice">The stop price is the price at which a stop order is triggered. Should only apply to &#x60;Stop&#x60; and &#x60;StopLimit&#x60; orders..</param>
         /// <param name="trailingStop">trailingStop.</param>
         /// <param name="legs">List of legs that make up the order..</param>
-        public AccountOrderRecordV2(string brokerageOrderId = default(string), string brokerageGroupOrderId = default(string), AccountOrderRecordV2OrderRoleNullable? orderRole = default(AccountOrderRecordV2OrderRoleNullable?), AccountOrderRecordStatus? status = default(AccountOrderRecordStatus?), string orderType = default(string), string timeInForce = default(string), DateTime timePlaced = default(DateTime), DateTime? timeExecuted = default(DateTime?), string priceCurrency = default(string), PriceEffectEnum priceEffect = default(PriceEffectEnum), decimal? executionPrice = default(decimal?), decimal? limitPrice = default(decimal?), decimal? stopPrice = default(decimal?), TrailingStopNullable trailingStop = default(TrailingStopNullable), List<AccountOrderRecordLeg> legs = default(List<AccountOrderRecordLeg>)) : base()
+        public AccountOrderRecordV2(string brokerageOrderId = default(string), string brokerageGroupOrderId = default(string), AccountOrderRecordV2OrderRoleNullable? orderRole = default(AccountOrderRecordV2OrderRoleNullable?), AccountOrderRecordStatus? status = default(AccountOrderRecordStatus?), string orderType = default(string), string timeInForce = default(string), DateTime timePlaced = default(DateTime), DateTime? timeExecuted = default(DateTime?), string priceCurrency = default(string), PriceEffectEnum priceEffect = default(PriceEffectEnum), decimal? executionPrice = default(decimal?), decimal? limitPrice = default(decimal?), decimal? stopPrice = default(decimal?), TrailingStopNullable trailingStop = default(TrailingStopNullable), List<AccountOrderRecordLeg> legs = default(List<AccountOrderRecordLeg>))
         {
             this.PriceEffect = priceEffect;
             this.BrokerageOrderId = brokerageOrderId;
@@ -230,7 +230,6 @@ namespace SnapTrade.Net.Model
         {
             StringBuilder sb = new StringBuilder();
             sb.Append("class AccountOrderRecordV2 {\n");
-            sb.Append("  ").Append(base.ToString().Replace("\n", "\n  ")).Append("\n");
             sb.Append("  BrokerageOrderId: ").Append(BrokerageOrderId).Append("\n");
             sb.Append("  BrokerageGroupOrderId: ").Append(BrokerageGroupOrderId).Append("\n");
             sb.Append("  OrderRole: ").Append(OrderRole).Append("\n");
@@ -255,7 +254,7 @@ namespace SnapTrade.Net.Model
         /// Returns the JSON string presentation of the object
         /// </summary>
         /// <returns>JSON string presentation of the object</returns>
-        public string ToJson()
+        public virtual string ToJson()
         {
             return Newtonsoft.Json.JsonConvert.SerializeObject(this, Newtonsoft.Json.Formatting.Indented);
         }
@@ -281,74 +280,74 @@ namespace SnapTrade.Net.Model
             {
                 return false;
             }
-            return base.Equals(input) && 
+            return 
                 (
                     this.BrokerageOrderId == input.BrokerageOrderId ||
                     (this.BrokerageOrderId != null &&
                     this.BrokerageOrderId.Equals(input.BrokerageOrderId))
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.BrokerageGroupOrderId == input.BrokerageGroupOrderId ||
                     (this.BrokerageGroupOrderId != null &&
                     this.BrokerageGroupOrderId.Equals(input.BrokerageGroupOrderId))
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.OrderRole == input.OrderRole ||
                     this.OrderRole.Equals(input.OrderRole)
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.Status == input.Status ||
                     this.Status.Equals(input.Status)
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.OrderType == input.OrderType ||
                     (this.OrderType != null &&
                     this.OrderType.Equals(input.OrderType))
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.TimeInForce == input.TimeInForce ||
                     (this.TimeInForce != null &&
                     this.TimeInForce.Equals(input.TimeInForce))
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.TimePlaced == input.TimePlaced ||
                     (this.TimePlaced != null &&
                     this.TimePlaced.Equals(input.TimePlaced))
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.TimeExecuted == input.TimeExecuted ||
                     (this.TimeExecuted != null &&
                     this.TimeExecuted.Equals(input.TimeExecuted))
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.PriceCurrency == input.PriceCurrency ||
                     (this.PriceCurrency != null &&
                     this.PriceCurrency.Equals(input.PriceCurrency))
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.PriceEffect == input.PriceEffect ||
                     this.PriceEffect.Equals(input.PriceEffect)
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.ExecutionPrice == input.ExecutionPrice ||
                     (this.ExecutionPrice != null &&
                     this.ExecutionPrice.Equals(input.ExecutionPrice))
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.LimitPrice == input.LimitPrice ||
                     (this.LimitPrice != null &&
                     this.LimitPrice.Equals(input.LimitPrice))
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.StopPrice == input.StopPrice ||
                     (this.StopPrice != null &&
                     this.StopPrice.Equals(input.StopPrice))
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.TrailingStop == input.TrailingStop ||
                     (this.TrailingStop != null &&
                     this.TrailingStop.Equals(input.TrailingStop))
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.Legs == input.Legs ||
                     this.Legs != null &&
@@ -366,7 +365,7 @@ namespace SnapTrade.Net.Model
         {
             unchecked // Overflow is fine, just wrap
             {
-                int hashCode = base.GetHashCode();
+                int hashCode = 41;
                 if (this.BrokerageOrderId != null)
                 {
                     hashCode = (hashCode * 59) + this.BrokerageOrderId.GetHashCode();
@@ -417,10 +416,6 @@ namespace SnapTrade.Net.Model
                 if (this.Legs != null)
                 {
                     hashCode = (hashCode * 59) + this.Legs.GetHashCode();
-                }
-                if (this.AdditionalProperties != null)
-                {
-                    hashCode = (hashCode * 59) + this.AdditionalProperties.GetHashCode();
                 }
                 return hashCode;
             }

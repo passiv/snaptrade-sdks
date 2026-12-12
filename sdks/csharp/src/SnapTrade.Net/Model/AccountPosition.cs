@@ -50,7 +50,7 @@ namespace SnapTrade.Net.Model
         /// <param name="currency">ISO-4217 currency code for the position &#x60;price&#x60; and &#x60;cost_basis&#x60;..</param>
         /// <param name="cashEquivalent">Present for mutual fund positions and for other instrument kinds when true. A true value means the position is also counted in cash balance or buying power..</param>
         /// <param name="taxLots">List of tax lots for the given position. Disabled by default; enable via the Customer Dashboard Add-ons page. When enabled, this field is included for security positions (&#x60;stock&#x60;, &#x60;preferred_stock&#x60;, &#x60;adr&#x60;, &#x60;etf&#x60;, &#x60;mutualfund&#x60;, &#x60;cef&#x60;, &#x60;crypto&#x60;, &#x60;bond&#x60;, and &#x60;other&#x60;). For these positions, an empty list means no tax lot data is available. Availability varies by brokerage and position. This field is omitted for options, futures, future options, CFDs, tokenized assets, and cash, or when the feature is disabled..</param>
-        public AccountPosition(Instrument instrument = default(Instrument), decimal? units = default(decimal?), decimal? price = default(decimal?), decimal? costBasis = default(decimal?), string currency = default(string), bool cashEquivalent = default(bool), List<TaxLot> taxLots = default(List<TaxLot>)) : base()
+        public AccountPosition(Instrument instrument = default(Instrument), decimal? units = default(decimal?), decimal? price = default(decimal?), decimal? costBasis = default(decimal?), string currency = default(string), bool cashEquivalent = default(bool), List<TaxLot> taxLots = default(List<TaxLot>))
         {
             // to ensure "instrument" is required (not null)
             if (instrument == null)
@@ -133,7 +133,6 @@ namespace SnapTrade.Net.Model
         {
             StringBuilder sb = new StringBuilder();
             sb.Append("class AccountPosition {\n");
-            sb.Append("  ").Append(base.ToString().Replace("\n", "\n  ")).Append("\n");
             sb.Append("  Instrument: ").Append(Instrument).Append("\n");
             sb.Append("  Units: ").Append(Units).Append("\n");
             sb.Append("  Price: ").Append(Price).Append("\n");
@@ -150,7 +149,7 @@ namespace SnapTrade.Net.Model
         /// Returns the JSON string presentation of the object
         /// </summary>
         /// <returns>JSON string presentation of the object</returns>
-        public string ToJson()
+        public virtual string ToJson()
         {
             return Newtonsoft.Json.JsonConvert.SerializeObject(this, Newtonsoft.Json.Formatting.Indented);
         }
@@ -176,36 +175,36 @@ namespace SnapTrade.Net.Model
             {
                 return false;
             }
-            return base.Equals(input) && 
+            return 
                 (
                     this.Instrument == input.Instrument ||
                     (this.Instrument != null &&
                     this.Instrument.Equals(input.Instrument))
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.Units == input.Units ||
                     (this.Units != null &&
                     this.Units.Equals(input.Units))
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.Price == input.Price ||
                     (this.Price != null &&
                     this.Price.Equals(input.Price))
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.CostBasis == input.CostBasis ||
                     (this.CostBasis != null &&
                     this.CostBasis.Equals(input.CostBasis))
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.Currency == input.Currency ||
                     (this.Currency != null &&
                     this.Currency.Equals(input.Currency))
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.CashEquivalent == input.CashEquivalent ||
                     this.CashEquivalent.Equals(input.CashEquivalent)
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.TaxLots == input.TaxLots ||
                     this.TaxLots != null &&
@@ -223,7 +222,7 @@ namespace SnapTrade.Net.Model
         {
             unchecked // Overflow is fine, just wrap
             {
-                int hashCode = base.GetHashCode();
+                int hashCode = 41;
                 if (this.Instrument != null)
                 {
                     hashCode = (hashCode * 59) + this.Instrument.GetHashCode();
@@ -248,10 +247,6 @@ namespace SnapTrade.Net.Model
                 if (this.TaxLots != null)
                 {
                     hashCode = (hashCode * 59) + this.TaxLots.GetHashCode();
-                }
-                if (this.AdditionalProperties != null)
-                {
-                    hashCode = (hashCode * 59) + this.AdditionalProperties.GetHashCode();
                 }
                 return hashCode;
             }

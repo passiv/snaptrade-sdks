@@ -40,7 +40,7 @@ namespace SnapTrade.Net.Model
         /// <param name="assetType">Type of instrument for the leg. - EQUITY - OPTION - CRYPTO .</param>
         /// <param name="exchangeMicCode">Market Identifier Code (MIC) for the exchange on which the instrument trades. Omitted for instruments with no listing exchange, such as index options (VIX, SPX). .</param>
         /// <param name="figiCode">Financial Instrument Global Identifier (FIGI) if available..</param>
-        public AccountOrderRecordLegInstrument(string symbol = default(string), string description = default(string), string assetType = default(string), string exchangeMicCode = default(string), string figiCode = default(string)) : base()
+        public AccountOrderRecordLegInstrument(string symbol = default(string), string description = default(string), string assetType = default(string), string exchangeMicCode = default(string), string figiCode = default(string))
         {
             this.Symbol = symbol;
             this.Description = description;
@@ -99,7 +99,6 @@ namespace SnapTrade.Net.Model
         {
             StringBuilder sb = new StringBuilder();
             sb.Append("class AccountOrderRecordLegInstrument {\n");
-            sb.Append("  ").Append(base.ToString().Replace("\n", "\n  ")).Append("\n");
             sb.Append("  Symbol: ").Append(Symbol).Append("\n");
             sb.Append("  Description: ").Append(Description).Append("\n");
             sb.Append("  AssetType: ").Append(AssetType).Append("\n");
@@ -114,7 +113,7 @@ namespace SnapTrade.Net.Model
         /// Returns the JSON string presentation of the object
         /// </summary>
         /// <returns>JSON string presentation of the object</returns>
-        public string ToJson()
+        public virtual string ToJson()
         {
             return Newtonsoft.Json.JsonConvert.SerializeObject(this, Newtonsoft.Json.Formatting.Indented);
         }
@@ -140,27 +139,27 @@ namespace SnapTrade.Net.Model
             {
                 return false;
             }
-            return base.Equals(input) && 
+            return 
                 (
                     this.Symbol == input.Symbol ||
                     (this.Symbol != null &&
                     this.Symbol.Equals(input.Symbol))
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.Description == input.Description ||
                     (this.Description != null &&
                     this.Description.Equals(input.Description))
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.AssetType == input.AssetType ||
                     (this.AssetType != null &&
                     this.AssetType.Equals(input.AssetType))
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.ExchangeMicCode == input.ExchangeMicCode ||
                     (this.ExchangeMicCode != null &&
                     this.ExchangeMicCode.Equals(input.ExchangeMicCode))
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.FigiCode == input.FigiCode ||
                     (this.FigiCode != null &&
@@ -177,7 +176,7 @@ namespace SnapTrade.Net.Model
         {
             unchecked // Overflow is fine, just wrap
             {
-                int hashCode = base.GetHashCode();
+                int hashCode = 41;
                 if (this.Symbol != null)
                 {
                     hashCode = (hashCode * 59) + this.Symbol.GetHashCode();
@@ -197,10 +196,6 @@ namespace SnapTrade.Net.Model
                 if (this.FigiCode != null)
                 {
                     hashCode = (hashCode * 59) + this.FigiCode.GetHashCode();
-                }
-                if (this.AdditionalProperties != null)
-                {
-                    hashCode = (hashCode * 59) + this.AdditionalProperties.GetHashCode();
                 }
                 return hashCode;
             }

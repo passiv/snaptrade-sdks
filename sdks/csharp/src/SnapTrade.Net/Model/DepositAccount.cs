@@ -83,7 +83,7 @@ namespace SnapTrade.Net.Model
         /// <param name="syncStatus">syncStatus (required).</param>
         /// <param name="rawType">The account type as provided by the institution..</param>
         /// <param name="netValue">netValue.</param>
-        public DepositAccount(KindEnum kind = default(KindEnum), string id = default(string), string connectionId = default(string), ConnectionAccountStatus? status = default(ConnectionAccountStatus?), string displayName = default(string), string maskedAccountNumber = default(string), string institutionAccountId = default(string), string institutionId = default(string), DateTime? openingDate = default(DateTime?), DepositAccountSyncStatus syncStatus = default(DepositAccountSyncStatus), string rawType = default(string), DepositAccountNetValue netValue = default(DepositAccountNetValue)) : base()
+        public DepositAccount(KindEnum kind = default(KindEnum), string id = default(string), string connectionId = default(string), ConnectionAccountStatus? status = default(ConnectionAccountStatus?), string displayName = default(string), string maskedAccountNumber = default(string), string institutionAccountId = default(string), string institutionId = default(string), DateTime? openingDate = default(DateTime?), DepositAccountSyncStatus syncStatus = default(DepositAccountSyncStatus), string rawType = default(string), DepositAccountNetValue netValue = default(DepositAccountNetValue))
         {
             this.Kind = kind;
             // to ensure "id" is required (not null)
@@ -202,7 +202,6 @@ namespace SnapTrade.Net.Model
         {
             StringBuilder sb = new StringBuilder();
             sb.Append("class DepositAccount {\n");
-            sb.Append("  ").Append(base.ToString().Replace("\n", "\n  ")).Append("\n");
             sb.Append("  Kind: ").Append(Kind).Append("\n");
             sb.Append("  Id: ").Append(Id).Append("\n");
             sb.Append("  ConnectionId: ").Append(ConnectionId).Append("\n");
@@ -224,7 +223,7 @@ namespace SnapTrade.Net.Model
         /// Returns the JSON string presentation of the object
         /// </summary>
         /// <returns>JSON string presentation of the object</returns>
-        public string ToJson()
+        public virtual string ToJson()
         {
             return Newtonsoft.Json.JsonConvert.SerializeObject(this, Newtonsoft.Json.Formatting.Indented);
         }
@@ -250,60 +249,60 @@ namespace SnapTrade.Net.Model
             {
                 return false;
             }
-            return base.Equals(input) && 
+            return 
                 (
                     this.Kind == input.Kind ||
                     this.Kind.Equals(input.Kind)
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.Id == input.Id ||
                     (this.Id != null &&
                     this.Id.Equals(input.Id))
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.ConnectionId == input.ConnectionId ||
                     (this.ConnectionId != null &&
                     this.ConnectionId.Equals(input.ConnectionId))
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.Status == input.Status ||
                     this.Status.Equals(input.Status)
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.DisplayName == input.DisplayName ||
                     (this.DisplayName != null &&
                     this.DisplayName.Equals(input.DisplayName))
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.MaskedAccountNumber == input.MaskedAccountNumber ||
                     (this.MaskedAccountNumber != null &&
                     this.MaskedAccountNumber.Equals(input.MaskedAccountNumber))
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.InstitutionAccountId == input.InstitutionAccountId ||
                     (this.InstitutionAccountId != null &&
                     this.InstitutionAccountId.Equals(input.InstitutionAccountId))
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.InstitutionId == input.InstitutionId ||
                     (this.InstitutionId != null &&
                     this.InstitutionId.Equals(input.InstitutionId))
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.OpeningDate == input.OpeningDate ||
                     (this.OpeningDate != null &&
                     this.OpeningDate.Equals(input.OpeningDate))
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.SyncStatus == input.SyncStatus ||
                     (this.SyncStatus != null &&
                     this.SyncStatus.Equals(input.SyncStatus))
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.RawType == input.RawType ||
                     (this.RawType != null &&
                     this.RawType.Equals(input.RawType))
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.NetValue == input.NetValue ||
                     (this.NetValue != null &&
@@ -320,7 +319,7 @@ namespace SnapTrade.Net.Model
         {
             unchecked // Overflow is fine, just wrap
             {
-                int hashCode = base.GetHashCode();
+                int hashCode = 41;
                 hashCode = (hashCode * 59) + this.Kind.GetHashCode();
                 if (this.Id != null)
                 {
@@ -362,10 +361,6 @@ namespace SnapTrade.Net.Model
                 if (this.NetValue != null)
                 {
                     hashCode = (hashCode * 59) + this.NetValue.GetHashCode();
-                }
-                if (this.AdditionalProperties != null)
-                {
-                    hashCode = (hashCode * 59) + this.AdditionalProperties.GetHashCode();
                 }
                 return hashCode;
             }

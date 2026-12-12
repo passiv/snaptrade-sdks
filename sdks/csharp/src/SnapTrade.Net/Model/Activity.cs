@@ -54,7 +54,7 @@ namespace SnapTrade.Net.Model
         /// <param name="units">The number of units of the security for the transaction. This is mostly applicable to &#x60;BUY&#x60;, &#x60;SELL&#x60;, and &#x60;DIVIDEND&#x60; transactions. In general, BUYs result in positive units while SELLs result in negative due to the shares leaving the account (required).</param>
         /// <param name="fee">Recorded fee. Some missing brokerage fees are stored as zero. (required).</param>
         /// <param name="fxRate">Foreign exchange rate recorded for the transaction, when available. (required).</param>
-        public Activity(string transactionId = default(string), string type = default(string), DateTime date = default(DateTime), string description = default(string), InstrumentNullable instrument = default(InstrumentNullable), PricedInInstrumentNullable pricedIn = default(PricedInInstrumentNullable), decimal amount = default(decimal), decimal? price = default(decimal?), decimal units = default(decimal), decimal fee = default(decimal), decimal? fxRate = default(decimal?)) : base()
+        public Activity(string transactionId = default(string), string type = default(string), DateTime date = default(DateTime), string description = default(string), InstrumentNullable instrument = default(InstrumentNullable), PricedInInstrumentNullable pricedIn = default(PricedInInstrumentNullable), decimal amount = default(decimal), decimal? price = default(decimal?), decimal units = default(decimal), decimal fee = default(decimal), decimal? fxRate = default(decimal?))
         {
             // to ensure "transactionId" is required (not null)
             if (transactionId == null)
@@ -201,7 +201,6 @@ namespace SnapTrade.Net.Model
         {
             StringBuilder sb = new StringBuilder();
             sb.Append("class Activity {\n");
-            sb.Append("  ").Append(base.ToString().Replace("\n", "\n  ")).Append("\n");
             sb.Append("  TransactionId: ").Append(TransactionId).Append("\n");
             sb.Append("  Type: ").Append(Type).Append("\n");
             sb.Append("  Date: ").Append(Date).Append("\n");
@@ -222,7 +221,7 @@ namespace SnapTrade.Net.Model
         /// Returns the JSON string presentation of the object
         /// </summary>
         /// <returns>JSON string presentation of the object</returns>
-        public string ToJson()
+        public virtual string ToJson()
         {
             return Newtonsoft.Json.JsonConvert.SerializeObject(this, Newtonsoft.Json.Formatting.Indented);
         }
@@ -248,54 +247,54 @@ namespace SnapTrade.Net.Model
             {
                 return false;
             }
-            return base.Equals(input) && 
+            return 
                 (
                     this.TransactionId == input.TransactionId ||
                     (this.TransactionId != null &&
                     this.TransactionId.Equals(input.TransactionId))
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.Type == input.Type ||
                     (this.Type != null &&
                     this.Type.Equals(input.Type))
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.Date == input.Date ||
                     (this.Date != null &&
                     this.Date.Equals(input.Date))
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.Description == input.Description ||
                     (this.Description != null &&
                     this.Description.Equals(input.Description))
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.Instrument == input.Instrument ||
                     (this.Instrument != null &&
                     this.Instrument.Equals(input.Instrument))
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.PricedIn == input.PricedIn ||
                     (this.PricedIn != null &&
                     this.PricedIn.Equals(input.PricedIn))
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.Amount == input.Amount ||
                     this.Amount.Equals(input.Amount)
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.Price == input.Price ||
                     (this.Price != null &&
                     this.Price.Equals(input.Price))
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.Units == input.Units ||
                     this.Units.Equals(input.Units)
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.Fee == input.Fee ||
                     this.Fee.Equals(input.Fee)
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.FxRate == input.FxRate ||
                     (this.FxRate != null &&
@@ -312,7 +311,7 @@ namespace SnapTrade.Net.Model
         {
             unchecked // Overflow is fine, just wrap
             {
-                int hashCode = base.GetHashCode();
+                int hashCode = 41;
                 if (this.TransactionId != null)
                 {
                     hashCode = (hashCode * 59) + this.TransactionId.GetHashCode();
@@ -347,10 +346,6 @@ namespace SnapTrade.Net.Model
                 if (this.FxRate != null)
                 {
                     hashCode = (hashCode * 59) + this.FxRate.GetHashCode();
-                }
-                if (this.AdditionalProperties != null)
-                {
-                    hashCode = (hashCode * 59) + this.AdditionalProperties.GetHashCode();
                 }
                 return hashCode;
             }

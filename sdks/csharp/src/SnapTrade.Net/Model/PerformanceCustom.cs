@@ -54,7 +54,7 @@ namespace SnapTrade.Net.Model
         /// <param name="rateOfReturn">The return rate over the timeframe. Annualized if timeframe is longer than 1 year.</param>
         /// <param name="returnRateTimeframe">returnRateTimeframe.</param>
         /// <param name="detailedMode">Whether the user has detailed mode enabled (more frequent data points for totalEquity and contribution timeframes).</param>
-        public PerformanceCustom(List<PastValue> totalEquityTimeframe = default(List<PastValue>), NetContributions contributions = default(NetContributions), List<PastValue> contributionTimeframe = default(List<PastValue>), List<PastValue> contributionTimeframeCumulative = default(List<PastValue>), List<PastValue> withdrawalTimeframe = default(List<PastValue>), double? contributionStreak = default(double?), double? contributionMonthsContributed = default(double?), double? contributionTotalMonths = default(double?), List<NetDividend> dividends = default(List<NetDividend>), double? dividendIncome = default(double?), double? monthlyDividends = default(double?), List<string> badTickers = default(List<string>), List<MonthlyDividends> dividendTimeline = default(List<MonthlyDividends>), double? commissions = default(double?), double? forexFees = default(double?), double? fees = default(double?), double? rateOfReturn = default(double?), List<SubPeriodReturnRate> returnRateTimeframe = default(List<SubPeriodReturnRate>), bool detailedMode = default(bool)) : base()
+        public PerformanceCustom(List<PastValue> totalEquityTimeframe = default(List<PastValue>), NetContributions contributions = default(NetContributions), List<PastValue> contributionTimeframe = default(List<PastValue>), List<PastValue> contributionTimeframeCumulative = default(List<PastValue>), List<PastValue> withdrawalTimeframe = default(List<PastValue>), double? contributionStreak = default(double?), double? contributionMonthsContributed = default(double?), double? contributionTotalMonths = default(double?), List<NetDividend> dividends = default(List<NetDividend>), double? dividendIncome = default(double?), double? monthlyDividends = default(double?), List<string> badTickers = default(List<string>), List<MonthlyDividends> dividendTimeline = default(List<MonthlyDividends>), double? commissions = default(double?), double? forexFees = default(double?), double? fees = default(double?), double? rateOfReturn = default(double?), List<SubPeriodReturnRate> returnRateTimeframe = default(List<SubPeriodReturnRate>), bool detailedMode = default(bool))
         {
             this.TotalEquityTimeframe = totalEquityTimeframe;
             this.Contributions = contributions;
@@ -217,7 +217,6 @@ namespace SnapTrade.Net.Model
         {
             StringBuilder sb = new StringBuilder();
             sb.Append("class PerformanceCustom {\n");
-            sb.Append("  ").Append(base.ToString().Replace("\n", "\n  ")).Append("\n");
             sb.Append("  TotalEquityTimeframe: ").Append(TotalEquityTimeframe).Append("\n");
             sb.Append("  Contributions: ").Append(Contributions).Append("\n");
             sb.Append("  ContributionTimeframe: ").Append(ContributionTimeframe).Append("\n");
@@ -246,7 +245,7 @@ namespace SnapTrade.Net.Model
         /// Returns the JSON string presentation of the object
         /// </summary>
         /// <returns>JSON string presentation of the object</returns>
-        public string ToJson()
+        public virtual string ToJson()
         {
             return Newtonsoft.Json.JsonConvert.SerializeObject(this, Newtonsoft.Json.Formatting.Indented);
         }
@@ -272,105 +271,105 @@ namespace SnapTrade.Net.Model
             {
                 return false;
             }
-            return base.Equals(input) && 
+            return 
                 (
                     this.TotalEquityTimeframe == input.TotalEquityTimeframe ||
                     this.TotalEquityTimeframe != null &&
                     input.TotalEquityTimeframe != null &&
                     this.TotalEquityTimeframe.SequenceEqual(input.TotalEquityTimeframe)
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.Contributions == input.Contributions ||
                     (this.Contributions != null &&
                     this.Contributions.Equals(input.Contributions))
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.ContributionTimeframe == input.ContributionTimeframe ||
                     this.ContributionTimeframe != null &&
                     input.ContributionTimeframe != null &&
                     this.ContributionTimeframe.SequenceEqual(input.ContributionTimeframe)
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.ContributionTimeframeCumulative == input.ContributionTimeframeCumulative ||
                     this.ContributionTimeframeCumulative != null &&
                     input.ContributionTimeframeCumulative != null &&
                     this.ContributionTimeframeCumulative.SequenceEqual(input.ContributionTimeframeCumulative)
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.WithdrawalTimeframe == input.WithdrawalTimeframe ||
                     this.WithdrawalTimeframe != null &&
                     input.WithdrawalTimeframe != null &&
                     this.WithdrawalTimeframe.SequenceEqual(input.WithdrawalTimeframe)
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.ContributionStreak == input.ContributionStreak ||
                     (this.ContributionStreak != null &&
                     this.ContributionStreak.Equals(input.ContributionStreak))
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.ContributionMonthsContributed == input.ContributionMonthsContributed ||
                     (this.ContributionMonthsContributed != null &&
                     this.ContributionMonthsContributed.Equals(input.ContributionMonthsContributed))
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.ContributionTotalMonths == input.ContributionTotalMonths ||
                     (this.ContributionTotalMonths != null &&
                     this.ContributionTotalMonths.Equals(input.ContributionTotalMonths))
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.Dividends == input.Dividends ||
                     this.Dividends != null &&
                     input.Dividends != null &&
                     this.Dividends.SequenceEqual(input.Dividends)
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.DividendIncome == input.DividendIncome ||
                     (this.DividendIncome != null &&
                     this.DividendIncome.Equals(input.DividendIncome))
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.MonthlyDividends == input.MonthlyDividends ||
                     (this.MonthlyDividends != null &&
                     this.MonthlyDividends.Equals(input.MonthlyDividends))
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.BadTickers == input.BadTickers ||
                     this.BadTickers != null &&
                     input.BadTickers != null &&
                     this.BadTickers.SequenceEqual(input.BadTickers)
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.DividendTimeline == input.DividendTimeline ||
                     this.DividendTimeline != null &&
                     input.DividendTimeline != null &&
                     this.DividendTimeline.SequenceEqual(input.DividendTimeline)
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.Commissions == input.Commissions ||
                     (this.Commissions != null &&
                     this.Commissions.Equals(input.Commissions))
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.ForexFees == input.ForexFees ||
                     (this.ForexFees != null &&
                     this.ForexFees.Equals(input.ForexFees))
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.Fees == input.Fees ||
                     (this.Fees != null &&
                     this.Fees.Equals(input.Fees))
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.RateOfReturn == input.RateOfReturn ||
                     (this.RateOfReturn != null &&
                     this.RateOfReturn.Equals(input.RateOfReturn))
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.ReturnRateTimeframe == input.ReturnRateTimeframe ||
                     this.ReturnRateTimeframe != null &&
                     input.ReturnRateTimeframe != null &&
                     this.ReturnRateTimeframe.SequenceEqual(input.ReturnRateTimeframe)
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.DetailedMode == input.DetailedMode ||
                     this.DetailedMode.Equals(input.DetailedMode)
@@ -386,7 +385,7 @@ namespace SnapTrade.Net.Model
         {
             unchecked // Overflow is fine, just wrap
             {
-                int hashCode = base.GetHashCode();
+                int hashCode = 41;
                 if (this.TotalEquityTimeframe != null)
                 {
                     hashCode = (hashCode * 59) + this.TotalEquityTimeframe.GetHashCode();
@@ -460,10 +459,6 @@ namespace SnapTrade.Net.Model
                     hashCode = (hashCode * 59) + this.ReturnRateTimeframe.GetHashCode();
                 }
                 hashCode = (hashCode * 59) + this.DetailedMode.GetHashCode();
-                if (this.AdditionalProperties != null)
-                {
-                    hashCode = (hashCode * 59) + this.AdditionalProperties.GetHashCode();
-                }
                 return hashCode;
             }
         }

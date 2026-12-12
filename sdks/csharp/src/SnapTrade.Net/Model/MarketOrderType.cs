@@ -64,7 +64,7 @@ namespace SnapTrade.Net.Model
         /// Initializes a new instance of the <see cref="MarketOrderType" /> class.
         /// </summary>
         /// <param name="kind">kind (required).</param>
-        public MarketOrderType(KindEnum kind = default(KindEnum)) : base()
+        public MarketOrderType(KindEnum kind = default(KindEnum))
         {
             this.Kind = kind;
             this.AdditionalProperties = new Dictionary<string, object>();
@@ -84,7 +84,6 @@ namespace SnapTrade.Net.Model
         {
             StringBuilder sb = new StringBuilder();
             sb.Append("class MarketOrderType {\n");
-            sb.Append("  ").Append(base.ToString().Replace("\n", "\n  ")).Append("\n");
             sb.Append("  Kind: ").Append(Kind).Append("\n");
             sb.Append("  AdditionalProperties: ").Append(AdditionalProperties).Append("\n");
             sb.Append("}\n");
@@ -95,7 +94,7 @@ namespace SnapTrade.Net.Model
         /// Returns the JSON string presentation of the object
         /// </summary>
         /// <returns>JSON string presentation of the object</returns>
-        public string ToJson()
+        public virtual string ToJson()
         {
             return Newtonsoft.Json.JsonConvert.SerializeObject(this, Newtonsoft.Json.Formatting.Indented);
         }
@@ -121,7 +120,7 @@ namespace SnapTrade.Net.Model
             {
                 return false;
             }
-            return base.Equals(input) && 
+            return 
                 (
                     this.Kind == input.Kind ||
                     this.Kind.Equals(input.Kind)
@@ -137,12 +136,8 @@ namespace SnapTrade.Net.Model
         {
             unchecked // Overflow is fine, just wrap
             {
-                int hashCode = base.GetHashCode();
+                int hashCode = 41;
                 hashCode = (hashCode * 59) + this.Kind.GetHashCode();
-                if (this.AdditionalProperties != null)
-                {
-                    hashCode = (hashCode * 59) + this.AdditionalProperties.GetHashCode();
-                }
                 return hashCode;
             }
         }

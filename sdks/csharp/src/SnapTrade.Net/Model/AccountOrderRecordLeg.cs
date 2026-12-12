@@ -49,7 +49,7 @@ namespace SnapTrade.Net.Model
         /// <param name="canceledQuantity">The number of shares or contracts that have been canceled for this leg..</param>
         /// <param name="filledQuantity">The number of shares or contracts that have been filled for this leg..</param>
         /// <param name="status">status.</param>
-        public AccountOrderRecordLeg(string legId = default(string), AccountOrderRecordLegInstrument instrument = default(AccountOrderRecordLegInstrument), string action = default(string), decimal? executionPrice = default(decimal?), string totalQuantity = default(string), string canceledQuantity = default(string), string filledQuantity = default(string), AccountOrderRecordStatusV2Nullable? status = default(AccountOrderRecordStatusV2Nullable?)) : base()
+        public AccountOrderRecordLeg(string legId = default(string), AccountOrderRecordLegInstrument instrument = default(AccountOrderRecordLegInstrument), string action = default(string), decimal? executionPrice = default(decimal?), string totalQuantity = default(string), string canceledQuantity = default(string), string filledQuantity = default(string), AccountOrderRecordStatusV2Nullable? status = default(AccountOrderRecordStatusV2Nullable?))
         {
             this.LegId = legId;
             this.Instrument = instrument;
@@ -125,7 +125,6 @@ namespace SnapTrade.Net.Model
         {
             StringBuilder sb = new StringBuilder();
             sb.Append("class AccountOrderRecordLeg {\n");
-            sb.Append("  ").Append(base.ToString().Replace("\n", "\n  ")).Append("\n");
             sb.Append("  LegId: ").Append(LegId).Append("\n");
             sb.Append("  Instrument: ").Append(Instrument).Append("\n");
             sb.Append("  _Action: ").Append(_Action).Append("\n");
@@ -143,7 +142,7 @@ namespace SnapTrade.Net.Model
         /// Returns the JSON string presentation of the object
         /// </summary>
         /// <returns>JSON string presentation of the object</returns>
-        public string ToJson()
+        public virtual string ToJson()
         {
             return Newtonsoft.Json.JsonConvert.SerializeObject(this, Newtonsoft.Json.Formatting.Indented);
         }
@@ -169,42 +168,42 @@ namespace SnapTrade.Net.Model
             {
                 return false;
             }
-            return base.Equals(input) && 
+            return 
                 (
                     this.LegId == input.LegId ||
                     (this.LegId != null &&
                     this.LegId.Equals(input.LegId))
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.Instrument == input.Instrument ||
                     (this.Instrument != null &&
                     this.Instrument.Equals(input.Instrument))
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this._Action == input._Action ||
                     (this._Action != null &&
                     this._Action.Equals(input._Action))
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.ExecutionPrice == input.ExecutionPrice ||
                     (this.ExecutionPrice != null &&
                     this.ExecutionPrice.Equals(input.ExecutionPrice))
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.TotalQuantity == input.TotalQuantity ||
                     (this.TotalQuantity != null &&
                     this.TotalQuantity.Equals(input.TotalQuantity))
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.CanceledQuantity == input.CanceledQuantity ||
                     (this.CanceledQuantity != null &&
                     this.CanceledQuantity.Equals(input.CanceledQuantity))
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.FilledQuantity == input.FilledQuantity ||
                     (this.FilledQuantity != null &&
                     this.FilledQuantity.Equals(input.FilledQuantity))
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.Status == input.Status ||
                     this.Status.Equals(input.Status)
@@ -220,7 +219,7 @@ namespace SnapTrade.Net.Model
         {
             unchecked // Overflow is fine, just wrap
             {
-                int hashCode = base.GetHashCode();
+                int hashCode = 41;
                 if (this.LegId != null)
                 {
                     hashCode = (hashCode * 59) + this.LegId.GetHashCode();
@@ -250,10 +249,6 @@ namespace SnapTrade.Net.Model
                     hashCode = (hashCode * 59) + this.FilledQuantity.GetHashCode();
                 }
                 hashCode = (hashCode * 59) + this.Status.GetHashCode();
-                if (this.AdditionalProperties != null)
-                {
-                    hashCode = (hashCode * 59) + this.AdditionalProperties.GetHashCode();
-                }
                 return hashCode;
             }
         }

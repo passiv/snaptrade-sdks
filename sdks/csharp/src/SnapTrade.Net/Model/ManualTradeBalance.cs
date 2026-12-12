@@ -38,7 +38,7 @@ namespace SnapTrade.Net.Model
         /// <param name="account">account.</param>
         /// <param name="currency">currency.</param>
         /// <param name="cash">Estimated amount of cash remaining in the account after the trade. At the moment this is the same as &#x60;remaining_cash&#x60; under &#x60;trade_impacts&#x60;..</param>
-        public ManualTradeBalance(AccountSimple account = default(AccountSimple), Currency currency = default(Currency), double? cash = default(double?)) : base()
+        public ManualTradeBalance(AccountSimple account = default(AccountSimple), Currency currency = default(Currency), double? cash = default(double?))
         {
             this.Account = account;
             this.Currency = currency;
@@ -79,7 +79,6 @@ namespace SnapTrade.Net.Model
         {
             StringBuilder sb = new StringBuilder();
             sb.Append("class ManualTradeBalance {\n");
-            sb.Append("  ").Append(base.ToString().Replace("\n", "\n  ")).Append("\n");
             sb.Append("  Account: ").Append(Account).Append("\n");
             sb.Append("  Currency: ").Append(Currency).Append("\n");
             sb.Append("  Cash: ").Append(Cash).Append("\n");
@@ -92,7 +91,7 @@ namespace SnapTrade.Net.Model
         /// Returns the JSON string presentation of the object
         /// </summary>
         /// <returns>JSON string presentation of the object</returns>
-        public string ToJson()
+        public virtual string ToJson()
         {
             return Newtonsoft.Json.JsonConvert.SerializeObject(this, Newtonsoft.Json.Formatting.Indented);
         }
@@ -118,17 +117,17 @@ namespace SnapTrade.Net.Model
             {
                 return false;
             }
-            return base.Equals(input) && 
+            return 
                 (
                     this.Account == input.Account ||
                     (this.Account != null &&
                     this.Account.Equals(input.Account))
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.Currency == input.Currency ||
                     (this.Currency != null &&
                     this.Currency.Equals(input.Currency))
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.Cash == input.Cash ||
                     (this.Cash != null &&
@@ -145,7 +144,7 @@ namespace SnapTrade.Net.Model
         {
             unchecked // Overflow is fine, just wrap
             {
-                int hashCode = base.GetHashCode();
+                int hashCode = 41;
                 if (this.Account != null)
                 {
                     hashCode = (hashCode * 59) + this.Account.GetHashCode();
@@ -157,10 +156,6 @@ namespace SnapTrade.Net.Model
                 if (this.Cash != null)
                 {
                     hashCode = (hashCode * 59) + this.Cash.GetHashCode();
-                }
-                if (this.AdditionalProperties != null)
-                {
-                    hashCode = (hashCode * 59) + this.AdditionalProperties.GetHashCode();
                 }
                 return hashCode;
             }

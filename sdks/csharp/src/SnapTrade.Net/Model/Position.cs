@@ -44,7 +44,7 @@ namespace SnapTrade.Net.Model
         /// <param name="currency">currency.</param>
         /// <param name="cashEquivalent">If the position is a cash equivalent (usually a money market fund) that is also counted in account cash balance and buying power.</param>
         /// <param name="taxLots">List of tax lots for the given position. Disabled by default, enable this feature in the [Add-on page of the Customer Dashboard](https://dashboard.snaptrade.com/add-ons).</param>
-        public Position(PositionSymbol symbol = default(PositionSymbol), double? units = default(double?), double? price = default(double?), double? openPnl = default(double?), double? averagePurchasePrice = default(double?), double? fractionalUnits = default(double?), PositionCurrency currency = default(PositionCurrency), bool? cashEquivalent = default(bool?), List<TaxLot> taxLots = default(List<TaxLot>)) : base()
+        public Position(PositionSymbol symbol = default(PositionSymbol), double? units = default(double?), double? price = default(double?), double? openPnl = default(double?), double? averagePurchasePrice = default(double?), double? fractionalUnits = default(double?), PositionCurrency currency = default(PositionCurrency), bool? cashEquivalent = default(bool?), List<TaxLot> taxLots = default(List<TaxLot>))
         {
             this.Symbol = symbol;
             this.Units = units;
@@ -134,7 +134,6 @@ namespace SnapTrade.Net.Model
         {
             StringBuilder sb = new StringBuilder();
             sb.Append("class Position {\n");
-            sb.Append("  ").Append(base.ToString().Replace("\n", "\n  ")).Append("\n");
             sb.Append("  Symbol: ").Append(Symbol).Append("\n");
             sb.Append("  Units: ").Append(Units).Append("\n");
             sb.Append("  Price: ").Append(Price).Append("\n");
@@ -153,7 +152,7 @@ namespace SnapTrade.Net.Model
         /// Returns the JSON string presentation of the object
         /// </summary>
         /// <returns>JSON string presentation of the object</returns>
-        public string ToJson()
+        public virtual string ToJson()
         {
             return Newtonsoft.Json.JsonConvert.SerializeObject(this, Newtonsoft.Json.Formatting.Indented);
         }
@@ -179,47 +178,47 @@ namespace SnapTrade.Net.Model
             {
                 return false;
             }
-            return base.Equals(input) && 
+            return 
                 (
                     this.Symbol == input.Symbol ||
                     (this.Symbol != null &&
                     this.Symbol.Equals(input.Symbol))
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.Units == input.Units ||
                     (this.Units != null &&
                     this.Units.Equals(input.Units))
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.Price == input.Price ||
                     (this.Price != null &&
                     this.Price.Equals(input.Price))
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.OpenPnl == input.OpenPnl ||
                     (this.OpenPnl != null &&
                     this.OpenPnl.Equals(input.OpenPnl))
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.AveragePurchasePrice == input.AveragePurchasePrice ||
                     (this.AveragePurchasePrice != null &&
                     this.AveragePurchasePrice.Equals(input.AveragePurchasePrice))
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.FractionalUnits == input.FractionalUnits ||
                     (this.FractionalUnits != null &&
                     this.FractionalUnits.Equals(input.FractionalUnits))
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.Currency == input.Currency ||
                     (this.Currency != null &&
                     this.Currency.Equals(input.Currency))
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.CashEquivalent == input.CashEquivalent ||
                     (this.CashEquivalent != null &&
                     this.CashEquivalent.Equals(input.CashEquivalent))
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.TaxLots == input.TaxLots ||
                     this.TaxLots != null &&
@@ -237,7 +236,7 @@ namespace SnapTrade.Net.Model
         {
             unchecked // Overflow is fine, just wrap
             {
-                int hashCode = base.GetHashCode();
+                int hashCode = 41;
                 if (this.Symbol != null)
                 {
                     hashCode = (hashCode * 59) + this.Symbol.GetHashCode();
@@ -273,10 +272,6 @@ namespace SnapTrade.Net.Model
                 if (this.TaxLots != null)
                 {
                     hashCode = (hashCode * 59) + this.TaxLots.GetHashCode();
-                }
-                if (this.AdditionalProperties != null)
-                {
-                    hashCode = (hashCode * 59) + this.AdditionalProperties.GetHashCode();
                 }
                 return hashCode;
             }

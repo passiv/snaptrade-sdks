@@ -57,7 +57,7 @@ namespace SnapTrade.Net.Model
         /// <param name="oauthDisabledAssetsUnderManagement">Total account value across disabled connections of users who have authorized your OAuth application, as of each connection&#39;s last sync, in &#x60;assets_under_management_currency&#x60;. &#x60;null&#x60; if your Client ID has no OAuth application, or until the first daily snapshot after it was added. (required).</param>
         /// <param name="assetsUnderManagementCurrency">ISO 4217 currency code the asset values are expressed in. (required).</param>
         /// <param name="assetsUnderManagementCalculatedAt">Timestamp in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) format indicating when the connected asset values were last calculated. &#x60;null&#x60; until the first daily snapshot has been calculated. (required).</param>
-        public PartnerStats(int totalUsers = default(int), int totalConnectedUsers = default(int), int totalActiveConnections = default(int), int totalDisabledConnections = default(int), int? oauthTotalUsers = default(int?), int? oauthTotalConnectedUsers = default(int?), int? oauthTotalActiveConnections = default(int?), int? oauthTotalDisabledConnections = default(int?), double? assetsUnderManagement = default(double?), double? disabledAssetsUnderManagement = default(double?), double? oauthAssetsUnderManagement = default(double?), double? oauthDisabledAssetsUnderManagement = default(double?), string assetsUnderManagementCurrency = default(string), DateTime? assetsUnderManagementCalculatedAt = default(DateTime?)) : base()
+        public PartnerStats(int totalUsers = default(int), int totalConnectedUsers = default(int), int totalActiveConnections = default(int), int totalDisabledConnections = default(int), int? oauthTotalUsers = default(int?), int? oauthTotalConnectedUsers = default(int?), int? oauthTotalActiveConnections = default(int?), int? oauthTotalDisabledConnections = default(int?), double? assetsUnderManagement = default(double?), double? disabledAssetsUnderManagement = default(double?), double? oauthAssetsUnderManagement = default(double?), double? oauthDisabledAssetsUnderManagement = default(double?), string assetsUnderManagementCurrency = default(string), DateTime? assetsUnderManagementCalculatedAt = default(DateTime?))
         {
             this.TotalUsers = totalUsers;
             this.TotalConnectedUsers = totalConnectedUsers;
@@ -238,7 +238,6 @@ namespace SnapTrade.Net.Model
         {
             StringBuilder sb = new StringBuilder();
             sb.Append("class PartnerStats {\n");
-            sb.Append("  ").Append(base.ToString().Replace("\n", "\n  ")).Append("\n");
             sb.Append("  TotalUsers: ").Append(TotalUsers).Append("\n");
             sb.Append("  TotalConnectedUsers: ").Append(TotalConnectedUsers).Append("\n");
             sb.Append("  TotalActiveConnections: ").Append(TotalActiveConnections).Append("\n");
@@ -262,7 +261,7 @@ namespace SnapTrade.Net.Model
         /// Returns the JSON string presentation of the object
         /// </summary>
         /// <returns>JSON string presentation of the object</returns>
-        public string ToJson()
+        public virtual string ToJson()
         {
             return Newtonsoft.Json.JsonConvert.SerializeObject(this, Newtonsoft.Json.Formatting.Indented);
         }
@@ -288,68 +287,68 @@ namespace SnapTrade.Net.Model
             {
                 return false;
             }
-            return base.Equals(input) && 
+            return 
                 (
                     this.TotalUsers == input.TotalUsers ||
                     this.TotalUsers.Equals(input.TotalUsers)
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.TotalConnectedUsers == input.TotalConnectedUsers ||
                     this.TotalConnectedUsers.Equals(input.TotalConnectedUsers)
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.TotalActiveConnections == input.TotalActiveConnections ||
                     this.TotalActiveConnections.Equals(input.TotalActiveConnections)
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.TotalDisabledConnections == input.TotalDisabledConnections ||
                     this.TotalDisabledConnections.Equals(input.TotalDisabledConnections)
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.OauthTotalUsers == input.OauthTotalUsers ||
                     (this.OauthTotalUsers != null &&
                     this.OauthTotalUsers.Equals(input.OauthTotalUsers))
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.OauthTotalConnectedUsers == input.OauthTotalConnectedUsers ||
                     (this.OauthTotalConnectedUsers != null &&
                     this.OauthTotalConnectedUsers.Equals(input.OauthTotalConnectedUsers))
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.OauthTotalActiveConnections == input.OauthTotalActiveConnections ||
                     (this.OauthTotalActiveConnections != null &&
                     this.OauthTotalActiveConnections.Equals(input.OauthTotalActiveConnections))
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.OauthTotalDisabledConnections == input.OauthTotalDisabledConnections ||
                     (this.OauthTotalDisabledConnections != null &&
                     this.OauthTotalDisabledConnections.Equals(input.OauthTotalDisabledConnections))
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.AssetsUnderManagement == input.AssetsUnderManagement ||
                     (this.AssetsUnderManagement != null &&
                     this.AssetsUnderManagement.Equals(input.AssetsUnderManagement))
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.DisabledAssetsUnderManagement == input.DisabledAssetsUnderManagement ||
                     (this.DisabledAssetsUnderManagement != null &&
                     this.DisabledAssetsUnderManagement.Equals(input.DisabledAssetsUnderManagement))
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.OauthAssetsUnderManagement == input.OauthAssetsUnderManagement ||
                     (this.OauthAssetsUnderManagement != null &&
                     this.OauthAssetsUnderManagement.Equals(input.OauthAssetsUnderManagement))
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.OauthDisabledAssetsUnderManagement == input.OauthDisabledAssetsUnderManagement ||
                     (this.OauthDisabledAssetsUnderManagement != null &&
                     this.OauthDisabledAssetsUnderManagement.Equals(input.OauthDisabledAssetsUnderManagement))
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.AssetsUnderManagementCurrency == input.AssetsUnderManagementCurrency ||
                     (this.AssetsUnderManagementCurrency != null &&
                     this.AssetsUnderManagementCurrency.Equals(input.AssetsUnderManagementCurrency))
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.AssetsUnderManagementCalculatedAt == input.AssetsUnderManagementCalculatedAt ||
                     (this.AssetsUnderManagementCalculatedAt != null &&
@@ -366,7 +365,7 @@ namespace SnapTrade.Net.Model
         {
             unchecked // Overflow is fine, just wrap
             {
-                int hashCode = base.GetHashCode();
+                int hashCode = 41;
                 hashCode = (hashCode * 59) + this.TotalUsers.GetHashCode();
                 hashCode = (hashCode * 59) + this.TotalConnectedUsers.GetHashCode();
                 hashCode = (hashCode * 59) + this.TotalActiveConnections.GetHashCode();
@@ -410,10 +409,6 @@ namespace SnapTrade.Net.Model
                 if (this.AssetsUnderManagementCalculatedAt != null)
                 {
                     hashCode = (hashCode * 59) + this.AssetsUnderManagementCalculatedAt.GetHashCode();
-                }
-                if (this.AdditionalProperties != null)
-                {
-                    hashCode = (hashCode * 59) + this.AdditionalProperties.GetHashCode();
                 }
                 return hashCode;
             }

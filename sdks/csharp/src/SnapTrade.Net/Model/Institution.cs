@@ -127,7 +127,7 @@ namespace SnapTrade.Net.Model
         /// <param name="isPaper">Whether this is a paper-trading, practice or simulated-trading variant of a brokerage rather than real accounts. Filter these out to list real brokerages only. (required).</param>
         /// <param name="regions">Regions where end users can connect to this institution. - &#x60;US&#x60;: United States - &#x60;CA&#x60;: Canada - &#x60;EUROPE&#x60;: Europe, including the United Kingdom - &#x60;AU&#x60;: Australia - &#x60;IN&#x60;: India  (required).</param>
         /// <param name="connection">connection (required).</param>
-        public Institution(string slug = default(string), string name = default(string), string displayName = default(string), string description = default(string), string website = default(string), string logoUrl = default(string), string squareLogoUrl = default(string), string squareLogoThumbnailUrl = default(string), ReleaseStageEnum releaseStage = default(ReleaseStageEnum), bool isPaper = default(bool), List<RegionsEnum> regions = default(List<RegionsEnum>), InstitutionConnectionNullable connection = default(InstitutionConnectionNullable)) : base()
+        public Institution(string slug = default(string), string name = default(string), string displayName = default(string), string description = default(string), string website = default(string), string logoUrl = default(string), string squareLogoUrl = default(string), string squareLogoThumbnailUrl = default(string), ReleaseStageEnum releaseStage = default(ReleaseStageEnum), bool isPaper = default(bool), List<RegionsEnum> regions = default(List<RegionsEnum>), InstitutionConnectionNullable connection = default(InstitutionConnectionNullable))
         {
             // to ensure "slug" is required (not null)
             if (slug == null)
@@ -284,7 +284,6 @@ namespace SnapTrade.Net.Model
         {
             StringBuilder sb = new StringBuilder();
             sb.Append("class Institution {\n");
-            sb.Append("  ").Append(base.ToString().Replace("\n", "\n  ")).Append("\n");
             sb.Append("  Slug: ").Append(Slug).Append("\n");
             sb.Append("  Name: ").Append(Name).Append("\n");
             sb.Append("  DisplayName: ").Append(DisplayName).Append("\n");
@@ -306,7 +305,7 @@ namespace SnapTrade.Net.Model
         /// Returns the JSON string presentation of the object
         /// </summary>
         /// <returns>JSON string presentation of the object</returns>
-        public string ToJson()
+        public virtual string ToJson()
         {
             return Newtonsoft.Json.JsonConvert.SerializeObject(this, Newtonsoft.Json.Formatting.Indented);
         }
@@ -332,61 +331,61 @@ namespace SnapTrade.Net.Model
             {
                 return false;
             }
-            return base.Equals(input) && 
+            return 
                 (
                     this.Slug == input.Slug ||
                     (this.Slug != null &&
                     this.Slug.Equals(input.Slug))
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.Name == input.Name ||
                     (this.Name != null &&
                     this.Name.Equals(input.Name))
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.DisplayName == input.DisplayName ||
                     (this.DisplayName != null &&
                     this.DisplayName.Equals(input.DisplayName))
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.Description == input.Description ||
                     (this.Description != null &&
                     this.Description.Equals(input.Description))
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.Website == input.Website ||
                     (this.Website != null &&
                     this.Website.Equals(input.Website))
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.LogoUrl == input.LogoUrl ||
                     (this.LogoUrl != null &&
                     this.LogoUrl.Equals(input.LogoUrl))
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.SquareLogoUrl == input.SquareLogoUrl ||
                     (this.SquareLogoUrl != null &&
                     this.SquareLogoUrl.Equals(input.SquareLogoUrl))
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.SquareLogoThumbnailUrl == input.SquareLogoThumbnailUrl ||
                     (this.SquareLogoThumbnailUrl != null &&
                     this.SquareLogoThumbnailUrl.Equals(input.SquareLogoThumbnailUrl))
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.ReleaseStage == input.ReleaseStage ||
                     this.ReleaseStage.Equals(input.ReleaseStage)
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.IsPaper == input.IsPaper ||
                     this.IsPaper.Equals(input.IsPaper)
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.Regions == input.Regions ||
                     this.Regions != null &&
                     input.Regions != null &&
                     this.Regions.SequenceEqual(input.Regions)
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.Connection == input.Connection ||
                     (this.Connection != null &&
@@ -403,7 +402,7 @@ namespace SnapTrade.Net.Model
         {
             unchecked // Overflow is fine, just wrap
             {
-                int hashCode = base.GetHashCode();
+                int hashCode = 41;
                 if (this.Slug != null)
                 {
                     hashCode = (hashCode * 59) + this.Slug.GetHashCode();
@@ -445,10 +444,6 @@ namespace SnapTrade.Net.Model
                 if (this.Connection != null)
                 {
                     hashCode = (hashCode * 59) + this.Connection.GetHashCode();
-                }
-                if (this.AdditionalProperties != null)
-                {
-                    hashCode = (hashCode * 59) + this.AdditionalProperties.GetHashCode();
                 }
                 return hashCode;
             }

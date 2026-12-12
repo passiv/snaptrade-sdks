@@ -38,7 +38,7 @@ namespace SnapTrade.Net.Model
         /// <param name="encryptedMessage">encryptedMessage.</param>
         /// <param name="tag">tag.</param>
         /// <param name="nonce">nonce.</param>
-        public EncryptedResponseEncryptedMessageData(string encryptedMessage = default(string), string tag = default(string), string nonce = default(string)) : base()
+        public EncryptedResponseEncryptedMessageData(string encryptedMessage = default(string), string tag = default(string), string nonce = default(string))
         {
             this.EncryptedMessage = encryptedMessage;
             this.Tag = tag;
@@ -78,7 +78,6 @@ namespace SnapTrade.Net.Model
         {
             StringBuilder sb = new StringBuilder();
             sb.Append("class EncryptedResponseEncryptedMessageData {\n");
-            sb.Append("  ").Append(base.ToString().Replace("\n", "\n  ")).Append("\n");
             sb.Append("  EncryptedMessage: ").Append(EncryptedMessage).Append("\n");
             sb.Append("  Tag: ").Append(Tag).Append("\n");
             sb.Append("  Nonce: ").Append(Nonce).Append("\n");
@@ -91,7 +90,7 @@ namespace SnapTrade.Net.Model
         /// Returns the JSON string presentation of the object
         /// </summary>
         /// <returns>JSON string presentation of the object</returns>
-        public string ToJson()
+        public virtual string ToJson()
         {
             return Newtonsoft.Json.JsonConvert.SerializeObject(this, Newtonsoft.Json.Formatting.Indented);
         }
@@ -117,17 +116,17 @@ namespace SnapTrade.Net.Model
             {
                 return false;
             }
-            return base.Equals(input) && 
+            return 
                 (
                     this.EncryptedMessage == input.EncryptedMessage ||
                     (this.EncryptedMessage != null &&
                     this.EncryptedMessage.Equals(input.EncryptedMessage))
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.Tag == input.Tag ||
                     (this.Tag != null &&
                     this.Tag.Equals(input.Tag))
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.Nonce == input.Nonce ||
                     (this.Nonce != null &&
@@ -144,7 +143,7 @@ namespace SnapTrade.Net.Model
         {
             unchecked // Overflow is fine, just wrap
             {
-                int hashCode = base.GetHashCode();
+                int hashCode = 41;
                 if (this.EncryptedMessage != null)
                 {
                     hashCode = (hashCode * 59) + this.EncryptedMessage.GetHashCode();
@@ -156,10 +155,6 @@ namespace SnapTrade.Net.Model
                 if (this.Nonce != null)
                 {
                     hashCode = (hashCode * 59) + this.Nonce.GetHashCode();
-                }
-                if (this.AdditionalProperties != null)
-                {
-                    hashCode = (hashCode * 59) + this.AdditionalProperties.GetHashCode();
                 }
                 return hashCode;
             }

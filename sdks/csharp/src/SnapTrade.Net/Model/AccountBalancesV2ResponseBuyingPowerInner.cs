@@ -80,7 +80,7 @@ namespace SnapTrade.Net.Model
         /// <param name="currency">ISO-4217 currency code. (required).</param>
         /// <param name="amount">Buying power in this currency, rounded to 2 decimal places. Can be negative, for example on a margin account that has exceeded its margin requirement. (required).</param>
         /// <param name="basis">What the amount may include. - &#x60;settled&#x60;: settled cash only. Excludes proceeds from sales that haven&#39;t settled and cash already committed to purchases that haven&#39;t settled, so spending it won&#39;t cause a good-faith violation. - &#x60;cash&#x60;: may include proceeds from trades that haven&#39;t settled. - &#x60;margin&#x60;: may include money borrowed on margin.  To avoid good-faith violations on cash accounts, only treat the amount as safe to spend when &#x60;basis&#x60; is &#x60;settled&#x60;.  (required).</param>
-        public AccountBalancesV2ResponseBuyingPowerInner(string currency = default(string), decimal amount = default(decimal), BasisEnum basis = default(BasisEnum)) : base()
+        public AccountBalancesV2ResponseBuyingPowerInner(string currency = default(string), decimal amount = default(decimal), BasisEnum basis = default(BasisEnum))
         {
             // to ensure "currency" is required (not null)
             if (currency == null)
@@ -122,7 +122,6 @@ namespace SnapTrade.Net.Model
         {
             StringBuilder sb = new StringBuilder();
             sb.Append("class AccountBalancesV2ResponseBuyingPowerInner {\n");
-            sb.Append("  ").Append(base.ToString().Replace("\n", "\n  ")).Append("\n");
             sb.Append("  Currency: ").Append(Currency).Append("\n");
             sb.Append("  Amount: ").Append(Amount).Append("\n");
             sb.Append("  Basis: ").Append(Basis).Append("\n");
@@ -135,7 +134,7 @@ namespace SnapTrade.Net.Model
         /// Returns the JSON string presentation of the object
         /// </summary>
         /// <returns>JSON string presentation of the object</returns>
-        public string ToJson()
+        public virtual string ToJson()
         {
             return Newtonsoft.Json.JsonConvert.SerializeObject(this, Newtonsoft.Json.Formatting.Indented);
         }
@@ -161,16 +160,16 @@ namespace SnapTrade.Net.Model
             {
                 return false;
             }
-            return base.Equals(input) && 
+            return 
                 (
                     this.Currency == input.Currency ||
                     (this.Currency != null &&
                     this.Currency.Equals(input.Currency))
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.Amount == input.Amount ||
                     this.Amount.Equals(input.Amount)
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.Basis == input.Basis ||
                     this.Basis.Equals(input.Basis)
@@ -186,17 +185,13 @@ namespace SnapTrade.Net.Model
         {
             unchecked // Overflow is fine, just wrap
             {
-                int hashCode = base.GetHashCode();
+                int hashCode = 41;
                 if (this.Currency != null)
                 {
                     hashCode = (hashCode * 59) + this.Currency.GetHashCode();
                 }
                 hashCode = (hashCode * 59) + this.Amount.GetHashCode();
                 hashCode = (hashCode * 59) + this.Basis.GetHashCode();
-                if (this.AdditionalProperties != null)
-                {
-                    hashCode = (hashCode * 59) + this.AdditionalProperties.GetHashCode();
-                }
                 return hashCode;
             }
         }

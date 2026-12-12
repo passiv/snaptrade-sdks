@@ -38,7 +38,7 @@ namespace SnapTrade.Net.Model
         /// <param name="strikePrice">strikePrice.</param>
         /// <param name="callSymbolId">callSymbolId.</param>
         /// <param name="putSymbolId">putSymbolId.</param>
-        public OptionChainInnerChainPerRootInnerChainPerStrikePriceInner(int? strikePrice = default(int?), int? callSymbolId = default(int?), int? putSymbolId = default(int?)) : base()
+        public OptionChainInnerChainPerRootInnerChainPerStrikePriceInner(int? strikePrice = default(int?), int? callSymbolId = default(int?), int? putSymbolId = default(int?))
         {
             this.StrikePrice = strikePrice;
             this.CallSymbolId = callSymbolId;
@@ -78,7 +78,6 @@ namespace SnapTrade.Net.Model
         {
             StringBuilder sb = new StringBuilder();
             sb.Append("class OptionChainInnerChainPerRootInnerChainPerStrikePriceInner {\n");
-            sb.Append("  ").Append(base.ToString().Replace("\n", "\n  ")).Append("\n");
             sb.Append("  StrikePrice: ").Append(StrikePrice).Append("\n");
             sb.Append("  CallSymbolId: ").Append(CallSymbolId).Append("\n");
             sb.Append("  PutSymbolId: ").Append(PutSymbolId).Append("\n");
@@ -91,7 +90,7 @@ namespace SnapTrade.Net.Model
         /// Returns the JSON string presentation of the object
         /// </summary>
         /// <returns>JSON string presentation of the object</returns>
-        public string ToJson()
+        public virtual string ToJson()
         {
             return Newtonsoft.Json.JsonConvert.SerializeObject(this, Newtonsoft.Json.Formatting.Indented);
         }
@@ -117,17 +116,17 @@ namespace SnapTrade.Net.Model
             {
                 return false;
             }
-            return base.Equals(input) && 
+            return 
                 (
                     this.StrikePrice == input.StrikePrice ||
                     (this.StrikePrice != null &&
                     this.StrikePrice.Equals(input.StrikePrice))
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.CallSymbolId == input.CallSymbolId ||
                     (this.CallSymbolId != null &&
                     this.CallSymbolId.Equals(input.CallSymbolId))
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.PutSymbolId == input.PutSymbolId ||
                     (this.PutSymbolId != null &&
@@ -144,7 +143,7 @@ namespace SnapTrade.Net.Model
         {
             unchecked // Overflow is fine, just wrap
             {
-                int hashCode = base.GetHashCode();
+                int hashCode = 41;
                 if (this.StrikePrice != null)
                 {
                     hashCode = (hashCode * 59) + this.StrikePrice.GetHashCode();
@@ -156,10 +155,6 @@ namespace SnapTrade.Net.Model
                 if (this.PutSymbolId != null)
                 {
                     hashCode = (hashCode * 59) + this.PutSymbolId.GetHashCode();
-                }
-                if (this.AdditionalProperties != null)
-                {
-                    hashCode = (hashCode * 59) + this.AdditionalProperties.GetHashCode();
                 }
                 return hashCode;
             }

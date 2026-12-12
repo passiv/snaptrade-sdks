@@ -61,7 +61,7 @@ namespace SnapTrade.Net.Model
         /// <param name="action">action.</param>
         /// <param name="units">Number of shares for the order. This can be a decimal for fractional orders. Must be &#x60;null&#x60; if &#x60;notional_value&#x60; is provided..</param>
         /// <param name="price">Trade Price if limit or stop limit order.</param>
-        public ManualTrade(string id = default(string), string account = default(string), OrderTypeStrict? orderType = default(OrderTypeStrict?), TimeInForceStrict? timeInForce = default(TimeInForceStrict?), ManualTradeSymbol symbol = default(ManualTradeSymbol), ActionStrict? action = default(ActionStrict?), double? units = default(double?), double? price = default(double?)) : base()
+        public ManualTrade(string id = default(string), string account = default(string), OrderTypeStrict? orderType = default(OrderTypeStrict?), TimeInForceStrict? timeInForce = default(TimeInForceStrict?), ManualTradeSymbol symbol = default(ManualTradeSymbol), ActionStrict? action = default(ActionStrict?), double? units = default(double?), double? price = default(double?))
         {
             this.Id = id;
             this.Account = account;
@@ -122,7 +122,6 @@ namespace SnapTrade.Net.Model
         {
             StringBuilder sb = new StringBuilder();
             sb.Append("class ManualTrade {\n");
-            sb.Append("  ").Append(base.ToString().Replace("\n", "\n  ")).Append("\n");
             sb.Append("  Id: ").Append(Id).Append("\n");
             sb.Append("  Account: ").Append(Account).Append("\n");
             sb.Append("  OrderType: ").Append(OrderType).Append("\n");
@@ -140,7 +139,7 @@ namespace SnapTrade.Net.Model
         /// Returns the JSON string presentation of the object
         /// </summary>
         /// <returns>JSON string presentation of the object</returns>
-        public string ToJson()
+        public virtual string ToJson()
         {
             return Newtonsoft.Json.JsonConvert.SerializeObject(this, Newtonsoft.Json.Formatting.Indented);
         }
@@ -166,39 +165,39 @@ namespace SnapTrade.Net.Model
             {
                 return false;
             }
-            return base.Equals(input) && 
+            return 
                 (
                     this.Id == input.Id ||
                     (this.Id != null &&
                     this.Id.Equals(input.Id))
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.Account == input.Account ||
                     (this.Account != null &&
                     this.Account.Equals(input.Account))
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.OrderType == input.OrderType ||
                     this.OrderType.Equals(input.OrderType)
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.TimeInForce == input.TimeInForce ||
                     this.TimeInForce.Equals(input.TimeInForce)
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.Symbol == input.Symbol ||
                     (this.Symbol != null &&
                     this.Symbol.Equals(input.Symbol))
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this._Action == input._Action ||
                     this._Action.Equals(input._Action)
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.Units == input.Units ||
                     (this.Units != null &&
                     this.Units.Equals(input.Units))
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.Price == input.Price ||
                     (this.Price != null &&
@@ -215,7 +214,7 @@ namespace SnapTrade.Net.Model
         {
             unchecked // Overflow is fine, just wrap
             {
-                int hashCode = base.GetHashCode();
+                int hashCode = 41;
                 if (this.Id != null)
                 {
                     hashCode = (hashCode * 59) + this.Id.GetHashCode();
@@ -238,10 +237,6 @@ namespace SnapTrade.Net.Model
                 if (this.Price != null)
                 {
                     hashCode = (hashCode * 59) + this.Price.GetHashCode();
-                }
-                if (this.AdditionalProperties != null)
-                {
-                    hashCode = (hashCode * 59) + this.AdditionalProperties.GetHashCode();
                 }
                 return hashCode;
             }

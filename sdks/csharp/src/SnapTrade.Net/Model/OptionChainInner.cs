@@ -40,7 +40,7 @@ namespace SnapTrade.Net.Model
         /// <param name="listingExchange">listingExchange.</param>
         /// <param name="optionExerciseType">optionExerciseType.</param>
         /// <param name="chainPerRoot">chainPerRoot.</param>
-        public OptionChainInner(string expiryDate = default(string), string description = default(string), string listingExchange = default(string), string optionExerciseType = default(string), List<OptionChainInnerChainPerRootInner> chainPerRoot = default(List<OptionChainInnerChainPerRootInner>)) : base()
+        public OptionChainInner(string expiryDate = default(string), string description = default(string), string listingExchange = default(string), string optionExerciseType = default(string), List<OptionChainInnerChainPerRootInner> chainPerRoot = default(List<OptionChainInnerChainPerRootInner>))
         {
             this.ExpiryDate = expiryDate;
             this.Description = description;
@@ -94,7 +94,6 @@ namespace SnapTrade.Net.Model
         {
             StringBuilder sb = new StringBuilder();
             sb.Append("class OptionChainInner {\n");
-            sb.Append("  ").Append(base.ToString().Replace("\n", "\n  ")).Append("\n");
             sb.Append("  ExpiryDate: ").Append(ExpiryDate).Append("\n");
             sb.Append("  Description: ").Append(Description).Append("\n");
             sb.Append("  ListingExchange: ").Append(ListingExchange).Append("\n");
@@ -109,7 +108,7 @@ namespace SnapTrade.Net.Model
         /// Returns the JSON string presentation of the object
         /// </summary>
         /// <returns>JSON string presentation of the object</returns>
-        public string ToJson()
+        public virtual string ToJson()
         {
             return Newtonsoft.Json.JsonConvert.SerializeObject(this, Newtonsoft.Json.Formatting.Indented);
         }
@@ -135,27 +134,27 @@ namespace SnapTrade.Net.Model
             {
                 return false;
             }
-            return base.Equals(input) && 
+            return 
                 (
                     this.ExpiryDate == input.ExpiryDate ||
                     (this.ExpiryDate != null &&
                     this.ExpiryDate.Equals(input.ExpiryDate))
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.Description == input.Description ||
                     (this.Description != null &&
                     this.Description.Equals(input.Description))
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.ListingExchange == input.ListingExchange ||
                     (this.ListingExchange != null &&
                     this.ListingExchange.Equals(input.ListingExchange))
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.OptionExerciseType == input.OptionExerciseType ||
                     (this.OptionExerciseType != null &&
                     this.OptionExerciseType.Equals(input.OptionExerciseType))
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.ChainPerRoot == input.ChainPerRoot ||
                     this.ChainPerRoot != null &&
@@ -173,7 +172,7 @@ namespace SnapTrade.Net.Model
         {
             unchecked // Overflow is fine, just wrap
             {
-                int hashCode = base.GetHashCode();
+                int hashCode = 41;
                 if (this.ExpiryDate != null)
                 {
                     hashCode = (hashCode * 59) + this.ExpiryDate.GetHashCode();
@@ -193,10 +192,6 @@ namespace SnapTrade.Net.Model
                 if (this.ChainPerRoot != null)
                 {
                     hashCode = (hashCode * 59) + this.ChainPerRoot.GetHashCode();
-                }
-                if (this.AdditionalProperties != null)
-                {
-                    hashCode = (hashCode * 59) + this.AdditionalProperties.GetHashCode();
                 }
                 return hashCode;
             }

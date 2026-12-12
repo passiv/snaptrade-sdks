@@ -74,7 +74,7 @@ namespace SnapTrade.Net.Model
         /// <param name="brokerageId">brokerageId.</param>
         /// <param name="connectionAttemptedResult">connectionAttemptedResult.</param>
         /// <param name="details">details.</param>
-        public OAuthWebhookBase(SchemaVersionEnum schemaVersion = default(SchemaVersionEnum), string webhookId = default(string), string oauthClientId = default(string), DateTime eventTimestamp = default(DateTime), string userId = default(string), string eventType = default(string), string accountId = default(string), string connectionId = default(string), string brokerageId = default(string), string connectionAttemptedResult = default(string), Dictionary<string, Object> details = default(Dictionary<string, Object>)) : base()
+        public OAuthWebhookBase(SchemaVersionEnum schemaVersion = default(SchemaVersionEnum), string webhookId = default(string), string oauthClientId = default(string), DateTime eventTimestamp = default(DateTime), string userId = default(string), string eventType = default(string), string accountId = default(string), string connectionId = default(string), string brokerageId = default(string), string connectionAttemptedResult = default(string), Dictionary<string, Object> details = default(Dictionary<string, Object>))
         {
             this.SchemaVersion = schemaVersion;
             // to ensure "webhookId" is required (not null)
@@ -186,7 +186,6 @@ namespace SnapTrade.Net.Model
         {
             StringBuilder sb = new StringBuilder();
             sb.Append("class OAuthWebhookBase {\n");
-            sb.Append("  ").Append(base.ToString().Replace("\n", "\n  ")).Append("\n");
             sb.Append("  SchemaVersion: ").Append(SchemaVersion).Append("\n");
             sb.Append("  WebhookId: ").Append(WebhookId).Append("\n");
             sb.Append("  OauthClientId: ").Append(OauthClientId).Append("\n");
@@ -207,7 +206,7 @@ namespace SnapTrade.Net.Model
         /// Returns the JSON string presentation of the object
         /// </summary>
         /// <returns>JSON string presentation of the object</returns>
-        public string ToJson()
+        public virtual string ToJson()
         {
             return Newtonsoft.Json.JsonConvert.SerializeObject(this, Newtonsoft.Json.Formatting.Indented);
         }
@@ -233,56 +232,56 @@ namespace SnapTrade.Net.Model
             {
                 return false;
             }
-            return base.Equals(input) && 
+            return 
                 (
                     this.SchemaVersion == input.SchemaVersion ||
                     this.SchemaVersion.Equals(input.SchemaVersion)
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.WebhookId == input.WebhookId ||
                     (this.WebhookId != null &&
                     this.WebhookId.Equals(input.WebhookId))
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.OauthClientId == input.OauthClientId ||
                     (this.OauthClientId != null &&
                     this.OauthClientId.Equals(input.OauthClientId))
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.EventTimestamp == input.EventTimestamp ||
                     (this.EventTimestamp != null &&
                     this.EventTimestamp.Equals(input.EventTimestamp))
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.UserId == input.UserId ||
                     (this.UserId != null &&
                     this.UserId.Equals(input.UserId))
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.EventType == input.EventType ||
                     (this.EventType != null &&
                     this.EventType.Equals(input.EventType))
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.AccountId == input.AccountId ||
                     (this.AccountId != null &&
                     this.AccountId.Equals(input.AccountId))
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.ConnectionId == input.ConnectionId ||
                     (this.ConnectionId != null &&
                     this.ConnectionId.Equals(input.ConnectionId))
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.BrokerageId == input.BrokerageId ||
                     (this.BrokerageId != null &&
                     this.BrokerageId.Equals(input.BrokerageId))
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.ConnectionAttemptedResult == input.ConnectionAttemptedResult ||
                     (this.ConnectionAttemptedResult != null &&
                     this.ConnectionAttemptedResult.Equals(input.ConnectionAttemptedResult))
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.Details == input.Details ||
                     this.Details != null &&
@@ -300,7 +299,7 @@ namespace SnapTrade.Net.Model
         {
             unchecked // Overflow is fine, just wrap
             {
-                int hashCode = base.GetHashCode();
+                int hashCode = 41;
                 hashCode = (hashCode * 59) + this.SchemaVersion.GetHashCode();
                 if (this.WebhookId != null)
                 {
@@ -341,10 +340,6 @@ namespace SnapTrade.Net.Model
                 if (this.Details != null)
                 {
                     hashCode = (hashCode * 59) + this.Details.GetHashCode();
-                }
-                if (this.AdditionalProperties != null)
-                {
-                    hashCode = (hashCode * 59) + this.AdditionalProperties.GetHashCode();
                 }
                 return hashCode;
             }

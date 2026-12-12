@@ -102,7 +102,7 @@ namespace SnapTrade.Net.Model
         /// <param name="multiplier">Number of underlying shares per contract. Standard options are 100, mini options are 10. (required).</param>
         /// <param name="description">Human-readable description of the option contract..</param>
         /// <param name="underlying">The underlying instrument for an option. (required).</param>
-        public OptionInstrument(KindEnum kind = default(KindEnum), string id = default(string), string symbol = default(string), OptionTypeEnum optionType = default(OptionTypeEnum), decimal strikePrice = default(decimal), DateTime expirationDate = default(DateTime), decimal multiplier = default(decimal), string description = default(string), UnderlyingOptionInstrument underlying = default(UnderlyingOptionInstrument)) : base()
+        public OptionInstrument(KindEnum kind = default(KindEnum), string id = default(string), string symbol = default(string), OptionTypeEnum optionType = default(OptionTypeEnum), decimal strikePrice = default(decimal), DateTime expirationDate = default(DateTime), decimal multiplier = default(decimal), string description = default(string), UnderlyingOptionInstrument underlying = default(UnderlyingOptionInstrument))
         {
             this.Kind = kind;
             // to ensure "id" is required (not null)
@@ -197,7 +197,6 @@ namespace SnapTrade.Net.Model
         {
             StringBuilder sb = new StringBuilder();
             sb.Append("class OptionInstrument {\n");
-            sb.Append("  ").Append(base.ToString().Replace("\n", "\n  ")).Append("\n");
             sb.Append("  Kind: ").Append(Kind).Append("\n");
             sb.Append("  Id: ").Append(Id).Append("\n");
             sb.Append("  Symbol: ").Append(Symbol).Append("\n");
@@ -216,7 +215,7 @@ namespace SnapTrade.Net.Model
         /// Returns the JSON string presentation of the object
         /// </summary>
         /// <returns>JSON string presentation of the object</returns>
-        public string ToJson()
+        public virtual string ToJson()
         {
             return Newtonsoft.Json.JsonConvert.SerializeObject(this, Newtonsoft.Json.Formatting.Indented);
         }
@@ -242,43 +241,43 @@ namespace SnapTrade.Net.Model
             {
                 return false;
             }
-            return base.Equals(input) && 
+            return 
                 (
                     this.Kind == input.Kind ||
                     this.Kind.Equals(input.Kind)
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.Id == input.Id ||
                     (this.Id != null &&
                     this.Id.Equals(input.Id))
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.Symbol == input.Symbol ||
                     (this.Symbol != null &&
                     this.Symbol.Equals(input.Symbol))
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.OptionType == input.OptionType ||
                     this.OptionType.Equals(input.OptionType)
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.StrikePrice == input.StrikePrice ||
                     this.StrikePrice.Equals(input.StrikePrice)
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.ExpirationDate == input.ExpirationDate ||
                     (this.ExpirationDate != null &&
                     this.ExpirationDate.Equals(input.ExpirationDate))
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.Multiplier == input.Multiplier ||
                     this.Multiplier.Equals(input.Multiplier)
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.Description == input.Description ||
                     (this.Description != null &&
                     this.Description.Equals(input.Description))
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.Underlying == input.Underlying ||
                     (this.Underlying != null &&
@@ -295,7 +294,7 @@ namespace SnapTrade.Net.Model
         {
             unchecked // Overflow is fine, just wrap
             {
-                int hashCode = base.GetHashCode();
+                int hashCode = 41;
                 hashCode = (hashCode * 59) + this.Kind.GetHashCode();
                 if (this.Id != null)
                 {
@@ -319,10 +318,6 @@ namespace SnapTrade.Net.Model
                 if (this.Underlying != null)
                 {
                     hashCode = (hashCode * 59) + this.Underlying.GetHashCode();
-                }
-                if (this.AdditionalProperties != null)
-                {
-                    hashCode = (hashCode * 59) + this.AdditionalProperties.GetHashCode();
                 }
                 return hashCode;
             }

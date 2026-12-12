@@ -37,7 +37,7 @@ namespace SnapTrade.Net.Model
         /// </summary>
         /// <param name="history">List of estimated account values over time returned by the endpoint. The data may contain gaps and is best used for charting trends, rather than as a complete or exact record of historical account values..</param>
         /// <param name="currency">The ISO-4217 currency code for the account values..</param>
-        public AccountValueHistoryResponse(List<AccountValueHistoryItem> history = default(List<AccountValueHistoryItem>), string currency = default(string)) : base()
+        public AccountValueHistoryResponse(List<AccountValueHistoryItem> history = default(List<AccountValueHistoryItem>), string currency = default(string))
         {
             this.History = history;
             this.Currency = currency;
@@ -72,7 +72,6 @@ namespace SnapTrade.Net.Model
         {
             StringBuilder sb = new StringBuilder();
             sb.Append("class AccountValueHistoryResponse {\n");
-            sb.Append("  ").Append(base.ToString().Replace("\n", "\n  ")).Append("\n");
             sb.Append("  History: ").Append(History).Append("\n");
             sb.Append("  Currency: ").Append(Currency).Append("\n");
             sb.Append("  AdditionalProperties: ").Append(AdditionalProperties).Append("\n");
@@ -84,7 +83,7 @@ namespace SnapTrade.Net.Model
         /// Returns the JSON string presentation of the object
         /// </summary>
         /// <returns>JSON string presentation of the object</returns>
-        public string ToJson()
+        public virtual string ToJson()
         {
             return Newtonsoft.Json.JsonConvert.SerializeObject(this, Newtonsoft.Json.Formatting.Indented);
         }
@@ -110,13 +109,13 @@ namespace SnapTrade.Net.Model
             {
                 return false;
             }
-            return base.Equals(input) && 
+            return 
                 (
                     this.History == input.History ||
                     this.History != null &&
                     input.History != null &&
                     this.History.SequenceEqual(input.History)
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.Currency == input.Currency ||
                     (this.Currency != null &&
@@ -133,7 +132,7 @@ namespace SnapTrade.Net.Model
         {
             unchecked // Overflow is fine, just wrap
             {
-                int hashCode = base.GetHashCode();
+                int hashCode = 41;
                 if (this.History != null)
                 {
                     hashCode = (hashCode * 59) + this.History.GetHashCode();
@@ -141,10 +140,6 @@ namespace SnapTrade.Net.Model
                 if (this.Currency != null)
                 {
                     hashCode = (hashCode * 59) + this.Currency.GetHashCode();
-                }
-                if (this.AdditionalProperties != null)
-                {
-                    hashCode = (hashCode * 59) + this.AdditionalProperties.GetHashCode();
                 }
                 return hashCode;
             }

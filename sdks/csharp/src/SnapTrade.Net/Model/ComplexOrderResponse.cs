@@ -71,7 +71,7 @@ namespace SnapTrade.Net.Model
         /// </summary>
         /// <param name="type">The complex order type that was placed..</param>
         /// <param name="brokerageGroupOrderId">The brokerage-assigned identifier that links all legs of this complex order together. Each leg will eventually appear as a separate AccountOrderRecord sharing this value. May be null if the brokerage does not return a group identifier. .</param>
-        public ComplexOrderResponse(TypeEnum? type = default(TypeEnum?), string brokerageGroupOrderId = default(string)) : base()
+        public ComplexOrderResponse(TypeEnum? type = default(TypeEnum?), string brokerageGroupOrderId = default(string))
         {
             this.Type = type;
             this.BrokerageGroupOrderId = brokerageGroupOrderId;
@@ -99,7 +99,6 @@ namespace SnapTrade.Net.Model
         {
             StringBuilder sb = new StringBuilder();
             sb.Append("class ComplexOrderResponse {\n");
-            sb.Append("  ").Append(base.ToString().Replace("\n", "\n  ")).Append("\n");
             sb.Append("  Type: ").Append(Type).Append("\n");
             sb.Append("  BrokerageGroupOrderId: ").Append(BrokerageGroupOrderId).Append("\n");
             sb.Append("  AdditionalProperties: ").Append(AdditionalProperties).Append("\n");
@@ -111,7 +110,7 @@ namespace SnapTrade.Net.Model
         /// Returns the JSON string presentation of the object
         /// </summary>
         /// <returns>JSON string presentation of the object</returns>
-        public string ToJson()
+        public virtual string ToJson()
         {
             return Newtonsoft.Json.JsonConvert.SerializeObject(this, Newtonsoft.Json.Formatting.Indented);
         }
@@ -137,11 +136,11 @@ namespace SnapTrade.Net.Model
             {
                 return false;
             }
-            return base.Equals(input) && 
+            return 
                 (
                     this.Type == input.Type ||
                     this.Type.Equals(input.Type)
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.BrokerageGroupOrderId == input.BrokerageGroupOrderId ||
                     (this.BrokerageGroupOrderId != null &&
@@ -158,15 +157,11 @@ namespace SnapTrade.Net.Model
         {
             unchecked // Overflow is fine, just wrap
             {
-                int hashCode = base.GetHashCode();
+                int hashCode = 41;
                 hashCode = (hashCode * 59) + this.Type.GetHashCode();
                 if (this.BrokerageGroupOrderId != null)
                 {
                     hashCode = (hashCode * 59) + this.BrokerageGroupOrderId.GetHashCode();
-                }
-                if (this.AdditionalProperties != null)
-                {
-                    hashCode = (hashCode * 59) + this.AdditionalProperties.GetHashCode();
                 }
                 return hashCode;
             }

@@ -37,7 +37,7 @@ namespace SnapTrade.Net.Model
         /// </summary>
         /// <param name="date">Date used to specify timeframe for a reporting call (in YYYY-MM-DD format). These dates are inclusive..</param>
         /// <param name="dividends">dividends.</param>
-        public MonthlyDividends(DateTime date = default(DateTime), List<DividendAtDate> dividends = default(List<DividendAtDate>)) : base()
+        public MonthlyDividends(DateTime date = default(DateTime), List<DividendAtDate> dividends = default(List<DividendAtDate>))
         {
             this.Date = date;
             this.Dividends = dividends;
@@ -72,7 +72,6 @@ namespace SnapTrade.Net.Model
         {
             StringBuilder sb = new StringBuilder();
             sb.Append("class MonthlyDividends {\n");
-            sb.Append("  ").Append(base.ToString().Replace("\n", "\n  ")).Append("\n");
             sb.Append("  Date: ").Append(Date).Append("\n");
             sb.Append("  Dividends: ").Append(Dividends).Append("\n");
             sb.Append("  AdditionalProperties: ").Append(AdditionalProperties).Append("\n");
@@ -84,7 +83,7 @@ namespace SnapTrade.Net.Model
         /// Returns the JSON string presentation of the object
         /// </summary>
         /// <returns>JSON string presentation of the object</returns>
-        public string ToJson()
+        public virtual string ToJson()
         {
             return Newtonsoft.Json.JsonConvert.SerializeObject(this, Newtonsoft.Json.Formatting.Indented);
         }
@@ -110,12 +109,12 @@ namespace SnapTrade.Net.Model
             {
                 return false;
             }
-            return base.Equals(input) && 
+            return 
                 (
                     this.Date == input.Date ||
                     (this.Date != null &&
                     this.Date.Equals(input.Date))
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.Dividends == input.Dividends ||
                     this.Dividends != null &&
@@ -133,7 +132,7 @@ namespace SnapTrade.Net.Model
         {
             unchecked // Overflow is fine, just wrap
             {
-                int hashCode = base.GetHashCode();
+                int hashCode = 41;
                 if (this.Date != null)
                 {
                     hashCode = (hashCode * 59) + this.Date.GetHashCode();
@@ -141,10 +140,6 @@ namespace SnapTrade.Net.Model
                 if (this.Dividends != null)
                 {
                     hashCode = (hashCode * 59) + this.Dividends.GetHashCode();
-                }
-                if (this.AdditionalProperties != null)
-                {
-                    hashCode = (hashCode * 59) + this.AdditionalProperties.GetHashCode();
                 }
                 return hashCode;
             }

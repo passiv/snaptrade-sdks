@@ -74,7 +74,7 @@ namespace SnapTrade.Net.Model
         /// <param name="multiplier">Multiplier for the future contract..</param>
         /// <param name="currency">ISO-4217 currency code for the contract..</param>
         /// <param name="exchange">Exchange MIC code or exchange code for the contract..</param>
-        public FutureInstrument(KindEnum kind = default(KindEnum), string id = default(string), string symbol = default(string), string rootSymbol = default(string), string expirationCode = default(string), DateTime? expirationDate = default(DateTime?), decimal? multiplier = default(decimal?), string currency = default(string), string exchange = default(string)) : base()
+        public FutureInstrument(KindEnum kind = default(KindEnum), string id = default(string), string symbol = default(string), string rootSymbol = default(string), string expirationCode = default(string), DateTime? expirationDate = default(DateTime?), decimal? multiplier = default(decimal?), string currency = default(string), string exchange = default(string))
         {
             this.Kind = kind;
             // to ensure "id" is required (not null)
@@ -180,7 +180,6 @@ namespace SnapTrade.Net.Model
         {
             StringBuilder sb = new StringBuilder();
             sb.Append("class FutureInstrument {\n");
-            sb.Append("  ").Append(base.ToString().Replace("\n", "\n  ")).Append("\n");
             sb.Append("  Kind: ").Append(Kind).Append("\n");
             sb.Append("  Id: ").Append(Id).Append("\n");
             sb.Append("  Symbol: ").Append(Symbol).Append("\n");
@@ -199,7 +198,7 @@ namespace SnapTrade.Net.Model
         /// Returns the JSON string presentation of the object
         /// </summary>
         /// <returns>JSON string presentation of the object</returns>
-        public string ToJson()
+        public virtual string ToJson()
         {
             return Newtonsoft.Json.JsonConvert.SerializeObject(this, Newtonsoft.Json.Formatting.Indented);
         }
@@ -225,46 +224,46 @@ namespace SnapTrade.Net.Model
             {
                 return false;
             }
-            return base.Equals(input) && 
+            return 
                 (
                     this.Kind == input.Kind ||
                     this.Kind.Equals(input.Kind)
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.Id == input.Id ||
                     (this.Id != null &&
                     this.Id.Equals(input.Id))
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.Symbol == input.Symbol ||
                     (this.Symbol != null &&
                     this.Symbol.Equals(input.Symbol))
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.RootSymbol == input.RootSymbol ||
                     (this.RootSymbol != null &&
                     this.RootSymbol.Equals(input.RootSymbol))
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.ExpirationCode == input.ExpirationCode ||
                     (this.ExpirationCode != null &&
                     this.ExpirationCode.Equals(input.ExpirationCode))
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.ExpirationDate == input.ExpirationDate ||
                     (this.ExpirationDate != null &&
                     this.ExpirationDate.Equals(input.ExpirationDate))
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.Multiplier == input.Multiplier ||
                     (this.Multiplier != null &&
                     this.Multiplier.Equals(input.Multiplier))
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.Currency == input.Currency ||
                     (this.Currency != null &&
                     this.Currency.Equals(input.Currency))
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.Exchange == input.Exchange ||
                     (this.Exchange != null &&
@@ -281,7 +280,7 @@ namespace SnapTrade.Net.Model
         {
             unchecked // Overflow is fine, just wrap
             {
-                int hashCode = base.GetHashCode();
+                int hashCode = 41;
                 hashCode = (hashCode * 59) + this.Kind.GetHashCode();
                 if (this.Id != null)
                 {
@@ -314,10 +313,6 @@ namespace SnapTrade.Net.Model
                 if (this.Exchange != null)
                 {
                     hashCode = (hashCode * 59) + this.Exchange.GetHashCode();
-                }
-                if (this.AdditionalProperties != null)
-                {
-                    hashCode = (hashCode * 59) + this.AdditionalProperties.GetHashCode();
                 }
                 return hashCode;
             }

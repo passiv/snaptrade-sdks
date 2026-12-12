@@ -147,7 +147,7 @@ namespace SnapTrade.Net.Model
         /// <param name="portfolioGroup">Portfolio Group ID. Portfolio Groups have been deprecated. Please contact support if you have a use case for it..</param>
         /// <param name="cashRestrictions">This field is deprecated..</param>
         /// <param name="isPaper">Indicates whether the account is a paper (simulated) trading account. (required).</param>
-        public Account(string id = default(string), string brokerageAuthorization = default(string), string name = default(string), string number = default(string), string institutionAccountId = default(string), string institutionName = default(string), DateTime createdDate = default(DateTime), DateTime? fundingDate = default(DateTime?), DateTime? openingDate = default(DateTime?), AccountSyncStatus syncStatus = default(AccountSyncStatus), AccountBalance balance = default(AccountBalance), StatusEnum? status = default(StatusEnum?), string rawType = default(string), AccountCategoryEnum? accountCategory = default(AccountCategoryEnum?), Dictionary<string, Object> meta = default(Dictionary<string, Object>), string portfolioGroup = default(string), List<string> cashRestrictions = default(List<string>), bool isPaper = default(bool)) : base()
+        public Account(string id = default(string), string brokerageAuthorization = default(string), string name = default(string), string number = default(string), string institutionAccountId = default(string), string institutionName = default(string), DateTime createdDate = default(DateTime), DateTime? fundingDate = default(DateTime?), DateTime? openingDate = default(DateTime?), AccountSyncStatus syncStatus = default(AccountSyncStatus), AccountBalance balance = default(AccountBalance), StatusEnum? status = default(StatusEnum?), string rawType = default(string), AccountCategoryEnum? accountCategory = default(AccountCategoryEnum?), Dictionary<string, Object> meta = default(Dictionary<string, Object>), string portfolioGroup = default(string), List<string> cashRestrictions = default(List<string>), bool isPaper = default(bool))
         {
             // to ensure "id" is required (not null)
             if (id == null)
@@ -332,7 +332,6 @@ namespace SnapTrade.Net.Model
         {
             StringBuilder sb = new StringBuilder();
             sb.Append("class Account {\n");
-            sb.Append("  ").Append(base.ToString().Replace("\n", "\n  ")).Append("\n");
             sb.Append("  Id: ").Append(Id).Append("\n");
             sb.Append("  BrokerageAuthorization: ").Append(BrokerageAuthorization).Append("\n");
             sb.Append("  Name: ").Append(Name).Append("\n");
@@ -360,7 +359,7 @@ namespace SnapTrade.Net.Model
         /// Returns the JSON string presentation of the object
         /// </summary>
         /// <returns>JSON string presentation of the object</returns>
-        public string ToJson()
+        public virtual string ToJson()
         {
             return Newtonsoft.Json.JsonConvert.SerializeObject(this, Newtonsoft.Json.Formatting.Indented);
         }
@@ -386,92 +385,92 @@ namespace SnapTrade.Net.Model
             {
                 return false;
             }
-            return base.Equals(input) && 
+            return 
                 (
                     this.Id == input.Id ||
                     (this.Id != null &&
                     this.Id.Equals(input.Id))
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.BrokerageAuthorization == input.BrokerageAuthorization ||
                     (this.BrokerageAuthorization != null &&
                     this.BrokerageAuthorization.Equals(input.BrokerageAuthorization))
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.Name == input.Name ||
                     (this.Name != null &&
                     this.Name.Equals(input.Name))
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.Number == input.Number ||
                     (this.Number != null &&
                     this.Number.Equals(input.Number))
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.InstitutionAccountId == input.InstitutionAccountId ||
                     (this.InstitutionAccountId != null &&
                     this.InstitutionAccountId.Equals(input.InstitutionAccountId))
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.InstitutionName == input.InstitutionName ||
                     (this.InstitutionName != null &&
                     this.InstitutionName.Equals(input.InstitutionName))
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.CreatedDate == input.CreatedDate ||
                     (this.CreatedDate != null &&
                     this.CreatedDate.Equals(input.CreatedDate))
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.FundingDate == input.FundingDate ||
                     (this.FundingDate != null &&
                     this.FundingDate.Equals(input.FundingDate))
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.OpeningDate == input.OpeningDate ||
                     (this.OpeningDate != null &&
                     this.OpeningDate.Equals(input.OpeningDate))
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.SyncStatus == input.SyncStatus ||
                     (this.SyncStatus != null &&
                     this.SyncStatus.Equals(input.SyncStatus))
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.Balance == input.Balance ||
                     (this.Balance != null &&
                     this.Balance.Equals(input.Balance))
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.Status == input.Status ||
                     this.Status.Equals(input.Status)
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.RawType == input.RawType ||
                     (this.RawType != null &&
                     this.RawType.Equals(input.RawType))
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.AccountCategory == input.AccountCategory ||
                     this.AccountCategory.Equals(input.AccountCategory)
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.Meta == input.Meta ||
                     this.Meta != null &&
                     input.Meta != null &&
                     this.Meta.SequenceEqual(input.Meta)
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.PortfolioGroup == input.PortfolioGroup ||
                     (this.PortfolioGroup != null &&
                     this.PortfolioGroup.Equals(input.PortfolioGroup))
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.CashRestrictions == input.CashRestrictions ||
                     this.CashRestrictions != null &&
                     input.CashRestrictions != null &&
                     this.CashRestrictions.SequenceEqual(input.CashRestrictions)
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.IsPaper == input.IsPaper ||
                     this.IsPaper.Equals(input.IsPaper)
@@ -487,7 +486,7 @@ namespace SnapTrade.Net.Model
         {
             unchecked // Overflow is fine, just wrap
             {
-                int hashCode = base.GetHashCode();
+                int hashCode = 41;
                 if (this.Id != null)
                 {
                     hashCode = (hashCode * 59) + this.Id.GetHashCode();
@@ -551,10 +550,6 @@ namespace SnapTrade.Net.Model
                     hashCode = (hashCode * 59) + this.CashRestrictions.GetHashCode();
                 }
                 hashCode = (hashCode * 59) + this.IsPaper.GetHashCode();
-                if (this.AdditionalProperties != null)
-                {
-                    hashCode = (hashCode * 59) + this.AdditionalProperties.GetHashCode();
-                }
                 return hashCode;
             }
         }

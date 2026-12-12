@@ -120,7 +120,7 @@ namespace SnapTrade.Net.Model
         /// <param name="cashOrMargin">Whether the account is a cash or margin account, normalized across institutions. - &#x60;cash&#x60;: The account cannot borrow on margin. Includes registered, retirement and employer plan accounts that can&#39;t use margin (for example TFSA, RRSP, 401(k) or ISA). - &#x60;margin&#x60;: A margin account, including portfolio margin accounts. Some institutions also report retirement accounts with limited margin (for example, trading before funds settle) as margin accounts. - &#x60;unknown&#x60;: SnapTrade doesn&#39;t have enough information to tell, or the distinction doesn&#39;t apply to the account (for example crypto accounts).  Coverage is limited for Fidelity because its API doesn&#39;t report it for every account; Fidelity accounts default to &#x60;unknown&#x60; where it can&#39;t be determined. .</param>
         /// <param name="isPaper">Indicates whether the account is a paper (simulated) trading account. (required).</param>
         /// <param name="netValue">netValue.</param>
-        public InvestmentAccount(KindEnum kind = default(KindEnum), string id = default(string), string connectionId = default(string), ConnectionAccountStatus? status = default(ConnectionAccountStatus?), string displayName = default(string), string maskedAccountNumber = default(string), string institutionAccountId = default(string), string institutionId = default(string), DateTime? openingDate = default(DateTime?), DateTime? fundingDate = default(DateTime?), ConnectionAccountSyncStatus syncStatus = default(ConnectionAccountSyncStatus), string rawType = default(string), CashOrMarginEnum? cashOrMargin = default(CashOrMarginEnum?), bool isPaper = default(bool), InvestmentAccountNetValue netValue = default(InvestmentAccountNetValue)) : base()
+        public InvestmentAccount(KindEnum kind = default(KindEnum), string id = default(string), string connectionId = default(string), ConnectionAccountStatus? status = default(ConnectionAccountStatus?), string displayName = default(string), string maskedAccountNumber = default(string), string institutionAccountId = default(string), string institutionId = default(string), DateTime? openingDate = default(DateTime?), DateTime? fundingDate = default(DateTime?), ConnectionAccountSyncStatus syncStatus = default(ConnectionAccountSyncStatus), string rawType = default(string), CashOrMarginEnum? cashOrMargin = default(CashOrMarginEnum?), bool isPaper = default(bool), InvestmentAccountNetValue netValue = default(InvestmentAccountNetValue))
         {
             this.Kind = kind;
             // to ensure "id" is required (not null)
@@ -256,7 +256,6 @@ namespace SnapTrade.Net.Model
         {
             StringBuilder sb = new StringBuilder();
             sb.Append("class InvestmentAccount {\n");
-            sb.Append("  ").Append(base.ToString().Replace("\n", "\n  ")).Append("\n");
             sb.Append("  Kind: ").Append(Kind).Append("\n");
             sb.Append("  Id: ").Append(Id).Append("\n");
             sb.Append("  ConnectionId: ").Append(ConnectionId).Append("\n");
@@ -281,7 +280,7 @@ namespace SnapTrade.Net.Model
         /// Returns the JSON string presentation of the object
         /// </summary>
         /// <returns>JSON string presentation of the object</returns>
-        public string ToJson()
+        public virtual string ToJson()
         {
             return Newtonsoft.Json.JsonConvert.SerializeObject(this, Newtonsoft.Json.Formatting.Indented);
         }
@@ -307,73 +306,73 @@ namespace SnapTrade.Net.Model
             {
                 return false;
             }
-            return base.Equals(input) && 
+            return 
                 (
                     this.Kind == input.Kind ||
                     this.Kind.Equals(input.Kind)
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.Id == input.Id ||
                     (this.Id != null &&
                     this.Id.Equals(input.Id))
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.ConnectionId == input.ConnectionId ||
                     (this.ConnectionId != null &&
                     this.ConnectionId.Equals(input.ConnectionId))
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.Status == input.Status ||
                     this.Status.Equals(input.Status)
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.DisplayName == input.DisplayName ||
                     (this.DisplayName != null &&
                     this.DisplayName.Equals(input.DisplayName))
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.MaskedAccountNumber == input.MaskedAccountNumber ||
                     (this.MaskedAccountNumber != null &&
                     this.MaskedAccountNumber.Equals(input.MaskedAccountNumber))
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.InstitutionAccountId == input.InstitutionAccountId ||
                     (this.InstitutionAccountId != null &&
                     this.InstitutionAccountId.Equals(input.InstitutionAccountId))
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.InstitutionId == input.InstitutionId ||
                     (this.InstitutionId != null &&
                     this.InstitutionId.Equals(input.InstitutionId))
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.OpeningDate == input.OpeningDate ||
                     (this.OpeningDate != null &&
                     this.OpeningDate.Equals(input.OpeningDate))
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.FundingDate == input.FundingDate ||
                     (this.FundingDate != null &&
                     this.FundingDate.Equals(input.FundingDate))
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.SyncStatus == input.SyncStatus ||
                     (this.SyncStatus != null &&
                     this.SyncStatus.Equals(input.SyncStatus))
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.RawType == input.RawType ||
                     (this.RawType != null &&
                     this.RawType.Equals(input.RawType))
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.CashOrMargin == input.CashOrMargin ||
                     this.CashOrMargin.Equals(input.CashOrMargin)
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.IsPaper == input.IsPaper ||
                     this.IsPaper.Equals(input.IsPaper)
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.NetValue == input.NetValue ||
                     (this.NetValue != null &&
@@ -390,7 +389,7 @@ namespace SnapTrade.Net.Model
         {
             unchecked // Overflow is fine, just wrap
             {
-                int hashCode = base.GetHashCode();
+                int hashCode = 41;
                 hashCode = (hashCode * 59) + this.Kind.GetHashCode();
                 if (this.Id != null)
                 {
@@ -438,10 +437,6 @@ namespace SnapTrade.Net.Model
                 if (this.NetValue != null)
                 {
                     hashCode = (hashCode * 59) + this.NetValue.GetHashCode();
-                }
-                if (this.AdditionalProperties != null)
-                {
-                    hashCode = (hashCode * 59) + this.AdditionalProperties.GetHashCode();
                 }
                 return hashCode;
             }

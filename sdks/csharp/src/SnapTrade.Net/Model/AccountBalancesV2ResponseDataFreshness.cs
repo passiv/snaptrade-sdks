@@ -44,7 +44,7 @@ namespace SnapTrade.Net.Model
         /// Initializes a new instance of the <see cref="AccountBalancesV2ResponseDataFreshness" /> class.
         /// </summary>
         /// <param name="asOf">The time the returned data was fetched from the institution. (required).</param>
-        public AccountBalancesV2ResponseDataFreshness(DateTime asOf = default(DateTime)) : base()
+        public AccountBalancesV2ResponseDataFreshness(DateTime asOf = default(DateTime))
         {
             this.AsOf = asOf;
             this.AdditionalProperties = new Dictionary<string, object>();
@@ -71,7 +71,6 @@ namespace SnapTrade.Net.Model
         {
             StringBuilder sb = new StringBuilder();
             sb.Append("class AccountBalancesV2ResponseDataFreshness {\n");
-            sb.Append("  ").Append(base.ToString().Replace("\n", "\n  ")).Append("\n");
             sb.Append("  AsOf: ").Append(AsOf).Append("\n");
             sb.Append("  AdditionalProperties: ").Append(AdditionalProperties).Append("\n");
             sb.Append("}\n");
@@ -82,7 +81,7 @@ namespace SnapTrade.Net.Model
         /// Returns the JSON string presentation of the object
         /// </summary>
         /// <returns>JSON string presentation of the object</returns>
-        public string ToJson()
+        public virtual string ToJson()
         {
             return Newtonsoft.Json.JsonConvert.SerializeObject(this, Newtonsoft.Json.Formatting.Indented);
         }
@@ -108,7 +107,7 @@ namespace SnapTrade.Net.Model
             {
                 return false;
             }
-            return base.Equals(input) && 
+            return 
                 (
                     this.AsOf == input.AsOf ||
                     (this.AsOf != null &&
@@ -125,14 +124,10 @@ namespace SnapTrade.Net.Model
         {
             unchecked // Overflow is fine, just wrap
             {
-                int hashCode = base.GetHashCode();
+                int hashCode = 41;
                 if (this.AsOf != null)
                 {
                     hashCode = (hashCode * 59) + this.AsOf.GetHashCode();
-                }
-                if (this.AdditionalProperties != null)
-                {
-                    hashCode = (hashCode * 59) + this.AdditionalProperties.GetHashCode();
                 }
                 return hashCode;
             }

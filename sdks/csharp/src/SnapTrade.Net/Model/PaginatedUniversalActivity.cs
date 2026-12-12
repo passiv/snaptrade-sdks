@@ -37,7 +37,7 @@ namespace SnapTrade.Net.Model
         /// </summary>
         /// <param name="data">data.</param>
         /// <param name="pagination">pagination.</param>
-        public PaginatedUniversalActivity(List<AccountUniversalActivity> data = default(List<AccountUniversalActivity>), PaginationDetails pagination = default(PaginationDetails)) : base()
+        public PaginatedUniversalActivity(List<AccountUniversalActivity> data = default(List<AccountUniversalActivity>), PaginationDetails pagination = default(PaginationDetails))
         {
             this.Data = data;
             this.Pagination = pagination;
@@ -70,7 +70,6 @@ namespace SnapTrade.Net.Model
         {
             StringBuilder sb = new StringBuilder();
             sb.Append("class PaginatedUniversalActivity {\n");
-            sb.Append("  ").Append(base.ToString().Replace("\n", "\n  ")).Append("\n");
             sb.Append("  Data: ").Append(Data).Append("\n");
             sb.Append("  Pagination: ").Append(Pagination).Append("\n");
             sb.Append("  AdditionalProperties: ").Append(AdditionalProperties).Append("\n");
@@ -82,7 +81,7 @@ namespace SnapTrade.Net.Model
         /// Returns the JSON string presentation of the object
         /// </summary>
         /// <returns>JSON string presentation of the object</returns>
-        public string ToJson()
+        public virtual string ToJson()
         {
             return Newtonsoft.Json.JsonConvert.SerializeObject(this, Newtonsoft.Json.Formatting.Indented);
         }
@@ -108,13 +107,13 @@ namespace SnapTrade.Net.Model
             {
                 return false;
             }
-            return base.Equals(input) && 
+            return 
                 (
                     this.Data == input.Data ||
                     this.Data != null &&
                     input.Data != null &&
                     this.Data.SequenceEqual(input.Data)
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.Pagination == input.Pagination ||
                     (this.Pagination != null &&
@@ -131,7 +130,7 @@ namespace SnapTrade.Net.Model
         {
             unchecked // Overflow is fine, just wrap
             {
-                int hashCode = base.GetHashCode();
+                int hashCode = 41;
                 if (this.Data != null)
                 {
                     hashCode = (hashCode * 59) + this.Data.GetHashCode();
@@ -139,10 +138,6 @@ namespace SnapTrade.Net.Model
                 if (this.Pagination != null)
                 {
                     hashCode = (hashCode * 59) + this.Pagination.GetHashCode();
-                }
-                if (this.AdditionalProperties != null)
-                {
-                    hashCode = (hashCode * 59) + this.AdditionalProperties.GetHashCode();
                 }
                 return hashCode;
             }

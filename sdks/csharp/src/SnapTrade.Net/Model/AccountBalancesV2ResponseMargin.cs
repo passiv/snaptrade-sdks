@@ -44,7 +44,7 @@ namespace SnapTrade.Net.Model
         /// Initializes a new instance of the <see cref="AccountBalancesV2ResponseMargin" /> class.
         /// </summary>
         /// <param name="loanBalances">The margin debit the institution is charging interest on, one entry per currency owed, as positive amounts. Debits in different currencies are listed separately and are never netted against cash in another currency, because institutions charge interest on each currency&#39;s debit.  An empty list means the account isn&#39;t borrowing. Debits under 0.01 are left out as rounding leftovers. Null when the institution doesn&#39;t report it.  (required).</param>
-        public AccountBalancesV2ResponseMargin(List<BalanceV2CurrencyAmount> loanBalances = default(List<BalanceV2CurrencyAmount>)) : base()
+        public AccountBalancesV2ResponseMargin(List<BalanceV2CurrencyAmount> loanBalances = default(List<BalanceV2CurrencyAmount>))
         {
             // to ensure "loanBalances" is required (not null)
             if (loanBalances == null)
@@ -76,7 +76,6 @@ namespace SnapTrade.Net.Model
         {
             StringBuilder sb = new StringBuilder();
             sb.Append("class AccountBalancesV2ResponseMargin {\n");
-            sb.Append("  ").Append(base.ToString().Replace("\n", "\n  ")).Append("\n");
             sb.Append("  LoanBalances: ").Append(LoanBalances).Append("\n");
             sb.Append("  AdditionalProperties: ").Append(AdditionalProperties).Append("\n");
             sb.Append("}\n");
@@ -87,7 +86,7 @@ namespace SnapTrade.Net.Model
         /// Returns the JSON string presentation of the object
         /// </summary>
         /// <returns>JSON string presentation of the object</returns>
-        public string ToJson()
+        public virtual string ToJson()
         {
             return Newtonsoft.Json.JsonConvert.SerializeObject(this, Newtonsoft.Json.Formatting.Indented);
         }
@@ -113,7 +112,7 @@ namespace SnapTrade.Net.Model
             {
                 return false;
             }
-            return base.Equals(input) && 
+            return 
                 (
                     this.LoanBalances == input.LoanBalances ||
                     this.LoanBalances != null &&
@@ -131,14 +130,10 @@ namespace SnapTrade.Net.Model
         {
             unchecked // Overflow is fine, just wrap
             {
-                int hashCode = base.GetHashCode();
+                int hashCode = 41;
                 if (this.LoanBalances != null)
                 {
                     hashCode = (hashCode * 59) + this.LoanBalances.GetHashCode();
-                }
-                if (this.AdditionalProperties != null)
-                {
-                    hashCode = (hashCode * 59) + this.AdditionalProperties.GetHashCode();
                 }
                 return hashCode;
             }

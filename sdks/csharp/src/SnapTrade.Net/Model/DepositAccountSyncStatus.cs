@@ -37,7 +37,7 @@ namespace SnapTrade.Net.Model
         /// </summary>
         /// <param name="transactions">transactions.</param>
         /// <param name="balances">Date in ISO 8601 format or null (YYYY-MM-DD HH:MM:SS.mmmmmmTZ).</param>
-        public DepositAccountSyncStatus(TransactionsStatus transactions = default(TransactionsStatus), DateTime? balances = default(DateTime?)) : base()
+        public DepositAccountSyncStatus(TransactionsStatus transactions = default(TransactionsStatus), DateTime? balances = default(DateTime?))
         {
             this.Transactions = transactions;
             this.Balances = balances;
@@ -71,7 +71,6 @@ namespace SnapTrade.Net.Model
         {
             StringBuilder sb = new StringBuilder();
             sb.Append("class DepositAccountSyncStatus {\n");
-            sb.Append("  ").Append(base.ToString().Replace("\n", "\n  ")).Append("\n");
             sb.Append("  Transactions: ").Append(Transactions).Append("\n");
             sb.Append("  Balances: ").Append(Balances).Append("\n");
             sb.Append("  AdditionalProperties: ").Append(AdditionalProperties).Append("\n");
@@ -83,7 +82,7 @@ namespace SnapTrade.Net.Model
         /// Returns the JSON string presentation of the object
         /// </summary>
         /// <returns>JSON string presentation of the object</returns>
-        public string ToJson()
+        public virtual string ToJson()
         {
             return Newtonsoft.Json.JsonConvert.SerializeObject(this, Newtonsoft.Json.Formatting.Indented);
         }
@@ -109,12 +108,12 @@ namespace SnapTrade.Net.Model
             {
                 return false;
             }
-            return base.Equals(input) && 
+            return 
                 (
                     this.Transactions == input.Transactions ||
                     (this.Transactions != null &&
                     this.Transactions.Equals(input.Transactions))
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.Balances == input.Balances ||
                     (this.Balances != null &&
@@ -131,7 +130,7 @@ namespace SnapTrade.Net.Model
         {
             unchecked // Overflow is fine, just wrap
             {
-                int hashCode = base.GetHashCode();
+                int hashCode = 41;
                 if (this.Transactions != null)
                 {
                     hashCode = (hashCode * 59) + this.Transactions.GetHashCode();
@@ -139,10 +138,6 @@ namespace SnapTrade.Net.Model
                 if (this.Balances != null)
                 {
                     hashCode = (hashCode * 59) + this.Balances.GetHashCode();
-                }
-                if (this.AdditionalProperties != null)
-                {
-                    hashCode = (hashCode * 59) + this.AdditionalProperties.GetHashCode();
                 }
                 return hashCode;
             }

@@ -100,7 +100,7 @@ namespace SnapTrade.Net.Model
         /// <param name="expiryDate">The time the order expires. This value is not always available from the brokerage..</param>
         /// <param name="symbol">A unique ID for the security within SnapTrade, scoped to the brokerage account that the security belongs to. This is a legacy field and should not be used. Do not rely on this being a stable ID as it can change..</param>
         /// <param name="childBrokerageOrderIds">childBrokerageOrderIds.</param>
-        public AccountOrderRecord(string brokerageOrderId = default(string), string brokerageGroupOrderId = default(string), OrderRoleEnum? orderRole = default(OrderRoleEnum?), AccountOrderRecordStatus? status = default(AccountOrderRecordStatus?), UniversalSymbolNullable universalSymbol = default(UniversalSymbolNullable), OptionsSymbolNullable optionSymbol = default(OptionsSymbolNullable), UniversalSymbolNullable quoteUniversalSymbol = default(UniversalSymbolNullable), CurrencyNullable quoteCurrency = default(CurrencyNullable), string action = default(string), string totalQuantity = default(string), string openQuantity = default(string), string canceledQuantity = default(string), string filledQuantity = default(string), decimal? executionPrice = default(decimal?), decimal? limitPrice = default(decimal?), decimal? stopPrice = default(decimal?), TrailingStopNullable trailingStop = default(TrailingStopNullable), string orderType = default(string), string timeInForce = default(string), DateTime timePlaced = default(DateTime), DateTime? timeUpdated = default(DateTime?), DateTime? timeExecuted = default(DateTime?), DateTime? expiryDate = default(DateTime?), string symbol = default(string), ChildBrokerageOrderIDsNullable childBrokerageOrderIds = default(ChildBrokerageOrderIDsNullable)) : base()
+        public AccountOrderRecord(string brokerageOrderId = default(string), string brokerageGroupOrderId = default(string), OrderRoleEnum? orderRole = default(OrderRoleEnum?), AccountOrderRecordStatus? status = default(AccountOrderRecordStatus?), UniversalSymbolNullable universalSymbol = default(UniversalSymbolNullable), OptionsSymbolNullable optionSymbol = default(OptionsSymbolNullable), UniversalSymbolNullable quoteUniversalSymbol = default(UniversalSymbolNullable), CurrencyNullable quoteCurrency = default(CurrencyNullable), string action = default(string), string totalQuantity = default(string), string openQuantity = default(string), string canceledQuantity = default(string), string filledQuantity = default(string), decimal? executionPrice = default(decimal?), decimal? limitPrice = default(decimal?), decimal? stopPrice = default(decimal?), TrailingStopNullable trailingStop = default(TrailingStopNullable), string orderType = default(string), string timeInForce = default(string), DateTime timePlaced = default(DateTime), DateTime? timeUpdated = default(DateTime?), DateTime? timeExecuted = default(DateTime?), DateTime? expiryDate = default(DateTime?), string symbol = default(string), ChildBrokerageOrderIDsNullable childBrokerageOrderIds = default(ChildBrokerageOrderIDsNullable))
         {
             this.BrokerageOrderId = brokerageOrderId;
             this.BrokerageGroupOrderId = brokerageGroupOrderId;
@@ -303,7 +303,6 @@ namespace SnapTrade.Net.Model
         {
             StringBuilder sb = new StringBuilder();
             sb.Append("class AccountOrderRecord {\n");
-            sb.Append("  ").Append(base.ToString().Replace("\n", "\n  ")).Append("\n");
             sb.Append("  BrokerageOrderId: ").Append(BrokerageOrderId).Append("\n");
             sb.Append("  BrokerageGroupOrderId: ").Append(BrokerageGroupOrderId).Append("\n");
             sb.Append("  OrderRole: ").Append(OrderRole).Append("\n");
@@ -338,7 +337,7 @@ namespace SnapTrade.Net.Model
         /// Returns the JSON string presentation of the object
         /// </summary>
         /// <returns>JSON string presentation of the object</returns>
-        public string ToJson()
+        public virtual string ToJson()
         {
             return Newtonsoft.Json.JsonConvert.SerializeObject(this, Newtonsoft.Json.Formatting.Indented);
         }
@@ -364,125 +363,125 @@ namespace SnapTrade.Net.Model
             {
                 return false;
             }
-            return base.Equals(input) && 
+            return 
                 (
                     this.BrokerageOrderId == input.BrokerageOrderId ||
                     (this.BrokerageOrderId != null &&
                     this.BrokerageOrderId.Equals(input.BrokerageOrderId))
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.BrokerageGroupOrderId == input.BrokerageGroupOrderId ||
                     (this.BrokerageGroupOrderId != null &&
                     this.BrokerageGroupOrderId.Equals(input.BrokerageGroupOrderId))
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.OrderRole == input.OrderRole ||
                     this.OrderRole.Equals(input.OrderRole)
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.Status == input.Status ||
                     this.Status.Equals(input.Status)
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.UniversalSymbol == input.UniversalSymbol ||
                     (this.UniversalSymbol != null &&
                     this.UniversalSymbol.Equals(input.UniversalSymbol))
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.OptionSymbol == input.OptionSymbol ||
                     (this.OptionSymbol != null &&
                     this.OptionSymbol.Equals(input.OptionSymbol))
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.QuoteUniversalSymbol == input.QuoteUniversalSymbol ||
                     (this.QuoteUniversalSymbol != null &&
                     this.QuoteUniversalSymbol.Equals(input.QuoteUniversalSymbol))
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.QuoteCurrency == input.QuoteCurrency ||
                     (this.QuoteCurrency != null &&
                     this.QuoteCurrency.Equals(input.QuoteCurrency))
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this._Action == input._Action ||
                     (this._Action != null &&
                     this._Action.Equals(input._Action))
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.TotalQuantity == input.TotalQuantity ||
                     (this.TotalQuantity != null &&
                     this.TotalQuantity.Equals(input.TotalQuantity))
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.OpenQuantity == input.OpenQuantity ||
                     (this.OpenQuantity != null &&
                     this.OpenQuantity.Equals(input.OpenQuantity))
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.CanceledQuantity == input.CanceledQuantity ||
                     (this.CanceledQuantity != null &&
                     this.CanceledQuantity.Equals(input.CanceledQuantity))
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.FilledQuantity == input.FilledQuantity ||
                     (this.FilledQuantity != null &&
                     this.FilledQuantity.Equals(input.FilledQuantity))
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.ExecutionPrice == input.ExecutionPrice ||
                     (this.ExecutionPrice != null &&
                     this.ExecutionPrice.Equals(input.ExecutionPrice))
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.LimitPrice == input.LimitPrice ||
                     (this.LimitPrice != null &&
                     this.LimitPrice.Equals(input.LimitPrice))
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.StopPrice == input.StopPrice ||
                     (this.StopPrice != null &&
                     this.StopPrice.Equals(input.StopPrice))
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.TrailingStop == input.TrailingStop ||
                     (this.TrailingStop != null &&
                     this.TrailingStop.Equals(input.TrailingStop))
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.OrderType == input.OrderType ||
                     (this.OrderType != null &&
                     this.OrderType.Equals(input.OrderType))
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.TimeInForce == input.TimeInForce ||
                     (this.TimeInForce != null &&
                     this.TimeInForce.Equals(input.TimeInForce))
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.TimePlaced == input.TimePlaced ||
                     (this.TimePlaced != null &&
                     this.TimePlaced.Equals(input.TimePlaced))
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.TimeUpdated == input.TimeUpdated ||
                     (this.TimeUpdated != null &&
                     this.TimeUpdated.Equals(input.TimeUpdated))
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.TimeExecuted == input.TimeExecuted ||
                     (this.TimeExecuted != null &&
                     this.TimeExecuted.Equals(input.TimeExecuted))
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.ExpiryDate == input.ExpiryDate ||
                     (this.ExpiryDate != null &&
                     this.ExpiryDate.Equals(input.ExpiryDate))
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.Symbol == input.Symbol ||
                     (this.Symbol != null &&
                     this.Symbol.Equals(input.Symbol))
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.ChildBrokerageOrderIds == input.ChildBrokerageOrderIds ||
                     (this.ChildBrokerageOrderIds != null &&
@@ -499,7 +498,7 @@ namespace SnapTrade.Net.Model
         {
             unchecked // Overflow is fine, just wrap
             {
-                int hashCode = base.GetHashCode();
+                int hashCode = 41;
                 if (this.BrokerageOrderId != null)
                 {
                     hashCode = (hashCode * 59) + this.BrokerageOrderId.GetHashCode();
@@ -593,10 +592,6 @@ namespace SnapTrade.Net.Model
                 if (this.ChildBrokerageOrderIds != null)
                 {
                     hashCode = (hashCode * 59) + this.ChildBrokerageOrderIds.GetHashCode();
-                }
-                if (this.AdditionalProperties != null)
-                {
-                    hashCode = (hashCode * 59) + this.AdditionalProperties.GetHashCode();
                 }
                 return hashCode;
             }

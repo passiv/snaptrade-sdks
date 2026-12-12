@@ -76,7 +76,7 @@ namespace SnapTrade.Net.Model
         /// <param name="action">action.</param>
         /// <param name="optionSymbolId">Obtained from calling options chain endpoint (option_id).</param>
         /// <param name="quantity">quantity.</param>
-        public OptionLeg(ActionEnum? action = default(ActionEnum?), string optionSymbolId = default(string), double quantity = default(double)) : base()
+        public OptionLeg(ActionEnum? action = default(ActionEnum?), string optionSymbolId = default(string), double quantity = default(double))
         {
             this._Action = action;
             this.OptionSymbolId = optionSymbolId;
@@ -111,7 +111,6 @@ namespace SnapTrade.Net.Model
         {
             StringBuilder sb = new StringBuilder();
             sb.Append("class OptionLeg {\n");
-            sb.Append("  ").Append(base.ToString().Replace("\n", "\n  ")).Append("\n");
             sb.Append("  _Action: ").Append(_Action).Append("\n");
             sb.Append("  OptionSymbolId: ").Append(OptionSymbolId).Append("\n");
             sb.Append("  Quantity: ").Append(Quantity).Append("\n");
@@ -124,7 +123,7 @@ namespace SnapTrade.Net.Model
         /// Returns the JSON string presentation of the object
         /// </summary>
         /// <returns>JSON string presentation of the object</returns>
-        public string ToJson()
+        public virtual string ToJson()
         {
             return Newtonsoft.Json.JsonConvert.SerializeObject(this, Newtonsoft.Json.Formatting.Indented);
         }
@@ -150,16 +149,16 @@ namespace SnapTrade.Net.Model
             {
                 return false;
             }
-            return base.Equals(input) && 
+            return 
                 (
                     this._Action == input._Action ||
                     this._Action.Equals(input._Action)
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.OptionSymbolId == input.OptionSymbolId ||
                     (this.OptionSymbolId != null &&
                     this.OptionSymbolId.Equals(input.OptionSymbolId))
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.Quantity == input.Quantity ||
                     this.Quantity.Equals(input.Quantity)
@@ -175,17 +174,13 @@ namespace SnapTrade.Net.Model
         {
             unchecked // Overflow is fine, just wrap
             {
-                int hashCode = base.GetHashCode();
+                int hashCode = 41;
                 hashCode = (hashCode * 59) + this._Action.GetHashCode();
                 if (this.OptionSymbolId != null)
                 {
                     hashCode = (hashCode * 59) + this.OptionSymbolId.GetHashCode();
                 }
                 hashCode = (hashCode * 59) + this.Quantity.GetHashCode();
-                if (this.AdditionalProperties != null)
-                {
-                    hashCode = (hashCode * 59) + this.AdditionalProperties.GetHashCode();
-                }
                 return hashCode;
             }
         }

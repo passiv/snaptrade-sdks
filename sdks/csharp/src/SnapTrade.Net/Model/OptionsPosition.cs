@@ -40,7 +40,7 @@ namespace SnapTrade.Net.Model
         /// <param name="units">The number of contracts for this option position. A positive number indicates a long position, while a negative number indicates a short position..</param>
         /// <param name="averagePurchasePrice">Cost basis _per contract_ of this option position. To get the cost basis _per share_, divide this value by the number of shares per contract (usually 100)..</param>
         /// <param name="currency">currency.</param>
-        public OptionsPosition(OptionBrokerageSymbol symbol = default(OptionBrokerageSymbol), double? price = default(double?), double units = default(double), double? averagePurchasePrice = default(double?), CurrencyNullable currency = default(CurrencyNullable)) : base()
+        public OptionsPosition(OptionBrokerageSymbol symbol = default(OptionBrokerageSymbol), double? price = default(double?), double units = default(double), double? averagePurchasePrice = default(double?), CurrencyNullable currency = default(CurrencyNullable))
         {
             this.Symbol = symbol;
             this.Price = price;
@@ -97,7 +97,6 @@ namespace SnapTrade.Net.Model
         {
             StringBuilder sb = new StringBuilder();
             sb.Append("class OptionsPosition {\n");
-            sb.Append("  ").Append(base.ToString().Replace("\n", "\n  ")).Append("\n");
             sb.Append("  Symbol: ").Append(Symbol).Append("\n");
             sb.Append("  Price: ").Append(Price).Append("\n");
             sb.Append("  Units: ").Append(Units).Append("\n");
@@ -112,7 +111,7 @@ namespace SnapTrade.Net.Model
         /// Returns the JSON string presentation of the object
         /// </summary>
         /// <returns>JSON string presentation of the object</returns>
-        public string ToJson()
+        public virtual string ToJson()
         {
             return Newtonsoft.Json.JsonConvert.SerializeObject(this, Newtonsoft.Json.Formatting.Indented);
         }
@@ -138,26 +137,26 @@ namespace SnapTrade.Net.Model
             {
                 return false;
             }
-            return base.Equals(input) && 
+            return 
                 (
                     this.Symbol == input.Symbol ||
                     (this.Symbol != null &&
                     this.Symbol.Equals(input.Symbol))
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.Price == input.Price ||
                     (this.Price != null &&
                     this.Price.Equals(input.Price))
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.Units == input.Units ||
                     this.Units.Equals(input.Units)
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.AveragePurchasePrice == input.AveragePurchasePrice ||
                     (this.AveragePurchasePrice != null &&
                     this.AveragePurchasePrice.Equals(input.AveragePurchasePrice))
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.Currency == input.Currency ||
                     (this.Currency != null &&
@@ -174,7 +173,7 @@ namespace SnapTrade.Net.Model
         {
             unchecked // Overflow is fine, just wrap
             {
-                int hashCode = base.GetHashCode();
+                int hashCode = 41;
                 if (this.Symbol != null)
                 {
                     hashCode = (hashCode * 59) + this.Symbol.GetHashCode();
@@ -191,10 +190,6 @@ namespace SnapTrade.Net.Model
                 if (this.Currency != null)
                 {
                     hashCode = (hashCode * 59) + this.Currency.GetHashCode();
-                }
-                if (this.AdditionalProperties != null)
-                {
-                    hashCode = (hashCode * 59) + this.AdditionalProperties.GetHashCode();
                 }
                 return hashCode;
             }

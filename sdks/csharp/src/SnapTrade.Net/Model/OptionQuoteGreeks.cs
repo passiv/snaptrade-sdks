@@ -39,7 +39,7 @@ namespace SnapTrade.Net.Model
         /// <param name="gamma">Gamma represents the rate of change between an option&#39;s delta and the underlying asset&#39;s price..</param>
         /// <param name="theta">Theta represents the rate of change between the option price and time, or time sensitivity - sometimes known as an option&#39;s time decay..</param>
         /// <param name="vega">Vega represents the rate of change between an option&#39;s value and the underlying asset&#39;s implied volatility..</param>
-        public OptionQuoteGreeks(double delta = default(double), double gamma = default(double), double theta = default(double), double vega = default(double)) : base()
+        public OptionQuoteGreeks(double delta = default(double), double gamma = default(double), double theta = default(double), double vega = default(double))
         {
             this.Delta = delta;
             this.Gamma = gamma;
@@ -90,7 +90,6 @@ namespace SnapTrade.Net.Model
         {
             StringBuilder sb = new StringBuilder();
             sb.Append("class OptionQuoteGreeks {\n");
-            sb.Append("  ").Append(base.ToString().Replace("\n", "\n  ")).Append("\n");
             sb.Append("  Delta: ").Append(Delta).Append("\n");
             sb.Append("  Gamma: ").Append(Gamma).Append("\n");
             sb.Append("  Theta: ").Append(Theta).Append("\n");
@@ -104,7 +103,7 @@ namespace SnapTrade.Net.Model
         /// Returns the JSON string presentation of the object
         /// </summary>
         /// <returns>JSON string presentation of the object</returns>
-        public string ToJson()
+        public virtual string ToJson()
         {
             return Newtonsoft.Json.JsonConvert.SerializeObject(this, Newtonsoft.Json.Formatting.Indented);
         }
@@ -130,19 +129,19 @@ namespace SnapTrade.Net.Model
             {
                 return false;
             }
-            return base.Equals(input) && 
+            return 
                 (
                     this.Delta == input.Delta ||
                     this.Delta.Equals(input.Delta)
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.Gamma == input.Gamma ||
                     this.Gamma.Equals(input.Gamma)
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.Theta == input.Theta ||
                     this.Theta.Equals(input.Theta)
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.Vega == input.Vega ||
                     this.Vega.Equals(input.Vega)
@@ -158,15 +157,11 @@ namespace SnapTrade.Net.Model
         {
             unchecked // Overflow is fine, just wrap
             {
-                int hashCode = base.GetHashCode();
+                int hashCode = 41;
                 hashCode = (hashCode * 59) + this.Delta.GetHashCode();
                 hashCode = (hashCode * 59) + this.Gamma.GetHashCode();
                 hashCode = (hashCode * 59) + this.Theta.GetHashCode();
                 hashCode = (hashCode * 59) + this.Vega.GetHashCode();
-                if (this.AdditionalProperties != null)
-                {
-                    hashCode = (hashCode * 59) + this.AdditionalProperties.GetHashCode();
-                }
                 return hashCode;
             }
         }

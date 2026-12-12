@@ -146,7 +146,7 @@ namespace SnapTrade.Net.Model
         /// <param name="createdDate">Time.</param>
         /// <param name="brokerageStatusCode">brokerageStatusCode.</param>
         /// <param name="brokerageAuthorizationId">brokerageAuthorizationId.</param>
-        public SessionEvent(string id = default(string), SessionEventTypeEnum? sessionEventType = default(SessionEventTypeEnum?), string sessionId = default(string), string userId = default(string), string createdDate = default(string), int? brokerageStatusCode = default(int?), string brokerageAuthorizationId = default(string)) : base()
+        public SessionEvent(string id = default(string), SessionEventTypeEnum? sessionEventType = default(SessionEventTypeEnum?), string sessionId = default(string), string userId = default(string), string createdDate = default(string), int? brokerageStatusCode = default(int?), string brokerageAuthorizationId = default(string))
         {
             this.Id = id;
             this.SessionEventType = sessionEventType;
@@ -210,7 +210,6 @@ namespace SnapTrade.Net.Model
         {
             StringBuilder sb = new StringBuilder();
             sb.Append("class SessionEvent {\n");
-            sb.Append("  ").Append(base.ToString().Replace("\n", "\n  ")).Append("\n");
             sb.Append("  Id: ").Append(Id).Append("\n");
             sb.Append("  SessionEventType: ").Append(SessionEventType).Append("\n");
             sb.Append("  SessionId: ").Append(SessionId).Append("\n");
@@ -227,7 +226,7 @@ namespace SnapTrade.Net.Model
         /// Returns the JSON string presentation of the object
         /// </summary>
         /// <returns>JSON string presentation of the object</returns>
-        public string ToJson()
+        public virtual string ToJson()
         {
             return Newtonsoft.Json.JsonConvert.SerializeObject(this, Newtonsoft.Json.Formatting.Indented);
         }
@@ -253,36 +252,36 @@ namespace SnapTrade.Net.Model
             {
                 return false;
             }
-            return base.Equals(input) && 
+            return 
                 (
                     this.Id == input.Id ||
                     (this.Id != null &&
                     this.Id.Equals(input.Id))
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.SessionEventType == input.SessionEventType ||
                     this.SessionEventType.Equals(input.SessionEventType)
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.SessionId == input.SessionId ||
                     (this.SessionId != null &&
                     this.SessionId.Equals(input.SessionId))
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.UserId == input.UserId ||
                     (this.UserId != null &&
                     this.UserId.Equals(input.UserId))
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.CreatedDate == input.CreatedDate ||
                     (this.CreatedDate != null &&
                     this.CreatedDate.Equals(input.CreatedDate))
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.BrokerageStatusCode == input.BrokerageStatusCode ||
                     (this.BrokerageStatusCode != null &&
                     this.BrokerageStatusCode.Equals(input.BrokerageStatusCode))
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.BrokerageAuthorizationId == input.BrokerageAuthorizationId ||
                     (this.BrokerageAuthorizationId != null &&
@@ -299,7 +298,7 @@ namespace SnapTrade.Net.Model
         {
             unchecked // Overflow is fine, just wrap
             {
-                int hashCode = base.GetHashCode();
+                int hashCode = 41;
                 if (this.Id != null)
                 {
                     hashCode = (hashCode * 59) + this.Id.GetHashCode();
@@ -324,10 +323,6 @@ namespace SnapTrade.Net.Model
                 if (this.BrokerageAuthorizationId != null)
                 {
                     hashCode = (hashCode * 59) + this.BrokerageAuthorizationId.GetHashCode();
-                }
-                if (this.AdditionalProperties != null)
-                {
-                    hashCode = (hashCode * 59) + this.AdditionalProperties.GetHashCode();
                 }
                 return hashCode;
             }

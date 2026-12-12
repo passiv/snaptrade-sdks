@@ -41,7 +41,7 @@ namespace SnapTrade.Net.Model
         /// <param name="description">This field is deprecated and should not be used..</param>
         /// <param name="symbol">This field is deprecated and should not be used..</param>
         /// <param name="brokerageSymbolId">A unique ID for the security within SnapTrade, scoped to the brokerage account that the security belongs to. This is a legacy field and should not be used. Do not rely on this being a stable ID as it can change..</param>
-        public ManualTradeSymbol(string universalSymbolId = default(string), Currency currency = default(Currency), string localId = default(string), string description = default(string), string symbol = default(string), string brokerageSymbolId = default(string)) : base()
+        public ManualTradeSymbol(string universalSymbolId = default(string), Currency currency = default(Currency), string localId = default(string), string description = default(string), string symbol = default(string), string brokerageSymbolId = default(string))
         {
             this.UniversalSymbolId = universalSymbolId;
             this.Currency = currency;
@@ -111,7 +111,6 @@ namespace SnapTrade.Net.Model
         {
             StringBuilder sb = new StringBuilder();
             sb.Append("class ManualTradeSymbol {\n");
-            sb.Append("  ").Append(base.ToString().Replace("\n", "\n  ")).Append("\n");
             sb.Append("  UniversalSymbolId: ").Append(UniversalSymbolId).Append("\n");
             sb.Append("  Currency: ").Append(Currency).Append("\n");
             sb.Append("  LocalId: ").Append(LocalId).Append("\n");
@@ -127,7 +126,7 @@ namespace SnapTrade.Net.Model
         /// Returns the JSON string presentation of the object
         /// </summary>
         /// <returns>JSON string presentation of the object</returns>
-        public string ToJson()
+        public virtual string ToJson()
         {
             return Newtonsoft.Json.JsonConvert.SerializeObject(this, Newtonsoft.Json.Formatting.Indented);
         }
@@ -153,32 +152,32 @@ namespace SnapTrade.Net.Model
             {
                 return false;
             }
-            return base.Equals(input) && 
+            return 
                 (
                     this.UniversalSymbolId == input.UniversalSymbolId ||
                     (this.UniversalSymbolId != null &&
                     this.UniversalSymbolId.Equals(input.UniversalSymbolId))
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.Currency == input.Currency ||
                     (this.Currency != null &&
                     this.Currency.Equals(input.Currency))
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.LocalId == input.LocalId ||
                     (this.LocalId != null &&
                     this.LocalId.Equals(input.LocalId))
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.Description == input.Description ||
                     (this.Description != null &&
                     this.Description.Equals(input.Description))
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.Symbol == input.Symbol ||
                     (this.Symbol != null &&
                     this.Symbol.Equals(input.Symbol))
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.BrokerageSymbolId == input.BrokerageSymbolId ||
                     (this.BrokerageSymbolId != null &&
@@ -195,7 +194,7 @@ namespace SnapTrade.Net.Model
         {
             unchecked // Overflow is fine, just wrap
             {
-                int hashCode = base.GetHashCode();
+                int hashCode = 41;
                 if (this.UniversalSymbolId != null)
                 {
                     hashCode = (hashCode * 59) + this.UniversalSymbolId.GetHashCode();
@@ -219,10 +218,6 @@ namespace SnapTrade.Net.Model
                 if (this.BrokerageSymbolId != null)
                 {
                     hashCode = (hashCode * 59) + this.BrokerageSymbolId.GetHashCode();
-                }
-                if (this.AdditionalProperties != null)
-                {
-                    hashCode = (hashCode * 59) + this.AdditionalProperties.GetHashCode();
                 }
                 return hashCode;
             }

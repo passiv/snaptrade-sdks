@@ -47,7 +47,7 @@ namespace SnapTrade.Net.Model
         /// <param name="ask">The lowest price a seller is willing to accept. (required).</param>
         /// <param name="mid">The market mid price..</param>
         /// <param name="timestamp">The timestamp of the quote..</param>
-        public CryptocurrencyPairQuote(decimal bid = default(decimal), decimal ask = default(decimal), decimal mid = default(decimal), DateTime timestamp = default(DateTime)) : base()
+        public CryptocurrencyPairQuote(decimal bid = default(decimal), decimal ask = default(decimal), decimal mid = default(decimal), DateTime timestamp = default(DateTime))
         {
             this.Bid = bid;
             this.Ask = ask;
@@ -101,7 +101,6 @@ namespace SnapTrade.Net.Model
         {
             StringBuilder sb = new StringBuilder();
             sb.Append("class CryptocurrencyPairQuote {\n");
-            sb.Append("  ").Append(base.ToString().Replace("\n", "\n  ")).Append("\n");
             sb.Append("  Bid: ").Append(Bid).Append("\n");
             sb.Append("  Ask: ").Append(Ask).Append("\n");
             sb.Append("  Mid: ").Append(Mid).Append("\n");
@@ -115,7 +114,7 @@ namespace SnapTrade.Net.Model
         /// Returns the JSON string presentation of the object
         /// </summary>
         /// <returns>JSON string presentation of the object</returns>
-        public string ToJson()
+        public virtual string ToJson()
         {
             return Newtonsoft.Json.JsonConvert.SerializeObject(this, Newtonsoft.Json.Formatting.Indented);
         }
@@ -141,19 +140,19 @@ namespace SnapTrade.Net.Model
             {
                 return false;
             }
-            return base.Equals(input) && 
+            return 
                 (
                     this.Bid == input.Bid ||
                     this.Bid.Equals(input.Bid)
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.Ask == input.Ask ||
                     this.Ask.Equals(input.Ask)
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.Mid == input.Mid ||
                     this.Mid.Equals(input.Mid)
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.Timestamp == input.Timestamp ||
                     (this.Timestamp != null &&
@@ -170,17 +169,13 @@ namespace SnapTrade.Net.Model
         {
             unchecked // Overflow is fine, just wrap
             {
-                int hashCode = base.GetHashCode();
+                int hashCode = 41;
                 hashCode = (hashCode * 59) + this.Bid.GetHashCode();
                 hashCode = (hashCode * 59) + this.Ask.GetHashCode();
                 hashCode = (hashCode * 59) + this.Mid.GetHashCode();
                 if (this.Timestamp != null)
                 {
                     hashCode = (hashCode * 59) + this.Timestamp.GetHashCode();
-                }
-                if (this.AdditionalProperties != null)
-                {
-                    hashCode = (hashCode * 59) + this.AdditionalProperties.GetHashCode();
                 }
                 return hashCode;
             }

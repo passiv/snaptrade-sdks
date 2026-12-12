@@ -40,7 +40,7 @@ namespace SnapTrade.Net.Model
         /// <param name="remainingCash">Estimated amount of cash remaining in the account after the trade..</param>
         /// <param name="estimatedCommission">Estimated commission for the trade..</param>
         /// <param name="forexFees">Estimated foreign transaction fees for the trade..</param>
-        public ManualTradeImpact(string account = default(string), string currency = default(string), double? remainingCash = default(double?), double? estimatedCommission = default(double?), double? forexFees = default(double?)) : base()
+        public ManualTradeImpact(string account = default(string), string currency = default(string), double? remainingCash = default(double?), double? estimatedCommission = default(double?), double? forexFees = default(double?))
         {
             this.Account = account;
             this.Currency = currency;
@@ -99,7 +99,6 @@ namespace SnapTrade.Net.Model
         {
             StringBuilder sb = new StringBuilder();
             sb.Append("class ManualTradeImpact {\n");
-            sb.Append("  ").Append(base.ToString().Replace("\n", "\n  ")).Append("\n");
             sb.Append("  Account: ").Append(Account).Append("\n");
             sb.Append("  Currency: ").Append(Currency).Append("\n");
             sb.Append("  RemainingCash: ").Append(RemainingCash).Append("\n");
@@ -114,7 +113,7 @@ namespace SnapTrade.Net.Model
         /// Returns the JSON string presentation of the object
         /// </summary>
         /// <returns>JSON string presentation of the object</returns>
-        public string ToJson()
+        public virtual string ToJson()
         {
             return Newtonsoft.Json.JsonConvert.SerializeObject(this, Newtonsoft.Json.Formatting.Indented);
         }
@@ -140,27 +139,27 @@ namespace SnapTrade.Net.Model
             {
                 return false;
             }
-            return base.Equals(input) && 
+            return 
                 (
                     this.Account == input.Account ||
                     (this.Account != null &&
                     this.Account.Equals(input.Account))
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.Currency == input.Currency ||
                     (this.Currency != null &&
                     this.Currency.Equals(input.Currency))
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.RemainingCash == input.RemainingCash ||
                     (this.RemainingCash != null &&
                     this.RemainingCash.Equals(input.RemainingCash))
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.EstimatedCommission == input.EstimatedCommission ||
                     (this.EstimatedCommission != null &&
                     this.EstimatedCommission.Equals(input.EstimatedCommission))
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.ForexFees == input.ForexFees ||
                     (this.ForexFees != null &&
@@ -177,7 +176,7 @@ namespace SnapTrade.Net.Model
         {
             unchecked // Overflow is fine, just wrap
             {
-                int hashCode = base.GetHashCode();
+                int hashCode = 41;
                 if (this.Account != null)
                 {
                     hashCode = (hashCode * 59) + this.Account.GetHashCode();
@@ -197,10 +196,6 @@ namespace SnapTrade.Net.Model
                 if (this.ForexFees != null)
                 {
                     hashCode = (hashCode * 59) + this.ForexFees.GetHashCode();
-                }
-                if (this.AdditionalProperties != null)
-                {
-                    hashCode = (hashCode * 59) + this.AdditionalProperties.GetHashCode();
                 }
                 return hashCode;
             }

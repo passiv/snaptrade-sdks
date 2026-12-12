@@ -41,7 +41,7 @@ namespace SnapTrade.Net.Model
         /// <param name="optionPositions">List of option positions in the account..</param>
         /// <param name="orders">List of recent orders in the account, including both pending and executed orders. Note that option orders are included in this list. Option orders will have a null &#x60;universal_symbol&#x60; field and a non-null &#x60;option_symbol&#x60; field..</param>
         /// <param name="totalValue">totalValue.</param>
-        public AccountHoldingsAccount(Account account = default(Account), List<Balance> balances = default(List<Balance>), List<Position> positions = default(List<Position>), List<OptionsPosition> optionPositions = default(List<OptionsPosition>), List<AccountOrderRecord> orders = default(List<AccountOrderRecord>), SnapTradeHoldingsTotalValue totalValue = default(SnapTradeHoldingsTotalValue)) : base()
+        public AccountHoldingsAccount(Account account = default(Account), List<Balance> balances = default(List<Balance>), List<Position> positions = default(List<Position>), List<OptionsPosition> optionPositions = default(List<OptionsPosition>), List<AccountOrderRecord> orders = default(List<AccountOrderRecord>), SnapTradeHoldingsTotalValue totalValue = default(SnapTradeHoldingsTotalValue))
         {
             this.Account = account;
             this.Balances = balances;
@@ -107,7 +107,6 @@ namespace SnapTrade.Net.Model
         {
             StringBuilder sb = new StringBuilder();
             sb.Append("class AccountHoldingsAccount {\n");
-            sb.Append("  ").Append(base.ToString().Replace("\n", "\n  ")).Append("\n");
             sb.Append("  Account: ").Append(Account).Append("\n");
             sb.Append("  Balances: ").Append(Balances).Append("\n");
             sb.Append("  Positions: ").Append(Positions).Append("\n");
@@ -123,7 +122,7 @@ namespace SnapTrade.Net.Model
         /// Returns the JSON string presentation of the object
         /// </summary>
         /// <returns>JSON string presentation of the object</returns>
-        public string ToJson()
+        public virtual string ToJson()
         {
             return Newtonsoft.Json.JsonConvert.SerializeObject(this, Newtonsoft.Json.Formatting.Indented);
         }
@@ -149,36 +148,36 @@ namespace SnapTrade.Net.Model
             {
                 return false;
             }
-            return base.Equals(input) && 
+            return 
                 (
                     this.Account == input.Account ||
                     (this.Account != null &&
                     this.Account.Equals(input.Account))
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.Balances == input.Balances ||
                     this.Balances != null &&
                     input.Balances != null &&
                     this.Balances.SequenceEqual(input.Balances)
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.Positions == input.Positions ||
                     this.Positions != null &&
                     input.Positions != null &&
                     this.Positions.SequenceEqual(input.Positions)
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.OptionPositions == input.OptionPositions ||
                     this.OptionPositions != null &&
                     input.OptionPositions != null &&
                     this.OptionPositions.SequenceEqual(input.OptionPositions)
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.Orders == input.Orders ||
                     this.Orders != null &&
                     input.Orders != null &&
                     this.Orders.SequenceEqual(input.Orders)
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.TotalValue == input.TotalValue ||
                     (this.TotalValue != null &&
@@ -195,7 +194,7 @@ namespace SnapTrade.Net.Model
         {
             unchecked // Overflow is fine, just wrap
             {
-                int hashCode = base.GetHashCode();
+                int hashCode = 41;
                 if (this.Account != null)
                 {
                     hashCode = (hashCode * 59) + this.Account.GetHashCode();
@@ -219,10 +218,6 @@ namespace SnapTrade.Net.Model
                 if (this.TotalValue != null)
                 {
                     hashCode = (hashCode * 59) + this.TotalValue.GetHashCode();
-                }
-                if (this.AdditionalProperties != null)
-                {
-                    hashCode = (hashCode * 59) + this.AdditionalProperties.GetHashCode();
                 }
                 return hashCode;
             }

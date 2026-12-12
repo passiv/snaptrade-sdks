@@ -53,7 +53,7 @@ namespace SnapTrade.Net.Model
         /// <param name="fxRate">The forex conversion rate involved in the transaction if provided by the brokerage. Used in cases where securities of one currency are purchased in a different currency, and the forex conversion is automatic. In those cases, price, amount and fee will be in the top level currency (activity -&gt; currency).</param>
         /// <param name="institution">The institution that the transaction is associated with. This is usually the brokerage name..</param>
         /// <param name="externalReferenceId">Reference ID from brokerage used to identify related transactions. For example if an order comprises of several transactions (buy, fee, fx), they can be grouped if they share the same &#x60;external_reference_id&#x60;.</param>
-        public UniversalActivity(string id = default(string), AccountSimple account = default(AccountSimple), SymbolNullable symbol = default(SymbolNullable), SymbolNullable currencyUniversalSymbol = default(SymbolNullable), OptionsSymbolNullable optionSymbol = default(OptionsSymbolNullable), double price = default(double), double units = default(double), double? amount = default(double?), CurrencyNullable currency = default(CurrencyNullable), string type = default(string), string optionType = default(string), string description = default(string), DateTime? tradeDate = default(DateTime?), DateTime settlementDate = default(DateTime), double fee = default(double), double? fxRate = default(double?), string institution = default(string), string externalReferenceId = default(string)) : base()
+        public UniversalActivity(string id = default(string), AccountSimple account = default(AccountSimple), SymbolNullable symbol = default(SymbolNullable), SymbolNullable currencyUniversalSymbol = default(SymbolNullable), OptionsSymbolNullable optionSymbol = default(OptionsSymbolNullable), double price = default(double), double units = default(double), double? amount = default(double?), CurrencyNullable currency = default(CurrencyNullable), string type = default(string), string optionType = default(string), string description = default(string), DateTime? tradeDate = default(DateTime?), DateTime settlementDate = default(DateTime), double fee = default(double), double? fxRate = default(double?), string institution = default(string), string externalReferenceId = default(string))
         {
             this.Id = id;
             this.Account = account;
@@ -211,7 +211,6 @@ namespace SnapTrade.Net.Model
         {
             StringBuilder sb = new StringBuilder();
             sb.Append("class UniversalActivity {\n");
-            sb.Append("  ").Append(base.ToString().Replace("\n", "\n  ")).Append("\n");
             sb.Append("  Id: ").Append(Id).Append("\n");
             sb.Append("  Account: ").Append(Account).Append("\n");
             sb.Append("  Symbol: ").Append(Symbol).Append("\n");
@@ -239,7 +238,7 @@ namespace SnapTrade.Net.Model
         /// Returns the JSON string presentation of the object
         /// </summary>
         /// <returns>JSON string presentation of the object</returns>
-        public string ToJson()
+        public virtual string ToJson()
         {
             return Newtonsoft.Json.JsonConvert.SerializeObject(this, Newtonsoft.Json.Formatting.Indented);
         }
@@ -265,89 +264,89 @@ namespace SnapTrade.Net.Model
             {
                 return false;
             }
-            return base.Equals(input) && 
+            return 
                 (
                     this.Id == input.Id ||
                     (this.Id != null &&
                     this.Id.Equals(input.Id))
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.Account == input.Account ||
                     (this.Account != null &&
                     this.Account.Equals(input.Account))
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.Symbol == input.Symbol ||
                     (this.Symbol != null &&
                     this.Symbol.Equals(input.Symbol))
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.CurrencyUniversalSymbol == input.CurrencyUniversalSymbol ||
                     (this.CurrencyUniversalSymbol != null &&
                     this.CurrencyUniversalSymbol.Equals(input.CurrencyUniversalSymbol))
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.OptionSymbol == input.OptionSymbol ||
                     (this.OptionSymbol != null &&
                     this.OptionSymbol.Equals(input.OptionSymbol))
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.Price == input.Price ||
                     this.Price.Equals(input.Price)
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.Units == input.Units ||
                     this.Units.Equals(input.Units)
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.Amount == input.Amount ||
                     (this.Amount != null &&
                     this.Amount.Equals(input.Amount))
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.Currency == input.Currency ||
                     (this.Currency != null &&
                     this.Currency.Equals(input.Currency))
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.Type == input.Type ||
                     (this.Type != null &&
                     this.Type.Equals(input.Type))
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.OptionType == input.OptionType ||
                     (this.OptionType != null &&
                     this.OptionType.Equals(input.OptionType))
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.Description == input.Description ||
                     (this.Description != null &&
                     this.Description.Equals(input.Description))
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.TradeDate == input.TradeDate ||
                     (this.TradeDate != null &&
                     this.TradeDate.Equals(input.TradeDate))
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.SettlementDate == input.SettlementDate ||
                     (this.SettlementDate != null &&
                     this.SettlementDate.Equals(input.SettlementDate))
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.Fee == input.Fee ||
                     this.Fee.Equals(input.Fee)
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.FxRate == input.FxRate ||
                     (this.FxRate != null &&
                     this.FxRate.Equals(input.FxRate))
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.Institution == input.Institution ||
                     (this.Institution != null &&
                     this.Institution.Equals(input.Institution))
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.ExternalReferenceId == input.ExternalReferenceId ||
                     (this.ExternalReferenceId != null &&
@@ -364,7 +363,7 @@ namespace SnapTrade.Net.Model
         {
             unchecked // Overflow is fine, just wrap
             {
-                int hashCode = base.GetHashCode();
+                int hashCode = 41;
                 if (this.Id != null)
                 {
                     hashCode = (hashCode * 59) + this.Id.GetHashCode();
@@ -427,10 +426,6 @@ namespace SnapTrade.Net.Model
                 if (this.ExternalReferenceId != null)
                 {
                     hashCode = (hashCode * 59) + this.ExternalReferenceId.GetHashCode();
-                }
-                if (this.AdditionalProperties != null)
-                {
-                    hashCode = (hashCode * 59) + this.AdditionalProperties.GetHashCode();
                 }
                 return hashCode;
             }

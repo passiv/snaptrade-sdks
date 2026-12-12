@@ -101,7 +101,7 @@ namespace SnapTrade.Net.Model
         /// </summary>
         /// <param name="institution">Indicates the freshness of the data provided by the institution. &#x60;realtime&#x60; means the institution provides current data; &#x60;delayed&#x60; means the institution itself does not allow intra-day data updates.  (required).</param>
         /// <param name="snaptrade">Indicates how SnapTrade retrieves data for this connection. &#x60;realtime&#x60; means SnapTrade retrieves current data from the institution during API calls. &#x60;delayed&#x60; means SnapTrade serves cached data, either because the customer&#39;s plan uses Daily data or because retrieving live data from the institution is too latency-intensive.  When this value is &#x60;delayed&#x60;, you can request updated data using the [manual refresh endpoint](/reference/Connections/Connections_refreshBrokerageAuthorization).  (required).</param>
-        public BrokerageAuthorizationDataFreshnessMode(InstitutionEnum institution = default(InstitutionEnum), SnaptradeEnum snaptrade = default(SnaptradeEnum)) : base()
+        public BrokerageAuthorizationDataFreshnessMode(InstitutionEnum institution = default(InstitutionEnum), SnaptradeEnum snaptrade = default(SnaptradeEnum))
         {
             this.Institution = institution;
             this.Snaptrade = snaptrade;
@@ -122,7 +122,6 @@ namespace SnapTrade.Net.Model
         {
             StringBuilder sb = new StringBuilder();
             sb.Append("class BrokerageAuthorizationDataFreshnessMode {\n");
-            sb.Append("  ").Append(base.ToString().Replace("\n", "\n  ")).Append("\n");
             sb.Append("  Institution: ").Append(Institution).Append("\n");
             sb.Append("  Snaptrade: ").Append(Snaptrade).Append("\n");
             sb.Append("  AdditionalProperties: ").Append(AdditionalProperties).Append("\n");
@@ -134,7 +133,7 @@ namespace SnapTrade.Net.Model
         /// Returns the JSON string presentation of the object
         /// </summary>
         /// <returns>JSON string presentation of the object</returns>
-        public string ToJson()
+        public virtual string ToJson()
         {
             return Newtonsoft.Json.JsonConvert.SerializeObject(this, Newtonsoft.Json.Formatting.Indented);
         }
@@ -160,11 +159,11 @@ namespace SnapTrade.Net.Model
             {
                 return false;
             }
-            return base.Equals(input) && 
+            return 
                 (
                     this.Institution == input.Institution ||
                     this.Institution.Equals(input.Institution)
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.Snaptrade == input.Snaptrade ||
                     this.Snaptrade.Equals(input.Snaptrade)
@@ -180,13 +179,9 @@ namespace SnapTrade.Net.Model
         {
             unchecked // Overflow is fine, just wrap
             {
-                int hashCode = base.GetHashCode();
+                int hashCode = 41;
                 hashCode = (hashCode * 59) + this.Institution.GetHashCode();
                 hashCode = (hashCode * 59) + this.Snaptrade.GetHashCode();
-                if (this.AdditionalProperties != null)
-                {
-                    hashCode = (hashCode * 59) + this.AdditionalProperties.GetHashCode();
-                }
                 return hashCode;
             }
         }

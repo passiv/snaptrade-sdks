@@ -142,7 +142,7 @@ namespace SnapTrade.Net.Model
         /// <param name="timeExecuted">The time the order was executed, when available..</param>
         /// <param name="group">group.</param>
         /// <param name="legs">The legs that make up the order. Always has at least one entry. (required).</param>
-        public AccountOrder(string brokerageOrderId = default(string), AccountOrderRecordStatusV2 status = default(AccountOrderRecordStatusV2), OrderTypeConfiguration orderType = default(OrderTypeConfiguration), TimeInForceEnum timeInForce = default(TimeInForceEnum), DateTime? expiryDate = default(DateTime?), PricedInInstrumentNullable pricedIn = default(PricedInInstrumentNullable), AccountOrderPriceEffectNullable priceEffect = default(AccountOrderPriceEffectNullable), decimal? totalQuantity = default(decimal?), decimal? filledQuantity = default(decimal?), decimal? canceledQuantity = default(decimal?), decimal? openQuantity = default(decimal?), decimal? executionPrice = default(decimal?), DateTime? timePlaced = default(DateTime?), DateTime? timeUpdated = default(DateTime?), DateTime? timeExecuted = default(DateTime?), AccountOrderGroupNullable group = default(AccountOrderGroupNullable), List<AccountOrderLeg> legs = default(List<AccountOrderLeg>)) : base()
+        public AccountOrder(string brokerageOrderId = default(string), AccountOrderRecordStatusV2 status = default(AccountOrderRecordStatusV2), OrderTypeConfiguration orderType = default(OrderTypeConfiguration), TimeInForceEnum timeInForce = default(TimeInForceEnum), DateTime? expiryDate = default(DateTime?), PricedInInstrumentNullable pricedIn = default(PricedInInstrumentNullable), AccountOrderPriceEffectNullable priceEffect = default(AccountOrderPriceEffectNullable), decimal? totalQuantity = default(decimal?), decimal? filledQuantity = default(decimal?), decimal? canceledQuantity = default(decimal?), decimal? openQuantity = default(decimal?), decimal? executionPrice = default(decimal?), DateTime? timePlaced = default(DateTime?), DateTime? timeUpdated = default(DateTime?), DateTime? timeExecuted = default(DateTime?), AccountOrderGroupNullable group = default(AccountOrderGroupNullable), List<AccountOrderLeg> legs = default(List<AccountOrderLeg>))
         {
             // to ensure "brokerageOrderId" is required (not null)
             if (brokerageOrderId == null)
@@ -295,7 +295,6 @@ namespace SnapTrade.Net.Model
         {
             StringBuilder sb = new StringBuilder();
             sb.Append("class AccountOrder {\n");
-            sb.Append("  ").Append(base.ToString().Replace("\n", "\n  ")).Append("\n");
             sb.Append("  BrokerageOrderId: ").Append(BrokerageOrderId).Append("\n");
             sb.Append("  Status: ").Append(Status).Append("\n");
             sb.Append("  OrderType: ").Append(OrderType).Append("\n");
@@ -322,7 +321,7 @@ namespace SnapTrade.Net.Model
         /// Returns the JSON string presentation of the object
         /// </summary>
         /// <returns>JSON string presentation of the object</returns>
-        public string ToJson()
+        public virtual string ToJson()
         {
             return Newtonsoft.Json.JsonConvert.SerializeObject(this, Newtonsoft.Json.Formatting.Indented);
         }
@@ -348,84 +347,84 @@ namespace SnapTrade.Net.Model
             {
                 return false;
             }
-            return base.Equals(input) && 
+            return 
                 (
                     this.BrokerageOrderId == input.BrokerageOrderId ||
                     (this.BrokerageOrderId != null &&
                     this.BrokerageOrderId.Equals(input.BrokerageOrderId))
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.Status == input.Status ||
                     this.Status.Equals(input.Status)
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.OrderType == input.OrderType ||
                     (this.OrderType != null &&
                     this.OrderType.Equals(input.OrderType))
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.TimeInForce == input.TimeInForce ||
                     this.TimeInForce.Equals(input.TimeInForce)
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.ExpiryDate == input.ExpiryDate ||
                     (this.ExpiryDate != null &&
                     this.ExpiryDate.Equals(input.ExpiryDate))
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.PricedIn == input.PricedIn ||
                     (this.PricedIn != null &&
                     this.PricedIn.Equals(input.PricedIn))
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.PriceEffect == input.PriceEffect ||
                     this.PriceEffect.Equals(input.PriceEffect)
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.TotalQuantity == input.TotalQuantity ||
                     (this.TotalQuantity != null &&
                     this.TotalQuantity.Equals(input.TotalQuantity))
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.FilledQuantity == input.FilledQuantity ||
                     (this.FilledQuantity != null &&
                     this.FilledQuantity.Equals(input.FilledQuantity))
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.CanceledQuantity == input.CanceledQuantity ||
                     (this.CanceledQuantity != null &&
                     this.CanceledQuantity.Equals(input.CanceledQuantity))
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.OpenQuantity == input.OpenQuantity ||
                     (this.OpenQuantity != null &&
                     this.OpenQuantity.Equals(input.OpenQuantity))
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.ExecutionPrice == input.ExecutionPrice ||
                     (this.ExecutionPrice != null &&
                     this.ExecutionPrice.Equals(input.ExecutionPrice))
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.TimePlaced == input.TimePlaced ||
                     (this.TimePlaced != null &&
                     this.TimePlaced.Equals(input.TimePlaced))
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.TimeUpdated == input.TimeUpdated ||
                     (this.TimeUpdated != null &&
                     this.TimeUpdated.Equals(input.TimeUpdated))
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.TimeExecuted == input.TimeExecuted ||
                     (this.TimeExecuted != null &&
                     this.TimeExecuted.Equals(input.TimeExecuted))
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.Group == input.Group ||
                     (this.Group != null &&
                     this.Group.Equals(input.Group))
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.Legs == input.Legs ||
                     this.Legs != null &&
@@ -443,7 +442,7 @@ namespace SnapTrade.Net.Model
         {
             unchecked // Overflow is fine, just wrap
             {
-                int hashCode = base.GetHashCode();
+                int hashCode = 41;
                 if (this.BrokerageOrderId != null)
                 {
                     hashCode = (hashCode * 59) + this.BrokerageOrderId.GetHashCode();
@@ -502,10 +501,6 @@ namespace SnapTrade.Net.Model
                 if (this.Legs != null)
                 {
                     hashCode = (hashCode * 59) + this.Legs.GetHashCode();
-                }
-                if (this.AdditionalProperties != null)
-                {
-                    hashCode = (hashCode * 59) + this.AdditionalProperties.GetHashCode();
                 }
                 return hashCode;
             }

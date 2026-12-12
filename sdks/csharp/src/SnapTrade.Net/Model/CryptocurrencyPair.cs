@@ -47,7 +47,7 @@ namespace SnapTrade.Net.Model
         /// <param name="_base">The base currency of a pair (e.g., \&quot;BTC\&quot; in BTC/USD). Either fiat or cryptocurrency symbol, for fiat use ISO-4217 codes.  (required).</param>
         /// <param name="quote">The quote currency of a pair (e.g., \&quot;USD\&quot; in BTC/USD). Either fiat or cryptocurrency symbol, for fiat use ISO-4217 codes.  (required).</param>
         /// <param name="increment">The precision or smallest price incremental step available for this cryptocurrency pair .</param>
-        public CryptocurrencyPair(string symbol = default(string), string _base = default(string), string quote = default(string), string increment = default(string)) : base()
+        public CryptocurrencyPair(string symbol = default(string), string _base = default(string), string quote = default(string), string increment = default(string))
         {
             // to ensure "_base" is required (not null)
             if (_base == null)
@@ -108,7 +108,6 @@ namespace SnapTrade.Net.Model
         {
             StringBuilder sb = new StringBuilder();
             sb.Append("class CryptocurrencyPair {\n");
-            sb.Append("  ").Append(base.ToString().Replace("\n", "\n  ")).Append("\n");
             sb.Append("  Symbol: ").Append(Symbol).Append("\n");
             sb.Append("  Base: ").Append(Base).Append("\n");
             sb.Append("  Quote: ").Append(Quote).Append("\n");
@@ -122,7 +121,7 @@ namespace SnapTrade.Net.Model
         /// Returns the JSON string presentation of the object
         /// </summary>
         /// <returns>JSON string presentation of the object</returns>
-        public string ToJson()
+        public virtual string ToJson()
         {
             return Newtonsoft.Json.JsonConvert.SerializeObject(this, Newtonsoft.Json.Formatting.Indented);
         }
@@ -148,22 +147,22 @@ namespace SnapTrade.Net.Model
             {
                 return false;
             }
-            return base.Equals(input) && 
+            return 
                 (
                     this.Symbol == input.Symbol ||
                     (this.Symbol != null &&
                     this.Symbol.Equals(input.Symbol))
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.Base == input.Base ||
                     (this.Base != null &&
                     this.Base.Equals(input.Base))
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.Quote == input.Quote ||
                     (this.Quote != null &&
                     this.Quote.Equals(input.Quote))
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.Increment == input.Increment ||
                     (this.Increment != null &&
@@ -180,7 +179,7 @@ namespace SnapTrade.Net.Model
         {
             unchecked // Overflow is fine, just wrap
             {
-                int hashCode = base.GetHashCode();
+                int hashCode = 41;
                 if (this.Symbol != null)
                 {
                     hashCode = (hashCode * 59) + this.Symbol.GetHashCode();
@@ -196,10 +195,6 @@ namespace SnapTrade.Net.Model
                 if (this.Increment != null)
                 {
                     hashCode = (hashCode * 59) + this.Increment.GetHashCode();
-                }
-                if (this.AdditionalProperties != null)
-                {
-                    hashCode = (hashCode * 59) + this.AdditionalProperties.GetHashCode();
                 }
                 return hashCode;
             }

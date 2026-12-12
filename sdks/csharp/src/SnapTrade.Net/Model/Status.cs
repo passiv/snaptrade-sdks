@@ -38,7 +38,7 @@ namespace SnapTrade.Net.Model
         /// <param name="version">version.</param>
         /// <param name="timestamp">timestamp.</param>
         /// <param name="online">online.</param>
-        public Status(int version = default(int), string timestamp = default(string), bool online = default(bool)) : base()
+        public Status(int version = default(int), string timestamp = default(string), bool online = default(bool))
         {
             this._Version = version;
             this.Timestamp = timestamp;
@@ -78,7 +78,6 @@ namespace SnapTrade.Net.Model
         {
             StringBuilder sb = new StringBuilder();
             sb.Append("class Status {\n");
-            sb.Append("  ").Append(base.ToString().Replace("\n", "\n  ")).Append("\n");
             sb.Append("  _Version: ").Append(_Version).Append("\n");
             sb.Append("  Timestamp: ").Append(Timestamp).Append("\n");
             sb.Append("  Online: ").Append(Online).Append("\n");
@@ -91,7 +90,7 @@ namespace SnapTrade.Net.Model
         /// Returns the JSON string presentation of the object
         /// </summary>
         /// <returns>JSON string presentation of the object</returns>
-        public string ToJson()
+        public virtual string ToJson()
         {
             return Newtonsoft.Json.JsonConvert.SerializeObject(this, Newtonsoft.Json.Formatting.Indented);
         }
@@ -117,16 +116,16 @@ namespace SnapTrade.Net.Model
             {
                 return false;
             }
-            return base.Equals(input) && 
+            return 
                 (
                     this._Version == input._Version ||
                     this._Version.Equals(input._Version)
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.Timestamp == input.Timestamp ||
                     (this.Timestamp != null &&
                     this.Timestamp.Equals(input.Timestamp))
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.Online == input.Online ||
                     this.Online.Equals(input.Online)
@@ -142,17 +141,13 @@ namespace SnapTrade.Net.Model
         {
             unchecked // Overflow is fine, just wrap
             {
-                int hashCode = base.GetHashCode();
+                int hashCode = 41;
                 hashCode = (hashCode * 59) + this._Version.GetHashCode();
                 if (this.Timestamp != null)
                 {
                     hashCode = (hashCode * 59) + this.Timestamp.GetHashCode();
                 }
                 hashCode = (hashCode * 59) + this.Online.GetHashCode();
-                if (this.AdditionalProperties != null)
-                {
-                    hashCode = (hashCode * 59) + this.AdditionalProperties.GetHashCode();
-                }
                 return hashCode;
             }
         }

@@ -46,7 +46,7 @@ namespace SnapTrade.Net.Model
         /// <param name="accountId">Unique identifier for the connected brokerage account. This is the UUID used to reference the account in SnapTrade. (required).</param>
         /// <param name="cost">Monthly subscription cost as a decimal string. (required).</param>
         /// <param name="checkIntervalSeconds">How often the subscribed account is checked for new trades. (required).</param>
-        public TradeDetectionSubscription(string accountId = default(string), string cost = default(string), int checkIntervalSeconds = default(int)) : base()
+        public TradeDetectionSubscription(string accountId = default(string), string cost = default(string), int checkIntervalSeconds = default(int))
         {
             // to ensure "accountId" is required (not null)
             if (accountId == null)
@@ -99,7 +99,6 @@ namespace SnapTrade.Net.Model
         {
             StringBuilder sb = new StringBuilder();
             sb.Append("class TradeDetectionSubscription {\n");
-            sb.Append("  ").Append(base.ToString().Replace("\n", "\n  ")).Append("\n");
             sb.Append("  AccountId: ").Append(AccountId).Append("\n");
             sb.Append("  Cost: ").Append(Cost).Append("\n");
             sb.Append("  CheckIntervalSeconds: ").Append(CheckIntervalSeconds).Append("\n");
@@ -112,7 +111,7 @@ namespace SnapTrade.Net.Model
         /// Returns the JSON string presentation of the object
         /// </summary>
         /// <returns>JSON string presentation of the object</returns>
-        public string ToJson()
+        public virtual string ToJson()
         {
             return Newtonsoft.Json.JsonConvert.SerializeObject(this, Newtonsoft.Json.Formatting.Indented);
         }
@@ -138,17 +137,17 @@ namespace SnapTrade.Net.Model
             {
                 return false;
             }
-            return base.Equals(input) && 
+            return 
                 (
                     this.AccountId == input.AccountId ||
                     (this.AccountId != null &&
                     this.AccountId.Equals(input.AccountId))
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.Cost == input.Cost ||
                     (this.Cost != null &&
                     this.Cost.Equals(input.Cost))
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.CheckIntervalSeconds == input.CheckIntervalSeconds ||
                     this.CheckIntervalSeconds.Equals(input.CheckIntervalSeconds)
@@ -164,7 +163,7 @@ namespace SnapTrade.Net.Model
         {
             unchecked // Overflow is fine, just wrap
             {
-                int hashCode = base.GetHashCode();
+                int hashCode = 41;
                 if (this.AccountId != null)
                 {
                     hashCode = (hashCode * 59) + this.AccountId.GetHashCode();
@@ -174,10 +173,6 @@ namespace SnapTrade.Net.Model
                     hashCode = (hashCode * 59) + this.Cost.GetHashCode();
                 }
                 hashCode = (hashCode * 59) + this.CheckIntervalSeconds.GetHashCode();
-                if (this.AdditionalProperties != null)
-                {
-                    hashCode = (hashCode * 59) + this.AdditionalProperties.GetHashCode();
-                }
                 return hashCode;
             }
         }
