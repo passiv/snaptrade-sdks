@@ -58,6 +58,8 @@ portal:
               path: docs/oauth-apps.md
             - id: personal-api-key
               path: docs/personal-api-key.md
+            - id: delete-personal-data
+              path: docs/delete-personal-data.md
             - id: implement-connection-portal
               path: docs/implement-connection-portal.md
             - id: connection-sharing
