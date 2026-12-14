@@ -48,7 +48,7 @@ namespace SnapTrade.Net.Model
         /// <param name="tradeable">Whether the instrument is tradeable through the brokerage. &#x60;null&#x60; if the tradeability is unknown..</param>
         /// <param name="fractionable">Whether the instrument allows fractional units. &#x60;null&#x60; if the fractionability is unknown..</param>
         /// <param name="universalSymbolId">The universal symbol ID of the instrument. This is the ID used to reference the instrument in SnapTrade API calls..</param>
-        public BrokerageInstrument(string symbol = default(string), string exchangeMic = default(string), bool? tradeable = default(bool?), bool? fractionable = default(bool?), string universalSymbolId = default(string)) : base()
+        public BrokerageInstrument(string symbol = default(string), string exchangeMic = default(string), bool? tradeable = default(bool?), bool? fractionable = default(bool?), string universalSymbolId = default(string))
         {
             // to ensure "symbol" is required (not null)
             if (symbol == null)
@@ -112,7 +112,6 @@ namespace SnapTrade.Net.Model
         {
             StringBuilder sb = new StringBuilder();
             sb.Append("class BrokerageInstrument {\n");
-            sb.Append("  ").Append(base.ToString().Replace("\n", "\n  ")).Append("\n");
             sb.Append("  Symbol: ").Append(Symbol).Append("\n");
             sb.Append("  ExchangeMic: ").Append(ExchangeMic).Append("\n");
             sb.Append("  Tradeable: ").Append(Tradeable).Append("\n");
@@ -127,7 +126,7 @@ namespace SnapTrade.Net.Model
         /// Returns the JSON string presentation of the object
         /// </summary>
         /// <returns>JSON string presentation of the object</returns>
-        public string ToJson()
+        public virtual string ToJson()
         {
             return Newtonsoft.Json.JsonConvert.SerializeObject(this, Newtonsoft.Json.Formatting.Indented);
         }
@@ -153,27 +152,27 @@ namespace SnapTrade.Net.Model
             {
                 return false;
             }
-            return base.Equals(input) && 
+            return 
                 (
                     this.Symbol == input.Symbol ||
                     (this.Symbol != null &&
                     this.Symbol.Equals(input.Symbol))
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.ExchangeMic == input.ExchangeMic ||
                     (this.ExchangeMic != null &&
                     this.ExchangeMic.Equals(input.ExchangeMic))
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.Tradeable == input.Tradeable ||
                     (this.Tradeable != null &&
                     this.Tradeable.Equals(input.Tradeable))
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.Fractionable == input.Fractionable ||
                     (this.Fractionable != null &&
                     this.Fractionable.Equals(input.Fractionable))
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.UniversalSymbolId == input.UniversalSymbolId ||
                     (this.UniversalSymbolId != null &&
@@ -190,7 +189,7 @@ namespace SnapTrade.Net.Model
         {
             unchecked // Overflow is fine, just wrap
             {
-                int hashCode = base.GetHashCode();
+                int hashCode = 41;
                 if (this.Symbol != null)
                 {
                     hashCode = (hashCode * 59) + this.Symbol.GetHashCode();
@@ -210,10 +209,6 @@ namespace SnapTrade.Net.Model
                 if (this.UniversalSymbolId != null)
                 {
                     hashCode = (hashCode * 59) + this.UniversalSymbolId.GetHashCode();
-                }
-                if (this.AdditionalProperties != null)
-                {
-                    hashCode = (hashCode * 59) + this.AdditionalProperties.GetHashCode();
                 }
                 return hashCode;
             }

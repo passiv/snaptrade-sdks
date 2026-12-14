@@ -40,7 +40,7 @@ namespace SnapTrade.Net.Model
         /// <param name="impliedVolatility">The implied volatility of the option contract..</param>
         /// <param name="timestamp">The timestamp of the last update for the option quote..</param>
         /// <param name="greeks">greeks.</param>
-        public OptionQuote(string symbol = default(string), double syntheticPrice = default(double), double impliedVolatility = default(double), DateTime? timestamp = default(DateTime?), OptionQuoteGreeks greeks = default(OptionQuoteGreeks)) : base()
+        public OptionQuote(string symbol = default(string), double syntheticPrice = default(double), double impliedVolatility = default(double), DateTime? timestamp = default(DateTime?), OptionQuoteGreeks greeks = default(OptionQuoteGreeks))
         {
             this.Symbol = symbol;
             this.SyntheticPrice = syntheticPrice;
@@ -98,7 +98,6 @@ namespace SnapTrade.Net.Model
         {
             StringBuilder sb = new StringBuilder();
             sb.Append("class OptionQuote {\n");
-            sb.Append("  ").Append(base.ToString().Replace("\n", "\n  ")).Append("\n");
             sb.Append("  Symbol: ").Append(Symbol).Append("\n");
             sb.Append("  SyntheticPrice: ").Append(SyntheticPrice).Append("\n");
             sb.Append("  ImpliedVolatility: ").Append(ImpliedVolatility).Append("\n");
@@ -113,7 +112,7 @@ namespace SnapTrade.Net.Model
         /// Returns the JSON string presentation of the object
         /// </summary>
         /// <returns>JSON string presentation of the object</returns>
-        public string ToJson()
+        public virtual string ToJson()
         {
             return Newtonsoft.Json.JsonConvert.SerializeObject(this, Newtonsoft.Json.Formatting.Indented);
         }
@@ -139,25 +138,25 @@ namespace SnapTrade.Net.Model
             {
                 return false;
             }
-            return base.Equals(input) && 
+            return 
                 (
                     this.Symbol == input.Symbol ||
                     (this.Symbol != null &&
                     this.Symbol.Equals(input.Symbol))
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.SyntheticPrice == input.SyntheticPrice ||
                     this.SyntheticPrice.Equals(input.SyntheticPrice)
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.ImpliedVolatility == input.ImpliedVolatility ||
                     this.ImpliedVolatility.Equals(input.ImpliedVolatility)
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.Timestamp == input.Timestamp ||
                     (this.Timestamp != null &&
                     this.Timestamp.Equals(input.Timestamp))
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.Greeks == input.Greeks ||
                     (this.Greeks != null &&
@@ -174,7 +173,7 @@ namespace SnapTrade.Net.Model
         {
             unchecked // Overflow is fine, just wrap
             {
-                int hashCode = base.GetHashCode();
+                int hashCode = 41;
                 if (this.Symbol != null)
                 {
                     hashCode = (hashCode * 59) + this.Symbol.GetHashCode();
@@ -188,10 +187,6 @@ namespace SnapTrade.Net.Model
                 if (this.Greeks != null)
                 {
                     hashCode = (hashCode * 59) + this.Greeks.GetHashCode();
-                }
-                if (this.AdditionalProperties != null)
-                {
-                    hashCode = (hashCode * 59) + this.AdditionalProperties.GetHashCode();
                 }
                 return hashCode;
             }

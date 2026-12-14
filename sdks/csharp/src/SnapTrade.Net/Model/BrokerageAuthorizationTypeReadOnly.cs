@@ -103,7 +103,7 @@ namespace SnapTrade.Net.Model
         /// <param name="type">type.</param>
         /// <param name="authType">authType.</param>
         /// <param name="brokerage">brokerage.</param>
-        public BrokerageAuthorizationTypeReadOnly(string id = default(string), TypeEnum? type = default(TypeEnum?), AuthTypeEnum? authType = default(AuthTypeEnum?), BrokerageAuthorizationTypeReadOnlyBrokerage brokerage = default(BrokerageAuthorizationTypeReadOnlyBrokerage)) : base()
+        public BrokerageAuthorizationTypeReadOnly(string id = default(string), TypeEnum? type = default(TypeEnum?), AuthTypeEnum? authType = default(AuthTypeEnum?), BrokerageAuthorizationTypeReadOnlyBrokerage brokerage = default(BrokerageAuthorizationTypeReadOnlyBrokerage))
         {
             this.Id = id;
             this.Type = type;
@@ -138,7 +138,6 @@ namespace SnapTrade.Net.Model
         {
             StringBuilder sb = new StringBuilder();
             sb.Append("class BrokerageAuthorizationTypeReadOnly {\n");
-            sb.Append("  ").Append(base.ToString().Replace("\n", "\n  ")).Append("\n");
             sb.Append("  Id: ").Append(Id).Append("\n");
             sb.Append("  Type: ").Append(Type).Append("\n");
             sb.Append("  AuthType: ").Append(AuthType).Append("\n");
@@ -152,7 +151,7 @@ namespace SnapTrade.Net.Model
         /// Returns the JSON string presentation of the object
         /// </summary>
         /// <returns>JSON string presentation of the object</returns>
-        public string ToJson()
+        public virtual string ToJson()
         {
             return Newtonsoft.Json.JsonConvert.SerializeObject(this, Newtonsoft.Json.Formatting.Indented);
         }
@@ -178,20 +177,20 @@ namespace SnapTrade.Net.Model
             {
                 return false;
             }
-            return base.Equals(input) && 
+            return 
                 (
                     this.Id == input.Id ||
                     (this.Id != null &&
                     this.Id.Equals(input.Id))
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.Type == input.Type ||
                     this.Type.Equals(input.Type)
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.AuthType == input.AuthType ||
                     this.AuthType.Equals(input.AuthType)
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.Brokerage == input.Brokerage ||
                     (this.Brokerage != null &&
@@ -208,7 +207,7 @@ namespace SnapTrade.Net.Model
         {
             unchecked // Overflow is fine, just wrap
             {
-                int hashCode = base.GetHashCode();
+                int hashCode = 41;
                 if (this.Id != null)
                 {
                     hashCode = (hashCode * 59) + this.Id.GetHashCode();
@@ -218,10 +217,6 @@ namespace SnapTrade.Net.Model
                 if (this.Brokerage != null)
                 {
                     hashCode = (hashCode * 59) + this.Brokerage.GetHashCode();
-                }
-                if (this.AdditionalProperties != null)
-                {
-                    hashCode = (hashCode * 59) + this.AdditionalProperties.GetHashCode();
                 }
                 return hashCode;
             }

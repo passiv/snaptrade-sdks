@@ -126,6 +126,11 @@ public class SessionEvent {
         return SessionEventTypeEnum.fromValue(value);
       }
     }
+
+    public static void validateJsonElement(JsonElement jsonElement) throws IOException {
+      String value = jsonElement.getAsString();
+      SessionEventTypeEnum.fromValue(value);
+    }
   }
 
   public static final String SERIALIZED_NAME_SESSION_EVENT_TYPE = "session_event_type";

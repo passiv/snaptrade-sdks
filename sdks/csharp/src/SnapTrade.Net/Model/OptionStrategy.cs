@@ -40,7 +40,7 @@ namespace SnapTrade.Net.Model
         /// <param name="strategyType">strategyType.</param>
         /// <param name="numberOfLegs">numberOfLegs.</param>
         /// <param name="legs">legs.</param>
-        public OptionStrategy(string id = default(string), UniversalSymbol underlyingSymbolId = default(UniversalSymbol), string strategyType = default(string), double numberOfLegs = default(double), List<OptionStrategyLegsInner> legs = default(List<OptionStrategyLegsInner>)) : base()
+        public OptionStrategy(string id = default(string), UniversalSymbol underlyingSymbolId = default(UniversalSymbol), string strategyType = default(string), double numberOfLegs = default(double), List<OptionStrategyLegsInner> legs = default(List<OptionStrategyLegsInner>))
         {
             this.Id = id;
             this.UnderlyingSymbolId = underlyingSymbolId;
@@ -94,7 +94,6 @@ namespace SnapTrade.Net.Model
         {
             StringBuilder sb = new StringBuilder();
             sb.Append("class OptionStrategy {\n");
-            sb.Append("  ").Append(base.ToString().Replace("\n", "\n  ")).Append("\n");
             sb.Append("  Id: ").Append(Id).Append("\n");
             sb.Append("  UnderlyingSymbolId: ").Append(UnderlyingSymbolId).Append("\n");
             sb.Append("  StrategyType: ").Append(StrategyType).Append("\n");
@@ -109,7 +108,7 @@ namespace SnapTrade.Net.Model
         /// Returns the JSON string presentation of the object
         /// </summary>
         /// <returns>JSON string presentation of the object</returns>
-        public string ToJson()
+        public virtual string ToJson()
         {
             return Newtonsoft.Json.JsonConvert.SerializeObject(this, Newtonsoft.Json.Formatting.Indented);
         }
@@ -135,26 +134,26 @@ namespace SnapTrade.Net.Model
             {
                 return false;
             }
-            return base.Equals(input) && 
+            return 
                 (
                     this.Id == input.Id ||
                     (this.Id != null &&
                     this.Id.Equals(input.Id))
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.UnderlyingSymbolId == input.UnderlyingSymbolId ||
                     (this.UnderlyingSymbolId != null &&
                     this.UnderlyingSymbolId.Equals(input.UnderlyingSymbolId))
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.StrategyType == input.StrategyType ||
                     (this.StrategyType != null &&
                     this.StrategyType.Equals(input.StrategyType))
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.NumberOfLegs == input.NumberOfLegs ||
                     this.NumberOfLegs.Equals(input.NumberOfLegs)
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.Legs == input.Legs ||
                     this.Legs != null &&
@@ -172,7 +171,7 @@ namespace SnapTrade.Net.Model
         {
             unchecked // Overflow is fine, just wrap
             {
-                int hashCode = base.GetHashCode();
+                int hashCode = 41;
                 if (this.Id != null)
                 {
                     hashCode = (hashCode * 59) + this.Id.GetHashCode();
@@ -189,10 +188,6 @@ namespace SnapTrade.Net.Model
                 if (this.Legs != null)
                 {
                     hashCode = (hashCode * 59) + this.Legs.GetHashCode();
-                }
-                if (this.AdditionalProperties != null)
-                {
-                    hashCode = (hashCode * 59) + this.AdditionalProperties.GetHashCode();
                 }
                 return hashCode;
             }

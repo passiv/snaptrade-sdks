@@ -44,7 +44,7 @@ namespace SnapTrade.Net.Model
         /// Initializes a new instance of the <see cref="Model404AccountUnavailableResponse" /> class.
         /// </summary>
         /// <param name="error">error (required).</param>
-        public Model404AccountUnavailableResponse(string error = default(string)) : base()
+        public Model404AccountUnavailableResponse(string error = default(string))
         {
             // to ensure "error" is required (not null)
             if (error == null)
@@ -75,7 +75,6 @@ namespace SnapTrade.Net.Model
         {
             StringBuilder sb = new StringBuilder();
             sb.Append("class Model404AccountUnavailableResponse {\n");
-            sb.Append("  ").Append(base.ToString().Replace("\n", "\n  ")).Append("\n");
             sb.Append("  Error: ").Append(Error).Append("\n");
             sb.Append("  AdditionalProperties: ").Append(AdditionalProperties).Append("\n");
             sb.Append("}\n");
@@ -86,7 +85,7 @@ namespace SnapTrade.Net.Model
         /// Returns the JSON string presentation of the object
         /// </summary>
         /// <returns>JSON string presentation of the object</returns>
-        public string ToJson()
+        public virtual string ToJson()
         {
             return Newtonsoft.Json.JsonConvert.SerializeObject(this, Newtonsoft.Json.Formatting.Indented);
         }
@@ -112,7 +111,7 @@ namespace SnapTrade.Net.Model
             {
                 return false;
             }
-            return base.Equals(input) && 
+            return 
                 (
                     this.Error == input.Error ||
                     (this.Error != null &&
@@ -129,14 +128,10 @@ namespace SnapTrade.Net.Model
         {
             unchecked // Overflow is fine, just wrap
             {
-                int hashCode = base.GetHashCode();
+                int hashCode = 41;
                 if (this.Error != null)
                 {
                     hashCode = (hashCode * 59) + this.Error.GetHashCode();
-                }
-                if (this.AdditionalProperties != null)
-                {
-                    hashCode = (hashCode * 59) + this.AdditionalProperties.GetHashCode();
                 }
                 return hashCode;
             }

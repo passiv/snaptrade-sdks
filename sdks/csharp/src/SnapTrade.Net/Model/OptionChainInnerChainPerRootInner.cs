@@ -38,7 +38,7 @@ namespace SnapTrade.Net.Model
         /// <param name="optionRoot">optionRoot.</param>
         /// <param name="chainPerStrikePrice">chainPerStrikePrice.</param>
         /// <param name="multiplier">multiplier.</param>
-        public OptionChainInnerChainPerRootInner(string optionRoot = default(string), List<OptionChainInnerChainPerRootInnerChainPerStrikePriceInner> chainPerStrikePrice = default(List<OptionChainInnerChainPerRootInnerChainPerStrikePriceInner>), int multiplier = default(int)) : base()
+        public OptionChainInnerChainPerRootInner(string optionRoot = default(string), List<OptionChainInnerChainPerRootInnerChainPerStrikePriceInner> chainPerStrikePrice = default(List<OptionChainInnerChainPerRootInnerChainPerStrikePriceInner>), int multiplier = default(int))
         {
             this.OptionRoot = optionRoot;
             this.ChainPerStrikePrice = chainPerStrikePrice;
@@ -78,7 +78,6 @@ namespace SnapTrade.Net.Model
         {
             StringBuilder sb = new StringBuilder();
             sb.Append("class OptionChainInnerChainPerRootInner {\n");
-            sb.Append("  ").Append(base.ToString().Replace("\n", "\n  ")).Append("\n");
             sb.Append("  OptionRoot: ").Append(OptionRoot).Append("\n");
             sb.Append("  ChainPerStrikePrice: ").Append(ChainPerStrikePrice).Append("\n");
             sb.Append("  Multiplier: ").Append(Multiplier).Append("\n");
@@ -91,7 +90,7 @@ namespace SnapTrade.Net.Model
         /// Returns the JSON string presentation of the object
         /// </summary>
         /// <returns>JSON string presentation of the object</returns>
-        public string ToJson()
+        public virtual string ToJson()
         {
             return Newtonsoft.Json.JsonConvert.SerializeObject(this, Newtonsoft.Json.Formatting.Indented);
         }
@@ -117,18 +116,18 @@ namespace SnapTrade.Net.Model
             {
                 return false;
             }
-            return base.Equals(input) && 
+            return 
                 (
                     this.OptionRoot == input.OptionRoot ||
                     (this.OptionRoot != null &&
                     this.OptionRoot.Equals(input.OptionRoot))
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.ChainPerStrikePrice == input.ChainPerStrikePrice ||
                     this.ChainPerStrikePrice != null &&
                     input.ChainPerStrikePrice != null &&
                     this.ChainPerStrikePrice.SequenceEqual(input.ChainPerStrikePrice)
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.Multiplier == input.Multiplier ||
                     this.Multiplier.Equals(input.Multiplier)
@@ -144,7 +143,7 @@ namespace SnapTrade.Net.Model
         {
             unchecked // Overflow is fine, just wrap
             {
-                int hashCode = base.GetHashCode();
+                int hashCode = 41;
                 if (this.OptionRoot != null)
                 {
                     hashCode = (hashCode * 59) + this.OptionRoot.GetHashCode();
@@ -154,10 +153,6 @@ namespace SnapTrade.Net.Model
                     hashCode = (hashCode * 59) + this.ChainPerStrikePrice.GetHashCode();
                 }
                 hashCode = (hashCode * 59) + this.Multiplier.GetHashCode();
-                if (this.AdditionalProperties != null)
-                {
-                    hashCode = (hashCode * 59) + this.AdditionalProperties.GetHashCode();
-                }
                 return hashCode;
             }
         }

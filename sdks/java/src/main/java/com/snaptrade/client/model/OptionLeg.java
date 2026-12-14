@@ -99,6 +99,11 @@ public class OptionLeg {
         return ActionEnum.fromValue(value);
       }
     }
+
+    public static void validateJsonElement(JsonElement jsonElement) throws IOException {
+      String value = jsonElement.getAsString();
+      ActionEnum.fromValue(value);
+    }
   }
 
   public static final String SERIALIZED_NAME_ACTION = "action";

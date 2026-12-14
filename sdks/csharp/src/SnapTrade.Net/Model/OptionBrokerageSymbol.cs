@@ -38,7 +38,7 @@ namespace SnapTrade.Net.Model
         /// <param name="optionSymbol">optionSymbol.</param>
         /// <param name="id">A unique ID for the security within SnapTrade, scoped to the brokerage account that the security belongs to. This is a legacy field and should not be used. Do not rely on this being a stable ID as it can change..</param>
         /// <param name="description">This field is deprecated and the caller should use the &#x60;option_symbol&#x60; child property&#39;s &#x60;description&#x60; instead..</param>
-        public OptionBrokerageSymbol(OptionsSymbol optionSymbol = default(OptionsSymbol), string id = default(string), string description = default(string)) : base()
+        public OptionBrokerageSymbol(OptionsSymbol optionSymbol = default(OptionsSymbol), string id = default(string), string description = default(string))
         {
             this.OptionSymbol = optionSymbol;
             this.Id = id;
@@ -82,7 +82,6 @@ namespace SnapTrade.Net.Model
         {
             StringBuilder sb = new StringBuilder();
             sb.Append("class OptionBrokerageSymbol {\n");
-            sb.Append("  ").Append(base.ToString().Replace("\n", "\n  ")).Append("\n");
             sb.Append("  OptionSymbol: ").Append(OptionSymbol).Append("\n");
             sb.Append("  Id: ").Append(Id).Append("\n");
             sb.Append("  Description: ").Append(Description).Append("\n");
@@ -95,7 +94,7 @@ namespace SnapTrade.Net.Model
         /// Returns the JSON string presentation of the object
         /// </summary>
         /// <returns>JSON string presentation of the object</returns>
-        public string ToJson()
+        public virtual string ToJson()
         {
             return Newtonsoft.Json.JsonConvert.SerializeObject(this, Newtonsoft.Json.Formatting.Indented);
         }
@@ -121,17 +120,17 @@ namespace SnapTrade.Net.Model
             {
                 return false;
             }
-            return base.Equals(input) && 
+            return 
                 (
                     this.OptionSymbol == input.OptionSymbol ||
                     (this.OptionSymbol != null &&
                     this.OptionSymbol.Equals(input.OptionSymbol))
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.Id == input.Id ||
                     (this.Id != null &&
                     this.Id.Equals(input.Id))
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.Description == input.Description ||
                     (this.Description != null &&
@@ -148,7 +147,7 @@ namespace SnapTrade.Net.Model
         {
             unchecked // Overflow is fine, just wrap
             {
-                int hashCode = base.GetHashCode();
+                int hashCode = 41;
                 if (this.OptionSymbol != null)
                 {
                     hashCode = (hashCode * 59) + this.OptionSymbol.GetHashCode();
@@ -160,10 +159,6 @@ namespace SnapTrade.Net.Model
                 if (this.Description != null)
                 {
                     hashCode = (hashCode * 59) + this.Description.GetHashCode();
-                }
-                if (this.AdditionalProperties != null)
-                {
-                    hashCode = (hashCode * 59) + this.AdditionalProperties.GetHashCode();
                 }
                 return hashCode;
             }

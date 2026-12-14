@@ -37,7 +37,7 @@ namespace SnapTrade.Net.Model
         /// </summary>
         /// <param name="figiCode">This identifier is unique per security per trading venue. See section 1.4.1 of the [FIGI Standard](https://www.openfigi.com/assets/local/figi-allocation-rules.pdf) for more information..</param>
         /// <param name="figiShareClass">This enables users to link multiple FIGIs for the same security in order to obtain an aggregated view across all countries and all exchanges. For example, &#x60;AAPL&#x60; has a different FIGI for each exchange/trading venue it is traded on. The &#x60;figi_share_class&#x60; is the same for all of these FIGIs. See section 1.4.3 of the [FIGI Standard](https://www.openfigi.com/assets/local/figi-allocation-rules.pdf) for more information..</param>
-        public FigiInstrument(string figiCode = default(string), string figiShareClass = default(string)) : base()
+        public FigiInstrument(string figiCode = default(string), string figiShareClass = default(string))
         {
             this.FigiCode = figiCode;
             this.FigiShareClass = figiShareClass;
@@ -72,7 +72,6 @@ namespace SnapTrade.Net.Model
         {
             StringBuilder sb = new StringBuilder();
             sb.Append("class FigiInstrument {\n");
-            sb.Append("  ").Append(base.ToString().Replace("\n", "\n  ")).Append("\n");
             sb.Append("  FigiCode: ").Append(FigiCode).Append("\n");
             sb.Append("  FigiShareClass: ").Append(FigiShareClass).Append("\n");
             sb.Append("  AdditionalProperties: ").Append(AdditionalProperties).Append("\n");
@@ -84,7 +83,7 @@ namespace SnapTrade.Net.Model
         /// Returns the JSON string presentation of the object
         /// </summary>
         /// <returns>JSON string presentation of the object</returns>
-        public string ToJson()
+        public virtual string ToJson()
         {
             return Newtonsoft.Json.JsonConvert.SerializeObject(this, Newtonsoft.Json.Formatting.Indented);
         }
@@ -110,12 +109,12 @@ namespace SnapTrade.Net.Model
             {
                 return false;
             }
-            return base.Equals(input) && 
+            return 
                 (
                     this.FigiCode == input.FigiCode ||
                     (this.FigiCode != null &&
                     this.FigiCode.Equals(input.FigiCode))
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.FigiShareClass == input.FigiShareClass ||
                     (this.FigiShareClass != null &&
@@ -132,7 +131,7 @@ namespace SnapTrade.Net.Model
         {
             unchecked // Overflow is fine, just wrap
             {
-                int hashCode = base.GetHashCode();
+                int hashCode = 41;
                 if (this.FigiCode != null)
                 {
                     hashCode = (hashCode * 59) + this.FigiCode.GetHashCode();
@@ -140,10 +139,6 @@ namespace SnapTrade.Net.Model
                 if (this.FigiShareClass != null)
                 {
                     hashCode = (hashCode * 59) + this.FigiShareClass.GetHashCode();
-                }
-                if (this.AdditionalProperties != null)
-                {
-                    hashCode = (hashCode * 59) + this.AdditionalProperties.GetHashCode();
                 }
                 return hashCode;
             }

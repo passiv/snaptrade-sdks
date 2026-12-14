@@ -74,7 +74,6 @@ import { FigiInstrumentNullable } from './figi-instrument-nullable';
 /**
  * @type PricedInInstrument
  * The asset an order\'s prices are denominated in. Use `kind` to determine which schema is present.
- * @export
  */
 export type PricedInInstrument = { kind: 'cash' } & CashInstrument | { kind: 'crypto' } & CryptoInstrument;
 

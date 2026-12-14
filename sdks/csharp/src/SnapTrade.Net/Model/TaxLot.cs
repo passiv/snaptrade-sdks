@@ -42,7 +42,7 @@ namespace SnapTrade.Net.Model
         /// <param name="currentValue">The current market value of the entire lot..</param>
         /// <param name="positionType">The type of position for the tax lot (e.g., LONG, SHORT)..</param>
         /// <param name="lotId">The unique id for this specific tax lot.</param>
-        public TaxLot(DateTime? originalPurchaseDate = default(DateTime?), string quantity = default(string), string purchasedPrice = default(string), string costBasis = default(string), string currentValue = default(string), string positionType = default(string), string lotId = default(string)) : base()
+        public TaxLot(DateTime? originalPurchaseDate = default(DateTime?), string quantity = default(string), string purchasedPrice = default(string), string costBasis = default(string), string currentValue = default(string), string positionType = default(string), string lotId = default(string))
         {
             this.OriginalPurchaseDate = originalPurchaseDate;
             this.Quantity = quantity;
@@ -117,7 +117,6 @@ namespace SnapTrade.Net.Model
         {
             StringBuilder sb = new StringBuilder();
             sb.Append("class TaxLot {\n");
-            sb.Append("  ").Append(base.ToString().Replace("\n", "\n  ")).Append("\n");
             sb.Append("  OriginalPurchaseDate: ").Append(OriginalPurchaseDate).Append("\n");
             sb.Append("  Quantity: ").Append(Quantity).Append("\n");
             sb.Append("  PurchasedPrice: ").Append(PurchasedPrice).Append("\n");
@@ -134,7 +133,7 @@ namespace SnapTrade.Net.Model
         /// Returns the JSON string presentation of the object
         /// </summary>
         /// <returns>JSON string presentation of the object</returns>
-        public string ToJson()
+        public virtual string ToJson()
         {
             return Newtonsoft.Json.JsonConvert.SerializeObject(this, Newtonsoft.Json.Formatting.Indented);
         }
@@ -160,37 +159,37 @@ namespace SnapTrade.Net.Model
             {
                 return false;
             }
-            return base.Equals(input) && 
+            return 
                 (
                     this.OriginalPurchaseDate == input.OriginalPurchaseDate ||
                     (this.OriginalPurchaseDate != null &&
                     this.OriginalPurchaseDate.Equals(input.OriginalPurchaseDate))
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.Quantity == input.Quantity ||
                     (this.Quantity != null &&
                     this.Quantity.Equals(input.Quantity))
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.PurchasedPrice == input.PurchasedPrice ||
                     (this.PurchasedPrice != null &&
                     this.PurchasedPrice.Equals(input.PurchasedPrice))
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.CostBasis == input.CostBasis ||
                     (this.CostBasis != null &&
                     this.CostBasis.Equals(input.CostBasis))
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.CurrentValue == input.CurrentValue ||
                     (this.CurrentValue != null &&
                     this.CurrentValue.Equals(input.CurrentValue))
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.PositionType == input.PositionType ||
                     (this.PositionType != null &&
                     this.PositionType.Equals(input.PositionType))
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.LotId == input.LotId ||
                     (this.LotId != null &&
@@ -207,7 +206,7 @@ namespace SnapTrade.Net.Model
         {
             unchecked // Overflow is fine, just wrap
             {
-                int hashCode = base.GetHashCode();
+                int hashCode = 41;
                 if (this.OriginalPurchaseDate != null)
                 {
                     hashCode = (hashCode * 59) + this.OriginalPurchaseDate.GetHashCode();
@@ -235,10 +234,6 @@ namespace SnapTrade.Net.Model
                 if (this.LotId != null)
                 {
                     hashCode = (hashCode * 59) + this.LotId.GetHashCode();
-                }
-                if (this.AdditionalProperties != null)
-                {
-                    hashCode = (hashCode * 59) + this.AdditionalProperties.GetHashCode();
                 }
                 return hashCode;
             }

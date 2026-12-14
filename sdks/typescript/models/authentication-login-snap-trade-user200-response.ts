@@ -73,7 +73,6 @@ import { LoginRedirectURI } from './login-redirect-uri';
 
 /**
  * @type AuthenticationLoginSnapTradeUser200Response
- * @export
  */
 export type AuthenticationLoginSnapTradeUser200Response = EncryptedResponse | LoginRedirectURI;
 

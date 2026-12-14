@@ -45,7 +45,7 @@ namespace SnapTrade.Net.Model
         /// <param name="figiCode">This identifier is unique per security per trading venue. See section 1.4.1 of the [FIGI Standard](https://www.openfigi.com/assets/local/figi-allocation-rules.pdf) for more information. This value should be the same as the &#x60;figi_code&#x60; in the &#x60;figi_instrument&#x60; child property..</param>
         /// <param name="figiInstrument">figiInstrument.</param>
         /// <param name="currencies">This field is deprecated and should not be used. Please reach out to SnapTrade support if you have a valid use case for this..</param>
-        public UnderlyingSymbol(string id = default(string), string symbol = default(string), string rawSymbol = default(string), string description = default(string), SymbolCurrency currency = default(SymbolCurrency), UnderlyingSymbolExchange exchange = default(UnderlyingSymbolExchange), UnderlyingSymbolType type = default(UnderlyingSymbolType), string figiCode = default(string), FigiInstrumentNullable figiInstrument = default(FigiInstrumentNullable), List<Currency> currencies = default(List<Currency>)) : base()
+        public UnderlyingSymbol(string id = default(string), string symbol = default(string), string rawSymbol = default(string), string description = default(string), SymbolCurrency currency = default(SymbolCurrency), UnderlyingSymbolExchange exchange = default(UnderlyingSymbolExchange), UnderlyingSymbolType type = default(UnderlyingSymbolType), string figiCode = default(string), FigiInstrumentNullable figiInstrument = default(FigiInstrumentNullable), List<Currency> currencies = default(List<Currency>))
         {
             this.Id = id;
             this.Symbol = symbol;
@@ -141,7 +141,6 @@ namespace SnapTrade.Net.Model
         {
             StringBuilder sb = new StringBuilder();
             sb.Append("class UnderlyingSymbol {\n");
-            sb.Append("  ").Append(base.ToString().Replace("\n", "\n  ")).Append("\n");
             sb.Append("  Id: ").Append(Id).Append("\n");
             sb.Append("  Symbol: ").Append(Symbol).Append("\n");
             sb.Append("  RawSymbol: ").Append(RawSymbol).Append("\n");
@@ -161,7 +160,7 @@ namespace SnapTrade.Net.Model
         /// Returns the JSON string presentation of the object
         /// </summary>
         /// <returns>JSON string presentation of the object</returns>
-        public string ToJson()
+        public virtual string ToJson()
         {
             return Newtonsoft.Json.JsonConvert.SerializeObject(this, Newtonsoft.Json.Formatting.Indented);
         }
@@ -187,52 +186,52 @@ namespace SnapTrade.Net.Model
             {
                 return false;
             }
-            return base.Equals(input) && 
+            return 
                 (
                     this.Id == input.Id ||
                     (this.Id != null &&
                     this.Id.Equals(input.Id))
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.Symbol == input.Symbol ||
                     (this.Symbol != null &&
                     this.Symbol.Equals(input.Symbol))
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.RawSymbol == input.RawSymbol ||
                     (this.RawSymbol != null &&
                     this.RawSymbol.Equals(input.RawSymbol))
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.Description == input.Description ||
                     (this.Description != null &&
                     this.Description.Equals(input.Description))
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.Currency == input.Currency ||
                     (this.Currency != null &&
                     this.Currency.Equals(input.Currency))
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.Exchange == input.Exchange ||
                     (this.Exchange != null &&
                     this.Exchange.Equals(input.Exchange))
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.Type == input.Type ||
                     (this.Type != null &&
                     this.Type.Equals(input.Type))
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.FigiCode == input.FigiCode ||
                     (this.FigiCode != null &&
                     this.FigiCode.Equals(input.FigiCode))
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.FigiInstrument == input.FigiInstrument ||
                     (this.FigiInstrument != null &&
                     this.FigiInstrument.Equals(input.FigiInstrument))
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.Currencies == input.Currencies ||
                     this.Currencies != null &&
@@ -250,7 +249,7 @@ namespace SnapTrade.Net.Model
         {
             unchecked // Overflow is fine, just wrap
             {
-                int hashCode = base.GetHashCode();
+                int hashCode = 41;
                 if (this.Id != null)
                 {
                     hashCode = (hashCode * 59) + this.Id.GetHashCode();
@@ -290,10 +289,6 @@ namespace SnapTrade.Net.Model
                 if (this.Currencies != null)
                 {
                     hashCode = (hashCode * 59) + this.Currencies.GetHashCode();
-                }
-                if (this.AdditionalProperties != null)
-                {
-                    hashCode = (hashCode * 59) + this.AdditionalProperties.GetHashCode();
                 }
                 return hashCode;
             }

@@ -91,7 +91,7 @@ namespace SnapTrade.Net.Model
         /// </summary>
         /// <param name="methods">Ways an end user can connect. - &#x60;OAUTH&#x60;: the user signs in on the institution&#39;s own site and approves access. - &#x60;CREDENTIALS&#x60;: the user enters their login details in the SnapTrade Connection Portal. - &#x60;API_KEY&#x60;: the user creates an API key at the institution and pastes it in.  (required).</param>
         /// <param name="scopes">What a connection can do. &#x60;READ&#x60; is always present. - &#x60;READ&#x60;: read accounts, balances, positions and activity. - &#x60;TRADE&#x60;: place orders.  (required).</param>
-        public InstitutionConnectionNullable(List<MethodsEnum> methods = default(List<MethodsEnum>), List<ScopesEnum> scopes = default(List<ScopesEnum>)) : base()
+        public InstitutionConnectionNullable(List<MethodsEnum> methods = default(List<MethodsEnum>), List<ScopesEnum> scopes = default(List<ScopesEnum>))
         {
             // to ensure "methods" is required (not null)
             if (methods == null)
@@ -136,7 +136,6 @@ namespace SnapTrade.Net.Model
         {
             StringBuilder sb = new StringBuilder();
             sb.Append("class InstitutionConnectionNullable {\n");
-            sb.Append("  ").Append(base.ToString().Replace("\n", "\n  ")).Append("\n");
             sb.Append("  Methods: ").Append(Methods).Append("\n");
             sb.Append("  Scopes: ").Append(Scopes).Append("\n");
             sb.Append("  AdditionalProperties: ").Append(AdditionalProperties).Append("\n");
@@ -148,7 +147,7 @@ namespace SnapTrade.Net.Model
         /// Returns the JSON string presentation of the object
         /// </summary>
         /// <returns>JSON string presentation of the object</returns>
-        public string ToJson()
+        public virtual string ToJson()
         {
             return Newtonsoft.Json.JsonConvert.SerializeObject(this, Newtonsoft.Json.Formatting.Indented);
         }
@@ -174,13 +173,13 @@ namespace SnapTrade.Net.Model
             {
                 return false;
             }
-            return base.Equals(input) && 
+            return 
                 (
                     this.Methods == input.Methods ||
                     this.Methods != null &&
                     input.Methods != null &&
                     this.Methods.SequenceEqual(input.Methods)
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.Scopes == input.Scopes ||
                     this.Scopes != null &&
@@ -198,7 +197,7 @@ namespace SnapTrade.Net.Model
         {
             unchecked // Overflow is fine, just wrap
             {
-                int hashCode = base.GetHashCode();
+                int hashCode = 41;
                 if (this.Methods != null)
                 {
                     hashCode = (hashCode * 59) + this.Methods.GetHashCode();
@@ -206,10 +205,6 @@ namespace SnapTrade.Net.Model
                 if (this.Scopes != null)
                 {
                     hashCode = (hashCode * 59) + this.Scopes.GetHashCode();
-                }
-                if (this.AdditionalProperties != null)
-                {
-                    hashCode = (hashCode * 59) + this.AdditionalProperties.GetHashCode();
                 }
                 return hashCode;
             }

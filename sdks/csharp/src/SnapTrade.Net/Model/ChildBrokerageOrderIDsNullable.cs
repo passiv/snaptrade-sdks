@@ -37,7 +37,7 @@ namespace SnapTrade.Net.Model
         /// </summary>
         /// <param name="takeProfitOrderId">The brokerage order ID for the take profit leg of the bracket order.</param>
         /// <param name="stopLossOrderId">The brokerage order ID for the stop loss leg of the bracket order.</param>
-        public ChildBrokerageOrderIDsNullable(string takeProfitOrderId = default(string), string stopLossOrderId = default(string)) : base()
+        public ChildBrokerageOrderIDsNullable(string takeProfitOrderId = default(string), string stopLossOrderId = default(string))
         {
             this.TakeProfitOrderId = takeProfitOrderId;
             this.StopLossOrderId = stopLossOrderId;
@@ -72,7 +72,6 @@ namespace SnapTrade.Net.Model
         {
             StringBuilder sb = new StringBuilder();
             sb.Append("class ChildBrokerageOrderIDsNullable {\n");
-            sb.Append("  ").Append(base.ToString().Replace("\n", "\n  ")).Append("\n");
             sb.Append("  TakeProfitOrderId: ").Append(TakeProfitOrderId).Append("\n");
             sb.Append("  StopLossOrderId: ").Append(StopLossOrderId).Append("\n");
             sb.Append("  AdditionalProperties: ").Append(AdditionalProperties).Append("\n");
@@ -84,7 +83,7 @@ namespace SnapTrade.Net.Model
         /// Returns the JSON string presentation of the object
         /// </summary>
         /// <returns>JSON string presentation of the object</returns>
-        public string ToJson()
+        public virtual string ToJson()
         {
             return Newtonsoft.Json.JsonConvert.SerializeObject(this, Newtonsoft.Json.Formatting.Indented);
         }
@@ -110,12 +109,12 @@ namespace SnapTrade.Net.Model
             {
                 return false;
             }
-            return base.Equals(input) && 
+            return 
                 (
                     this.TakeProfitOrderId == input.TakeProfitOrderId ||
                     (this.TakeProfitOrderId != null &&
                     this.TakeProfitOrderId.Equals(input.TakeProfitOrderId))
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.StopLossOrderId == input.StopLossOrderId ||
                     (this.StopLossOrderId != null &&
@@ -132,7 +131,7 @@ namespace SnapTrade.Net.Model
         {
             unchecked // Overflow is fine, just wrap
             {
-                int hashCode = base.GetHashCode();
+                int hashCode = 41;
                 if (this.TakeProfitOrderId != null)
                 {
                     hashCode = (hashCode * 59) + this.TakeProfitOrderId.GetHashCode();
@@ -140,10 +139,6 @@ namespace SnapTrade.Net.Model
                 if (this.StopLossOrderId != null)
                 {
                     hashCode = (hashCode * 59) + this.StopLossOrderId.GetHashCode();
-                }
-                if (this.AdditionalProperties != null)
-                {
-                    hashCode = (hashCode * 59) + this.AdditionalProperties.GetHashCode();
                 }
                 return hashCode;
             }

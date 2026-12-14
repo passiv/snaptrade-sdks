@@ -98,7 +98,7 @@ namespace SnapTrade.Net.Model
         /// <param name="instrument">instrument (required).</param>
         /// <param name="action">Equities and futures require buy or sell. Equity options and future options require buy_to_open, buy_to_close, sell_to_open, or sell_to_close. (required).</param>
         /// <param name="units">Positive shares or contracts for this leg. Required unless the order is a single-equity market order using notional_value, in which case omit or set to null. Fractional units are supported only for single-equity orders on eligible brokerages; all other legs require whole units. Quantities are absolute units per leg, not strategy ratios..</param>
-        public SimpleTradeLeg(SimpleTradeInstrument instrument = default(SimpleTradeInstrument), ActionEnum action = default(ActionEnum), decimal units = default(decimal)) : base()
+        public SimpleTradeLeg(SimpleTradeInstrument instrument = default(SimpleTradeInstrument), ActionEnum action = default(ActionEnum), decimal units = default(decimal))
         {
             // to ensure "instrument" is required (not null)
             if (instrument == null)
@@ -138,7 +138,6 @@ namespace SnapTrade.Net.Model
         {
             StringBuilder sb = new StringBuilder();
             sb.Append("class SimpleTradeLeg {\n");
-            sb.Append("  ").Append(base.ToString().Replace("\n", "\n  ")).Append("\n");
             sb.Append("  Instrument: ").Append(Instrument).Append("\n");
             sb.Append("  _Action: ").Append(_Action).Append("\n");
             sb.Append("  Units: ").Append(Units).Append("\n");
@@ -151,7 +150,7 @@ namespace SnapTrade.Net.Model
         /// Returns the JSON string presentation of the object
         /// </summary>
         /// <returns>JSON string presentation of the object</returns>
-        public string ToJson()
+        public virtual string ToJson()
         {
             return Newtonsoft.Json.JsonConvert.SerializeObject(this, Newtonsoft.Json.Formatting.Indented);
         }
@@ -177,16 +176,16 @@ namespace SnapTrade.Net.Model
             {
                 return false;
             }
-            return base.Equals(input) && 
+            return 
                 (
                     this.Instrument == input.Instrument ||
                     (this.Instrument != null &&
                     this.Instrument.Equals(input.Instrument))
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this._Action == input._Action ||
                     this._Action.Equals(input._Action)
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.Units == input.Units ||
                     this.Units.Equals(input.Units)
@@ -202,17 +201,13 @@ namespace SnapTrade.Net.Model
         {
             unchecked // Overflow is fine, just wrap
             {
-                int hashCode = base.GetHashCode();
+                int hashCode = 41;
                 if (this.Instrument != null)
                 {
                     hashCode = (hashCode * 59) + this.Instrument.GetHashCode();
                 }
                 hashCode = (hashCode * 59) + this._Action.GetHashCode();
                 hashCode = (hashCode * 59) + this.Units.GetHashCode();
-                if (this.AdditionalProperties != null)
-                {
-                    hashCode = (hashCode * 59) + this.AdditionalProperties.GetHashCode();
-                }
                 return hashCode;
             }
         }

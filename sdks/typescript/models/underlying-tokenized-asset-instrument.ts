@@ -74,7 +74,6 @@ import { StockInstrument } from './stock-instrument';
 /**
  * @type UnderlyingTokenizedAssetInstrument
  * The listed stock or ETF underlying a tokenized asset.
- * @export
  */
 export type UnderlyingTokenizedAssetInstrument = { kind: 'etf' } & EtfInstrument | { kind: 'stock' } & StockInstrument;
 

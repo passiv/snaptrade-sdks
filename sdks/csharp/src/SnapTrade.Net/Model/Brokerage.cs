@@ -53,7 +53,7 @@ namespace SnapTrade.Net.Model
         /// <param name="brokerageType">brokerageType.</param>
         /// <param name="exchanges">This field is deprecated. Please contact us if you have a valid use case for it..</param>
         /// <param name="openUrl">This field is deprecated..</param>
-        public Brokerage(string id = default(string), string slug = default(string), string name = default(string), string displayName = default(string), string description = default(string), string awsS3LogoUrl = default(string), string awsS3SquareLogoUrl = default(string), string url = default(string), bool enabled = default(bool), bool maintenanceMode = default(bool), bool isDegraded = default(bool), bool? allowsTrading = default(bool?), bool? allowsFractionalUnits = default(bool?), bool? hasReporting = default(bool?), bool isRealTimeConnection = default(bool), BrokerageType brokerageType = default(BrokerageType), List<Object> exchanges = default(List<Object>), string openUrl = default(string)) : base()
+        public Brokerage(string id = default(string), string slug = default(string), string name = default(string), string displayName = default(string), string description = default(string), string awsS3LogoUrl = default(string), string awsS3SquareLogoUrl = default(string), string url = default(string), bool enabled = default(bool), bool maintenanceMode = default(bool), bool isDegraded = default(bool), bool? allowsTrading = default(bool?), bool? allowsFractionalUnits = default(bool?), bool? hasReporting = default(bool?), bool isRealTimeConnection = default(bool), BrokerageType brokerageType = default(BrokerageType), List<Object> exchanges = default(List<Object>), string openUrl = default(string))
         {
             this.Id = id;
             this.Slug = slug;
@@ -220,7 +220,6 @@ namespace SnapTrade.Net.Model
         {
             StringBuilder sb = new StringBuilder();
             sb.Append("class Brokerage {\n");
-            sb.Append("  ").Append(base.ToString().Replace("\n", "\n  ")).Append("\n");
             sb.Append("  Id: ").Append(Id).Append("\n");
             sb.Append("  Slug: ").Append(Slug).Append("\n");
             sb.Append("  Name: ").Append(Name).Append("\n");
@@ -248,7 +247,7 @@ namespace SnapTrade.Net.Model
         /// Returns the JSON string presentation of the object
         /// </summary>
         /// <returns>JSON string presentation of the object</returns>
-        public string ToJson()
+        public virtual string ToJson()
         {
             return Newtonsoft.Json.JsonConvert.SerializeObject(this, Newtonsoft.Json.Formatting.Indented);
         }
@@ -274,89 +273,89 @@ namespace SnapTrade.Net.Model
             {
                 return false;
             }
-            return base.Equals(input) && 
+            return 
                 (
                     this.Id == input.Id ||
                     (this.Id != null &&
                     this.Id.Equals(input.Id))
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.Slug == input.Slug ||
                     (this.Slug != null &&
                     this.Slug.Equals(input.Slug))
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.Name == input.Name ||
                     (this.Name != null &&
                     this.Name.Equals(input.Name))
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.DisplayName == input.DisplayName ||
                     (this.DisplayName != null &&
                     this.DisplayName.Equals(input.DisplayName))
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.Description == input.Description ||
                     (this.Description != null &&
                     this.Description.Equals(input.Description))
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.AwsS3LogoUrl == input.AwsS3LogoUrl ||
                     (this.AwsS3LogoUrl != null &&
                     this.AwsS3LogoUrl.Equals(input.AwsS3LogoUrl))
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.AwsS3SquareLogoUrl == input.AwsS3SquareLogoUrl ||
                     (this.AwsS3SquareLogoUrl != null &&
                     this.AwsS3SquareLogoUrl.Equals(input.AwsS3SquareLogoUrl))
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.Url == input.Url ||
                     (this.Url != null &&
                     this.Url.Equals(input.Url))
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.Enabled == input.Enabled ||
                     this.Enabled.Equals(input.Enabled)
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.MaintenanceMode == input.MaintenanceMode ||
                     this.MaintenanceMode.Equals(input.MaintenanceMode)
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.IsDegraded == input.IsDegraded ||
                     this.IsDegraded.Equals(input.IsDegraded)
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.AllowsTrading == input.AllowsTrading ||
                     (this.AllowsTrading != null &&
                     this.AllowsTrading.Equals(input.AllowsTrading))
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.AllowsFractionalUnits == input.AllowsFractionalUnits ||
                     (this.AllowsFractionalUnits != null &&
                     this.AllowsFractionalUnits.Equals(input.AllowsFractionalUnits))
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.HasReporting == input.HasReporting ||
                     (this.HasReporting != null &&
                     this.HasReporting.Equals(input.HasReporting))
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.IsRealTimeConnection == input.IsRealTimeConnection ||
                     this.IsRealTimeConnection.Equals(input.IsRealTimeConnection)
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.BrokerageType == input.BrokerageType ||
                     (this.BrokerageType != null &&
                     this.BrokerageType.Equals(input.BrokerageType))
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.Exchanges == input.Exchanges ||
                     this.Exchanges != null &&
                     input.Exchanges != null &&
                     this.Exchanges.SequenceEqual(input.Exchanges)
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.OpenUrl == input.OpenUrl ||
                     (this.OpenUrl != null &&
@@ -373,7 +372,7 @@ namespace SnapTrade.Net.Model
         {
             unchecked // Overflow is fine, just wrap
             {
-                int hashCode = base.GetHashCode();
+                int hashCode = 41;
                 if (this.Id != null)
                 {
                     hashCode = (hashCode * 59) + this.Id.GetHashCode();
@@ -433,10 +432,6 @@ namespace SnapTrade.Net.Model
                 if (this.OpenUrl != null)
                 {
                     hashCode = (hashCode * 59) + this.OpenUrl.GetHashCode();
-                }
-                if (this.AdditionalProperties != null)
-                {
-                    hashCode = (hashCode * 59) + this.AdditionalProperties.GetHashCode();
                 }
                 return hashCode;
             }

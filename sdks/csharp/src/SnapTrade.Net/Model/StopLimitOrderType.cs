@@ -66,7 +66,7 @@ namespace SnapTrade.Net.Model
         /// <param name="kind">kind (required).</param>
         /// <param name="stopPrice">The price at which the order is triggered. (required).</param>
         /// <param name="limitPrice">The limit price that applies once triggered. (required).</param>
-        public StopLimitOrderType(KindEnum kind = default(KindEnum), decimal stopPrice = default(decimal), decimal limitPrice = default(decimal)) : base()
+        public StopLimitOrderType(KindEnum kind = default(KindEnum), decimal stopPrice = default(decimal), decimal limitPrice = default(decimal))
         {
             this.Kind = kind;
             this.StopPrice = stopPrice;
@@ -104,7 +104,6 @@ namespace SnapTrade.Net.Model
         {
             StringBuilder sb = new StringBuilder();
             sb.Append("class StopLimitOrderType {\n");
-            sb.Append("  ").Append(base.ToString().Replace("\n", "\n  ")).Append("\n");
             sb.Append("  Kind: ").Append(Kind).Append("\n");
             sb.Append("  StopPrice: ").Append(StopPrice).Append("\n");
             sb.Append("  LimitPrice: ").Append(LimitPrice).Append("\n");
@@ -117,7 +116,7 @@ namespace SnapTrade.Net.Model
         /// Returns the JSON string presentation of the object
         /// </summary>
         /// <returns>JSON string presentation of the object</returns>
-        public string ToJson()
+        public virtual string ToJson()
         {
             return Newtonsoft.Json.JsonConvert.SerializeObject(this, Newtonsoft.Json.Formatting.Indented);
         }
@@ -143,15 +142,15 @@ namespace SnapTrade.Net.Model
             {
                 return false;
             }
-            return base.Equals(input) && 
+            return 
                 (
                     this.Kind == input.Kind ||
                     this.Kind.Equals(input.Kind)
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.StopPrice == input.StopPrice ||
                     this.StopPrice.Equals(input.StopPrice)
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.LimitPrice == input.LimitPrice ||
                     this.LimitPrice.Equals(input.LimitPrice)
@@ -167,14 +166,10 @@ namespace SnapTrade.Net.Model
         {
             unchecked // Overflow is fine, just wrap
             {
-                int hashCode = base.GetHashCode();
+                int hashCode = 41;
                 hashCode = (hashCode * 59) + this.Kind.GetHashCode();
                 hashCode = (hashCode * 59) + this.StopPrice.GetHashCode();
                 hashCode = (hashCode * 59) + this.LimitPrice.GetHashCode();
-                if (this.AdditionalProperties != null)
-                {
-                    hashCode = (hashCode * 59) + this.AdditionalProperties.GetHashCode();
-                }
                 return hashCode;
             }
         }

@@ -4030,6 +4030,8 @@ The price at which a stop order is triggered for `Stop` and `StopLimit` orders.
 
 ##### units: [`UnitsNullable`](./snaptrade_client/type/units_nullable.py)<a id="units-unitsnullablesnaptrade_clienttypeunits_nullablepy"></a>
 
+For Equity orders, this represents the number of shares for the order. This can be a decimal for fractional orders. Must be `null` if `notional_value` is provided. If placing an Option order, this field represents the number of contracts to buy or sell. (e.g., 1 contract = 100 shares).
+
 ##### notional_value: `NotionalValueNullable`<a id="notional_value-notionalvaluenullable"></a>
 
 #### ⚙️ Request Body<a id="⚙️-request-body"></a>
@@ -5219,6 +5221,8 @@ The security's trading ticker symbol. Use the OCC symbol to replace an option or
 The price at which a stop order is triggered for `Stop` and `StopLimit` orders.
 
 ##### units: [`UnitsNullable`](./snaptrade_client/type/units_nullable.py)<a id="units-unitsnullablesnaptrade_clienttypeunits_nullablepy"></a>
+
+For Equity orders, this represents the number of shares for the order. This can be a decimal for fractional orders. Must be `null` if `notional_value` is provided. If placing an Option order, this field represents the number of contracts to buy or sell. (e.g., 1 contract = 100 shares).
 
 #### ⚙️ Request Body<a id="⚙️-request-body"></a>
 

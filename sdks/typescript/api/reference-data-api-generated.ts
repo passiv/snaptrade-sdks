@@ -635,7 +635,7 @@ export const ReferenceDataApiFp = function<TAuth extends ClientAuth>(configurati
          */
         async getSymbols(...args: ReferenceDataApiGetSymbolsArgs<TAuth>): Promise<(axios?: AxiosInstance, basePath?: string) => Promise<AxiosResponse<Array<UniversalSymbol>, unknown>>> {
             const [requestParameters = {} as ReferenceDataApiGetSymbolsRequest<TAuth>, options] = args;
-            const symbolQuery: SymbolQuery = {
+            const symbolQuery: SymbolQuery | undefined = requestParameters === undefined ? undefined : {
                 substring: requestParameters.substring
             };
             const localVarAxiosArgs = await localVarAxiosParamCreator.getSymbols(symbolQuery, options);
@@ -707,7 +707,7 @@ export const ReferenceDataApiFp = function<TAuth extends ClientAuth>(configurati
          */
         async symbolSearchUserAccount(...args: ReferenceDataApiSymbolSearchUserAccountArgs<TAuth>): Promise<(axios?: AxiosInstance, basePath?: string) => Promise<AxiosResponse<Array<UniversalSymbol>, unknown>>> {
             const [requestParameters = {} as ReferenceDataApiSymbolSearchUserAccountRequest<TAuth>, options] = args;
-            const symbolQuery: SymbolQuery = {
+            const symbolQuery: SymbolQuery | undefined = requestParameters === undefined ? undefined : {
                 substring: requestParameters.substring
             };
             const localVarAxiosArgs = await localVarAxiosParamCreator.symbolSearchUserAccount(requestParameters.accountId, symbolQuery, requestParameters.userId, requestParameters.userSecret, options);

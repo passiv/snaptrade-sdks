@@ -114,6 +114,11 @@ public class SimpleOrderForm {
         return TypeEnum.fromValue(value);
       }
     }
+
+    public static void validateJsonElement(JsonElement jsonElement) throws IOException {
+      String value = jsonElement.getAsString();
+      TypeEnum.fromValue(value);
+    }
   }
 
   public static final String SERIALIZED_NAME_TYPE = "type";
@@ -168,6 +173,11 @@ public class SimpleOrderForm {
         String value =  jsonReader.nextString();
         return TimeInForceEnum.fromValue(value);
       }
+    }
+
+    public static void validateJsonElement(JsonElement jsonElement) throws IOException {
+      String value = jsonElement.getAsString();
+      TimeInForceEnum.fromValue(value);
     }
   }
 
@@ -444,7 +454,7 @@ public class SimpleOrderForm {
    * @return expirationDate
   **/
   @javax.annotation.Nullable
-  @ApiModelProperty(example = "2024-01-01T00:00Z", value = "The expiration date of the order. Required if the time_in_force is `GTD`.")
+  @ApiModelProperty(example = "2024-01-01T00:00:00Z", value = "The expiration date of the order. Required if the time_in_force is `GTD`.")
 
   public OffsetDateTime getExpirationDate() {
     return expirationDate;

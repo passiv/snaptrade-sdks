@@ -80,7 +80,7 @@ public class SubPeriodReturnRate {
    * @return periodStart
   **/
   @javax.annotation.Nullable
-  @ApiModelProperty(example = "Mon Jan 24 00:00:00 UTC 2022", value = "Date used to specify timeframe for a reporting call (in YYYY-MM-DD format). These dates are inclusive.")
+  @ApiModelProperty(example = "2022-01-24", value = "Date used to specify timeframe for a reporting call (in YYYY-MM-DD format). These dates are inclusive.")
 
   public LocalDate getPeriodStart() {
     return periodStart;
@@ -109,7 +109,7 @@ public class SubPeriodReturnRate {
    * @return periodEnd
   **/
   @javax.annotation.Nullable
-  @ApiModelProperty(example = "Mon Jan 24 00:00:00 UTC 2022", value = "Date used to specify timeframe for a reporting call (in YYYY-MM-DD format). These dates are inclusive.")
+  @ApiModelProperty(example = "2022-01-24", value = "Date used to specify timeframe for a reporting call (in YYYY-MM-DD format). These dates are inclusive.")
 
   public LocalDate getPeriodEnd() {
     return periodEnd;

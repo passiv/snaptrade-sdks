@@ -38,7 +38,7 @@ namespace SnapTrade.Net.Model
         /// <param name="trade">trade.</param>
         /// <param name="tradeImpacts">List of impacts of the trade on the account. The list always contains one value at the moment..</param>
         /// <param name="combinedRemainingBalance">combinedRemainingBalance.</param>
-        public ManualTradeAndImpact(ManualTrade trade = default(ManualTrade), List<ManualTradeImpact> tradeImpacts = default(List<ManualTradeImpact>), ManualTradeBalance combinedRemainingBalance = default(ManualTradeBalance)) : base()
+        public ManualTradeAndImpact(ManualTrade trade = default(ManualTrade), List<ManualTradeImpact> tradeImpacts = default(List<ManualTradeImpact>), ManualTradeBalance combinedRemainingBalance = default(ManualTradeBalance))
         {
             this.Trade = trade;
             this.TradeImpacts = tradeImpacts;
@@ -79,7 +79,6 @@ namespace SnapTrade.Net.Model
         {
             StringBuilder sb = new StringBuilder();
             sb.Append("class ManualTradeAndImpact {\n");
-            sb.Append("  ").Append(base.ToString().Replace("\n", "\n  ")).Append("\n");
             sb.Append("  Trade: ").Append(Trade).Append("\n");
             sb.Append("  TradeImpacts: ").Append(TradeImpacts).Append("\n");
             sb.Append("  CombinedRemainingBalance: ").Append(CombinedRemainingBalance).Append("\n");
@@ -92,7 +91,7 @@ namespace SnapTrade.Net.Model
         /// Returns the JSON string presentation of the object
         /// </summary>
         /// <returns>JSON string presentation of the object</returns>
-        public string ToJson()
+        public virtual string ToJson()
         {
             return Newtonsoft.Json.JsonConvert.SerializeObject(this, Newtonsoft.Json.Formatting.Indented);
         }
@@ -118,18 +117,18 @@ namespace SnapTrade.Net.Model
             {
                 return false;
             }
-            return base.Equals(input) && 
+            return 
                 (
                     this.Trade == input.Trade ||
                     (this.Trade != null &&
                     this.Trade.Equals(input.Trade))
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.TradeImpacts == input.TradeImpacts ||
                     this.TradeImpacts != null &&
                     input.TradeImpacts != null &&
                     this.TradeImpacts.SequenceEqual(input.TradeImpacts)
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.CombinedRemainingBalance == input.CombinedRemainingBalance ||
                     (this.CombinedRemainingBalance != null &&
@@ -146,7 +145,7 @@ namespace SnapTrade.Net.Model
         {
             unchecked // Overflow is fine, just wrap
             {
-                int hashCode = base.GetHashCode();
+                int hashCode = 41;
                 if (this.Trade != null)
                 {
                     hashCode = (hashCode * 59) + this.Trade.GetHashCode();
@@ -158,10 +157,6 @@ namespace SnapTrade.Net.Model
                 if (this.CombinedRemainingBalance != null)
                 {
                     hashCode = (hashCode * 59) + this.CombinedRemainingBalance.GetHashCode();
-                }
-                if (this.AdditionalProperties != null)
-                {
-                    hashCode = (hashCode * 59) + this.AdditionalProperties.GetHashCode();
                 }
                 return hashCode;
             }

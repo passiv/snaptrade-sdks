@@ -47,7 +47,7 @@ namespace SnapTrade.Net.Model
         /// <param name="canAccessOrders">Whether recent order history is enabled for your SnapTrade Client ID..</param>
         /// <param name="redirectUri">URI to redirect user back to after user is done adding brokerage connections. Returns null if no redirect URI has been configured (always the case for personal access clients)..</param>
         /// <param name="pinRequired">Shows if pin is required by users to access connection page. This field has been deprecated..</param>
-        public PartnerData(string slug = default(string), string name = default(string), string logoUrl = default(string), List<Brokerage> allowedBrokerages = default(List<Brokerage>), bool canAccessTrades = default(bool), bool canAccessHoldings = default(bool), bool canAccessAccountHistory = default(bool), bool canAccessReferenceData = default(bool), bool canAccessPortfolioManagement = default(bool), bool canAccessOrders = default(bool), string redirectUri = default(string), bool pinRequired = default(bool)) : base()
+        public PartnerData(string slug = default(string), string name = default(string), string logoUrl = default(string), List<Brokerage> allowedBrokerages = default(List<Brokerage>), bool canAccessTrades = default(bool), bool canAccessHoldings = default(bool), bool canAccessAccountHistory = default(bool), bool canAccessReferenceData = default(bool), bool canAccessPortfolioManagement = default(bool), bool canAccessOrders = default(bool), string redirectUri = default(string), bool pinRequired = default(bool))
         {
             this.Slug = slug;
             this.Name = name;
@@ -163,7 +163,6 @@ namespace SnapTrade.Net.Model
         {
             StringBuilder sb = new StringBuilder();
             sb.Append("class PartnerData {\n");
-            sb.Append("  ").Append(base.ToString().Replace("\n", "\n  ")).Append("\n");
             sb.Append("  Slug: ").Append(Slug).Append("\n");
             sb.Append("  Name: ").Append(Name).Append("\n");
             sb.Append("  LogoUrl: ").Append(LogoUrl).Append("\n");
@@ -185,7 +184,7 @@ namespace SnapTrade.Net.Model
         /// Returns the JSON string presentation of the object
         /// </summary>
         /// <returns>JSON string presentation of the object</returns>
-        public string ToJson()
+        public virtual string ToJson()
         {
             return Newtonsoft.Json.JsonConvert.SerializeObject(this, Newtonsoft.Json.Formatting.Indented);
         }
@@ -211,57 +210,57 @@ namespace SnapTrade.Net.Model
             {
                 return false;
             }
-            return base.Equals(input) && 
+            return 
                 (
                     this.Slug == input.Slug ||
                     (this.Slug != null &&
                     this.Slug.Equals(input.Slug))
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.Name == input.Name ||
                     (this.Name != null &&
                     this.Name.Equals(input.Name))
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.LogoUrl == input.LogoUrl ||
                     (this.LogoUrl != null &&
                     this.LogoUrl.Equals(input.LogoUrl))
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.AllowedBrokerages == input.AllowedBrokerages ||
                     this.AllowedBrokerages != null &&
                     input.AllowedBrokerages != null &&
                     this.AllowedBrokerages.SequenceEqual(input.AllowedBrokerages)
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.CanAccessTrades == input.CanAccessTrades ||
                     this.CanAccessTrades.Equals(input.CanAccessTrades)
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.CanAccessHoldings == input.CanAccessHoldings ||
                     this.CanAccessHoldings.Equals(input.CanAccessHoldings)
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.CanAccessAccountHistory == input.CanAccessAccountHistory ||
                     this.CanAccessAccountHistory.Equals(input.CanAccessAccountHistory)
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.CanAccessReferenceData == input.CanAccessReferenceData ||
                     this.CanAccessReferenceData.Equals(input.CanAccessReferenceData)
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.CanAccessPortfolioManagement == input.CanAccessPortfolioManagement ||
                     this.CanAccessPortfolioManagement.Equals(input.CanAccessPortfolioManagement)
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.CanAccessOrders == input.CanAccessOrders ||
                     this.CanAccessOrders.Equals(input.CanAccessOrders)
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.RedirectUri == input.RedirectUri ||
                     (this.RedirectUri != null &&
                     this.RedirectUri.Equals(input.RedirectUri))
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.PinRequired == input.PinRequired ||
                     this.PinRequired.Equals(input.PinRequired)
@@ -277,7 +276,7 @@ namespace SnapTrade.Net.Model
         {
             unchecked // Overflow is fine, just wrap
             {
-                int hashCode = base.GetHashCode();
+                int hashCode = 41;
                 if (this.Slug != null)
                 {
                     hashCode = (hashCode * 59) + this.Slug.GetHashCode();
@@ -305,10 +304,6 @@ namespace SnapTrade.Net.Model
                     hashCode = (hashCode * 59) + this.RedirectUri.GetHashCode();
                 }
                 hashCode = (hashCode * 59) + this.PinRequired.GetHashCode();
-                if (this.AdditionalProperties != null)
-                {
-                    hashCode = (hashCode * 59) + this.AdditionalProperties.GetHashCode();
-                }
                 return hashCode;
             }
         }

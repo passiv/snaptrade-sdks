@@ -34,7 +34,7 @@ func main() {
 
     request := client.ManagementApi.GetStats(
     )
-    request.Currency(""USD"")
+    request.Currency("USD")
     
     resp, httpRes, err := request.Execute()
 
@@ -92,7 +92,7 @@ func main() {
 
     request := client.ManagementApi.GetStatsLegacy(
     )
-    request.Currency(""USD"")
+    request.Currency("USD")
     
     resp, httpRes, err := request.Execute()
 

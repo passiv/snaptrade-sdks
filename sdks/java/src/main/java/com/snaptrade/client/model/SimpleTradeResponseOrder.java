@@ -130,6 +130,11 @@ public class SimpleTradeResponseOrder {
         return TimeInForceEnum.fromValue(value);
       }
     }
+
+    public static void validateJsonElement(JsonElement jsonElement) throws IOException {
+      String value = jsonElement.getAsString();
+      TimeInForceEnum.fromValue(value);
+    }
   }
 
   public static final String SERIALIZED_NAME_TIME_IN_FORCE = "time_in_force";

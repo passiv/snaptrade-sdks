@@ -84,7 +84,7 @@ namespace SnapTrade.Net.Model
         /// <param name="buyingPower">How much the account can spend on new purchases, one entry per currency. Amounts are in different currencies and shouldn&#39;t be added together. Null when it can&#39;t be determined. - **Cash accounts:** one entry per currency held, each covering purchases in that currency and never more than the cash in that currency. Each entry is the settled cash available to spend in that currency where the institution reports it; otherwise it&#39;s the institution&#39;s buying power or cash, which may include proceeds from trades that haven&#39;t settled. Check &#x60;basis&#x60;. - **Margin accounts:** a single entry for the whole account, covering purchases in any currency. It&#39;s usually in the account&#39;s main currency (the currency of &#x60;net_value&#x60;). It&#39;s the institution&#39;s buying power, typically its overnight figure (day-trading buying power isn&#39;t included). How it&#39;s calculated varies by institution, it can be negative, and it may not cover options or other non-marginable securities.  (required).</param>
         /// <param name="margin">margin (required).</param>
         /// <param name="dataFreshness">dataFreshness (required).</param>
-        public AccountBalancesV2Response(string accountId = default(string), CashOrMarginEnum cashOrMargin = default(CashOrMarginEnum), AccountBalancesV2ResponseNetValue netValue = default(AccountBalancesV2ResponseNetValue), List<BalanceV2CurrencyAmount> cash = default(List<BalanceV2CurrencyAmount>), List<AccountBalancesV2ResponseBuyingPowerInner> buyingPower = default(List<AccountBalancesV2ResponseBuyingPowerInner>), AccountBalancesV2ResponseMargin margin = default(AccountBalancesV2ResponseMargin), AccountBalancesV2ResponseDataFreshness dataFreshness = default(AccountBalancesV2ResponseDataFreshness)) : base()
+        public AccountBalancesV2Response(string accountId = default(string), CashOrMarginEnum cashOrMargin = default(CashOrMarginEnum), AccountBalancesV2ResponseNetValue netValue = default(AccountBalancesV2ResponseNetValue), List<BalanceV2CurrencyAmount> cash = default(List<BalanceV2CurrencyAmount>), List<AccountBalancesV2ResponseBuyingPowerInner> buyingPower = default(List<AccountBalancesV2ResponseBuyingPowerInner>), AccountBalancesV2ResponseMargin margin = default(AccountBalancesV2ResponseMargin), AccountBalancesV2ResponseDataFreshness dataFreshness = default(AccountBalancesV2ResponseDataFreshness))
         {
             // to ensure "accountId" is required (not null)
             if (accountId == null)
@@ -179,7 +179,6 @@ namespace SnapTrade.Net.Model
         {
             StringBuilder sb = new StringBuilder();
             sb.Append("class AccountBalancesV2Response {\n");
-            sb.Append("  ").Append(base.ToString().Replace("\n", "\n  ")).Append("\n");
             sb.Append("  AccountId: ").Append(AccountId).Append("\n");
             sb.Append("  CashOrMargin: ").Append(CashOrMargin).Append("\n");
             sb.Append("  NetValue: ").Append(NetValue).Append("\n");
@@ -196,7 +195,7 @@ namespace SnapTrade.Net.Model
         /// Returns the JSON string presentation of the object
         /// </summary>
         /// <returns>JSON string presentation of the object</returns>
-        public string ToJson()
+        public virtual string ToJson()
         {
             return Newtonsoft.Json.JsonConvert.SerializeObject(this, Newtonsoft.Json.Formatting.Indented);
         }
@@ -222,38 +221,38 @@ namespace SnapTrade.Net.Model
             {
                 return false;
             }
-            return base.Equals(input) && 
+            return 
                 (
                     this.AccountId == input.AccountId ||
                     (this.AccountId != null &&
                     this.AccountId.Equals(input.AccountId))
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.CashOrMargin == input.CashOrMargin ||
                     this.CashOrMargin.Equals(input.CashOrMargin)
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.NetValue == input.NetValue ||
                     (this.NetValue != null &&
                     this.NetValue.Equals(input.NetValue))
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.Cash == input.Cash ||
                     this.Cash != null &&
                     input.Cash != null &&
                     this.Cash.SequenceEqual(input.Cash)
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.BuyingPower == input.BuyingPower ||
                     this.BuyingPower != null &&
                     input.BuyingPower != null &&
                     this.BuyingPower.SequenceEqual(input.BuyingPower)
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.Margin == input.Margin ||
                     (this.Margin != null &&
                     this.Margin.Equals(input.Margin))
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.DataFreshness == input.DataFreshness ||
                     (this.DataFreshness != null &&
@@ -270,7 +269,7 @@ namespace SnapTrade.Net.Model
         {
             unchecked // Overflow is fine, just wrap
             {
-                int hashCode = base.GetHashCode();
+                int hashCode = 41;
                 if (this.AccountId != null)
                 {
                     hashCode = (hashCode * 59) + this.AccountId.GetHashCode();
@@ -295,10 +294,6 @@ namespace SnapTrade.Net.Model
                 if (this.DataFreshness != null)
                 {
                     hashCode = (hashCode * 59) + this.DataFreshness.GetHashCode();
-                }
-                if (this.AdditionalProperties != null)
-                {
-                    hashCode = (hashCode * 59) + this.AdditionalProperties.GetHashCode();
                 }
                 return hashCode;
             }

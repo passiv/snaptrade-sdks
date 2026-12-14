@@ -44,7 +44,7 @@ namespace SnapTrade.Net.Model
         /// <param name="closeTime">closeTime.</param>
         /// <param name="suffix">suffix.</param>
         /// <param name="allowsCryptocurrencySymbols">allowsCryptocurrencySymbols.</param>
-        public USExchange(string id = default(string), string code = default(string), string micCode = default(string), string name = default(string), string timezone = default(string), string startTime = default(string), string closeTime = default(string), string suffix = default(string), bool allowsCryptocurrencySymbols = default(bool)) : base()
+        public USExchange(string id = default(string), string code = default(string), string micCode = default(string), string name = default(string), string timezone = default(string), string startTime = default(string), string closeTime = default(string), string suffix = default(string), bool allowsCryptocurrencySymbols = default(bool))
         {
             this.Id = id;
             this.Code = code;
@@ -126,7 +126,6 @@ namespace SnapTrade.Net.Model
         {
             StringBuilder sb = new StringBuilder();
             sb.Append("class USExchange {\n");
-            sb.Append("  ").Append(base.ToString().Replace("\n", "\n  ")).Append("\n");
             sb.Append("  Id: ").Append(Id).Append("\n");
             sb.Append("  Code: ").Append(Code).Append("\n");
             sb.Append("  MicCode: ").Append(MicCode).Append("\n");
@@ -145,7 +144,7 @@ namespace SnapTrade.Net.Model
         /// Returns the JSON string presentation of the object
         /// </summary>
         /// <returns>JSON string presentation of the object</returns>
-        public string ToJson()
+        public virtual string ToJson()
         {
             return Newtonsoft.Json.JsonConvert.SerializeObject(this, Newtonsoft.Json.Formatting.Indented);
         }
@@ -171,47 +170,47 @@ namespace SnapTrade.Net.Model
             {
                 return false;
             }
-            return base.Equals(input) && 
+            return 
                 (
                     this.Id == input.Id ||
                     (this.Id != null &&
                     this.Id.Equals(input.Id))
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.Code == input.Code ||
                     (this.Code != null &&
                     this.Code.Equals(input.Code))
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.MicCode == input.MicCode ||
                     (this.MicCode != null &&
                     this.MicCode.Equals(input.MicCode))
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.Name == input.Name ||
                     (this.Name != null &&
                     this.Name.Equals(input.Name))
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.Timezone == input.Timezone ||
                     (this.Timezone != null &&
                     this.Timezone.Equals(input.Timezone))
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.StartTime == input.StartTime ||
                     (this.StartTime != null &&
                     this.StartTime.Equals(input.StartTime))
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.CloseTime == input.CloseTime ||
                     (this.CloseTime != null &&
                     this.CloseTime.Equals(input.CloseTime))
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.Suffix == input.Suffix ||
                     (this.Suffix != null &&
                     this.Suffix.Equals(input.Suffix))
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.AllowsCryptocurrencySymbols == input.AllowsCryptocurrencySymbols ||
                     this.AllowsCryptocurrencySymbols.Equals(input.AllowsCryptocurrencySymbols)
@@ -227,7 +226,7 @@ namespace SnapTrade.Net.Model
         {
             unchecked // Overflow is fine, just wrap
             {
-                int hashCode = base.GetHashCode();
+                int hashCode = 41;
                 if (this.Id != null)
                 {
                     hashCode = (hashCode * 59) + this.Id.GetHashCode();
@@ -261,10 +260,6 @@ namespace SnapTrade.Net.Model
                     hashCode = (hashCode * 59) + this.Suffix.GetHashCode();
                 }
                 hashCode = (hashCode * 59) + this.AllowsCryptocurrencySymbols.GetHashCode();
-                if (this.AdditionalProperties != null)
-                {
-                    hashCode = (hashCode * 59) + this.AdditionalProperties.GetHashCode();
-                }
                 return hashCode;
             }
         }

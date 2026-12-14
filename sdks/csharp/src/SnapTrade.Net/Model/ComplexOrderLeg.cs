@@ -103,7 +103,7 @@ namespace SnapTrade.Net.Model
         /// <param name="timeInForce">timeInForce (required).</param>
         /// <param name="price">The limit price. Required when &#x60;order_type&#x60; is &#x60;Limit&#x60; or &#x60;StopLimit&#x60;..</param>
         /// <param name="stop">The stop trigger price. Required when &#x60;order_type&#x60; is &#x60;Stop&#x60; or &#x60;StopLimit&#x60;..</param>
-        public ComplexOrderLeg(OrderRoleEnum orderRole = default(OrderRoleEnum), ActionStrictWithOptions action = default(ActionStrictWithOptions), TradingInstrument instrument = default(TradingInstrument), OrderTypeStrict orderType = default(OrderTypeStrict), int units = default(int), TimeInForceStrict timeInForce = default(TimeInForceStrict), double? price = default(double?), double? stop = default(double?)) : base()
+        public ComplexOrderLeg(OrderRoleEnum orderRole = default(OrderRoleEnum), ActionStrictWithOptions action = default(ActionStrictWithOptions), TradingInstrument instrument = default(TradingInstrument), OrderTypeStrict orderType = default(OrderTypeStrict), int units = default(int), TimeInForceStrict timeInForce = default(TimeInForceStrict), double? price = default(double?), double? stop = default(double?))
         {
             this.OrderRole = orderRole;
             this._Action = action;
@@ -162,7 +162,6 @@ namespace SnapTrade.Net.Model
         {
             StringBuilder sb = new StringBuilder();
             sb.Append("class ComplexOrderLeg {\n");
-            sb.Append("  ").Append(base.ToString().Replace("\n", "\n  ")).Append("\n");
             sb.Append("  OrderRole: ").Append(OrderRole).Append("\n");
             sb.Append("  _Action: ").Append(_Action).Append("\n");
             sb.Append("  Instrument: ").Append(Instrument).Append("\n");
@@ -180,7 +179,7 @@ namespace SnapTrade.Net.Model
         /// Returns the JSON string presentation of the object
         /// </summary>
         /// <returns>JSON string presentation of the object</returns>
-        public string ToJson()
+        public virtual string ToJson()
         {
             return Newtonsoft.Json.JsonConvert.SerializeObject(this, Newtonsoft.Json.Formatting.Indented);
         }
@@ -206,37 +205,37 @@ namespace SnapTrade.Net.Model
             {
                 return false;
             }
-            return base.Equals(input) && 
+            return 
                 (
                     this.OrderRole == input.OrderRole ||
                     this.OrderRole.Equals(input.OrderRole)
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this._Action == input._Action ||
                     this._Action.Equals(input._Action)
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.Instrument == input.Instrument ||
                     (this.Instrument != null &&
                     this.Instrument.Equals(input.Instrument))
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.OrderType == input.OrderType ||
                     this.OrderType.Equals(input.OrderType)
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.Units == input.Units ||
                     this.Units.Equals(input.Units)
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.TimeInForce == input.TimeInForce ||
                     this.TimeInForce.Equals(input.TimeInForce)
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.Price == input.Price ||
                     (this.Price != null &&
                     this.Price.Equals(input.Price))
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.Stop == input.Stop ||
                     (this.Stop != null &&
@@ -253,7 +252,7 @@ namespace SnapTrade.Net.Model
         {
             unchecked // Overflow is fine, just wrap
             {
-                int hashCode = base.GetHashCode();
+                int hashCode = 41;
                 hashCode = (hashCode * 59) + this.OrderRole.GetHashCode();
                 hashCode = (hashCode * 59) + this._Action.GetHashCode();
                 if (this.Instrument != null)
@@ -270,10 +269,6 @@ namespace SnapTrade.Net.Model
                 if (this.Stop != null)
                 {
                     hashCode = (hashCode * 59) + this.Stop.GetHashCode();
-                }
-                if (this.AdditionalProperties != null)
-                {
-                    hashCode = (hashCode * 59) + this.AdditionalProperties.GetHashCode();
                 }
                 return hashCode;
             }

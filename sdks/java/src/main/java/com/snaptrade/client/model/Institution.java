@@ -132,6 +132,11 @@ public class Institution {
         return ReleaseStageEnum.fromValue(value);
       }
     }
+
+    public static void validateJsonElement(JsonElement jsonElement) throws IOException {
+      String value = jsonElement.getAsString();
+      ReleaseStageEnum.fromValue(value);
+    }
   }
 
   public static final String SERIALIZED_NAME_RELEASE_STAGE = "release_stage";
@@ -192,6 +197,11 @@ public class Institution {
         String value =  jsonReader.nextString();
         return RegionsEnum.fromValue(value);
       }
+    }
+
+    public static void validateJsonElement(JsonElement jsonElement) throws IOException {
+      String value = jsonElement.getAsString();
+      RegionsEnum.fromValue(value);
     }
   }
 

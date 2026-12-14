@@ -174,7 +174,7 @@ namespace SnapTrade.Net.Model
         /// <param name="executionPrice">Trade Price if limit or stop limit order.</param>
         /// <param name="timePlaced">Time.</param>
         /// <param name="timeUpdated">Time.</param>
-        public StrategyOrderRecord(OptionStrategy strategy = default(OptionStrategy), StatusEnum? status = default(StatusEnum?), double filledQuantity = default(double), double openQuantity = default(double), double closedQuantity = default(double), string orderType = default(string), string timeInForce = default(string), double? limitPrice = default(double?), double? executionPrice = default(double?), string timePlaced = default(string), string timeUpdated = default(string)) : base()
+        public StrategyOrderRecord(OptionStrategy strategy = default(OptionStrategy), StatusEnum? status = default(StatusEnum?), double filledQuantity = default(double), double openQuantity = default(double), double closedQuantity = default(double), string orderType = default(string), string timeInForce = default(string), double? limitPrice = default(double?), double? executionPrice = default(double?), string timePlaced = default(string), string timeUpdated = default(string))
         {
             this.Strategy = strategy;
             this.Status = status;
@@ -270,7 +270,6 @@ namespace SnapTrade.Net.Model
         {
             StringBuilder sb = new StringBuilder();
             sb.Append("class StrategyOrderRecord {\n");
-            sb.Append("  ").Append(base.ToString().Replace("\n", "\n  ")).Append("\n");
             sb.Append("  Strategy: ").Append(Strategy).Append("\n");
             sb.Append("  Status: ").Append(Status).Append("\n");
             sb.Append("  FilledQuantity: ").Append(FilledQuantity).Append("\n");
@@ -291,7 +290,7 @@ namespace SnapTrade.Net.Model
         /// Returns the JSON string presentation of the object
         /// </summary>
         /// <returns>JSON string presentation of the object</returns>
-        public string ToJson()
+        public virtual string ToJson()
         {
             return Newtonsoft.Json.JsonConvert.SerializeObject(this, Newtonsoft.Json.Formatting.Indented);
         }
@@ -317,53 +316,53 @@ namespace SnapTrade.Net.Model
             {
                 return false;
             }
-            return base.Equals(input) && 
+            return 
                 (
                     this.Strategy == input.Strategy ||
                     (this.Strategy != null &&
                     this.Strategy.Equals(input.Strategy))
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.Status == input.Status ||
                     this.Status.Equals(input.Status)
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.FilledQuantity == input.FilledQuantity ||
                     this.FilledQuantity.Equals(input.FilledQuantity)
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.OpenQuantity == input.OpenQuantity ||
                     this.OpenQuantity.Equals(input.OpenQuantity)
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.ClosedQuantity == input.ClosedQuantity ||
                     this.ClosedQuantity.Equals(input.ClosedQuantity)
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.OrderType == input.OrderType ||
                     (this.OrderType != null &&
                     this.OrderType.Equals(input.OrderType))
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.TimeInForce == input.TimeInForce ||
                     (this.TimeInForce != null &&
                     this.TimeInForce.Equals(input.TimeInForce))
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.LimitPrice == input.LimitPrice ||
                     (this.LimitPrice != null &&
                     this.LimitPrice.Equals(input.LimitPrice))
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.ExecutionPrice == input.ExecutionPrice ||
                     (this.ExecutionPrice != null &&
                     this.ExecutionPrice.Equals(input.ExecutionPrice))
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.TimePlaced == input.TimePlaced ||
                     (this.TimePlaced != null &&
                     this.TimePlaced.Equals(input.TimePlaced))
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.TimeUpdated == input.TimeUpdated ||
                     (this.TimeUpdated != null &&
@@ -380,7 +379,7 @@ namespace SnapTrade.Net.Model
         {
             unchecked // Overflow is fine, just wrap
             {
-                int hashCode = base.GetHashCode();
+                int hashCode = 41;
                 if (this.Strategy != null)
                 {
                     hashCode = (hashCode * 59) + this.Strategy.GetHashCode();
@@ -412,10 +411,6 @@ namespace SnapTrade.Net.Model
                 if (this.TimeUpdated != null)
                 {
                     hashCode = (hashCode * 59) + this.TimeUpdated.GetHashCode();
-                }
-                if (this.AdditionalProperties != null)
-                {
-                    hashCode = (hashCode * 59) + this.AdditionalProperties.GetHashCode();
                 }
                 return hashCode;
             }

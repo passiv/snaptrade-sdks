@@ -292,7 +292,7 @@ public class BrokerageAuthorization {
    * @return disabledDate
   **/
   @javax.annotation.Nullable
-  @ApiModelProperty(example = "2022-01-21T15:11:19.217-05:00", value = "Timestamp of when the connection was disabled in SnapTrade.")
+  @ApiModelProperty(example = "2022-01-21T15:11:19.217000-05:00", value = "Timestamp of when the connection was disabled in SnapTrade.")
 
   public OffsetDateTime getDisabledDate() {
     return disabledDate;

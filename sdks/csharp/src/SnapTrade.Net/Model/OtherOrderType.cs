@@ -67,7 +67,7 @@ namespace SnapTrade.Net.Model
         /// <param name="rawType">The order type label as reported by the brokerage. (required).</param>
         /// <param name="limitPrice">limitPrice.</param>
         /// <param name="stopPrice">stopPrice.</param>
-        public OtherOrderType(KindEnum kind = default(KindEnum), string rawType = default(string), decimal? limitPrice = default(decimal?), decimal? stopPrice = default(decimal?)) : base()
+        public OtherOrderType(KindEnum kind = default(KindEnum), string rawType = default(string), decimal? limitPrice = default(decimal?), decimal? stopPrice = default(decimal?))
         {
             this.Kind = kind;
             // to ensure "rawType" is required (not null)
@@ -116,7 +116,6 @@ namespace SnapTrade.Net.Model
         {
             StringBuilder sb = new StringBuilder();
             sb.Append("class OtherOrderType {\n");
-            sb.Append("  ").Append(base.ToString().Replace("\n", "\n  ")).Append("\n");
             sb.Append("  Kind: ").Append(Kind).Append("\n");
             sb.Append("  RawType: ").Append(RawType).Append("\n");
             sb.Append("  LimitPrice: ").Append(LimitPrice).Append("\n");
@@ -130,7 +129,7 @@ namespace SnapTrade.Net.Model
         /// Returns the JSON string presentation of the object
         /// </summary>
         /// <returns>JSON string presentation of the object</returns>
-        public string ToJson()
+        public virtual string ToJson()
         {
             return Newtonsoft.Json.JsonConvert.SerializeObject(this, Newtonsoft.Json.Formatting.Indented);
         }
@@ -156,21 +155,21 @@ namespace SnapTrade.Net.Model
             {
                 return false;
             }
-            return base.Equals(input) && 
+            return 
                 (
                     this.Kind == input.Kind ||
                     this.Kind.Equals(input.Kind)
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.RawType == input.RawType ||
                     (this.RawType != null &&
                     this.RawType.Equals(input.RawType))
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.LimitPrice == input.LimitPrice ||
                     (this.LimitPrice != null &&
                     this.LimitPrice.Equals(input.LimitPrice))
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.StopPrice == input.StopPrice ||
                     (this.StopPrice != null &&
@@ -187,7 +186,7 @@ namespace SnapTrade.Net.Model
         {
             unchecked // Overflow is fine, just wrap
             {
-                int hashCode = base.GetHashCode();
+                int hashCode = 41;
                 hashCode = (hashCode * 59) + this.Kind.GetHashCode();
                 if (this.RawType != null)
                 {
@@ -200,10 +199,6 @@ namespace SnapTrade.Net.Model
                 if (this.StopPrice != null)
                 {
                     hashCode = (hashCode * 59) + this.StopPrice.GetHashCode();
-                }
-                if (this.AdditionalProperties != null)
-                {
-                    hashCode = (hashCode * 59) + this.AdditionalProperties.GetHashCode();
                 }
                 return hashCode;
             }

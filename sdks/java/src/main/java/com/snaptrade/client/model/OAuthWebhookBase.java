@@ -97,6 +97,11 @@ public class OAuthWebhookBase {
         return SchemaVersionEnum.fromValue(value);
       }
     }
+
+    public static void validateJsonElement(JsonElement jsonElement) throws IOException {
+      String value = jsonElement.getAsString();
+      SchemaVersionEnum.fromValue(value);
+    }
   }
 
   public static final String SERIALIZED_NAME_SCHEMA_VERSION = "schemaVersion";
@@ -247,7 +252,7 @@ public class OAuthWebhookBase {
    * @return eventTimestamp
   **/
   @javax.annotation.Nonnull
-  @ApiModelProperty(example = "2026-08-18T14:31:55.858820Z", required = true, value = "")
+  @ApiModelProperty(example = "2026-08-18T14:31:55.858820+00:00", required = true, value = "")
 
   public OffsetDateTime getEventTimestamp() {
     return eventTimestamp;

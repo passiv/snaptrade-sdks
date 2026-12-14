@@ -1,4 +1,4 @@
-openapi: 3.0.0
+openapi: 3.1.0
 info:
   description: |
     Connect brokerage accounts to your app for live positions and trading.
@@ -60,7 +60,6 @@ info:
     See https://docs.snaptrade.com/docs/ratelimiting.
   version: 1.0.0
   title: SnapTrade
-  termsOfService: N/A
   contact:
     email: api@snaptrade.com
   x-konfig-ignore:
@@ -3666,7 +3665,8 @@ paths:
                     example: "1170"
         "500":
           description: Unexpected Error
-  /connectionAdded:
+webhooks:
+  connectionAdded:
     post:
       tags:
         - Webhooks
@@ -3687,7 +3687,7 @@ paths:
           description: Return a 200 status to indicate that the connection was successful
         "201":
           description: Return a 201 status to indicate that the connection was successful
-  /connectionDeleted:
+  connectionDeleted:
     post:
       tags:
         - Webhooks
@@ -3710,7 +3710,7 @@ paths:
             successfully
         "201":
           description: Return a 201 status to indicate that the connection was deleted
-  /userRegistered:
+  userRegistered:
     post:
       tags:
         - Webhooks
@@ -3734,7 +3734,7 @@ paths:
         "201":
           description: Return a 201 status to indicate that user was registered
             successfully
-  /userDeleted:
+  userDeleted:
     post:
       tags:
         - Webhooks
@@ -3756,7 +3756,7 @@ paths:
             successfully
         "201":
           description: Return a 201 status to indicate that the connection was successful
-  /accountAdded:
+  accountAdded:
     post:
       tags:
         - Webhooks
@@ -3781,7 +3781,7 @@ paths:
           description:
             Return a 201 status to indicate that the account was added
             successfully
-  /accountDeleted:
+  accountDeleted:
     post:
       tags:
         - Webhooks
@@ -3806,7 +3806,7 @@ paths:
           description:
             Return a 201 status to indicate that the account was deleted
             successfully
-  /transactionsUpdated:
+  transactionsUpdated:
     post:
       tags:
         - Webhooks
@@ -3827,7 +3827,7 @@ paths:
           description: Return a 200 status to indicate that the update was successful
         "201":
           description: Return a 201 status to indicate the update was successful
-  /accountBalanceHistoryUpdated:
+  accountBalanceHistoryUpdated:
     post:
       tags:
         - Webhooks
@@ -4274,14 +4274,14 @@ components:
           example: true
         last_successful_sync:
           description: All transactions up to this date have been successfully synced. Please note that this is not the date of the last transaction, nor the last time SnapTrade attempted to sync transactions.
-          nullable: true
-          allOf:
+          anyOf:
             - $ref: "#/components/schemas/SyncStatusDate"
+            - type: "null"
         first_transaction_date:
           description: The date of the first transaction in the account known to SnapTrade. It's possible that the account has transactions before this date, but they are not known to SnapTrade.
-          nullable: true
-          allOf:
+          anyOf:
             - $ref: "#/components/schemas/SyncStatusDate"
+            - type: "null"
     HoldingsStatus:
       description: |
         Status of account holdings sync. SnapTrade syncs holdings from the brokerage under the following conditions:
@@ -4295,9 +4295,9 @@ components:
           example: true
         last_successful_sync:
           description: The last time holdings were successfully synced by SnapTrade.
-          nullable: true
-          allOf:
+          anyOf:
             - $ref: "#/components/schemas/HoldingsSyncStatusDate"
+            - type: "null"
         holdings_unavailable:
           description: |
             Indicates that the brokerage does not expose this account's holdings to SnapTrade, so the
@@ -4313,7 +4313,7 @@ components:
       properties:
         total:
           description: Total market value of this account (includes cash, equity, fixed income, etc). This value is directly obtained from the brokerage and should reflect the most accurate value of the account.
-          nullable: true
+          type: [object, "null"]
           properties:
             amount:
               type: number
@@ -4344,18 +4344,16 @@ components:
         brokerage_authorization:
           $ref: "#/components/schemas/BrokerageAuthID"
         name:
-          type: string
+          type: [string, "null"]
           description: A display name for the account. Either assigned by the user or by the brokerage itself. For certain brokerages, SnapTrade appends the brokerage name to the account name for clarity.
           example: Robinhood Individual
-          nullable: true
         number:
           type: string
           example: Q6542138443
           description: The account number assigned by the brokerage. For some brokerages, this field may be masked for security reasons.
         institution_account_id:
-          type: string
+          type: [string, "null"]
           example: "54953432"
-          nullable: true
           description: A stable and unique account identifier provided by the institution. Will be set to null if not provided. When present, can be used to check if a user has connected the same brokerage account across multiple connections.
         institution_name:
           type: string
@@ -4368,33 +4366,29 @@ components:
           example: 2024-07-23T22:50:22.761390Z
         funding_date:
           description: Timestamp in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) format indicating when the account was funded. Only populated for brokerages that expose this data (Tastytrade, eToro, moomoo, Public, and Unlok); `null` for all other brokerages.
-          type: string
+          type: [string, "null"]
           format: date-time
-          nullable: true
           example: 2024-07-25T12:00:00.000000Z
         opening_date:
           description: Timestamp in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) format indicating when the account was opened at the brokerage. Only populated for brokerages that expose this data (Tastytrade, eToro, moomoo, Public, and Unlok); `null` for all other brokerages.
-          type: string
+          type: [string, "null"]
           format: date-time
-          nullable: true
           example: 2024-07-20T09:30:00.000000Z
         sync_status:
           $ref: "#/components/schemas/AccountSyncStatus"
         balance:
           $ref: "#/components/schemas/AccountBalance"
         status:
-          type: string
+          type: [string, "null"]
           description: The current status of the account. Can be either "open", "closed", "archived" or null if the status is unknown or not provided by the brokerage.
-          enum: [open, closed, archived, unavailable]
-          nullable: true
+          enum: [open, closed, archived, unavailable, null]
           example: 'open'
         raw_type:
-          type: string
+          type: [string, "null"]
           description: The account type as provided by the brokerage
           example: Margin
-          nullable: true
         account_category:
-          type: string
+          type: [string, "null"]
           description: |
             The category of the account, normalized across institutions.
             Returns `null` if the category could not be determined. Use this field to filter out non-investment accounts if your integration only supports trading / holdings flows. See [Filtering Accounts by Category](https://docs.snaptrade.com/docs/filtering-accounts-by-category) for more information.
@@ -4403,8 +4397,7 @@ components:
             - `LOC`: A line of credit account.
             - `ANNUITY`: An annuity contract account.
             - `MORTGAGE`: A mortgage account.
-          enum: [INVESTMENT, DEPOSIT, LOC, ANNUITY, MORTGAGE]
-          nullable: true
+          enum: [INVESTMENT, DEPOSIT, LOC, ANNUITY, MORTGAGE, null]
           example: 'INVESTMENT'
         meta:
           type: object
@@ -4506,8 +4499,7 @@ components:
         status:
           $ref: "#/components/schemas/ConnectionAccountStatus"
         display_name:
-          type: string
-          nullable: true
+          type: [string, "null"]
           description: A display name for the account. Either assigned by the user or by the institution itself.
           example: Robinhood Individual
         masked_account_number:
@@ -4515,8 +4507,7 @@ components:
           example: "****8443"
           description: The account number assigned by the institution, masked to the last 4 characters (e.g. `****8443`).
         institution_account_id:
-          type: string
-          nullable: true
+          type: [string, "null"]
           example: "54953432"
           description: A stable and unique account identifier provided by the institution. Will be set to null if not provided. When present, can be used to check if a user has connected the same institution account across multiple connections.
         institution_id:
@@ -4525,22 +4516,19 @@ components:
           description: Unique identifier for the institution that holds the account.
           example: b6e1a9f0-6e2a-4c37-9b0a-6f1e2d3c4b5a
         opening_date:
-          type: string
+          type: [string, "null"]
           format: date-time
-          nullable: true
           description: Timestamp in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) format indicating when the account was opened at the institution. Only populated for institutions that expose this data; `null` for all other institutions. See [supported institutions](https://support.snaptrade.com/brokerages) for the full list.
           example: 2024-07-20T09:30:00.000000Z
         funding_date:
-          type: string
+          type: [string, "null"]
           format: date-time
-          nullable: true
           description: Timestamp in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) format indicating when the account was funded. Only populated for institutions that expose this data; `null` for all other institutions. See [supported institutions](https://support.snaptrade.com/brokerages) for the full list.
           example: 2024-07-25T12:00:00.000000Z
         sync_status:
           $ref: "#/components/schemas/ConnectionAccountSyncStatus"
         raw_type:
-          type: string
-          nullable: true
+          type: [string, "null"]
           description: The account type as provided by the institution.
           example: Margin
         cash_or_margin:
@@ -4562,16 +4550,13 @@ components:
           description: Indicates whether the account is a paper (simulated) trading account.
           example: false
         net_value:
-          type: object
-          nullable: true
+          type: [object, "null"]
           description: Net value of the account -- total market value for investment accounts. Shared across all account kinds -- negative for `line_of_credit` accounts, representing money owed. Null when unknown (e.g. a real-time fetch failed and no cached value exists).
           properties:
             amount:
-              type: number
-              nullable: true
+              type: [number, "null"]
             currency:
-              type: string
-              nullable: true
+              type: [string, "null"]
           example:
             amount: 84213.55
             currency: USD
@@ -4601,8 +4586,7 @@ components:
         status:
           $ref: "#/components/schemas/ConnectionAccountStatus"
         display_name:
-          type: string
-          nullable: true
+          type: [string, "null"]
           description: A display name for the account. Either assigned by the user or by the institution itself.
           example: Chase Total Checking
         masked_account_number:
@@ -4610,8 +4594,7 @@ components:
           example: "****4821"
           description: The account number assigned by the institution, masked to the last 4 characters (e.g. `****4821`).
         institution_account_id:
-          type: string
-          nullable: true
+          type: [string, "null"]
           example: "88213092"
           description: A stable and unique account identifier provided by the institution. Will be set to null if not provided. When present, can be used to check if a user has connected the same institution account across multiple connections.
         institution_id:
@@ -4620,29 +4603,24 @@ components:
           description: Unique identifier for the institution that holds the account.
           example: a7f0c9d1-2b3e-4f5a-8c6d-9e0f1a2b3c4d
         opening_date:
-          type: string
+          type: [string, "null"]
           format: date-time
-          nullable: true
           description: Timestamp in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) format indicating when the account was opened at the institution. Only populated for institutions that expose this data; `null` for all other institutions.
           example: 2018-06-04T00:00:00.000000Z
         sync_status:
           $ref: "#/components/schemas/DepositAccountSyncStatus"
         raw_type:
-          type: string
-          nullable: true
+          type: [string, "null"]
           description: The account type as provided by the institution.
           example: CHECKING
         net_value:
-          type: object
-          nullable: true
+          type: [object, "null"]
           description: Net value of the account -- cash balance for deposit accounts. Shared across all account kinds -- negative for `line_of_credit` accounts, representing money owed. Null when unknown (e.g. a real-time fetch failed and no cached value exists).
           properties:
             amount:
-              type: number
-              nullable: true
+              type: [number, "null"]
             currency:
-              type: string
-              nullable: true
+              type: [string, "null"]
           example:
             amount: 3120.44
             currency: USD
@@ -4672,8 +4650,7 @@ components:
         status:
           $ref: "#/components/schemas/ConnectionAccountStatus"
         display_name:
-          type: string
-          nullable: true
+          type: [string, "null"]
           description: A display name for the account. Either assigned by the user or by the institution itself.
           example: Chase Sapphire Preferred
         masked_account_number:
@@ -4681,8 +4658,7 @@ components:
           example: "****1881"
           description: The account number assigned by the institution, masked to the last 4 characters (e.g. `****1881`).
         institution_account_id:
-          type: string
-          nullable: true
+          type: [string, "null"]
           example: "77102934"
           description: A stable and unique account identifier provided by the institution. Will be set to null if not provided. When present, can be used to check if a user has connected the same institution account across multiple connections.
         institution_id:
@@ -4691,64 +4667,52 @@ components:
           description: Unique identifier for the institution that holds the account.
           example: c8f1d0e2-3c4f-5a6b-9d7e-0f2a3b4c5d6e
         opening_date:
-          type: string
+          type: [string, "null"]
           format: date-time
-          nullable: true
           description: Timestamp in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) format indicating when the account was opened at the institution. Only populated for institutions that expose this data; `null` for all other institutions.
           example: 2019-11-15T00:00:00.000000Z
         sync_status:
           $ref: "#/components/schemas/LineOfCreditAccountSyncStatus"
         raw_type:
-          type: string
-          nullable: true
+          type: [string, "null"]
           description: The account type as provided by the institution.
           example: CREDIT_CARD
         net_value:
-          type: object
-          nullable: true
+          type: [object, "null"]
           description: Net value of the account -- negative, representing money owed. Shared across all account kinds. Null when unknown (e.g. a real-time fetch failed and no cached value exists).
           properties:
             amount:
-              type: number
-              nullable: true
+              type: [number, "null"]
             currency:
-              type: string
-              nullable: true
+              type: [string, "null"]
           example:
             amount: -842.17
             currency: USD
         minimum_payment_amount:
-          type: object
-          nullable: true
+          type: [object, "null"]
           description: The minimum payment due on the account's next statement. Omitted when no such data is available.
           properties:
             amount:
-              type: number
-              nullable: true
+              type: [number, "null"]
             currency:
-              type: string
-              nullable: true
+              type: [string, "null"]
           example:
             amount: 40.00
             currency: USD
         available_credit:
-          type: object
-          nullable: true
+          type: [object, "null"]
           description: The remaining credit available to spend on the account (credit limit less the current balance). Omitted when no such data is available.
           properties:
             amount:
-              type: number
-              nullable: true
+              type: [number, "null"]
             currency:
-              type: string
-              nullable: true
+              type: [string, "null"]
           example:
             amount: 4157.83
             currency: USD
         next_payment_date:
-          type: string
+          type: [string, "null"]
           format: date
-          nullable: true
           description: The date the account's next payment is due, in `YYYY-MM-DD` format. Omitted when no such data is available.
           example: "2026-09-25"
     AnnuityAccount:
@@ -4781,8 +4745,7 @@ components:
         status:
           $ref: "#/components/schemas/ConnectionAccountStatus"
         display_name:
-          type: string
-          nullable: true
+          type: [string, "null"]
           description: A display name for the account. Either assigned by the user or by the institution itself.
           example: Annuity Contract
         masked_account_number:
@@ -4790,8 +4753,7 @@ components:
           example: "****4821"
           description: The account number assigned by the institution, masked to the last 4 characters (e.g. `****4821`).
         institution_account_id:
-          type: string
-          nullable: true
+          type: [string, "null"]
           example: "88213092"
           description: A stable and unique account identifier provided by the institution. Will be set to null if not provided. When present, can be used to check if a user has connected the same institution account across multiple connections.
         institution_id:
@@ -4800,29 +4762,24 @@ components:
           description: Unique identifier for the institution that holds the account.
           example: a7f0c9d1-2b3e-4f5a-8c6d-9e0f1a2b3c4d
         opening_date:
-          type: string
+          type: [string, "null"]
           format: date-time
-          nullable: true
           description: Timestamp in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) format indicating when the account was opened at the institution. Only populated for institutions that expose this data; `null` for all other institutions.
           example: 2018-06-04T00:00:00.000000Z
         sync_status:
           $ref: "#/components/schemas/AnnuityAccountSyncStatus"
         raw_type:
-          type: string
-          nullable: true
+          type: [string, "null"]
           description: The account type as provided by the institution.
           example: ANNUITY
         net_value:
-          type: object
-          nullable: true
+          type: [object, "null"]
           description: Net value of the annuity contract -- its surrender/cash value, not available cash. Omitted when unknown (e.g. a real-time fetch failed and no cached value exists).
           properties:
             amount:
-              type: number
-              nullable: true
+              type: [number, "null"]
             currency:
-              type: string
-              nullable: true
+              type: [string, "null"]
           example:
             amount: 125000.00
             currency: USD
@@ -4855,8 +4812,7 @@ components:
         status:
           $ref: "#/components/schemas/ConnectionAccountStatus"
         display_name:
-          type: string
-          nullable: true
+          type: [string, "null"]
           description: A display name for the account. Either assigned by the user or by the institution itself.
           example: Mortgage
         masked_account_number:
@@ -4864,8 +4820,7 @@ components:
           example: "****4821"
           description: The account number assigned by the institution, masked to the last 4 characters (e.g. `****4821`).
         institution_account_id:
-          type: string
-          nullable: true
+          type: [string, "null"]
           example: "88213092"
           description: A stable and unique account identifier provided by the institution. Will be set to null if not provided. When present, can be used to check if a user has connected the same institution account across multiple connections.
         institution_id:
@@ -4874,29 +4829,24 @@ components:
           description: Unique identifier for the institution that holds the account.
           example: a7f0c9d1-2b3e-4f5a-8c6d-9e0f1a2b3c4d
         opening_date:
-          type: string
+          type: [string, "null"]
           format: date-time
-          nullable: true
           description: Timestamp in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) format indicating when the account was opened at the institution. Only populated for institutions that expose this data; `null` for all other institutions.
           example: 2018-06-04T00:00:00.000000Z
         sync_status:
           $ref: "#/components/schemas/MortgageAccountSyncStatus"
         raw_type:
-          type: string
-          nullable: true
+          type: [string, "null"]
           description: The account type as provided by the institution.
           example: MORTGAGE
         net_value:
-          type: object
-          nullable: true
+          type: [object, "null"]
           description: Net value of the mortgage -- negative principal owed, excluding escrow. Omitted when unknown (e.g. a real-time fetch failed and no cached value exists).
           properties:
             amount:
-              type: number
-              nullable: true
+              type: [number, "null"]
             currency:
-              type: string
-              nullable: true
+              type: [string, "null"]
           example:
             amount: -126000.00
             currency: USD
@@ -4933,8 +4883,7 @@ components:
         status:
           $ref: "#/components/schemas/ConnectionAccountStatus"
         display_name:
-          type: string
-          nullable: true
+          type: [string, "null"]
           description: A display name for the account. Either assigned by the user or by the institution itself.
           example: Restricted Stock Units
         masked_account_number:
@@ -4942,8 +4891,7 @@ components:
           example: "****4821"
           description: The account number assigned by the institution, masked to the last 4 characters (e.g. `****4821`). Omitted when the institution does not provide an account number.
         institution_account_id:
-          type: string
-          nullable: true
+          type: [string, "null"]
           example: "88213092"
           description: A stable and unique account identifier provided by the institution. Will be set to null if not provided. When present, can be used to check if a user has connected the same institution account across multiple connections.
         institution_id:
@@ -4952,16 +4900,14 @@ components:
           description: Unique identifier for the institution that holds the account.
           example: a7f0c9d1-2b3e-4f5a-8c6d-9e0f1a2b3c4d
         opening_date:
-          type: string
+          type: [string, "null"]
           format: date-time
-          nullable: true
           description: Timestamp in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) format indicating when the account was opened at the institution. Only populated for institutions that expose this data; `null` for all other institutions.
           example: 2018-06-04T00:00:00.000000Z
         sync_status:
           $ref: "#/components/schemas/StockPlanAccountSyncStatus"
         raw_type:
-          type: string
-          nullable: true
+          type: [string, "null"]
           description: The account type as provided by the institution.
           example: RSU
         plan_type:
@@ -4985,44 +4931,35 @@ components:
             - other
           example: restricted_stock_unit
         vested_value:
-          type: object
-          nullable: true
+          type: [object, "null"]
           description: Value of the awards that have vested and are still held in the account. For option plans this is the value of the exercisable options. Omitted when the institution does not report a vested and unvested split.
           properties:
             amount:
-              type: number
-              nullable: true
+              type: [number, "null"]
             currency:
-              type: string
-              nullable: true
+              type: [string, "null"]
           example:
             amount: 0.00
             currency: USD
         unvested_value:
-          type: object
-          nullable: true
+          type: [object, "null"]
           description: Value of the awards that have not vested yet. Omitted when the institution does not report a vested and unvested split.
           properties:
             amount:
-              type: number
-              nullable: true
+              type: [number, "null"]
             currency:
-              type: string
-              nullable: true
+              type: [string, "null"]
           example:
             amount: 152364.48
             currency: USD
         net_value:
-          type: object
-          nullable: true
+          type: [object, "null"]
           description: Value of the account as reported by the institution, vested and unvested awards included. Omitted when unknown (e.g. a real-time fetch failed and no cached value exists).
           properties:
             amount:
-              type: number
-              nullable: true
+              type: [number, "null"]
             currency:
-              type: string
-              nullable: true
+              type: [string, "null"]
           example:
             amount: 152364.48
             currency: USD
@@ -5055,19 +4992,19 @@ components:
           $ref: "#/components/schemas/TransactionsStatus"
         orders:
           description: The last time orders were successfully synced by SnapTrade.
-          nullable: true
-          allOf:
+          anyOf:
             - $ref: "#/components/schemas/HoldingsSyncStatusDate"
+            - type: "null"
         positions:
           description: The last time positions were successfully synced by SnapTrade.
-          nullable: true
-          allOf:
+          anyOf:
             - $ref: "#/components/schemas/HoldingsSyncStatusDate"
+            - type: "null"
         balances:
           description: The last time balances were successfully synced by SnapTrade.
-          nullable: true
-          allOf:
+          anyOf:
             - $ref: "#/components/schemas/HoldingsSyncStatusDate"
+            - type: "null"
     DepositAccountSyncStatus:
       description: |
         Contains status updates for the account sync process between SnapTrade and the institution,
@@ -5082,9 +5019,9 @@ components:
           $ref: "#/components/schemas/TransactionsStatus"
         balances:
           description: The last time balances were successfully synced by SnapTrade.
-          nullable: true
-          allOf:
+          anyOf:
             - $ref: "#/components/schemas/HoldingsSyncStatusDate"
+            - type: "null"
     LineOfCreditAccountSyncStatus:
       description: |
         Contains status updates for the account sync process between SnapTrade and the institution,
@@ -5099,9 +5036,9 @@ components:
           $ref: "#/components/schemas/TransactionsStatus"
         balances:
           description: The last time balances were successfully synced by SnapTrade.
-          nullable: true
-          allOf:
+          anyOf:
             - $ref: "#/components/schemas/HoldingsSyncStatusDate"
+            - type: "null"
     AnnuityAccountSyncStatus:
       description: |
         Contains sync status for an annuity contract's value.
@@ -5112,9 +5049,9 @@ components:
       properties:
         balances:
           description: The last time the annuity contract value was successfully synced by SnapTrade.
-          nullable: true
-          allOf:
+          anyOf:
             - $ref: "#/components/schemas/HoldingsSyncStatusDate"
+            - type: "null"
     MortgageAccountSyncStatus:
       description: |
         Contains sync status for a mortgage account.
@@ -5125,9 +5062,9 @@ components:
           $ref: "#/components/schemas/TransactionsStatus"
         balances:
           description: The last time the mortgage balance was successfully synced by SnapTrade.
-          nullable: true
-          allOf:
+          anyOf:
             - $ref: "#/components/schemas/HoldingsSyncStatusDate"
+            - type: "null"
     StockPlanAccountSyncStatus:
       description: |
         Contains sync status for a stock plan account.
@@ -5138,14 +5075,14 @@ components:
           $ref: "#/components/schemas/TransactionsStatus"
         positions:
           description: The last time positions were successfully synced by SnapTrade.
-          nullable: true
-          allOf:
+          anyOf:
             - $ref: "#/components/schemas/HoldingsSyncStatusDate"
+            - type: "null"
         balances:
           description: The last time balances were successfully synced by SnapTrade.
-          nullable: true
-          allOf:
+          anyOf:
             - $ref: "#/components/schemas/HoldingsSyncStatusDate"
+            - type: "null"
     AccountSimple:
       description: A single account at a brokerage.
       type: object
@@ -5161,9 +5098,8 @@ components:
           example: Q6542138443
           description: The account number assigned by the brokerage. For some brokerages, this field may be masked for security reasons.
         institution_account_id:
-          type: string
+          type: [string, "null"]
           example: "54953432"
-          nullable: true
           description: A stable and unique account identifier provided by the institution. Will be set to null if not provided. When present, can be used to check if a user has connected the same brokerage account across multiple connections.
         sync_status:
           $ref: "#/components/schemas/AccountSyncStatus"
@@ -5223,13 +5159,11 @@ components:
         account:
           $ref: "#/components/schemas/SnapTradeHoldingsAccount"
         balances:
-          type: array
-          nullable: true
+          type: [array, "null"]
           items:
             $ref: "#/components/schemas/Balance"
         positions:
-          type: array
-          nullable: true
+          type: [array, "null"]
           items:
             $ref: "#/components/schemas/Position"
         total_value:
@@ -5241,26 +5175,22 @@ components:
         account:
           $ref: "#/components/schemas/Account"
         balances:
-          type: array
-          nullable: true
+          type: [array, "null"]
           description: List of balances for the account. Each element of the list has a distinct currency. Some brokerages like Questrade [allows holding multiple currencies in the same account](https://www.questrade.com/learning/questrade-basics/balances-and-reports/understanding-your-account-balances).
           items:
             $ref: "#/components/schemas/Balance"
         positions:
-          type: array
-          nullable: true
+          type: [array, "null"]
           description: List of stock/ETF/crypto/mutual fund positions in the account.
           items:
             $ref: "#/components/schemas/Position"
         option_positions:
-          type: array
-          nullable: true
+          type: [array, "null"]
           description: List of option positions in the account.
           items:
             $ref: "#/components/schemas/OptionsPosition"
         orders:
-          type: array
-          nullable: true
+          type: [array, "null"]
           description: List of recent orders in the account, including both pending and executed orders. Note that option orders are included in this list. Option orders will have a null `universal_symbol` field and a non-null `option_symbol` field.
           items:
             $ref: "#/components/schemas/AccountOrderRecord"
@@ -5318,90 +5248,81 @@ components:
           description: |
             The brokerage-assigned identifier that links all orders within a complex order (OCO, OTO, OTOCO) together.
             Null for non-complex orders or when the brokerage does not return a group identifier.
-          nullable: true
-          type: string
+          type: [string, "null"]
           example: "1234567890"
         order_role:
           description: |
             The role of this order within a complex order group (OCO, OTO, OTOCO). Null for non-complex orders.
-          nullable: true
-          type: string
+          type: [string, "null"]
           enum:
             - TRIGGER
             - CONDITIONAL
             - PEER
+            - null
           example: TRIGGER
         status:
           $ref: "#/components/schemas/AccountOrderRecordStatus"
         universal_symbol:
           description: Contains information about the security that the order is for. This field is only present for stock/ETF/crypto/mutual fund orders. For option orders, this field will be null and the `option_symbol` field will be populated.
-          nullable: true
-          allOf:
+          anyOf:
             - $ref: "#/components/schemas/UniversalSymbol"
+            - type: "null"
         option_symbol:
           description: Contains information about the option contract that the order is for. This field is only present for option orders. For stock/ETF/crypto/mutual fund orders, this field will be null and the `universal_symbol` field will be populated.
-          nullable: true
-          allOf:
+          anyOf:
             - $ref: "#/components/schemas/OptionsSymbol"
+            - type: "null"
         quote_universal_symbol:
           description: Quote cryptocurrency. This field is only present for cryptocurrency pair orders with a cryptocurrency as quote.
-          nullable: true
-          allOf:
+          anyOf:
             - $ref: "#/components/schemas/UniversalSymbol"
+            - type: "null"
         quote_currency:
           description: Quote currency. This field is only present for cryptocurrency pair orders with a fiat currency as quote.
-          nullable: true
-          allOf:
+          anyOf:
             - $ref: "#/components/schemas/Currency"
+            - type: "null"
         action:
           $ref: "#/components/schemas/Action"
         total_quantity:
           description: The total number of shares or contracts of the order. This should be the sum of the filled, canceled, and open quantities. Can be a decimal number for fractional shares.
-          nullable: true
-          type: string
+          type: [string, "null"]
           example: "100"
         open_quantity:
           description: The number of shares or contracts that are still open (waiting for execution). Can be a decimal number for fractional shares.
-          nullable: true
-          type: string
+          type: [string, "null"]
           example: "10"
         canceled_quantity:
           description: The number of shares or contracts that have been canceled. Can be a decimal number for fractional shares.
-          nullable: true
-          type: string
+          type: [string, "null"]
           example: "10"
         filled_quantity:
           description: The number of shares or contracts that have been filled. Can be a decimal number for fractional shares.
-          nullable: true
-          type: string
+          type: [string, "null"]
           example: "80"
         execution_price:
           description: The price at which the order was executed. For option orders, this represents the price per share.
-          nullable: true
-          type: string
+          type: [string, "null"]
           format: decimal
           example: "12.34"
         limit_price:
           description: The limit price is maximum price one is willing to pay for a buy order or the minimum price one is willing to accept for a sell order. Should only apply to `Limit` and `StopLimit` orders. For option orders, this represents the price per share.
-          nullable: true
-          type: string
+          type: [string, "null"]
           format: decimal
           example: "12.34"
         stop_price:
           description: The stop price is the price at which a stop order is triggered. Should only apply to `Stop` and `StopLimit` orders. For option orders, this represents the price per share.
-          nullable: true
-          type: string
+          type: [string, "null"]
           format: decimal
           example: "12.50"
         trailing_stop:
           description: For trailing stop orders, contains the trail configuration. Null for all other order types.
-          nullable: true
-          allOf:
+          anyOf:
             - $ref: "#/components/schemas/TrailingStop"
+            - type: "null"
         order_type:
           description: The type of order placed. The most common values are `Market`, `Limit`, `Stop`, and `StopLimit`. We try our best to map brokerage order types to these values. When mapping fails, we will return the brokerage's order type value.
-          nullable: true
-          type: string
+          type: [string, "null"]
           example: Market
         time_in_force:
           description: >
@@ -5421,28 +5342,25 @@ components:
           example: 2024-07-30T22:51:49.746270Z
         time_updated:
           description: The time the order was last updated in the brokerage system. This value is not always available from the brokerage.
-          nullable: true
-          type: string
+          type: [string, "null"]
           format: date-time
           example: 2024-08-05T00:05:57.409000Z
         time_executed:
           description: The time the order was executed in the brokerage system. This value is not always available from the brokerage.
-          nullable: true
-          type: string
+          type: [string, "null"]
           format: date-time
           example: 2024-08-05T00:05:57.409000Z
         expiry_date:
           description: The time the order expires. This value is not always available from the brokerage.
-          nullable: true
-          type: string
+          type: [string, "null"]
           format: date-time
           example: 2024-08-05T00:05:57.409000Z
         symbol:
           $ref: "#/components/schemas/BrokerageSymbolID"
         child_brokerage_order_ids:
-          nullable: true
-          allOf:
+          anyOf:
             - $ref: "#/components/schemas/ChildBrokerageOrderIDs"
+            - type: "null"
     AccountValueHistoryResponse:
       description: The response to the account value history endpoint, containing a list of estimated account values at different points in time.
       type: object
@@ -5535,8 +5453,7 @@ components:
           example: DAY
         expiry_date:
           description: When the order expires, for orders with a `time_in_force` of `GTD`.
-          nullable: true
-          type: string
+          type: [string, "null"]
           format: date-time
           example: 2026-07-30T22:51:49Z
         priced_in:
@@ -5545,70 +5462,62 @@ components:
               - `cash` - a fiat currency identified by its ISO-4217 code. This is the case for equities, options, futures, forex and crypto pairs quoted in fiat (for example `USD` for `BTC-USD`).
               - `crypto` - a crypto asset, for crypto pairs quoted in another crypto asset, including stablecoins (for example `USDC` for `ETH-USDC` or `BTC` for `ETH-BTC`).
             `null` when the quote asset could not be determined.
-          nullable: true
-          allOf:
+          anyOf:
             - $ref: "#/components/schemas/PricedInInstrument"
+            - type: "null"
         price_effect:
           description: |
             Direction of the net order price. CREDIT means cash is received, DEBIT means cash is paid, EVEN means the net price is zero, and UNKNOWN means the direction could not be determined.
             Null when not applicable, for example for orders containing an outright futures leg (`instrument.kind` of `future`). A futures price is a contract quote, not an upfront cash flow. Futures options retain their price effect.
           # Konfig drops nullability for inline enums; keep this as a nullable schema reference.
-          nullable: true
-          allOf:
+          anyOf:
             - $ref: "#/components/schemas/AccountOrderPriceEffect"
+            - type: "null"
         total_quantity:
           description: Total quantity requested. For multi-leg orders this is the number of spreads, not the sum of leg quantities.
-          nullable: true
-          type: string
+          type: [string, "null"]
           format: decimal
           example: "10"
         filled_quantity:
           description: Quantity filled so far.
-          nullable: true
-          type: string
+          type: [string, "null"]
           format: decimal
           example: "9"
         canceled_quantity:
           description: Quantity canceled.
-          nullable: true
-          type: string
+          type: [string, "null"]
           format: decimal
           example: "1"
         open_quantity:
           description: Quantity still open (not yet filled or canceled).
-          nullable: true
-          type: string
+          type: [string, "null"]
           format: decimal
           example: "0"
         execution_price:
           description: Average execution price. Per unit for single-leg orders; net price per spread for multi-leg orders.
-          nullable: true
-          type: string
+          type: [string, "null"]
           format: decimal
           example: "12.34"
         time_placed:
           description: The time the order was submitted to the brokerage, when the brokerage reports it.
-          nullable: true
-          type: string
+          type: [string, "null"]
           format: date-time
           example: 2026-07-30T22:51:49Z
         time_updated:
           description: The time the order was last updated at the brokerage, when available.
-          nullable: true
-          type: string
+          type: [string, "null"]
           format: date-time
           example: 2026-07-30T22:52:10Z
         time_executed:
           description: The time the order was executed, when available.
-          nullable: true
-          type: string
+          type: [string, "null"]
           format: date-time
           example: 2026-08-05T00:05:57Z
         group:
           description: Set when this order belongs to a complex order group (OCO, OTO, OTOCO). Null otherwise.
-          nullable: true
-          allOf:
+          anyOf:
             - $ref: "#/components/schemas/AccountOrderGroup"
+            - type: "null"
         legs:
           type: array
           description: The legs that make up the order. Always has at least one entry.
@@ -5636,9 +5545,9 @@ components:
         role:
           description: This order's role within the group, when the brokerage reports it.
           # Konfig drops nullability for inline enums; keep this as a nullable schema reference.
-          nullable: true
-          allOf:
+          anyOf:
             - $ref: "#/components/schemas/AccountOrderRecordV2OrderRole"
+            - type: "null"
     AccountOrderLeg:
       description: One leg of an order.
       type: object
@@ -5648,40 +5557,35 @@ components:
       properties:
         leg_id:
           description: Brokerage identifier for this leg, when the brokerage assigns one.
-          nullable: true
-          type: string
+          type: [string, "null"]
         instrument:
           $ref: "#/components/schemas/Instrument"
         action:
           $ref: "#/components/schemas/ActionStrictV2"
         total_quantity:
           description: Total number of shares or contracts for this leg. Can be a decimal for fractional orders.
-          nullable: true
-          type: string
+          type: [string, "null"]
           format: decimal
           example: "10"
         filled_quantity:
           description: Number of shares or contracts filled for this leg.
-          nullable: true
-          type: string
+          type: [string, "null"]
           format: decimal
           example: "9"
         canceled_quantity:
           description: Number of shares or contracts canceled for this leg.
-          nullable: true
-          type: string
+          type: [string, "null"]
           format: decimal
           example: "1"
         execution_price:
           description: Average execution price for this leg, when available.
-          nullable: true
-          type: string
+          type: [string, "null"]
           format: decimal
           example: "12.34"
         status:
-          nullable: true
-          allOf:
+          anyOf:
             - $ref: "#/components/schemas/AccountOrderRecordStatusV2"
+            - type: "null"
     OrderTypeConfiguration:
       description: The order type and the prices that belong to it. Use `kind` to determine which fields are present.
       oneOf:
@@ -5797,8 +5701,7 @@ components:
           $ref: "#/components/schemas/TrailingStop"
         stop_price:
           description: The current trigger price, when the brokerage reports it.
-          nullable: true
-          type: string
+          type: [string, "null"]
           format: decimal
           example: "20.82"
     TrailingStopLimitOrderType:
@@ -5823,8 +5726,7 @@ components:
           example: "12.34"
         stop_price:
           description: The current trigger price, when the brokerage reports it.
-          nullable: true
-          type: string
+          type: [string, "null"]
           format: decimal
           example: "20.82"
     OtherOrderType:
@@ -5844,13 +5746,11 @@ components:
           type: string
           example: MarketIfTouched
         limit_price:
-          nullable: true
-          type: string
+          type: [string, "null"]
           format: decimal
           example: "12.34"
         stop_price:
-          nullable: true
-          type: string
+          type: [string, "null"]
           format: decimal
           example: "12.50"
     AccountOrdersV2Response:
@@ -5876,16 +5776,15 @@ components:
           description: |
             The brokerage-assigned identifier that links all orders within a complex order (OCO, OTO, OTOCO) together.
             Null for non-complex orders or when the brokerage does not return a group identifier.
-          nullable: true
-          type: string
+          type: [string, "null"]
           example: "1234567890"
         order_role:
           description: |
             The role of this order within a complex order group (OCO, OTO, OTOCO). Null for non-complex orders.
           # Konfig drops nullability for inline enums; keep this as a nullable schema reference.
-          nullable: true
-          allOf:
+          anyOf:
             - $ref: "#/components/schemas/AccountOrderRecordV2OrderRole"
+            - type: "null"
         status:
           $ref: "#/components/schemas/AccountOrderRecordStatus"
         order_type:
@@ -5895,8 +5794,7 @@ components:
               - `LIMIT`
               - `STOP`
               - `STOP_LIMIT`
-          nullable: true
-          type: string
+          type: [string, "null"]
           example: MARKET
         time_in_force:
           description: |
@@ -5917,8 +5815,7 @@ components:
           example: 2024-07-30T22:51:49.746270Z
         time_executed:
           description: The time the order was executed in the brokerage system. This value is not always available from the brokerage.
-          nullable: true
-          type: string
+          type: [string, "null"]
           format: date-time
           example: 2024-08-05T00:05:57.409000Z
         price_currency:
@@ -5935,27 +5832,24 @@ components:
             - UNKNOWN
         execution_price:
           description: The price at which the order was executed.
-          nullable: true
-          type: string
+          type: [string, "null"]
           format: decimal
           example: "12.34"
         limit_price:
           description: The limit price is maximum price one is willing to pay for a buy order or the minimum price one is willing to accept for a sell order. Should only apply to `Limit` and `StopLimit` orders.
-          nullable: true
-          type: string
+          type: [string, "null"]
           format: decimal
           example: "12.34"
         stop_price:
           description: The stop price is the price at which a stop order is triggered. Should only apply to `Stop` and `StopLimit` orders.
-          nullable: true
-          type: string
+          type: [string, "null"]
           format: decimal
           example: "12.50"
         trailing_stop:
           description: For trailing stop orders, contains the trail configuration. Null for all other order types.
-          nullable: true
-          allOf:
+          anyOf:
             - $ref: "#/components/schemas/TrailingStop"
+            - type: "null"
         legs:
           type: array
           description: List of legs that make up the order.
@@ -5992,37 +5886,32 @@ components:
       properties:
         leg_id:
           description: Brokerage order identifier for this leg, if available.
-          nullable: true
-          type: string
+          type: [string, "null"]
         instrument:
           $ref: "#/components/schemas/AccountOrderRecordLegInstrument"
         action:
           $ref: "#/components/schemas/ActionStrictV2"
         execution_price:
           description: Execution price for this leg, if available.
-          nullable: true
-          type: string
+          type: [string, "null"]
           format: decimal
           example: "12.34"
         total_quantity:
           description: The total number of shares or contracts associated with this leg. Can be a decimal number for fractional shares.
-          nullable: true
-          type: string
+          type: [string, "null"]
           example: "10"
         canceled_quantity:
           description: The number of shares or contracts that have been canceled for this leg.
-          nullable: true
-          type: string
+          type: [string, "null"]
           example: "1"
         filled_quantity:
           description: The number of shares or contracts that have been filled for this leg.
-          nullable: true
-          type: string
+          type: [string, "null"]
           example: "9"
         status:
-          nullable: true
-          allOf:
+          anyOf:
             - $ref: "#/components/schemas/AccountOrderRecordStatusV2"
+            - type: "null"
 
     AccountOrderRecordLegInstrument:
       description: Instrument metadata for an order leg.
@@ -6052,8 +5941,7 @@ components:
           example: XNAS
         figi_code:
           description: Financial Instrument Global Identifier (FIGI) if available.
-          nullable: true
-          type: string
+          type: [string, "null"]
           example: BBG000B9XRY4
     AccountOrderRecordStatus:
       description: |
@@ -6129,9 +6017,8 @@ components:
           description: The implied volatility of the option contract.
           example: 0.32145678
         timestamp:
-          type: string
+          type: [string, "null"]
           format: date-time
-          nullable: true
           description: The timestamp of the last update for the option quote.
           example: "2026-01-15T14:30:00Z"
         greeks:
@@ -6161,25 +6048,23 @@ components:
         symbol:
           $ref: "#/components/schemas/OptionBrokerageSymbol"
         price:
-          type: number
+          type: [number, "null"]
           example: 38.4
           description: Last known market price _per share_ of the option contract. The freshness of this price depends on the brokerage. Some brokerages provide real-time prices, while others provide delayed prices. It is recommended that you rely on your own third-party market data provider for most up to date prices.
-          nullable: true
         units:
           type: number
           description: The number of contracts for this option position. A positive number indicates a long position, while a negative number indicates a short position.
           example: -50
         average_purchase_price:
-          type: number
-          nullable: true
+          type: [number, "null"]
           example: 4126
           description: Cost basis _per contract_ of this option position. To get the cost basis _per share_, divide this value by the number of shares per contract (usually 100).
         currency:
           deprecated: true
           description: The currency of the price. This field is deprecated and will be removed in a future version. The currency of the price is determined by the currency of the underlying security.
-          nullable: true
-          allOf:
+          anyOf:
             - $ref: "#/components/schemas/Currency"
+            - type: "null"
     OptionStrategy:
       type: object
       properties:
@@ -6302,9 +6187,8 @@ components:
         portfolio_group:
           $ref: "#/components/schemas/Id"
         name:
-          type: string
+          type: [string, "null"]
           example: Registered Retirement Savings Account
-          nullable: true
         number:
           type: string
           example: Q6542138443
@@ -6329,13 +6213,11 @@ components:
       type: object
       properties:
         value:
-          type: number
+          type: [number, "null"]
           example: 32600.71
           description: Total value denominated in the currency of the `currency` field.
-          nullable: true
         currency:
-          type: string
-          nullable: true
+          type: [string, "null"]
           description: The ISO-4217 currency code for the amount.
           example: USD
     Balance:
@@ -6347,15 +6229,13 @@ components:
           allOf:
             - $ref: "#/components/schemas/Currency"
         cash:
-          type: number
+          type: [number, "null"]
           description: The amount of available cash in the account denominated in the currency of the `currency` field. This value can be negative in a margin account with a margin balance. Money market funds will be included in this field, and also returned in positions endpoints with `cash_equivalent` = true
           example: 300.71
-          nullable: true
         buying_power:
-          type: number
+          type: [number, "null"]
           description: Buying power only applies to margin accounts. For non-margin accounts, buying power should be the same as cash. Please note that this field is not always available for all brokerages.
           example: 410.71
-          nullable: true
     CurrencyID:
       type: string
       format: uuid
@@ -6387,9 +6267,8 @@ components:
           example: TSX
         mic_code:
           description: The [Market Identifier Code](https://en.wikipedia.org/wiki/Market_Identifier_Code) (MIC) for the exchange.
-          type: string
+          type: [string, "null"]
           example: XTSE
-          nullable: true
         name:
           description: The full name of the exchange.
           type: string
@@ -6408,9 +6287,8 @@ components:
           example: 16:00:00
         suffix:
           description: The suffix to be appended to the symbol when trading on this exchange. For example, the suffix for the Toronto Stock Exchange is `.TO`. See `UniversalSymbol->symbol` and `UniversalSymbol->raw_symbol` for more detail.
-          type: string
+          type: [string, "null"]
           example: .TO
-          nullable: true
     USExchange:
       # FIXME Why did we create a separate schema for USExchange instead of using Exchange?
       description: US Stock Exchange
@@ -6422,9 +6300,8 @@ components:
           type: string
           example: ARCX
         mic_code:
-          type: string
+          type: [string, "null"]
           example: ARCA
-          nullable: true
         name:
           type: string
           example: NYSE ARCA
@@ -6438,9 +6315,8 @@ components:
           type: string
           example: 16:00:00
         suffix:
-          type: string
+          type: [string, "null"]
           example: None
-          nullable: true
         allows_cryptocurrency_symbols:
           type: boolean
           example: false
@@ -6491,40 +6367,34 @@ components:
           items:
             $ref: "#/components/schemas/PastValue"
         contributionStreak:
-          type: number
+          type: [number, "null"]
           example: 5
           description: Current streak of consecutive months where contributions were made
-          nullable: true
         contributionMonthsContributed:
-          type: number
+          type: [number, "null"]
           example: 10
           description: Number of months in the timeframe with contributions
-          nullable: true
         contributionTotalMonths:
-          type: number
+          type: [number, "null"]
           example: 13
           description: Total months in timeframe
-          nullable: true
         dividends:
           type: array
           items:
             $ref: "#/components/schemas/NetDividend"
         dividendIncome:
-          type: number
+          type: [number, "null"]
           description: Total dividends received over the timeframe
           example: 135.97
-          nullable: true
         monthlyDividends:
-          type: number
+          type: [number, "null"]
           description: Average dividends received per month over the timeframe
           example: 26.37
-          nullable: true
         badTickers:
           type: array
           items:
-            type: string
+            type: [string, "null"]
             example: MAW105
-            nullable: true
           description:
             list of tickers which may not be supported or may not have accurate
             price data
@@ -6533,27 +6403,23 @@ components:
           items:
             $ref: "#/components/schemas/MonthlyDividends"
         commissions:
-          type: number
+          type: [number, "null"]
           example: 3.26
           description: commissions incurred during the timeframe
-          nullable: true
         forexFees:
-          type: number
+          type: [number, "null"]
           example: 5.26
           description: forex fees incurred during the timeframe
-          nullable: true
         fees:
-          type: number
+          type: [number, "null"]
           example: 2.72
           description: other fees incurred during the timeframe
-          nullable: true
         rateOfReturn:
-          type: number
+          type: [number, "null"]
           example: 0.082312367452
           description:
             The return rate over the timeframe. Annualized if timeframe is
             longer than 1 year
-          nullable: true
         returnRateTimeframe:
           type: array
           items:
@@ -6571,23 +6437,20 @@ components:
         periodEnd:
           $ref: "#/components/schemas/ReportingDate"
         rateOfReturn:
-          type: number
+          type: [number, "null"]
           example: 0.012312367452
           description: The return rate for the given period
-          nullable: true
     DividendAtDate:
       type: object
       properties:
         symbol:
-          type: string
+          type: [string, "null"]
           example: AAPL
           description: The ticker of the symbol that the dividend came from
-          nullable: true
         amount:
-          type: number
+          type: [number, "null"]
           example: 6.82
           description: The amount received from the dividend
-          nullable: true
         currency:
           type: string
           example: CAD
@@ -6628,47 +6491,39 @@ components:
           description: Number of disabled connections across users registered with your Client ID.
           example: 708
         oauth_total_users:
-          type: integer
-          nullable: true
+          type: [integer, "null"]
           description: Number of users who have authorized your OAuth application. `null` if your Client ID has no OAuth application.
           example: null
         oauth_total_connected_users:
-          type: integer
-          nullable: true
+          type: [integer, "null"]
           description: Number of users who have authorized your OAuth application and have at least one connection, active or disabled. `null` if your Client ID has no OAuth application.
           example: null
         oauth_total_active_connections:
-          type: integer
-          nullable: true
+          type: [integer, "null"]
           description: Number of active connections across users who have authorized your OAuth application. `null` if your Client ID has no OAuth application.
           example: null
         oauth_total_disabled_connections:
-          type: integer
-          nullable: true
+          type: [integer, "null"]
           description: Number of disabled connections across users who have authorized your OAuth application. `null` if your Client ID has no OAuth application.
           example: null
         assets_under_management:
-          type: number
+          type: [number, "null"]
           format: double
-          nullable: true
           description: Total latest account value across active connections of users registered with your Client ID, in `assets_under_management_currency`. `null` until the first daily snapshot has been calculated.
           example: 104900000.0
         disabled_assets_under_management:
-          type: number
+          type: [number, "null"]
           format: double
-          nullable: true
           description: Total account value across disabled connections of users registered with your Client ID, as of each connection's last sync, in `assets_under_management_currency`. `null` until the first daily snapshot has been calculated.
           example: 159300000.0
         oauth_assets_under_management:
-          type: number
+          type: [number, "null"]
           format: double
-          nullable: true
           description: Total latest account value across active connections of users who have authorized your OAuth application, in `assets_under_management_currency`. `null` if your Client ID has no OAuth application, or until the first daily snapshot after it was added.
           example: null
         oauth_disabled_assets_under_management:
-          type: number
+          type: [number, "null"]
           format: double
-          nullable: true
           description: Total account value across disabled connections of users who have authorized your OAuth application, as of each connection's last sync, in `assets_under_management_currency`. `null` if your Client ID has no OAuth application, or until the first daily snapshot after it was added.
           example: null
         assets_under_management_currency:
@@ -6676,9 +6531,8 @@ components:
           description: ISO 4217 currency code the asset values are expressed in.
           example: USD
         assets_under_management_calculated_at:
-          type: string
+          type: [string, "null"]
           format: date-time
-          nullable: true
           description: Timestamp in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) format indicating when the connected asset values were last calculated. `null` until the first daily snapshot has been calculated.
           example: 2026-10-08T02:47:00.000000Z
     ConnectedAssetPartnerStats:
@@ -6717,47 +6571,39 @@ components:
           description: Number of disabled connections across users registered with your Client ID.
           example: 708
         oauth_total_users:
-          type: integer
-          nullable: true
+          type: [integer, "null"]
           description: Number of users who have authorized your OAuth application. `null` if your Client ID has no OAuth application.
           example: null
         oauth_total_connected_users:
-          type: integer
-          nullable: true
+          type: [integer, "null"]
           description: Number of users who have authorized your OAuth application and have at least one connection, active or disabled. `null` if your Client ID has no OAuth application.
           example: null
         oauth_total_active_connections:
-          type: integer
-          nullable: true
+          type: [integer, "null"]
           description: Number of active connections across users who have authorized your OAuth application. `null` if your Client ID has no OAuth application.
           example: null
         oauth_total_disabled_connections:
-          type: integer
-          nullable: true
+          type: [integer, "null"]
           description: Number of disabled connections across users who have authorized your OAuth application. `null` if your Client ID has no OAuth application.
           example: null
         connected_assets:
-          type: number
+          type: [number, "null"]
           format: double
-          nullable: true
           description: Total latest account value across active connections of users registered with your Client ID, in `connected_assets_currency`. `null` until the first daily snapshot has been calculated.
           example: 104900000.0
         disabled_connected_assets:
-          type: number
+          type: [number, "null"]
           format: double
-          nullable: true
           description: Total account value across disabled connections of users registered with your Client ID, as of each connection's last sync, in `connected_assets_currency`. `null` until the first daily snapshot has been calculated.
           example: 159300000.0
         oauth_connected_assets:
-          type: number
+          type: [number, "null"]
           format: double
-          nullable: true
           description: Total latest account value across active connections of users who have authorized your OAuth application, in `connected_assets_currency`. `null` if your Client ID has no OAuth application, or until the first daily snapshot after it was added.
           example: null
         oauth_disabled_connected_assets:
-          type: number
+          type: [number, "null"]
           format: double
-          nullable: true
           description: Total account value across disabled connections of users who have authorized your OAuth application, as of each connection's last sync, in `connected_assets_currency`. `null` if your Client ID has no OAuth application, or until the first daily snapshot after it was added.
           example: null
         connected_assets_currency:
@@ -6765,9 +6611,8 @@ components:
           description: ISO 4217 currency code the asset values are expressed in.
           example: USD
         connected_assets_calculated_at:
-          type: string
+          type: [string, "null"]
           format: date-time
-          nullable: true
           description: Timestamp in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) format indicating when the connected asset values were last calculated. `null` until the first daily snapshot has been calculated.
           example: 2026-10-08T02:47:00.000000Z
     PartnerData:
@@ -6783,10 +6628,9 @@ components:
           description: Your company or product name.
           example: Wealthly
         logo_url:
-          type: string
+          type: [string, "null"]
           description: URL to your company or product logo. Returns null if no logo has been configured (always the case for personal access clients).
           example: https://example.com/logo.png
-          nullable: true
         allowed_brokerages:
           type: array
           description: Brokerages that can be accessed by your Client ID.
@@ -6817,10 +6661,9 @@ components:
           description: Whether recent order history is enabled for your SnapTrade Client ID.
           example: true
         redirect_uri:
-          type: string
+          type: [string, "null"]
           description: URI to redirect user back to after user is done adding brokerage connections. Returns null if no redirect URI has been configured (always the case for personal access clients).
           example: https://example.com/oauth/snaptrade
-          nullable: true
         pin_required:
           deprecated: true
           type: boolean
@@ -6834,22 +6677,18 @@ components:
           $ref: "#/components/schemas/PositionSymbol"
         units:
           description: The number of shares of the position. This can be fractional or integer units. A positive number indicates a long position, while a negative number indicates a short position.
-          type: number
+          type: [number, "null"]
           example: 40
-          nullable: true
         price:
-          type: number
+          type: [number, "null"]
           example: 113.15
           description: Last known market price for the symbol. The freshness of this price depends on the brokerage. Some brokerages provide real-time prices, while others provide delayed prices. It is recommended that you rely on your own third-party market data provider for most up to date prices.
-          nullable: true
         open_pnl:
-          type: number
+          type: [number, "null"]
           description: The profit or loss on the position since it was opened. This is calculated as the difference between the current market value of the position and the total cost of the position. It is recommended to calculate this value using the average purchase price and the current market price yourself, instead of relying on this field.
           example: 0.44
-          nullable: true
         average_purchase_price:
-          type: number
-          nullable: true
+          type: [number, "null"]
           example: 108.3353
           description: Cost basis _per share_ of this position.
         fractional_units:
@@ -6857,8 +6696,7 @@ components:
           description:
             Deprecated, use the `units` field for both fractional and integer
             units going forward
-          type: number
-          nullable: true
+          type: [number, "null"]
           example: 1.44
         currency:
           description: |
@@ -6866,9 +6704,8 @@ components:
           allOf:
             - $ref: "#/components/schemas/Currency"
         cash_equivalent:
-          type: boolean
+          type: [boolean, "null"]
           example: false
-          nullable: true
           description: If the position is a cash equivalent (usually a money market fund) that is also counted in account cash balance and buying power
         tax_lots:
           type: array
@@ -6880,44 +6717,36 @@ components:
       type: object
       properties:
         original_purchase_date:
-          nullable: true
-          type: string
+          type: [string, "null"]
           format: date-time
           description: The date and time of the purchase.
           example: "2022-01-15T10:30:00Z"
         quantity:
-          nullable: true
-          type: string
+          type: [string, "null"]
           description: The number of shares in the tax lot. This can be fractional or integer units.
           example: "10"
         purchased_price:
-          nullable: true
-          type: string
+          type: [string, "null"]
           description: The purchase price per share for the tax lot.
           example: "100.50"
         cost_basis:
-          nullable: true
-          type: string
+          type: [string, "null"]
           description: The cost basis of the entire lot.
           example: "1005.00"
         current_value:
-          nullable: true
-          type: string
+          type: [string, "null"]
           description: The current market value of the entire lot.
           example: "1200.00"
         position_type:
-          nullable: true
-          type: string
+          type: [string, "null"]
           description: The type of position for the tax lot (e.g., LONG, SHORT).
           example: LONG
         lot_id:
-          nullable: true
-          type: string
+          type: [string, "null"]
           description: The unique id for this specific tax lot
           example: "12345678"
     BalanceV2Money:
-      type: object
-      nullable: true
+      type: [object, "null"]
       description: A monetary amount. Null when the institution doesn't report it.
       required:
         - amount
@@ -6982,8 +6811,7 @@ components:
           items:
             $ref: "#/components/schemas/BalanceV2CurrencyAmount"
         buying_power:
-          type: array
-          nullable: true
+          type: [array, "null"]
           description: |
             How much the account can spend on new purchases, one entry per currency. Amounts are in different currencies and shouldn't be added together. Null when it can't be determined.
             - **Cash accounts:** one entry per currency held, each covering purchases in that currency and never more than the cash in that currency. Each entry is the settled cash available to spend in that currency where the institution reports it; otherwise it's the institution's buying power or cash, which may include proceeds from trades that haven't settled. Check `basis`.
@@ -7019,15 +6847,13 @@ components:
                   - margin
                 example: margin
         margin:
-          type: object
-          nullable: true
+          type: [object, "null"]
           description: Margin details. Null when `cash_or_margin` is `cash`; present for `margin` and `unknown` accounts.
           required:
             - loan_balances
           properties:
             loan_balances:
-              type: array
-              nullable: true
+              type: [array, "null"]
               description: |
                 The margin debit the institution is charging interest on, one entry per currency owed, as positive amounts. Debits in different currencies are listed separately and are never netted against cash in another currency, because institutions charge interest on each currency's debit.
 
@@ -7096,26 +6922,22 @@ components:
         instrument:
           $ref: "#/components/schemas/Instrument"
         units:
-          type: string
+          type: [string, "null"]
           format: decimal
-          nullable: true
           description: The number of units held in the position. Positive numbers indicate long positions and negative numbers indicate short positions.
           example: "10.5"
         price:
-          type: string
+          type: [string, "null"]
           format: decimal
-          nullable: true
           description: Last known market price _per share_. The freshness of this price depends on the brokerage. Some brokerages provide real-time prices, while others provide delayed prices. It is recommended that you rely on your own third-party market data provider for most up to date prices.
           example: "123.45"
         cost_basis:
-          type: string
+          type: [string, "null"]
           format: decimal
-          nullable: true
           description: Book price or average purchase price for the position. For options, this is per-share.
           example: "118.2"
         currency:
-          type: string
-          nullable: true
+          type: [string, "null"]
           description: ISO-4217 currency code for the position `price` and `cost_basis`.
           example: USD
         cash_equivalent:
@@ -7254,24 +7076,21 @@ components:
           description: The raw symbol without any exchange suffix.
           example: AAPL
         description:
-          type: string
-          nullable: true
+          type: [string, "null"]
           description: Human-readable description of the security.
           example: Apple Inc.
         currency:
-          type: string
-          nullable: true
+          type: [string, "null"]
           description: ISO-4217 currency code for the security listing.
           example: USD
         exchange:
-          type: string
-          nullable: true
+          type: [string, "null"]
           description: Exchange MIC code or exchange code for the security.
           example: XNAS
         figi_instrument:
-          nullable: true
-          allOf:
+          anyOf:
             - $ref: "#/components/schemas/FigiInstrument"
+            - type: "null"
       required:
         - kind
         - id
@@ -7301,18 +7120,15 @@ components:
           description: Raw symbol of the instrument underlying the CFD wrapper.
           example: AAPL
         description:
-          type: string
-          nullable: true
+          type: [string, "null"]
           description: Human-readable description of the instrument underlying the CFD wrapper.
           example: Apple Inc.
         currency:
-          type: string
-          nullable: true
+          type: [string, "null"]
           description: ISO-4217 currency code for the instrument underlying the CFD wrapper.
           example: USD
         exchange:
-          type: string
-          nullable: true
+          type: [string, "null"]
           description: Exchange MIC code or exchange code for the instrument underlying the CFD wrapper.
           example: XNAS
         underlying_instrument:
@@ -7398,24 +7214,21 @@ components:
           description: The raw symbol without any exchange suffix.
           example: LTSAP
         description:
-          type: string
-          nullable: true
+          type: [string, "null"]
           description: Human-readable description of the security.
           example: Ladenburg Thalmann Financial Services 8% Series A Cumulative Redeemable Preferred Stock
         currency:
-          type: string
-          nullable: true
+          type: [string, "null"]
           description: ISO-4217 currency code for the security listing.
           example: USD
         exchange:
-          type: string
-          nullable: true
+          type: [string, "null"]
           description: Exchange MIC code or exchange code for the security.
           example: XASE
         figi_instrument:
-          nullable: true
-          allOf:
+          anyOf:
             - $ref: "#/components/schemas/FigiInstrument"
+            - type: "null"
       required:
         - kind
         - id
@@ -7445,19 +7258,17 @@ components:
           description: The raw symbol without any exchange suffix.
           example: SPX
         description:
-          type: string
-          nullable: true
+          type: [string, "null"]
           description: Human-readable description of the index.
           example: S&P 500 Index
         currency:
-          type: string
-          nullable: true
+          type: [string, "null"]
           description: ISO-4217 currency code the index is quoted in.
           example: USD
         figi_instrument:
-          nullable: true
-          allOf:
+          anyOf:
             - $ref: "#/components/schemas/FigiInstrument"
+            - type: "null"
       required:
         - kind
         - id
@@ -7487,24 +7298,21 @@ components:
           description: The raw symbol without any exchange suffix.
           example: BABA
         description:
-          type: string
-          nullable: true
+          type: [string, "null"]
           description: Human-readable description of the security.
           example: Alibaba Group Holding Ltd ADR
         currency:
-          type: string
-          nullable: true
+          type: [string, "null"]
           description: ISO-4217 currency code for the security listing.
           example: USD
         exchange:
-          type: string
-          nullable: true
+          type: [string, "null"]
           description: Exchange MIC code or exchange code for the security.
           example: XNYS
         figi_instrument:
-          nullable: true
-          allOf:
+          anyOf:
             - $ref: "#/components/schemas/FigiInstrument"
+            - type: "null"
       required:
         - kind
         - id
@@ -7534,24 +7342,21 @@ components:
           description: The raw symbol without any exchange suffix.
           example: AAPL
         description:
-          type: string
-          nullable: true
+          type: [string, "null"]
           description: Human-readable description of the security.
           example: Apple Inc.
         currency:
-          type: string
-          nullable: true
+          type: [string, "null"]
           description: ISO-4217 currency code for the security listing.
           example: USD
         exchange:
-          type: string
-          nullable: true
+          type: [string, "null"]
           description: Exchange MIC code or exchange code for the security.
           example: XNAS
         figi_instrument:
-          nullable: true
-          allOf:
+          anyOf:
             - $ref: "#/components/schemas/FigiInstrument"
+            - type: "null"
       required:
         - kind
         - id
@@ -7581,24 +7386,21 @@ components:
           description: The raw symbol without any exchange suffix.
           example: VFIAX
         description:
-          type: string
-          nullable: true
+          type: [string, "null"]
           description: Human-readable description of the security.
           example: Vanguard 500 Index Fund Admiral Shares
         currency:
-          type: string
-          nullable: true
+          type: [string, "null"]
           description: ISO-4217 currency code for the security listing.
           example: USD
         exchange:
-          type: string
-          nullable: true
+          type: [string, "null"]
           description: Exchange MIC code or exchange code for the security.
           example: XNAS
         figi_instrument:
-          nullable: true
-          allOf:
+          anyOf:
             - $ref: "#/components/schemas/FigiInstrument"
+            - type: "null"
       required:
         - kind
         - id
@@ -7628,24 +7430,21 @@ components:
           description: The raw symbol without any exchange suffix.
           example: BST
         description:
-          type: string
-          nullable: true
+          type: [string, "null"]
           description: Human-readable description of the security.
           example: BlackRock Science and Technology Trust
         currency:
-          type: string
-          nullable: true
+          type: [string, "null"]
           description: ISO-4217 currency code for the security listing.
           example: USD
         exchange:
-          type: string
-          nullable: true
+          type: [string, "null"]
           description: Exchange MIC code or exchange code for the security.
           example: XNYS
         figi_instrument:
-          nullable: true
-          allOf:
+          anyOf:
             - $ref: "#/components/schemas/FigiInstrument"
+            - type: "null"
       required:
         - kind
         - id
@@ -7675,24 +7474,21 @@ components:
           description: The raw symbol without any exchange suffix.
           example: AAPL
         description:
-          type: string
-          nullable: true
+          type: [string, "null"]
           description: Human-readable description of the security.
           example: Apple Inc.
         currency:
-          type: string
-          nullable: true
+          type: [string, "null"]
           description: ISO-4217 currency code for the security listing.
           example: USD
         exchange:
-          type: string
-          nullable: true
+          type: [string, "null"]
           deprecated: true
           description: Deprecated. Crypto instruments are not tied to a listing exchange, so this field is no longer populated and is omitted from responses. It will be removed in a future version.
         figi_instrument:
-          nullable: true
-          allOf:
+          anyOf:
             - $ref: "#/components/schemas/FigiInstrument"
+            - type: "null"
       required:
         - kind
         - id
@@ -7723,24 +7519,21 @@ components:
           description: The raw symbol without any exchange suffix.
           example: AAPL
         description:
-          type: string
-          nullable: true
+          type: [string, "null"]
           description: Human-readable description of the security.
           example: Apple Inc.
         currency:
-          type: string
-          nullable: true
+          type: [string, "null"]
           description: ISO-4217 currency code for the security listing.
           example: USD
         exchange:
-          type: string
-          nullable: true
+          type: [string, "null"]
           description: Exchange MIC code or exchange code for the security.
           example: XNAS
         figi_instrument:
-          nullable: true
-          allOf:
+          anyOf:
             - $ref: "#/components/schemas/FigiInstrument"
+            - type: "null"
       required:
         - kind
         - id
@@ -7774,25 +7567,21 @@ components:
           description: Exchange expiration code for the contract.
           example: M26
         expiration_date:
-          type: string
+          type: [string, "null"]
           format: date
-          nullable: true
           description: Expiration date of the contract.
           example: "2024-09-20"
         multiplier:
-          type: string
+          type: [string, "null"]
           format: decimal
-          nullable: true
           description: Multiplier for the future contract.
           example: "50"
         currency:
-          type: string
-          nullable: true
+          type: [string, "null"]
           description: ISO-4217 currency code for the contract.
           example: USD
         exchange:
-          type: string
-          nullable: true
+          type: [string, "null"]
           description: Exchange MIC code or exchange code for the contract.
           example: XCME
       required:
@@ -7841,24 +7630,20 @@ components:
           description: Expiration date of the option contract.
           example: "2025-11-21"
         multiplier:
-          type: string
+          type: [string, "null"]
           format: decimal
-          nullable: true
           description: Notional multiplier for the option contract.
           example: "1000"
         description:
-          type: string
-          nullable: true
+          type: [string, "null"]
           description: Human-readable description of the option contract.
           example: 30 Year U.S. Treasury Bond Dec 2025 105 PUT
         currency:
-          type: string
-          nullable: true
+          type: [string, "null"]
           description: ISO-4217 currency code for the contract.
           example: USD
         exchange:
-          type: string
-          nullable: true
+          type: [string, "null"]
           description: Exchange MIC code or exchange code for the contract.
           example: XCBT
         underlying:
@@ -7913,8 +7698,7 @@ components:
           description: Number of underlying shares per contract. Standard options are 100, mini options are 10.
           example: "100"
         description:
-          type: string
-          nullable: true
+          type: [string, "null"]
           description: Human-readable description of the option contract.
           example: AAPL Dec 18 2026 240 CALL
         underlying:
@@ -8015,9 +7799,8 @@ components:
           example: VAB
         description:
           description: A human-readable description of the security. This is usually the company name or ETF name.
-          type: string
+          type: [string, "null"]
           example: VANGUARD CDN AGGREGATE BOND INDEX ETF
-          nullable: true
         currency:
           description: The currency in which the security is traded.
           allOf:
@@ -8030,13 +7813,12 @@ components:
           $ref: "#/components/schemas/SecurityType"
         figi_code:
           description: This identifier is unique per security per trading venue. See section 1.4.1 of the [FIGI Standard](https://www.openfigi.com/assets/local/figi-allocation-rules.pdf) for more information. This value should be the same as the `figi_code` in the `figi_instrument` child property.
-          type: string
+          type: [string, "null"]
           example: BBG000B9XRY4
-          nullable: true
         figi_instrument:
-          nullable: true
-          allOf:
+          anyOf:
             - $ref: "#/components/schemas/FigiInstrument"
+            - type: "null"
     UserIDandSecret:
       type: object
       properties:
@@ -8130,16 +7912,14 @@ components:
           example: https://passiv-brokerage-logos.s3.ca-central-1.amazonaws.com/robinhood-logo.png
         aws_s3_square_logo_url:
           description: URL to the brokerage's logo in square format.
-          type: string
+          type: [string, "null"]
           format: url
           example: https://passiv-brokerage-logos.s3.ca-central-1.amazonaws.com/robinhood-logo-square.png
-          nullable: true
         url:
           description: URL to the brokerage's website. Returns null if the brokerage has no website on record.
-          type: string
+          type: [string, "null"]
           format: url
           example: https://robinhood.com
-          nullable: true
         enabled:
           description: Whether the brokerage is enabled in SnapTrade. A disabled brokerage will not be available for new connections.
           type: boolean
@@ -8154,20 +7934,17 @@ components:
           example: true
         allows_trading:
           description: Whether the brokerage allows trading through SnapTrade.
-          type: boolean
-          nullable: true
+          type: [boolean, "null"]
           example: true
         allows_fractional_units:
           deprecated: true
           description: This field is deprecated. Please contact us if you have a valid use case for it.
-          type: boolean
-          nullable: true
+          type: [boolean, "null"]
           example: true
         has_reporting:
           deprecated: true
           description: This field is deprecated. Please contact us if you have a valid use case for it.
-          type: boolean
-          nullable: true
+          type: [boolean, "null"]
           example: true
         is_real_time_connection:
           deprecated: true
@@ -8187,9 +7964,8 @@ components:
         open_url:
           deprecated: true
           description: This field is deprecated.
-          type: string
+          type: [string, "null"]
           format: url
-          nullable: true
     Institution:
       description: An institution in SnapTrade's public catalog and what it supports. A `null` field means the information is not documented yet.
       type: object
@@ -8221,14 +7997,12 @@ components:
           example: Alpaca
         description:
           description: A brief description of the institution.
-          type: string
-          nullable: true
+          type: [string, "null"]
           example: Alpaca is a commission-free API-first brokerage servicing the USA and beyond.
         website:
           description: URL of the institution's website.
-          type: string
+          type: [string, "null"]
           format: url
-          nullable: true
           example: https://alpaca.markets/
         logo_url:
           description: URL of the institution's rectangular logo.
@@ -8237,15 +8011,13 @@ components:
           example: https://passiv-brokerage-logos.s3.ca-central-1.amazonaws.com/alpaca-logo.png
         square_logo_url:
           description: URL of the institution's square logo.
-          type: string
+          type: [string, "null"]
           format: url
-          nullable: true
           example: https://passiv-brokerage-logos.s3.ca-central-1.amazonaws.com/alpaca-logo-square.png
         square_logo_thumbnail_url:
           description: URL of a small (at most 160px) version of the square logo, for lists and icons. The same as `square_logo_url` when no smaller version exists.
-          type: string
+          type: [string, "null"]
           format: url
-          nullable: true
           example: https://passiv-brokerage-logos.s3.ca-central-1.amazonaws.com/alpaca-9fce2db91b8f401380cda9cebfec09af-thumb.png
         release_stage:
           description: |
@@ -8271,8 +8043,7 @@ components:
             - `EUROPE`: Europe, including the United Kingdom
             - `AU`: Australia
             - `IN`: India
-          type: array
-          nullable: true
+          type: [array, "null"]
           items:
             type: string
             enum:
@@ -8284,9 +8055,9 @@ components:
           example:
             - US
         connection:
-          nullable: true
-          allOf:
+          anyOf:
             - $ref: "#/components/schemas/InstitutionConnection"
+            - type: "null"
     InstitutionConnection:
       description: How end users connect to the institution and what the connection allows.
       type: object
@@ -8362,9 +8133,8 @@ components:
           example: false
         disabled_date:
           description: Timestamp of when the connection was disabled in SnapTrade.
-          type: string
+          type: [string, "null"]
           format: date-time
-          nullable: true
           example: 2022-01-21T15:11:19.217000-05:00
         meta:
           deprecated: true
@@ -8478,8 +8248,7 @@ components:
         created_date:
           $ref: "#/components/schemas/Time"
         brokerage_status_code:
-          type: integer
-          nullable: true
+          type: [integer, "null"]
           example: 400
         brokerage_authorization_id:
           $ref: "#/components/schemas/Id"
@@ -8512,9 +8281,8 @@ components:
         local_id:
           deprecated: true
           description: This field is deprecated and should not be used. Please reach out to SnapTrade support if you have a valid use case for this.
-          type: string
+          type: [string, "null"]
           example: "3291231"
-          nullable: true
         is_quotable:
           deprecated: true
           description: This field is deprecated and should not be used. Please reach out to SnapTrade support if you have a valid use case for this.
@@ -8557,20 +8325,17 @@ components:
                     type: object
                     properties:
                       strikePrice:
-                        type: integer
+                        type: [integer, "null"]
                         format: int32
                         example: 70
-                        nullable: true
                       callSymbolId:
-                        type: integer
+                        type: [integer, "null"]
                         format: int32
                         example: 42816081
-                        nullable: true
                       putSymbolId:
-                        type: integer
+                        type: [integer, "null"]
                         format: int32
                         example: 42816129
-                        nullable: true
                 multiplier:
                   type: integer
                   format: int32
@@ -8651,9 +8416,8 @@ components:
         date:
           $ref: "#/components/schemas/ReportingDate"
         contributions:
-          type: number
+          type: [number, "null"]
           example: 524.74
-          nullable: true
         currency:
           type: string
           example: CAD
@@ -8664,9 +8428,8 @@ components:
         symbol:
           $ref: "#/components/schemas/UniversalSymbol"
         amount:
-          type: number
+          type: [number, "null"]
           example: 165.05
-          nullable: true
         currency:
           type: string
           example: USD
@@ -8684,9 +8447,8 @@ components:
     PortfolioGroupID:
       description: Portfolio Group ID. Portfolio Groups have been deprecated. Please contact support if you have a use case for it.
       deprecated: true
-      type: string
+      type: [string, "null"]
       format: uuid
-      nullable: true
       example: 2bcd7cc3-e922-4976-bce1-9858296801c3
     ReportingDate:
       description:
@@ -8722,16 +8484,14 @@ components:
           example: AAPL
     SyncStatusDate:
       description: Date in YYYY-MM-DD format or null
-      type: string
+      type: [string, "null"]
       example: "2022-01-24"
       format: date
-      nullable: true
     HoldingsSyncStatusDate:
       description: Date in ISO 8601 format or null (YYYY-MM-DD HH:MM:SS.mmmmmmTZ)
-      type: string
+      type: [string, "null"]
       example: "2024-06-28 18:42:46.561408+00:00"
       format: date-time
-      nullable: true
     ManualTrade:
       description: Contains the details of a submitted order.
       type: object
@@ -8749,9 +8509,9 @@ components:
         action:
           $ref: "#/components/schemas/ActionStrict"
         units:
-          nullable: true
-          allOf:
+          anyOf:
             - $ref: "#/components/schemas/Units"
+            - type: "null"
         price:
           $ref: "#/components/schemas/Price"
     ManualTradeImpact:
@@ -8763,19 +8523,16 @@ components:
           $ref: "#/components/schemas/CurrencyID"
         remaining_cash:
           description: Estimated amount of cash remaining in the account after the trade.
-          type: number
+          type: [number, "null"]
           example: 1.11
-          nullable: true
         estimated_commission:
           description: Estimated commission for the trade.
-          type: number
+          type: [number, "null"]
           example: 3.26
-          nullable: true
         forex_fees:
           description: Estimated foreign transaction fees for the trade.
-          type: number
+          type: [number, "null"]
           example: 5.26
-          nullable: true
     ManualTradeSymbol:
       description: Information about the security for the order.
       type: object
@@ -8792,9 +8549,8 @@ components:
         description:
           deprecated: true
           description: This field is deprecated and should not be used.
-          type: string
+          type: [string, "null"]
           example: Metaverse Global ETF
-          nullable: true
         symbol:
           deprecated: true
           description: This field is deprecated and should not be used.
@@ -8812,9 +8568,8 @@ components:
           $ref: "#/components/schemas/Currency"
         cash:
           description: Estimated amount of cash remaining in the account after the trade. At the moment this is the same as `remaining_cash` under `trade_impacts`.
-          type: number
+          type: [number, "null"]
           example: 1.11
-          nullable: true
     ManualTradeAndImpact:
       type: object
       properties:
@@ -8876,22 +8631,20 @@ components:
           $ref: "#/components/schemas/TimeInForceStrict"
         price:
           description: The limit price for `Limit` and `StopLimit` orders.
-          type: number
+          type: [number, "null"]
           example: 31.33
-          nullable: true
         stop:
           description: The price at which a stop order is triggered for `Stop` and `StopLimit` orders.
-          type: number
+          type: [number, "null"]
           example: 31.33
-          nullable: true
         units:
-          nullable: true
-          allOf:
+          anyOf:
             - $ref: "#/components/schemas/Units"
+            - type: "null"
         notional_value:
-          nullable: true
-          allOf:
+          anyOf:
             - $ref: "#/components/schemas/NotionalValue"
+            - type: "null"
     OptionImpact:
       description: Estimated cash change and fees for an option order before it is placed.
       type: object
@@ -8902,18 +8655,16 @@ components:
           example: "1.97"
         cash_change_direction:
           description: Direction of the cash change. CREDIT means cash is received, DEBIT means cash is paid out, EVEN means no cash changes hands. UNKNOWN if the direction cannot be determined from the request.
-          type: string
-          nullable: true
-          enum: [CREDIT, DEBIT, EVEN, UNKNOWN]
+          type: [string, "null"]
+          enum: [CREDIT, DEBIT, EVEN, UNKNOWN, null]
         estimated_fee_total:
           description: Estimated total transaction fees and commissions for the order.
           type: string
           example: "0.50"
     SimpleTradeDecimal:
       description: A finite decimal, supplied as a decimal string to preserve precision.
-      type: string
+      type: [string, "null"]
       format: decimal
-      nullable: true
       example: "1.25"
     SimpleTradeInstrument:
       type: object
@@ -8981,9 +8732,8 @@ components:
           allOf:
             - $ref: "#/components/schemas/SimpleTradeDecimal"
         price_effect:
-          type: string
-          nullable: true
-          enum: [credit, debit, even]
+          type: [string, "null"]
+          enum: [credit, debit, even, null]
           description: Only applicable to multi-leg limit and stop_limit orders. Requirements and supported values depend on the brokerage; tastytrade requires credit or debit. even implies a zero limit_price, which may be omitted and must be zero if supplied. Single-leg price effects are derived from the action.
           example: debit
         client_order_id:
@@ -8991,9 +8741,8 @@ components:
             - $ref: "#/components/schemas/ClientOrderID"
           description: Caller-supplied canonical 36-character UUID. Required for Wealthsimple multi-leg placement and optional for other orders. SnapTrade rejects reuse by the same user for Wealthsimple multi-leg placement and OAuth requests. Otherwise, forwarding and duplicate prevention depend on the endpoint and brokerage. Refer to the request schema and per-brokerage documentation for behavior on duplicate submission.
         expiry_date:
-          type: string
+          type: [string, "null"]
           format: date-time
-          nullable: true
           description: ISO 8601 expiry timestamp, required for gtd and invalid with other durations. A missing timezone is treated as UTC. Availability depends on the brokerage. TradeStation accepts it for extended-session equity orders.
           example: "2026-12-18T20:00:00Z"
         notional_value:
@@ -9039,21 +8788,19 @@ components:
           $ref: "#/components/schemas/TimeInForceStrict"
         limit_price:
           description: The limit price. Required if the order type is `LIMIT`, `STOP_LOSS_LIMIT`, unless `price_effect` is `EVEN` - a net-even order is implicitly priced at 0, so the field may be omitted and must be `0` if sent.
-          type: string
+          type: [string, "null"]
           format: decimal
           example: ""
-          nullable: true
         stop_price:
           description: The stop price. Required if the order type is `STOP_LOSS_MARKET`, `STOP_LOSS_LIMIT`.
-          type: string
+          type: [string, "null"]
           format: decimal
           example: ""
-          nullable: true
         price_effect:
-          nullable: true
           example: DEBIT
-          allOf:
+          anyOf:
             - $ref: "#/components/schemas/MlegPriceEffectStrict"
+            - type: "null"
         legs:
           type: array
           items:
@@ -9077,22 +8824,20 @@ components:
           $ref: "#/components/schemas/TimeInForceStrict"
         price:
           description: The limit price for `Limit` and `StopLimit` orders.
-          type: number
+          type: [number, "null"]
           example: 31.33
-          nullable: true
         symbol:
           description: The security's trading ticker symbol. Use the OCC symbol to replace an option order.
           type: string
           example: AAPL
         stop:
           description: The price at which a stop order is triggered for `Stop` and `StopLimit` orders.
-          type: number
+          type: [number, "null"]
           example: 31.33
-          nullable: true
         units:
-          nullable: true
-          allOf:
+          anyOf:
             - $ref: "#/components/schemas/Units"
+            - type: "null"
     ManualTradeFormWithOptions:
       description: Inputs for placing an order with the brokerage.
       type: object
@@ -9108,14 +8853,13 @@ components:
           $ref: "#/components/schemas/ActionStrictWithOptions"
         universal_symbol_id:
           description: The universal symbol ID of the security to trade. Must be 'null' if `symbol` is provided, otherwise must be provided.
-          nullable: true
-          allOf:
+          anyOf:
             - $ref: "#/components/schemas/UniversalSymbolID"
+            - type: "null"
         symbol:
           description: The security's trading ticker symbol. If 'symbol' is provided, then 'universal_symbol_id' must be 'null'.
-          type: string
+          type: [string, "null"]
           example: AAPL
-          nullable: true
         order_type:
           $ref: "#/components/schemas/OrderTypeStrict"
         time_in_force:
@@ -9124,33 +8868,30 @@ components:
           $ref: "#/components/schemas/TradingSession"
         expiry_date:
           description: Timestamp in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) format indicating when the order expires. Required when `time_in_force` is `GTD`. Include a timezone offset or `Z` for UTC; if no timezone is provided, UTC is assumed. GTD orders are only available on certain brokerages. Visit https://support.snaptrade.com/brokerages for brokerage support.
-          type: string
+          type: [string, "null"]
           format: date-time
           example: 2026-08-21T23:27:55.027Z
-          nullable: true
         price:
           description: The limit price for `Limit` and `StopLimit` orders.
-          type: number
+          type: [number, "null"]
           example: 31.33
-          nullable: true
         stop:
           description: The price at which a stop order is triggered for `Stop` and `StopLimit` orders.
-          type: number
+          type: [number, "null"]
           example: 31.33
-          nullable: true
         units:
           description: For Equity orders, this represents the number of shares for the order. This can be a decimal for fractional orders. Must be `null` if `notional_value` is provided. If placing an Option order, this field represents the number of contracts to buy or sell. (e.g., 1 contract = 100 shares).
-          nullable: true
-          allOf:
+          anyOf:
             - $ref: "#/components/schemas/Units"
+            - type: "null"
         notional_value:
-          nullable: true
-          allOf:
+          anyOf:
             - $ref: "#/components/schemas/NotionalValue"
+            - type: "null"
         client_order_id:
-          nullable: true
-          allOf:
+          anyOf:
             - $ref: "#/components/schemas/ClientOrderID"
+            - type: "null"
     ComplexOrderLeg:
       description: A single order within a complex group. For option OCOs, each peer trades one option contract type.
       type: object
@@ -9185,14 +8926,12 @@ components:
           $ref: "#/components/schemas/TimeInForceStrict"
         price:
           description: The limit price. Required when `order_type` is `Limit` or `StopLimit`.
-          type: number
+          type: [number, "null"]
           example: 31.33
-          nullable: true
         stop:
           description: The stop trigger price. Required when `order_type` is `Stop` or `StopLimit`.
-          type: number
+          type: [number, "null"]
           example: 29.50
-          nullable: true
     ManualTradeFormComplex:
       description: Request body for placing a complex conditional order (OCO, OTO, or OTOCO).
       type: object
@@ -9222,9 +8961,9 @@ components:
           items:
             $ref: "#/components/schemas/ComplexOrderLeg"
         client_order_id:
-          nullable: true
-          allOf:
+          anyOf:
             - $ref: "#/components/schemas/ClientOrderID"
+            - type: "null"
     ComplexOrderResponse:
       description: |
         Response returned after successfully placing a complex order. AccountOrderRecord rows
@@ -9245,8 +8984,7 @@ components:
             The brokerage-assigned identifier that links all legs of this complex order together.
             Each leg will eventually appear as a separate AccountOrderRecord sharing this value.
             May be null if the brokerage does not return a group identifier.
-          type: string
-          nullable: true
+          type: [string, "null"]
           example: "1234567890"
     ManualTradeFormBracket:
       description: Inputs for placing an order with the brokerage.
@@ -9269,14 +9007,12 @@ components:
           $ref: "#/components/schemas/TimeInForceStrict"
         price:
           description: The limit price for `Limit` and `StopLimit` orders.
-          type: number
+          type: [number, "null"]
           example: 31.33
-          nullable: true
         stop:
           description: The price at which a stop order is triggered for `Stop` and `StopLimit` orders.
-          type: number
+          type: [number, "null"]
           example: 31.33
-          nullable: true
         units:
           $ref: "#/components/schemas/Units"
         stop_loss:
@@ -9287,9 +9023,8 @@ components:
       type: object
       properties:
         wait_to_confirm:
-          nullable: true
           example: true
-          type: boolean
+          type: [boolean, "null"]
           description: Optional, defaults to true. Determines if a wait is performed to check on order status. If false, latency will be reduced but orders returned will be more likely to be of status `PENDING` as we will not wait to check on the status before responding to the request.
     CryptoTradingInstrument:
       type: object
@@ -9343,25 +9078,21 @@ components:
           example: AAPL
         exchange_mic:
           description: The MIC code of the exchange where the instrument is traded.
-          type: string
+          type: [string, "null"]
           example: XNAS
-          nullable: true
         tradeable:
           description: Whether the instrument is tradeable through the brokerage. `null` if the tradeability is unknown.
-          type: boolean
+          type: [boolean, "null"]
           example: true
-          nullable: true
         fractionable:
           description: Whether the instrument allows fractional units. `null` if the fractionability is unknown.
-          type: boolean
+          type: [boolean, "null"]
           example: true
-          nullable: true
         universal_symbol_id:
           description: The universal symbol ID of the instrument. This is the ID used to reference the instrument in SnapTrade API calls.
-          type: string
+          type: [string, "null"]
           format: uuid
           example: 2bcd7cc3-e922-4976-bce1-9858296801c3
-          nullable: true
     MlegTradingInstrument:
       type: object
       required:
@@ -9388,8 +9119,7 @@ components:
         - StopLimit
         - Stop
     OrderType:
-      type: string
-      nullable: true
+      type: [string, "null"]
       description: Order Type potential values include (but are not limited to)
         - Limit
         - Market
@@ -9524,8 +9254,7 @@ components:
       example: 10.5
     Price:
       description: Trade Price if limit or stop limit order
-      type: number
-      nullable: true
+      type: [number, "null"]
       example: 31.33
     NotionalValue:
       description: Total notional amount for the order. Must be `null` if `units` is provided. Can only work with `Market` for `order_type` and `Day` for `time_in_force`. This is only available for certain brokerages. Please check the [integrations doc](https://support.snaptrade.com/brokerages-table?v=e7bbcbf9f272441593f93decde660687) for more information.
@@ -9541,8 +9270,7 @@ components:
           type: string
           example: "48.55"
         limit_price:
-          type: string
-          nullable: true
+          type: [string, "null"]
           example: "48.50"
     TakeProfit:
       description: Takes in a string value for limit_price
@@ -9558,8 +9286,7 @@ components:
         for Wealthsimple multi-leg placement and OAuth requests. Otherwise, forwarding
         and duplicate prevention depend on the endpoint and brokerage. Refer to the
         request schema and per-brokerage documentation for behavior on duplicate submission.
-      nullable: true
-      type: string
+      type: [string, "null"]
       format: uuid
       example: "550e8400-e29b-41d4-a716-446655440000"
     CryptocurrencySymbol:
@@ -9599,9 +9326,9 @@ components:
         quote:
           $ref: "#/components/schemas/CryptocurrencyQuoteSymbol"
         increment:
-          nullable: true
-          allOf:
+          anyOf:
             - $ref: "#/components/schemas/CryptocurrencyIncrement"
+            - type: "null"
     CryptocurrencyPairQuote:
       type: object
       required: ["bid", "ask"]
@@ -9649,9 +9376,9 @@ components:
         brokerage_order_id:
           $ref: "#/components/schemas/BrokerageOrderID"
         order:
-          nullable: true
-          allOf:
+          anyOf:
             - $ref: "#/components/schemas/AccountOrderRecord"
+            - type: "null"
     CancelOrderResponse:
       type: object
       required:
@@ -9660,8 +9387,7 @@ components:
         brokerage_order_id:
           $ref: "#/components/schemas/BrokerageOrderID"
         raw_response:
-          type: object
-          nullable: true
+          type: [object, "null"]
           description: The raw response from the brokerage.
           example: {
             "order_id": "1234567890",
@@ -9719,8 +9445,7 @@ components:
       required: [transaction_id, type, date, description, instrument, priced_in, amount, price, units, fee, fx_rate]
       properties:
         transaction_id:
-          type: string
-          nullable: true
+          type: [string, "null"]
           description: A stable and unique transaction id when available
           example: TXN-20261116-003
         type:
@@ -9764,23 +9489,22 @@ components:
           example: Bought 2 AAPL shares
         instrument:
           description: Instrument involved in the transaction. Null when the activity has no identifiable instrument, as with a cash deposit.
-          nullable: true
-          allOf:
+          anyOf:
             - $ref: "#/components/schemas/Instrument"
+            - type: "null"
         priced_in:
           description: Denomination of amount, price and fee. A fiat currency or a crypto quote asset, independent of the instrument's listing currency. Null when unknown.
-          nullable: true
-          allOf:
+          anyOf:
             - $ref: "#/components/schemas/PricedInInstrument"
+            - type: "null"
         amount:
           type: string
           format: decimal
           description: The amount of the transaction denominated in `priced_in`. This can be positive or negative. In general, transactions that positively affect the account balance (like sell, deposits, dividends, etc) will have a positive amount, while transactions that negatively affect the account balance (like buy, withdrawals, fees, etc) will have a negative amount.
           example: "-651.3"
         price:
-          type: string
+          type: [string, "null"]
           format: decimal
-          nullable: true
           description: The price of the security for the transaction. This is mostly applicable to `BUY`, `SELL`, and `DIVIDEND` transactions. For option transactions, this represents the price per share of the option contract.
           example: "325"
         units:
@@ -9794,9 +9518,8 @@ components:
           description: Recorded fee. Some missing brokerage fees are stored as zero.
           example: "1.3"
         fx_rate:
-          type: string
+          type: [string, "null"]
           format: decimal
-          nullable: true
           description: Foreign exchange rate recorded for the transaction, when available.
           example: "1.032"
     PaginatedUniversalActivity:
@@ -9815,9 +9538,9 @@ components:
       properties:
         instrument:
           description: The resolved futures or futures-option contract, including its underlying future for an option. Null for other activities or when the contract could not be identified.
-          nullable: true
-          allOf:
+          anyOf:
             - $ref: "#/components/schemas/Instrument"
+            - type: "null"
         id:
           description: |
             Unique identifier for the transaction. This is the ID used to reference the transaction in SnapTrade.
@@ -9827,19 +9550,19 @@ components:
           example: 2f7dc9b3-5c33-4668-3440-2b31e056ebe6
         symbol:
           description: The security for the transaction. The field is `null` if the transaction is not related to a security (like a deposit, withdrawal, fee, etc). SnapTrade does a best effort to map the brokerage's symbol. In cases where the brokerage symbol is not recognized, the field will be set to `null`.
-          nullable: true
-          allOf:
+          anyOf:
             - $ref: "#/components/schemas/Symbol"
+            - type: "null"
         currency_universal_symbol:
           description: The quote security for the transaction when `price`, `amount`, and `fee` are denominated in a security instead of a fiat currency. This is most common for cryptocurrency trades. The field is `null` when the transaction is denominated in `currency`.
-          nullable: true
-          allOf:
+          anyOf:
             - $ref: "#/components/schemas/Symbol"
+            - type: "null"
         option_symbol:
           description: The option security for the transaction. The field is `null` if the transaction is not related to an option security (like a deposit, withdrawal, fee, etc). SnapTrade does a best effort to map the brokerage's option symbol. In cases where the brokerage option symbol is not recognized, the field will be set to `null`.
-          nullable: true
-          allOf:
+          anyOf:
             - $ref: "#/components/schemas/OptionsSymbol"
+            - type: "null"
         price:
           description: The price of the security for the transaction. This is mostly applicable to `BUY`, `SELL`, and `DIVIDEND` transactions. For option transactions, this represents the price per share of the option contract.
           type: number
@@ -9850,14 +9573,13 @@ components:
           example: 5.2
         amount:
           description: The amount of the transaction denominated in `currency`. This can be positive or negative. In general, transactions that positively affect the account balance (like sell, deposits, dividends, etc) will have a positive amount, while transactions that negatively affect the account balance (like buy, withdrawals, fees, etc) will have a negative amount.
-          type: number
+          type: [number, "null"]
           example: 263.82
-          nullable: true
         currency:
           description: The currency in which the transaction `price`, `amount`, and `fee` are denominated. This is `null` when those values are denominated in `currency_universal_symbol`.
-          nullable: true
-          allOf:
+          anyOf:
             - $ref: "#/components/schemas/Currency"
+            - type: "null"
         type:
           type: string
           description: |
@@ -9899,10 +9621,9 @@ components:
           example: WALT DISNEY UNIT DIST ON 21 SHS REC 12/31/21 PAY 01/06/22
         trade_date:
           description: The recorded time for the transaction. The granularity of this timestamp depends on the brokerage. Some brokerages provide the exact time of the transaction, while others provide only the date. Please check the [integrations page](https://support.snaptrade.com/brokerages-table?v=6fab8012ade6441fa0c6d9af9c55ce3a) for the specific brokerage to see the granularity of the timestamps. Note that even though the field is named `trade_date`, it can represent any type of transaction, not just trades.
-          type: string
+          type: [string, "null"]
           format: date-time
           example: 2024-03-22T16:27:55Z
-          nullable: true
         settlement_date:
           description: The date on which the transaction is settled.
           type: string
@@ -9913,17 +9634,15 @@ components:
           type: number
           example: 0
         fx_rate:
-          type: number
+          type: [number, "null"]
           example: 1.032
-          nullable: true
           description: The forex conversion rate involved in the transaction if provided by the brokerage. Used in cases where securities of one currency are purchased in a different currency, and the forex conversion is automatic. In those cases, price, amount and fee will be in the top level currency (activity -> currency)
         institution:
           description: The institution that the transaction is associated with. This is usually the brokerage name.
           type: string
           example: Robinhood
         external_reference_id:
-          type: string
-          nullable: true
+          type: [string, "null"]
           description: A stable and unique transaction id when available
           example: 2f7dc9b3-5c33-4668-3440-2b31e056ebe6
     UniversalActivity:
@@ -9941,19 +9660,19 @@ components:
           $ref: "#/components/schemas/AccountSimple"
         symbol:
           description: The security for the transaction. The field is `null` if the transaction is not related to a security (like a deposit, withdrawal, fee, etc). SnapTrade does a best effort to map the brokerage's symbol. In cases where the brokerage symbol is not recognized, the field will be set to `null`.
-          nullable: true
-          allOf:
+          anyOf:
             - $ref: "#/components/schemas/Symbol"
+            - type: "null"
         currency_universal_symbol:
           description: The quote security for the transaction when `price`, `amount`, and `fee` are denominated in a security instead of a fiat currency. This is most common for cryptocurrency trades. The field is `null` when the transaction is denominated in `currency`.
-          nullable: true
-          allOf:
+          anyOf:
             - $ref: "#/components/schemas/Symbol"
+            - type: "null"
         option_symbol:
           description: The option security for the transaction. The field is `null` if the transaction is not related to an option security (like a deposit, withdrawal, fee, etc). SnapTrade does a best effort to map the brokerage's option symbol. In cases where the brokerage option symbol is not recognized, the field will be set to `null`.
-          nullable: true
-          allOf:
+          anyOf:
             - $ref: "#/components/schemas/OptionsSymbol"
+            - type: "null"
         price:
           description: The price of the security for the transaction. This is mostly applicable to `BUY`, `SELL`, and `DIVIDEND` transactions.
           type: number
@@ -9964,14 +9683,13 @@ components:
           example: 5.2
         amount:
           description: The amount of the transaction denominated in `currency`. This can be positive or negative. In general, transactions that positively affect the account balance (like sell, deposits, dividends, etc) will have a positive amount, while transactions that negatively affect the account balance (like buy, withdrawals, fees, etc) will have a negative amount.
-          type: number
+          type: [number, "null"]
           example: 263.82
-          nullable: true
         currency:
           description: The currency in which the transaction `price`, `amount`, and `fee` are denominated. This is `null` when those values are denominated in `currency_universal_symbol`.
-          nullable: true
-          allOf:
+          anyOf:
             - $ref: "#/components/schemas/Currency"
+            - type: "null"
         type:
           type: string
           description: |
@@ -10006,10 +9724,9 @@ components:
           example: WALT DISNEY UNIT DIST ON 21 SHS REC 12/31/21 PAY 01/06/22
         trade_date:
           description: The recorded time for the transaction. The granularity of this timestamp depends on the brokerage. Some brokerages provide the exact time of the transaction, while others provide only the date. Please check the [integrations page](https://support.snaptrade.com/brokerages-table?v=6fab8012ade6441fa0c6d9af9c55ce3a) for the specific brokerage to see the granularity of the timestamps. Note that even though the field is named `trade_date`, it can represent any type of transaction, not just trades.
-          type: string
+          type: [string, "null"]
           format: date-time
           example: 2024-03-22T16:27:55Z
-          nullable: true
         settlement_date:
           description: The date on which the transaction is settled.
           type: string
@@ -10020,17 +9737,15 @@ components:
           type: number
           example: 0
         fx_rate:
-          type: number
+          type: [number, "null"]
           example: 1.032
-          nullable: true
           description: The forex conversion rate involved in the transaction if provided by the brokerage. Used in cases where securities of one currency are purchased in a different currency, and the forex conversion is automatic. In those cases, price, amount and fee will be in the top level currency (activity -> currency)
         institution:
           description: The institution that the transaction is associated with. This is usually the brokerage name.
           type: string
           example: Robinhood
         external_reference_id:
-          type: string
-          nullable: true
+          type: [string, "null"]
           description: Reference ID from brokerage used to identify related transactions. For example if an order comprises of several transactions (buy, fee, fx), they can be grouped if they share the same `external_reference_id`
           example: 2f7dc9b3-5c33-4668-3440-2b31e056ebe6
     FigiInstrument:
@@ -10039,14 +9754,12 @@ components:
       properties:
         figi_code:
           description: This identifier is unique per security per trading venue. See section 1.4.1 of the [FIGI Standard](https://www.openfigi.com/assets/local/figi-allocation-rules.pdf) for more information.
-          type: string
+          type: [string, "null"]
           example: BBG000B9Y5X2
-          nullable: true
         figi_share_class:
           description: This enables users to link multiple FIGIs for the same security in order to obtain an aggregated view across all countries and all exchanges. For example, `AAPL` has a different FIGI for each exchange/trading venue it is traded on. The `figi_share_class` is the same for all of these FIGIs. See section 1.4.3 of the [FIGI Standard](https://www.openfigi.com/assets/local/figi-allocation-rules.pdf) for more information.
-          type: string
+          type: [string, "null"]
           example: BBG001S5N8V8
-          nullable: true
     UniversalSymbol:
       description: Uniquely describes a single security + exchange combination across all brokerages.
       type: object
@@ -10063,9 +9776,8 @@ components:
           example: VAB
         description:
           description: A human-readable description of the security. This is usually the company name or ETF name.
-          type: string
+          type: [string, "null"]
           example: VANGUARD CDN AGGREGATE BOND INDEX ETF
-          nullable: true
         currency:
           description: The currency in which the security is traded.
           allOf:
@@ -10078,13 +9790,12 @@ components:
           $ref: "#/components/schemas/SecurityType"
         figi_code:
           description: This identifier is unique per security per trading venue. See section 1.4.1 of the [FIGI Standard](https://www.openfigi.com/assets/local/figi-allocation-rules.pdf) for more information. This value should be the same as the `figi_code` in the `figi_instrument` child property.
-          type: string
+          type: [string, "null"]
           example: BBG000B9XRY4
-          nullable: true
         figi_instrument:
-          nullable: true
-          allOf:
+          anyOf:
             - $ref: "#/components/schemas/FigiInstrument"
+            - type: "null"
         currencies:
           deprecated: true
           description: This field is deprecated and should not be used. Please reach out to SnapTrade support if you have a valid use case for this.
@@ -10115,9 +9826,8 @@ components:
           example: VAB
         description:
           description: A human-readable description of the security. This is usually the company name or ETF name.
-          type: string
+          type: [string, "null"]
           example: SPDR S&P 500 ETF Trust
-          nullable: true
         currency:
           description: The currency in which the security is traded.
           allOf:
@@ -10132,13 +9842,12 @@ components:
             - $ref: "#/components/schemas/SecurityType"
         figi_code:
           description: This identifier is unique per security per trading venue. See section 1.4.1 of the [FIGI Standard](https://www.openfigi.com/assets/local/figi-allocation-rules.pdf) for more information. This value should be the same as the `figi_code` in the `figi_instrument` child property.
-          type: string
+          type: [string, "null"]
           example: BBG000B9XRY4
-          nullable: true
         figi_instrument:
-          nullable: true
-          allOf:
+          anyOf:
             - $ref: "#/components/schemas/FigiInstrument"
+            - type: "null"
         currencies:
           deprecated: true
           description: This field is deprecated and should not be used. Please reach out to SnapTrade support if you have a valid use case for this.

@@ -105,6 +105,11 @@ public class SimpleTradeForm {
         return OrderTypeEnum.fromValue(value);
       }
     }
+
+    public static void validateJsonElement(JsonElement jsonElement) throws IOException {
+      String value = jsonElement.getAsString();
+      OrderTypeEnum.fromValue(value);
+    }
   }
 
   public static final String SERIALIZED_NAME_ORDER_TYPE = "order_type";
@@ -161,6 +166,11 @@ public class SimpleTradeForm {
         String value =  jsonReader.nextString();
         return TimeInForceEnum.fromValue(value);
       }
+    }
+
+    public static void validateJsonElement(JsonElement jsonElement) throws IOException {
+      String value = jsonElement.getAsString();
+      TimeInForceEnum.fromValue(value);
     }
   }
 
@@ -227,6 +237,11 @@ public class SimpleTradeForm {
         return PriceEffectEnum.fromValue(value);
       }
     }
+
+    public static void validateJsonElement(JsonElement jsonElement) throws IOException {
+      String value = jsonElement.getAsString();
+      PriceEffectEnum.fromValue(value);
+    }
   }
 
   public static final String SERIALIZED_NAME_PRICE_EFFECT = "price_effect";
@@ -289,6 +304,11 @@ public class SimpleTradeForm {
         String value =  jsonReader.nextString();
         return TradingSessionEnum.fromValue(value);
       }
+    }
+
+    public static void validateJsonElement(JsonElement jsonElement) throws IOException {
+      String value = jsonElement.getAsString();
+      TradingSessionEnum.fromValue(value);
     }
   }
 
@@ -521,7 +541,7 @@ public class SimpleTradeForm {
    * @return expiryDate
   **/
   @javax.annotation.Nullable
-  @ApiModelProperty(example = "2026-12-18T20:00Z", value = "ISO 8601 expiry timestamp, required for gtd and invalid with other durations. A missing timezone is treated as UTC. Availability depends on the brokerage. TradeStation accepts it for extended-session equity orders.")
+  @ApiModelProperty(example = "2026-12-18T20:00:00Z", value = "ISO 8601 expiry timestamp, required for gtd and invalid with other durations. A missing timezone is treated as UTC. Availability depends on the brokerage. TradeStation accepts it for extended-session equity orders.")
 
   public OffsetDateTime getExpiryDate() {
     return expiryDate;

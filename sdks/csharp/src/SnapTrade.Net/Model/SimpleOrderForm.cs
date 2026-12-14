@@ -150,7 +150,7 @@ namespace SnapTrade.Net.Model
         /// <param name="stopPrice">The stop price. Required if the order type is &#x60;STOP_LOSS_MARKET&#x60;, &#x60;STOP_LOSS_LIMIT&#x60;, &#x60;TAKE_PROFIT_MARKET&#x60; or &#x60;TAKE_PROFIT_LIMIT&#x60;..</param>
         /// <param name="postOnly">Valid and required only for order type &#x60;LIMIT&#x60;. If true orders that would be filled immediately are rejected to avoid incurring TAKER fees. .</param>
         /// <param name="expirationDate">The expiration date of the order. Required if the time_in_force is &#x60;GTD&#x60;..</param>
-        public SimpleOrderForm(TradingInstrument instrument = default(TradingInstrument), ActionStrict side = default(ActionStrict), TypeEnum type = default(TypeEnum), TimeInForceEnum timeInForce = default(TimeInForceEnum), decimal amount = default(decimal), decimal limitPrice = default(decimal), decimal stopPrice = default(decimal), bool postOnly = default(bool), DateTime expirationDate = default(DateTime)) : base()
+        public SimpleOrderForm(TradingInstrument instrument = default(TradingInstrument), ActionStrict side = default(ActionStrict), TypeEnum type = default(TypeEnum), TimeInForceEnum timeInForce = default(TimeInForceEnum), decimal amount = default(decimal), decimal limitPrice = default(decimal), decimal stopPrice = default(decimal), bool postOnly = default(bool), DateTime expirationDate = default(DateTime))
         {
             // to ensure "instrument" is required (not null)
             if (instrument == null)
@@ -227,7 +227,6 @@ namespace SnapTrade.Net.Model
         {
             StringBuilder sb = new StringBuilder();
             sb.Append("class SimpleOrderForm {\n");
-            sb.Append("  ").Append(base.ToString().Replace("\n", "\n  ")).Append("\n");
             sb.Append("  Instrument: ").Append(Instrument).Append("\n");
             sb.Append("  Side: ").Append(Side).Append("\n");
             sb.Append("  Type: ").Append(Type).Append("\n");
@@ -246,7 +245,7 @@ namespace SnapTrade.Net.Model
         /// Returns the JSON string presentation of the object
         /// </summary>
         /// <returns>JSON string presentation of the object</returns>
-        public string ToJson()
+        public virtual string ToJson()
         {
             return Newtonsoft.Json.JsonConvert.SerializeObject(this, Newtonsoft.Json.Formatting.Indented);
         }
@@ -272,40 +271,40 @@ namespace SnapTrade.Net.Model
             {
                 return false;
             }
-            return base.Equals(input) && 
+            return 
                 (
                     this.Instrument == input.Instrument ||
                     (this.Instrument != null &&
                     this.Instrument.Equals(input.Instrument))
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.Side == input.Side ||
                     this.Side.Equals(input.Side)
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.Type == input.Type ||
                     this.Type.Equals(input.Type)
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.TimeInForce == input.TimeInForce ||
                     this.TimeInForce.Equals(input.TimeInForce)
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.Amount == input.Amount ||
                     this.Amount.Equals(input.Amount)
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.LimitPrice == input.LimitPrice ||
                     this.LimitPrice.Equals(input.LimitPrice)
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.StopPrice == input.StopPrice ||
                     this.StopPrice.Equals(input.StopPrice)
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.PostOnly == input.PostOnly ||
                     this.PostOnly.Equals(input.PostOnly)
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.ExpirationDate == input.ExpirationDate ||
                     (this.ExpirationDate != null &&
@@ -322,7 +321,7 @@ namespace SnapTrade.Net.Model
         {
             unchecked // Overflow is fine, just wrap
             {
-                int hashCode = base.GetHashCode();
+                int hashCode = 41;
                 if (this.Instrument != null)
                 {
                     hashCode = (hashCode * 59) + this.Instrument.GetHashCode();
@@ -337,10 +336,6 @@ namespace SnapTrade.Net.Model
                 if (this.ExpirationDate != null)
                 {
                     hashCode = (hashCode * 59) + this.ExpirationDate.GetHashCode();
-                }
-                if (this.AdditionalProperties != null)
-                {
-                    hashCode = (hashCode * 59) + this.AdditionalProperties.GetHashCode();
                 }
                 return hashCode;
             }

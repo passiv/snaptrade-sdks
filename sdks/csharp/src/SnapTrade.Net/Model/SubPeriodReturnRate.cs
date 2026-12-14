@@ -38,7 +38,7 @@ namespace SnapTrade.Net.Model
         /// <param name="periodStart">Date used to specify timeframe for a reporting call (in YYYY-MM-DD format). These dates are inclusive..</param>
         /// <param name="periodEnd">Date used to specify timeframe for a reporting call (in YYYY-MM-DD format). These dates are inclusive..</param>
         /// <param name="rateOfReturn">The return rate for the given period.</param>
-        public SubPeriodReturnRate(DateTime periodStart = default(DateTime), DateTime periodEnd = default(DateTime), double? rateOfReturn = default(double?)) : base()
+        public SubPeriodReturnRate(DateTime periodStart = default(DateTime), DateTime periodEnd = default(DateTime), double? rateOfReturn = default(double?))
         {
             this.PeriodStart = periodStart;
             this.PeriodEnd = periodEnd;
@@ -83,7 +83,6 @@ namespace SnapTrade.Net.Model
         {
             StringBuilder sb = new StringBuilder();
             sb.Append("class SubPeriodReturnRate {\n");
-            sb.Append("  ").Append(base.ToString().Replace("\n", "\n  ")).Append("\n");
             sb.Append("  PeriodStart: ").Append(PeriodStart).Append("\n");
             sb.Append("  PeriodEnd: ").Append(PeriodEnd).Append("\n");
             sb.Append("  RateOfReturn: ").Append(RateOfReturn).Append("\n");
@@ -96,7 +95,7 @@ namespace SnapTrade.Net.Model
         /// Returns the JSON string presentation of the object
         /// </summary>
         /// <returns>JSON string presentation of the object</returns>
-        public string ToJson()
+        public virtual string ToJson()
         {
             return Newtonsoft.Json.JsonConvert.SerializeObject(this, Newtonsoft.Json.Formatting.Indented);
         }
@@ -122,17 +121,17 @@ namespace SnapTrade.Net.Model
             {
                 return false;
             }
-            return base.Equals(input) && 
+            return 
                 (
                     this.PeriodStart == input.PeriodStart ||
                     (this.PeriodStart != null &&
                     this.PeriodStart.Equals(input.PeriodStart))
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.PeriodEnd == input.PeriodEnd ||
                     (this.PeriodEnd != null &&
                     this.PeriodEnd.Equals(input.PeriodEnd))
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.RateOfReturn == input.RateOfReturn ||
                     (this.RateOfReturn != null &&
@@ -149,7 +148,7 @@ namespace SnapTrade.Net.Model
         {
             unchecked // Overflow is fine, just wrap
             {
-                int hashCode = base.GetHashCode();
+                int hashCode = 41;
                 if (this.PeriodStart != null)
                 {
                     hashCode = (hashCode * 59) + this.PeriodStart.GetHashCode();
@@ -161,10 +160,6 @@ namespace SnapTrade.Net.Model
                 if (this.RateOfReturn != null)
                 {
                     hashCode = (hashCode * 59) + this.RateOfReturn.GetHashCode();
-                }
-                if (this.AdditionalProperties != null)
-                {
-                    hashCode = (hashCode * 59) + this.AdditionalProperties.GetHashCode();
                 }
                 return hashCode;
             }

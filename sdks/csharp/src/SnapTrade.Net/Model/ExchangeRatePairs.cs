@@ -38,7 +38,7 @@ namespace SnapTrade.Net.Model
         /// <param name="src">src.</param>
         /// <param name="dst">dst.</param>
         /// <param name="exchangeRate">exchangeRate.</param>
-        public ExchangeRatePairs(Currency src = default(Currency), Currency dst = default(Currency), double exchangeRate = default(double)) : base()
+        public ExchangeRatePairs(Currency src = default(Currency), Currency dst = default(Currency), double exchangeRate = default(double))
         {
             this.Src = src;
             this.Dst = dst;
@@ -78,7 +78,6 @@ namespace SnapTrade.Net.Model
         {
             StringBuilder sb = new StringBuilder();
             sb.Append("class ExchangeRatePairs {\n");
-            sb.Append("  ").Append(base.ToString().Replace("\n", "\n  ")).Append("\n");
             sb.Append("  Src: ").Append(Src).Append("\n");
             sb.Append("  Dst: ").Append(Dst).Append("\n");
             sb.Append("  ExchangeRate: ").Append(ExchangeRate).Append("\n");
@@ -91,7 +90,7 @@ namespace SnapTrade.Net.Model
         /// Returns the JSON string presentation of the object
         /// </summary>
         /// <returns>JSON string presentation of the object</returns>
-        public string ToJson()
+        public virtual string ToJson()
         {
             return Newtonsoft.Json.JsonConvert.SerializeObject(this, Newtonsoft.Json.Formatting.Indented);
         }
@@ -117,17 +116,17 @@ namespace SnapTrade.Net.Model
             {
                 return false;
             }
-            return base.Equals(input) && 
+            return 
                 (
                     this.Src == input.Src ||
                     (this.Src != null &&
                     this.Src.Equals(input.Src))
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.Dst == input.Dst ||
                     (this.Dst != null &&
                     this.Dst.Equals(input.Dst))
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.ExchangeRate == input.ExchangeRate ||
                     this.ExchangeRate.Equals(input.ExchangeRate)
@@ -143,7 +142,7 @@ namespace SnapTrade.Net.Model
         {
             unchecked // Overflow is fine, just wrap
             {
-                int hashCode = base.GetHashCode();
+                int hashCode = 41;
                 if (this.Src != null)
                 {
                     hashCode = (hashCode * 59) + this.Src.GetHashCode();
@@ -153,10 +152,6 @@ namespace SnapTrade.Net.Model
                     hashCode = (hashCode * 59) + this.Dst.GetHashCode();
                 }
                 hashCode = (hashCode * 59) + this.ExchangeRate.GetHashCode();
-                if (this.AdditionalProperties != null)
-                {
-                    hashCode = (hashCode * 59) + this.AdditionalProperties.GetHashCode();
-                }
                 return hashCode;
             }
         }

@@ -104,6 +104,11 @@ public class RateOfReturnObject {
         return TimeframeEnum.fromValue(value);
       }
     }
+
+    public static void validateJsonElement(JsonElement jsonElement) throws IOException {
+      String value = jsonElement.getAsString();
+      TimeframeEnum.fromValue(value);
+    }
   }
 
   public static final String SERIALIZED_NAME_TIMEFRAME = "timeframe";

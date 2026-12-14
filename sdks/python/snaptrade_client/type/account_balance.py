@@ -21,7 +21,7 @@ class RequiredAccountBalance(TypedDict):
 
 class OptionalAccountBalance(TypedDict, total=False):
     # Total market value of this account (includes cash, equity, fixed income, etc). This value is directly obtained from the brokerage and should reflect the most accurate value of the account.
-    total: typing.Union[bool, date, datetime, dict, float, int, list, str, None]
+    total: typing.Optional[typing.Dict[str, typing.Union[bool, date, datetime, dict, float, int, list, str, None]]]
 
 class AccountBalance(RequiredAccountBalance, OptionalAccountBalance):
     pass

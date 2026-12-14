@@ -30,14 +30,14 @@ func Test_snaptrade_AccountInformationApiService(t *testing.T) {
         /* TODO: ENG-1367 Fix parameter values for Go SDK generated tests
         request := client.AccountInformationApi.GetAccountActivities(
             "917c8734-8470-4a3e-a18f-57c3f2ee6631",
-            ""snaptrade-user-123"",
-            ""adf2aa34-8219-40f7-a6b3-60156985cc61"",
+            "snaptrade-user-123",
+            "adf2aa34-8219-40f7-a6b3-60156985cc61",
         )
-        request.StartDate(Mon Jan 24 00:00:00 UTC 2022)
-        request.EndDate(Mon Jan 24 00:00:00 UTC 2022)
+        request.StartDate("2022-01-24")
+        request.EndDate("2022-01-24")
         request.Offset(56)
         request.Limit(56)
-        request.Type(""BUY,SELL,DIVIDEND"")
+        request.Type("BUY,SELL,DIVIDEND")
         
         resp, httpRes, err := request.Execute()
 
@@ -50,8 +50,8 @@ func Test_snaptrade_AccountInformationApiService(t *testing.T) {
     t.Run("Test AccountInformationApiService GetAccountBalanceHistory", func(t *testing.T) {
         /* TODO: ENG-1367 Fix parameter values for Go SDK generated tests
         request := client.AccountInformationApi.GetAccountBalanceHistory(
-            ""snaptrade-user-123"",
-            ""adf2aa34-8219-40f7-a6b3-60156985cc61"",
+            "snaptrade-user-123",
+            "adf2aa34-8219-40f7-a6b3-60156985cc61",
             "917c8734-8470-4a3e-a18f-57c3f2ee6631",
         )
         
@@ -66,8 +66,8 @@ func Test_snaptrade_AccountInformationApiService(t *testing.T) {
     t.Run("Test AccountInformationApiService GetAccountBalancesV2", func(t *testing.T) {
         /* TODO: ENG-1367 Fix parameter values for Go SDK generated tests
         request := client.AccountInformationApi.GetAccountBalancesV2(
-            ""snaptrade-user-123"",
-            ""adf2aa34-8219-40f7-a6b3-60156985cc61"",
+            "snaptrade-user-123",
+            "adf2aa34-8219-40f7-a6b3-60156985cc61",
             "917c8734-8470-4a3e-a18f-57c3f2ee6631",
         )
         
@@ -82,8 +82,8 @@ func Test_snaptrade_AccountInformationApiService(t *testing.T) {
     t.Run("Test AccountInformationApiService GetAccountDetails", func(t *testing.T) {
         /* TODO: ENG-1367 Fix parameter values for Go SDK generated tests
         request := client.AccountInformationApi.GetAccountDetails(
-            ""snaptrade-user-123"",
-            ""adf2aa34-8219-40f7-a6b3-60156985cc61"",
+            "snaptrade-user-123",
+            "adf2aa34-8219-40f7-a6b3-60156985cc61",
             "917c8734-8470-4a3e-a18f-57c3f2ee6631",
         )
         
@@ -99,9 +99,9 @@ func Test_snaptrade_AccountInformationApiService(t *testing.T) {
         /* TODO: ENG-1367 Fix parameter values for Go SDK generated tests
         request := client.AccountInformationApi.GetAccountOrder(
             "917c8734-8470-4a3e-a18f-57c3f2ee6631",
-            ""66a033fa-da74-4fcf-b527-feefdec9257e"",
-            ""snaptrade-user-123"",
-            ""adf2aa34-8219-40f7-a6b3-60156985cc61"",
+            "66a033fa-da74-4fcf-b527-feefdec9257e",
+            "snaptrade-user-123",
+            "adf2aa34-8219-40f7-a6b3-60156985cc61",
         )
         
         resp, httpRes, err := request.Execute()
@@ -116,12 +116,12 @@ func Test_snaptrade_AccountInformationApiService(t *testing.T) {
         /* TODO: ENG-1367 Fix parameter values for Go SDK generated tests
         request := client.AccountInformationApi.GetAccountTransactions(
             "917c8734-8470-4a3e-a18f-57c3f2ee6631",
-            ""snaptrade-user-123"",
-            ""adf2aa34-8219-40f7-a6b3-60156985cc61"",
+            "snaptrade-user-123",
+            "adf2aa34-8219-40f7-a6b3-60156985cc61",
         )
-        request.StartDate(Mon Jan 24 00:00:00 UTC 2022)
-        request.EndDate(Mon Jan 24 00:00:00 UTC 2022)
-        request.Type(""BUY,DIVIDEND"")
+        request.StartDate("2022-01-24")
+        request.EndDate("2022-01-24")
+        request.Type("BUY,DIVIDEND")
         request.Offset(0)
         request.Limit(1000)
         
@@ -136,8 +136,8 @@ func Test_snaptrade_AccountInformationApiService(t *testing.T) {
     t.Run("Test AccountInformationApiService GetAllAccountOrders", func(t *testing.T) {
         /* TODO: ENG-1367 Fix parameter values for Go SDK generated tests
         request := client.AccountInformationApi.GetAllAccountOrders(
-            ""snaptrade-user-123"",
-            ""adf2aa34-8219-40f7-a6b3-60156985cc61"",
+            "snaptrade-user-123",
+            "adf2aa34-8219-40f7-a6b3-60156985cc61",
             "917c8734-8470-4a3e-a18f-57c3f2ee6631",
         )
         request.State("state_example")
@@ -154,8 +154,8 @@ func Test_snaptrade_AccountInformationApiService(t *testing.T) {
     t.Run("Test AccountInformationApiService GetAllAccountPositions", func(t *testing.T) {
         /* TODO: ENG-1367 Fix parameter values for Go SDK generated tests
         request := client.AccountInformationApi.GetAllAccountPositions(
-            ""snaptrade-user-123"",
-            ""adf2aa34-8219-40f7-a6b3-60156985cc61"",
+            "snaptrade-user-123",
+            "adf2aa34-8219-40f7-a6b3-60156985cc61",
             "917c8734-8470-4a3e-a18f-57c3f2ee6631",
         )
         
@@ -170,8 +170,8 @@ func Test_snaptrade_AccountInformationApiService(t *testing.T) {
     t.Run("Test AccountInformationApiService GetAllAccountRecentOrders", func(t *testing.T) {
         /* TODO: ENG-1367 Fix parameter values for Go SDK generated tests
         request := client.AccountInformationApi.GetAllAccountRecentOrders(
-            ""snaptrade-user-123"",
-            ""adf2aa34-8219-40f7-a6b3-60156985cc61"",
+            "snaptrade-user-123",
+            "adf2aa34-8219-40f7-a6b3-60156985cc61",
             "917c8734-8470-4a3e-a18f-57c3f2ee6631",
         )
         request.OnlyExecuted(true)
@@ -187,8 +187,8 @@ func Test_snaptrade_AccountInformationApiService(t *testing.T) {
     t.Run("Test AccountInformationApiService GetUserAccountBalance", func(t *testing.T) {
         /* TODO: ENG-1367 Fix parameter values for Go SDK generated tests
         request := client.AccountInformationApi.GetUserAccountBalance(
-            ""snaptrade-user-123"",
-            ""adf2aa34-8219-40f7-a6b3-60156985cc61"",
+            "snaptrade-user-123",
+            "adf2aa34-8219-40f7-a6b3-60156985cc61",
             "917c8734-8470-4a3e-a18f-57c3f2ee6631",
         )
         
@@ -203,8 +203,8 @@ func Test_snaptrade_AccountInformationApiService(t *testing.T) {
     t.Run("Test AccountInformationApiService GetUserAccountDetails", func(t *testing.T) {
         /* TODO: ENG-1367 Fix parameter values for Go SDK generated tests
         request := client.AccountInformationApi.GetUserAccountDetails(
-            ""snaptrade-user-123"",
-            ""adf2aa34-8219-40f7-a6b3-60156985cc61"",
+            "snaptrade-user-123",
+            "adf2aa34-8219-40f7-a6b3-60156985cc61",
             "917c8734-8470-4a3e-a18f-57c3f2ee6631",
         )
         
@@ -225,8 +225,8 @@ func Test_snaptrade_AccountInformationApiService(t *testing.T) {
         
         request := client.AccountInformationApi.GetUserAccountOrderDetail(
             "917c8734-8470-4a3e-a18f-57c3f2ee6631",
-            ""snaptrade-user-123"",
-            ""adf2aa34-8219-40f7-a6b3-60156985cc61"",
+            "snaptrade-user-123",
+            "adf2aa34-8219-40f7-a6b3-60156985cc61",
             accountInformationGetUserAccountOrderDetailRequest,
         )
         
@@ -241,8 +241,8 @@ func Test_snaptrade_AccountInformationApiService(t *testing.T) {
     t.Run("Test AccountInformationApiService GetUserAccountOrders", func(t *testing.T) {
         /* TODO: ENG-1367 Fix parameter values for Go SDK generated tests
         request := client.AccountInformationApi.GetUserAccountOrders(
-            ""snaptrade-user-123"",
-            ""adf2aa34-8219-40f7-a6b3-60156985cc61"",
+            "snaptrade-user-123",
+            "adf2aa34-8219-40f7-a6b3-60156985cc61",
             "917c8734-8470-4a3e-a18f-57c3f2ee6631",
         )
         request.State("state_example")
@@ -259,8 +259,8 @@ func Test_snaptrade_AccountInformationApiService(t *testing.T) {
     t.Run("Test AccountInformationApiService GetUserAccountRecentOrders", func(t *testing.T) {
         /* TODO: ENG-1367 Fix parameter values for Go SDK generated tests
         request := client.AccountInformationApi.GetUserAccountRecentOrders(
-            ""snaptrade-user-123"",
-            ""adf2aa34-8219-40f7-a6b3-60156985cc61"",
+            "snaptrade-user-123",
+            "adf2aa34-8219-40f7-a6b3-60156985cc61",
             "917c8734-8470-4a3e-a18f-57c3f2ee6631",
         )
         request.OnlyExecuted(true)
@@ -276,11 +276,11 @@ func Test_snaptrade_AccountInformationApiService(t *testing.T) {
     t.Run("Test AccountInformationApiService GetUserAccountReturnRates", func(t *testing.T) {
         /* TODO: ENG-1367 Fix parameter values for Go SDK generated tests
         request := client.AccountInformationApi.GetUserAccountReturnRates(
-            ""snaptrade-user-123"",
-            ""adf2aa34-8219-40f7-a6b3-60156985cc61"",
+            "snaptrade-user-123",
+            "adf2aa34-8219-40f7-a6b3-60156985cc61",
             "917c8734-8470-4a3e-a18f-57c3f2ee6631",
         )
-        request.Timeframes(""ALL,1Y"")
+        request.Timeframes("ALL,1Y")
         
         resp, httpRes, err := request.Execute()
 
@@ -294,8 +294,8 @@ func Test_snaptrade_AccountInformationApiService(t *testing.T) {
         /* TODO: ENG-1367 Fix parameter values for Go SDK generated tests
         request := client.AccountInformationApi.GetUserHoldings(
             "917c8734-8470-4a3e-a18f-57c3f2ee6631",
-            ""snaptrade-user-123"",
-            ""adf2aa34-8219-40f7-a6b3-60156985cc61"",
+            "snaptrade-user-123",
+            "adf2aa34-8219-40f7-a6b3-60156985cc61",
         )
         
         resp, httpRes, err := request.Execute()
@@ -309,8 +309,8 @@ func Test_snaptrade_AccountInformationApiService(t *testing.T) {
     t.Run("Test AccountInformationApiService ListAllUserAccounts", func(t *testing.T) {
         /* TODO: ENG-1367 Fix parameter values for Go SDK generated tests
         request := client.AccountInformationApi.ListAllUserAccounts(
-            ""snaptrade-user-123"",
-            ""adf2aa34-8219-40f7-a6b3-60156985cc61"",
+            "snaptrade-user-123",
+            "adf2aa34-8219-40f7-a6b3-60156985cc61",
         )
         
         resp, httpRes, err := request.Execute()
@@ -324,8 +324,8 @@ func Test_snaptrade_AccountInformationApiService(t *testing.T) {
     t.Run("Test AccountInformationApiService ListUserAccounts", func(t *testing.T) {
         /* TODO: ENG-1367 Fix parameter values for Go SDK generated tests
         request := client.AccountInformationApi.ListUserAccounts(
-            ""snaptrade-user-123"",
-            ""adf2aa34-8219-40f7-a6b3-60156985cc61"",
+            "snaptrade-user-123",
+            "adf2aa34-8219-40f7-a6b3-60156985cc61",
         )
         
         resp, httpRes, err := request.Execute()
@@ -339,9 +339,9 @@ func Test_snaptrade_AccountInformationApiService(t *testing.T) {
     t.Run("Test AccountInformationApiService UpdateUserAccount", func(t *testing.T) {
         /* TODO: ENG-1367 Fix parameter values for Go SDK generated tests
         request := client.AccountInformationApi.UpdateUserAccount(
-            ""snaptrade-user-123"",
-            ""adf2aa34-8219-40f7-a6b3-60156985cc61"",
-            ""38400000-8cf0-11bd-b23e-10b96e4ef00d"",
+            "snaptrade-user-123",
+            "adf2aa34-8219-40f7-a6b3-60156985cc61",
+            "38400000-8cf0-11bd-b23e-10b96e4ef00d",
         )
         
         resp, httpRes, err := request.Execute()

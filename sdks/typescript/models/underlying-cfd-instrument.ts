@@ -81,7 +81,6 @@ import { StockInstrument } from './stock-instrument';
 /**
  * @type UnderlyingCfdInstrument
  * The underlying instrument referenced by a CFD contract.
- * @export
  */
 export type UnderlyingCfdInstrument = { kind: 'adr' } & AdrInstrument | { kind: 'bond' } & OtherInstrument | { kind: 'cef' } & CefInstrument | { kind: 'crypto' } & CryptoInstrument | { kind: 'etf' } & EtfInstrument | { kind: 'index' } & IndexInstrument | { kind: 'mutualfund' } & MutualFundInstrument | { kind: 'other' } & OtherInstrument | { kind: 'preferred_stock' } & PreferredStockInstrument | { kind: 'stock' } & StockInstrument;
 

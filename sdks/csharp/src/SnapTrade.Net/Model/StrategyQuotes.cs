@@ -41,7 +41,7 @@ namespace SnapTrade.Net.Model
         /// <param name="askPrice">Trade Price if limit or stop limit order.</param>
         /// <param name="volatility">volatility.</param>
         /// <param name="greek">greek.</param>
-        public StrategyQuotes(OptionStrategy strategy = default(OptionStrategy), double? openPrice = default(double?), double? bidPrice = default(double?), double? askPrice = default(double?), double volatility = default(double), StrategyQuotesGreek greek = default(StrategyQuotesGreek)) : base()
+        public StrategyQuotes(OptionStrategy strategy = default(OptionStrategy), double? openPrice = default(double?), double? bidPrice = default(double?), double? askPrice = default(double?), double volatility = default(double), StrategyQuotesGreek greek = default(StrategyQuotesGreek))
         {
             this.Strategy = strategy;
             this.OpenPrice = openPrice;
@@ -105,7 +105,6 @@ namespace SnapTrade.Net.Model
         {
             StringBuilder sb = new StringBuilder();
             sb.Append("class StrategyQuotes {\n");
-            sb.Append("  ").Append(base.ToString().Replace("\n", "\n  ")).Append("\n");
             sb.Append("  Strategy: ").Append(Strategy).Append("\n");
             sb.Append("  OpenPrice: ").Append(OpenPrice).Append("\n");
             sb.Append("  BidPrice: ").Append(BidPrice).Append("\n");
@@ -121,7 +120,7 @@ namespace SnapTrade.Net.Model
         /// Returns the JSON string presentation of the object
         /// </summary>
         /// <returns>JSON string presentation of the object</returns>
-        public string ToJson()
+        public virtual string ToJson()
         {
             return Newtonsoft.Json.JsonConvert.SerializeObject(this, Newtonsoft.Json.Formatting.Indented);
         }
@@ -147,31 +146,31 @@ namespace SnapTrade.Net.Model
             {
                 return false;
             }
-            return base.Equals(input) && 
+            return 
                 (
                     this.Strategy == input.Strategy ||
                     (this.Strategy != null &&
                     this.Strategy.Equals(input.Strategy))
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.OpenPrice == input.OpenPrice ||
                     (this.OpenPrice != null &&
                     this.OpenPrice.Equals(input.OpenPrice))
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.BidPrice == input.BidPrice ||
                     (this.BidPrice != null &&
                     this.BidPrice.Equals(input.BidPrice))
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.AskPrice == input.AskPrice ||
                     (this.AskPrice != null &&
                     this.AskPrice.Equals(input.AskPrice))
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.Volatility == input.Volatility ||
                     this.Volatility.Equals(input.Volatility)
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.Greek == input.Greek ||
                     (this.Greek != null &&
@@ -188,7 +187,7 @@ namespace SnapTrade.Net.Model
         {
             unchecked // Overflow is fine, just wrap
             {
-                int hashCode = base.GetHashCode();
+                int hashCode = 41;
                 if (this.Strategy != null)
                 {
                     hashCode = (hashCode * 59) + this.Strategy.GetHashCode();
@@ -209,10 +208,6 @@ namespace SnapTrade.Net.Model
                 if (this.Greek != null)
                 {
                     hashCode = (hashCode * 59) + this.Greek.GetHashCode();
-                }
-                if (this.AdditionalProperties != null)
-                {
-                    hashCode = (hashCode * 59) + this.AdditionalProperties.GetHashCode();
                 }
                 return hashCode;
             }

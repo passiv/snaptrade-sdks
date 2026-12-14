@@ -67,7 +67,7 @@ namespace SnapTrade.Net.Model
         /// <param name="trail">trail (required).</param>
         /// <param name="limitPrice">The limit price that applies once triggered. (required).</param>
         /// <param name="stopPrice">The current trigger price, when the brokerage reports it..</param>
-        public TrailingStopLimitOrderType(KindEnum kind = default(KindEnum), TrailingStop trail = default(TrailingStop), decimal limitPrice = default(decimal), decimal? stopPrice = default(decimal?)) : base()
+        public TrailingStopLimitOrderType(KindEnum kind = default(KindEnum), TrailingStop trail = default(TrailingStop), decimal limitPrice = default(decimal), decimal? stopPrice = default(decimal?))
         {
             this.Kind = kind;
             // to ensure "trail" is required (not null)
@@ -117,7 +117,6 @@ namespace SnapTrade.Net.Model
         {
             StringBuilder sb = new StringBuilder();
             sb.Append("class TrailingStopLimitOrderType {\n");
-            sb.Append("  ").Append(base.ToString().Replace("\n", "\n  ")).Append("\n");
             sb.Append("  Kind: ").Append(Kind).Append("\n");
             sb.Append("  Trail: ").Append(Trail).Append("\n");
             sb.Append("  LimitPrice: ").Append(LimitPrice).Append("\n");
@@ -131,7 +130,7 @@ namespace SnapTrade.Net.Model
         /// Returns the JSON string presentation of the object
         /// </summary>
         /// <returns>JSON string presentation of the object</returns>
-        public string ToJson()
+        public virtual string ToJson()
         {
             return Newtonsoft.Json.JsonConvert.SerializeObject(this, Newtonsoft.Json.Formatting.Indented);
         }
@@ -157,20 +156,20 @@ namespace SnapTrade.Net.Model
             {
                 return false;
             }
-            return base.Equals(input) && 
+            return 
                 (
                     this.Kind == input.Kind ||
                     this.Kind.Equals(input.Kind)
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.Trail == input.Trail ||
                     (this.Trail != null &&
                     this.Trail.Equals(input.Trail))
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.LimitPrice == input.LimitPrice ||
                     this.LimitPrice.Equals(input.LimitPrice)
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.StopPrice == input.StopPrice ||
                     (this.StopPrice != null &&
@@ -187,7 +186,7 @@ namespace SnapTrade.Net.Model
         {
             unchecked // Overflow is fine, just wrap
             {
-                int hashCode = base.GetHashCode();
+                int hashCode = 41;
                 hashCode = (hashCode * 59) + this.Kind.GetHashCode();
                 if (this.Trail != null)
                 {
@@ -197,10 +196,6 @@ namespace SnapTrade.Net.Model
                 if (this.StopPrice != null)
                 {
                     hashCode = (hashCode * 59) + this.StopPrice.GetHashCode();
-                }
-                if (this.AdditionalProperties != null)
-                {
-                    hashCode = (hashCode * 59) + this.AdditionalProperties.GetHashCode();
                 }
                 return hashCode;
             }

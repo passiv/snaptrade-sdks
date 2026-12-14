@@ -43,7 +43,7 @@ namespace SnapTrade.Net.Model
         /// <param name="institutionName">institutionName.</param>
         /// <param name="syncStatus">syncStatus.</param>
         /// <param name="meta">meta.</param>
-        public SnapTradeHoldingsAccount(string id = default(string), BrokerageAuthorization brokerageAuthorization = default(BrokerageAuthorization), string portfolioGroup = default(string), string name = default(string), string number = default(string), string institutionName = default(string), AccountSyncStatus syncStatus = default(AccountSyncStatus), Dictionary<string, Object> meta = default(Dictionary<string, Object>)) : base()
+        public SnapTradeHoldingsAccount(string id = default(string), BrokerageAuthorization brokerageAuthorization = default(BrokerageAuthorization), string portfolioGroup = default(string), string name = default(string), string number = default(string), string institutionName = default(string), AccountSyncStatus syncStatus = default(AccountSyncStatus), Dictionary<string, Object> meta = default(Dictionary<string, Object>))
         {
             this.Id = id;
             this.BrokerageAuthorization = brokerageAuthorization;
@@ -118,7 +118,6 @@ namespace SnapTrade.Net.Model
         {
             StringBuilder sb = new StringBuilder();
             sb.Append("class SnapTradeHoldingsAccount {\n");
-            sb.Append("  ").Append(base.ToString().Replace("\n", "\n  ")).Append("\n");
             sb.Append("  Id: ").Append(Id).Append("\n");
             sb.Append("  BrokerageAuthorization: ").Append(BrokerageAuthorization).Append("\n");
             sb.Append("  PortfolioGroup: ").Append(PortfolioGroup).Append("\n");
@@ -136,7 +135,7 @@ namespace SnapTrade.Net.Model
         /// Returns the JSON string presentation of the object
         /// </summary>
         /// <returns>JSON string presentation of the object</returns>
-        public string ToJson()
+        public virtual string ToJson()
         {
             return Newtonsoft.Json.JsonConvert.SerializeObject(this, Newtonsoft.Json.Formatting.Indented);
         }
@@ -162,42 +161,42 @@ namespace SnapTrade.Net.Model
             {
                 return false;
             }
-            return base.Equals(input) && 
+            return 
                 (
                     this.Id == input.Id ||
                     (this.Id != null &&
                     this.Id.Equals(input.Id))
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.BrokerageAuthorization == input.BrokerageAuthorization ||
                     (this.BrokerageAuthorization != null &&
                     this.BrokerageAuthorization.Equals(input.BrokerageAuthorization))
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.PortfolioGroup == input.PortfolioGroup ||
                     (this.PortfolioGroup != null &&
                     this.PortfolioGroup.Equals(input.PortfolioGroup))
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.Name == input.Name ||
                     (this.Name != null &&
                     this.Name.Equals(input.Name))
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.Number == input.Number ||
                     (this.Number != null &&
                     this.Number.Equals(input.Number))
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.InstitutionName == input.InstitutionName ||
                     (this.InstitutionName != null &&
                     this.InstitutionName.Equals(input.InstitutionName))
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.SyncStatus == input.SyncStatus ||
                     (this.SyncStatus != null &&
                     this.SyncStatus.Equals(input.SyncStatus))
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.Meta == input.Meta ||
                     this.Meta != null &&
@@ -215,7 +214,7 @@ namespace SnapTrade.Net.Model
         {
             unchecked // Overflow is fine, just wrap
             {
-                int hashCode = base.GetHashCode();
+                int hashCode = 41;
                 if (this.Id != null)
                 {
                     hashCode = (hashCode * 59) + this.Id.GetHashCode();
@@ -247,10 +246,6 @@ namespace SnapTrade.Net.Model
                 if (this.Meta != null)
                 {
                     hashCode = (hashCode * 59) + this.Meta.GetHashCode();
-                }
-                if (this.AdditionalProperties != null)
-                {
-                    hashCode = (hashCode * 59) + this.AdditionalProperties.GetHashCode();
                 }
                 return hashCode;
             }

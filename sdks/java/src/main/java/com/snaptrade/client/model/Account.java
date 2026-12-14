@@ -152,6 +152,11 @@ public class Account {
         return StatusEnum.fromValue(value);
       }
     }
+
+    public static void validateJsonElement(JsonElement jsonElement) throws IOException {
+      String value = jsonElement.getAsString();
+      StatusEnum.fromValue(value);
+    }
   }
 
   public static final String SERIALIZED_NAME_STATUS = "status";
@@ -212,6 +217,11 @@ public class Account {
         String value =  jsonReader.nextString();
         return AccountCategoryEnum.fromValue(value);
       }
+    }
+
+    public static void validateJsonElement(JsonElement jsonElement) throws IOException {
+      String value = jsonElement.getAsString();
+      AccountCategoryEnum.fromValue(value);
     }
   }
 
@@ -455,7 +465,7 @@ public class Account {
    * @return fundingDate
   **/
   @javax.annotation.Nullable
-  @ApiModelProperty(example = "2024-07-25T12:00Z", value = "Timestamp in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) format indicating when the account was funded. Only populated for brokerages that expose this data (Tastytrade, eToro, moomoo, Public, and Unlok); `null` for all other brokerages.")
+  @ApiModelProperty(example = "2024-07-25T12:00:00.000000Z", value = "Timestamp in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) format indicating when the account was funded. Only populated for brokerages that expose this data (Tastytrade, eToro, moomoo, Public, and Unlok); `null` for all other brokerages.")
 
   public OffsetDateTime getFundingDate() {
     return fundingDate;
@@ -484,7 +494,7 @@ public class Account {
    * @return openingDate
   **/
   @javax.annotation.Nullable
-  @ApiModelProperty(example = "2024-07-20T09:30Z", value = "Timestamp in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) format indicating when the account was opened at the brokerage. Only populated for brokerages that expose this data (Tastytrade, eToro, moomoo, Public, and Unlok); `null` for all other brokerages.")
+  @ApiModelProperty(example = "2024-07-20T09:30:00.000000Z", value = "Timestamp in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) format indicating when the account was opened at the brokerage. Only populated for brokerages that expose this data (Tastytrade, eToro, moomoo, Public, and Unlok); `null` for all other brokerages.")
 
   public OffsetDateTime getOpeningDate() {
     return openingDate;

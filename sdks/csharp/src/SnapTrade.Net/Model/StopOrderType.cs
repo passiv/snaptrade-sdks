@@ -65,7 +65,7 @@ namespace SnapTrade.Net.Model
         /// </summary>
         /// <param name="kind">kind (required).</param>
         /// <param name="stopPrice">The price at which the order is triggered. (required).</param>
-        public StopOrderType(KindEnum kind = default(KindEnum), decimal stopPrice = default(decimal)) : base()
+        public StopOrderType(KindEnum kind = default(KindEnum), decimal stopPrice = default(decimal))
         {
             this.Kind = kind;
             this.StopPrice = stopPrice;
@@ -94,7 +94,6 @@ namespace SnapTrade.Net.Model
         {
             StringBuilder sb = new StringBuilder();
             sb.Append("class StopOrderType {\n");
-            sb.Append("  ").Append(base.ToString().Replace("\n", "\n  ")).Append("\n");
             sb.Append("  Kind: ").Append(Kind).Append("\n");
             sb.Append("  StopPrice: ").Append(StopPrice).Append("\n");
             sb.Append("  AdditionalProperties: ").Append(AdditionalProperties).Append("\n");
@@ -106,7 +105,7 @@ namespace SnapTrade.Net.Model
         /// Returns the JSON string presentation of the object
         /// </summary>
         /// <returns>JSON string presentation of the object</returns>
-        public string ToJson()
+        public virtual string ToJson()
         {
             return Newtonsoft.Json.JsonConvert.SerializeObject(this, Newtonsoft.Json.Formatting.Indented);
         }
@@ -132,11 +131,11 @@ namespace SnapTrade.Net.Model
             {
                 return false;
             }
-            return base.Equals(input) && 
+            return 
                 (
                     this.Kind == input.Kind ||
                     this.Kind.Equals(input.Kind)
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.StopPrice == input.StopPrice ||
                     this.StopPrice.Equals(input.StopPrice)
@@ -152,13 +151,9 @@ namespace SnapTrade.Net.Model
         {
             unchecked // Overflow is fine, just wrap
             {
-                int hashCode = base.GetHashCode();
+                int hashCode = 41;
                 hashCode = (hashCode * 59) + this.Kind.GetHashCode();
                 hashCode = (hashCode * 59) + this.StopPrice.GetHashCode();
-                if (this.AdditionalProperties != null)
-                {
-                    hashCode = (hashCode * 59) + this.AdditionalProperties.GetHashCode();
-                }
                 return hashCode;
             }
         }

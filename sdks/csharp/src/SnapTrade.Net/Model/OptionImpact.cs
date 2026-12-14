@@ -78,7 +78,7 @@ namespace SnapTrade.Net.Model
         /// <param name="estimatedCashChange">Estimated cash change for the order, before fees..</param>
         /// <param name="cashChangeDirection">Direction of the cash change. CREDIT means cash is received, DEBIT means cash is paid out, EVEN means no cash changes hands. UNKNOWN if the direction cannot be determined from the request..</param>
         /// <param name="estimatedFeeTotal">Estimated total transaction fees and commissions for the order..</param>
-        public OptionImpact(string estimatedCashChange = default(string), CashChangeDirectionEnum? cashChangeDirection = default(CashChangeDirectionEnum?), string estimatedFeeTotal = default(string)) : base()
+        public OptionImpact(string estimatedCashChange = default(string), CashChangeDirectionEnum? cashChangeDirection = default(CashChangeDirectionEnum?), string estimatedFeeTotal = default(string))
         {
             this.EstimatedCashChange = estimatedCashChange;
             this.CashChangeDirection = cashChangeDirection;
@@ -114,7 +114,6 @@ namespace SnapTrade.Net.Model
         {
             StringBuilder sb = new StringBuilder();
             sb.Append("class OptionImpact {\n");
-            sb.Append("  ").Append(base.ToString().Replace("\n", "\n  ")).Append("\n");
             sb.Append("  EstimatedCashChange: ").Append(EstimatedCashChange).Append("\n");
             sb.Append("  CashChangeDirection: ").Append(CashChangeDirection).Append("\n");
             sb.Append("  EstimatedFeeTotal: ").Append(EstimatedFeeTotal).Append("\n");
@@ -127,7 +126,7 @@ namespace SnapTrade.Net.Model
         /// Returns the JSON string presentation of the object
         /// </summary>
         /// <returns>JSON string presentation of the object</returns>
-        public string ToJson()
+        public virtual string ToJson()
         {
             return Newtonsoft.Json.JsonConvert.SerializeObject(this, Newtonsoft.Json.Formatting.Indented);
         }
@@ -153,16 +152,16 @@ namespace SnapTrade.Net.Model
             {
                 return false;
             }
-            return base.Equals(input) && 
+            return 
                 (
                     this.EstimatedCashChange == input.EstimatedCashChange ||
                     (this.EstimatedCashChange != null &&
                     this.EstimatedCashChange.Equals(input.EstimatedCashChange))
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.CashChangeDirection == input.CashChangeDirection ||
                     this.CashChangeDirection.Equals(input.CashChangeDirection)
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.EstimatedFeeTotal == input.EstimatedFeeTotal ||
                     (this.EstimatedFeeTotal != null &&
@@ -179,7 +178,7 @@ namespace SnapTrade.Net.Model
         {
             unchecked // Overflow is fine, just wrap
             {
-                int hashCode = base.GetHashCode();
+                int hashCode = 41;
                 if (this.EstimatedCashChange != null)
                 {
                     hashCode = (hashCode * 59) + this.EstimatedCashChange.GetHashCode();
@@ -188,10 +187,6 @@ namespace SnapTrade.Net.Model
                 if (this.EstimatedFeeTotal != null)
                 {
                     hashCode = (hashCode * 59) + this.EstimatedFeeTotal.GetHashCode();
-                }
-                if (this.AdditionalProperties != null)
-                {
-                    hashCode = (hashCode * 59) + this.AdditionalProperties.GetHashCode();
                 }
                 return hashCode;
             }

@@ -97,6 +97,11 @@ public class FutureInstrument {
         return KindEnum.fromValue(value);
       }
     }
+
+    public static void validateJsonElement(JsonElement jsonElement) throws IOException {
+      String value = jsonElement.getAsString();
+      KindEnum.fromValue(value);
+    }
   }
 
   public static final String SERIALIZED_NAME_KIND = "kind";
@@ -297,7 +302,7 @@ public class FutureInstrument {
    * @return expirationDate
   **/
   @javax.annotation.Nullable
-  @ApiModelProperty(example = "Fri Sep 20 00:00:00 UTC 2024", value = "Expiration date of the contract.")
+  @ApiModelProperty(example = "2024-09-20", value = "Expiration date of the contract.")
 
   public LocalDate getExpirationDate() {
     return expirationDate;

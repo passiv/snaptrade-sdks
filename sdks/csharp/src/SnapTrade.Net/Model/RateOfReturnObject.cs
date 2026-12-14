@@ -90,7 +90,7 @@ namespace SnapTrade.Net.Model
         /// <param name="timeframe">The timeframe this return percent is reflecting.</param>
         /// <param name="returnPercent">The percent return of the portfolio, directly from the brokerage. 5.97 indicates a 5.97% return over the timeframe.</param>
         /// <param name="createdDate">The date this was fetched.</param>
-        public RateOfReturnObject(TimeframeEnum? timeframe = default(TimeframeEnum?), double returnPercent = default(double), DateTime createdDate = default(DateTime)) : base()
+        public RateOfReturnObject(TimeframeEnum? timeframe = default(TimeframeEnum?), double returnPercent = default(double), DateTime createdDate = default(DateTime))
         {
             this.Timeframe = timeframe;
             this.ReturnPercent = returnPercent;
@@ -126,7 +126,6 @@ namespace SnapTrade.Net.Model
         {
             StringBuilder sb = new StringBuilder();
             sb.Append("class RateOfReturnObject {\n");
-            sb.Append("  ").Append(base.ToString().Replace("\n", "\n  ")).Append("\n");
             sb.Append("  Timeframe: ").Append(Timeframe).Append("\n");
             sb.Append("  ReturnPercent: ").Append(ReturnPercent).Append("\n");
             sb.Append("  CreatedDate: ").Append(CreatedDate).Append("\n");
@@ -139,7 +138,7 @@ namespace SnapTrade.Net.Model
         /// Returns the JSON string presentation of the object
         /// </summary>
         /// <returns>JSON string presentation of the object</returns>
-        public string ToJson()
+        public virtual string ToJson()
         {
             return Newtonsoft.Json.JsonConvert.SerializeObject(this, Newtonsoft.Json.Formatting.Indented);
         }
@@ -165,15 +164,15 @@ namespace SnapTrade.Net.Model
             {
                 return false;
             }
-            return base.Equals(input) && 
+            return 
                 (
                     this.Timeframe == input.Timeframe ||
                     this.Timeframe.Equals(input.Timeframe)
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.ReturnPercent == input.ReturnPercent ||
                     this.ReturnPercent.Equals(input.ReturnPercent)
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.CreatedDate == input.CreatedDate ||
                     (this.CreatedDate != null &&
@@ -190,16 +189,12 @@ namespace SnapTrade.Net.Model
         {
             unchecked // Overflow is fine, just wrap
             {
-                int hashCode = base.GetHashCode();
+                int hashCode = 41;
                 hashCode = (hashCode * 59) + this.Timeframe.GetHashCode();
                 hashCode = (hashCode * 59) + this.ReturnPercent.GetHashCode();
                 if (this.CreatedDate != null)
                 {
                     hashCode = (hashCode * 59) + this.CreatedDate.GetHashCode();
-                }
-                if (this.AdditionalProperties != null)
-                {
-                    hashCode = (hashCode * 59) + this.AdditionalProperties.GetHashCode();
                 }
                 return hashCode;
             }

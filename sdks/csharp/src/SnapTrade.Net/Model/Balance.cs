@@ -38,7 +38,7 @@ namespace SnapTrade.Net.Model
         /// <param name="currency">currency.</param>
         /// <param name="cash">The amount of available cash in the account denominated in the currency of the &#x60;currency&#x60; field. This value can be negative in a margin account with a margin balance. Money market funds will be included in this field, and also returned in positions endpoints with &#x60;cash_equivalent&#x60; &#x3D; true.</param>
         /// <param name="buyingPower">Buying power only applies to margin accounts. For non-margin accounts, buying power should be the same as cash. Please note that this field is not always available for all brokerages..</param>
-        public Balance(BalanceCurrency currency = default(BalanceCurrency), double? cash = default(double?), double? buyingPower = default(double?)) : base()
+        public Balance(BalanceCurrency currency = default(BalanceCurrency), double? cash = default(double?), double? buyingPower = default(double?))
         {
             this.Currency = currency;
             this.Cash = cash;
@@ -80,7 +80,6 @@ namespace SnapTrade.Net.Model
         {
             StringBuilder sb = new StringBuilder();
             sb.Append("class Balance {\n");
-            sb.Append("  ").Append(base.ToString().Replace("\n", "\n  ")).Append("\n");
             sb.Append("  Currency: ").Append(Currency).Append("\n");
             sb.Append("  Cash: ").Append(Cash).Append("\n");
             sb.Append("  BuyingPower: ").Append(BuyingPower).Append("\n");
@@ -93,7 +92,7 @@ namespace SnapTrade.Net.Model
         /// Returns the JSON string presentation of the object
         /// </summary>
         /// <returns>JSON string presentation of the object</returns>
-        public string ToJson()
+        public virtual string ToJson()
         {
             return Newtonsoft.Json.JsonConvert.SerializeObject(this, Newtonsoft.Json.Formatting.Indented);
         }
@@ -119,17 +118,17 @@ namespace SnapTrade.Net.Model
             {
                 return false;
             }
-            return base.Equals(input) && 
+            return 
                 (
                     this.Currency == input.Currency ||
                     (this.Currency != null &&
                     this.Currency.Equals(input.Currency))
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.Cash == input.Cash ||
                     (this.Cash != null &&
                     this.Cash.Equals(input.Cash))
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.BuyingPower == input.BuyingPower ||
                     (this.BuyingPower != null &&
@@ -146,7 +145,7 @@ namespace SnapTrade.Net.Model
         {
             unchecked // Overflow is fine, just wrap
             {
-                int hashCode = base.GetHashCode();
+                int hashCode = 41;
                 if (this.Currency != null)
                 {
                     hashCode = (hashCode * 59) + this.Currency.GetHashCode();
@@ -158,10 +157,6 @@ namespace SnapTrade.Net.Model
                 if (this.BuyingPower != null)
                 {
                     hashCode = (hashCode * 59) + this.BuyingPower.GetHashCode();
-                }
-                if (this.AdditionalProperties != null)
-                {
-                    hashCode = (hashCode * 59) + this.AdditionalProperties.GetHashCode();
                 }
                 return hashCode;
             }

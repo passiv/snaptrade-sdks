@@ -37,7 +37,7 @@ namespace SnapTrade.Net.Model
         /// </summary>
         /// <param name="defaultDetail">defaultDetail.</param>
         /// <param name="defaultCode">defaultCode.</param>
-        public Model404FailedRequestResponse(Object defaultDetail = default(Object), Object defaultCode = default(Object)) : base()
+        public Model404FailedRequestResponse(Object defaultDetail = default(Object), Object defaultCode = default(Object))
         {
             this.DefaultDetail = defaultDetail;
             this.DefaultCode = defaultCode;
@@ -70,7 +70,6 @@ namespace SnapTrade.Net.Model
         {
             StringBuilder sb = new StringBuilder();
             sb.Append("class Model404FailedRequestResponse {\n");
-            sb.Append("  ").Append(base.ToString().Replace("\n", "\n  ")).Append("\n");
             sb.Append("  DefaultDetail: ").Append(DefaultDetail).Append("\n");
             sb.Append("  DefaultCode: ").Append(DefaultCode).Append("\n");
             sb.Append("  AdditionalProperties: ").Append(AdditionalProperties).Append("\n");
@@ -82,7 +81,7 @@ namespace SnapTrade.Net.Model
         /// Returns the JSON string presentation of the object
         /// </summary>
         /// <returns>JSON string presentation of the object</returns>
-        public string ToJson()
+        public virtual string ToJson()
         {
             return Newtonsoft.Json.JsonConvert.SerializeObject(this, Newtonsoft.Json.Formatting.Indented);
         }
@@ -108,12 +107,12 @@ namespace SnapTrade.Net.Model
             {
                 return false;
             }
-            return base.Equals(input) && 
+            return 
                 (
                     this.DefaultDetail == input.DefaultDetail ||
                     (this.DefaultDetail != null &&
                     this.DefaultDetail.Equals(input.DefaultDetail))
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.DefaultCode == input.DefaultCode ||
                     (this.DefaultCode != null &&
@@ -130,7 +129,7 @@ namespace SnapTrade.Net.Model
         {
             unchecked // Overflow is fine, just wrap
             {
-                int hashCode = base.GetHashCode();
+                int hashCode = 41;
                 if (this.DefaultDetail != null)
                 {
                     hashCode = (hashCode * 59) + this.DefaultDetail.GetHashCode();
@@ -138,10 +137,6 @@ namespace SnapTrade.Net.Model
                 if (this.DefaultCode != null)
                 {
                     hashCode = (hashCode * 59) + this.DefaultCode.GetHashCode();
-                }
-                if (this.AdditionalProperties != null)
-                {
-                    hashCode = (hashCode * 59) + this.AdditionalProperties.GetHashCode();
                 }
                 return hashCode;
             }

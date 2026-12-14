@@ -46,7 +46,7 @@ namespace SnapTrade.Net.Model
         /// <param name="updatedDate">Timestamp of when the connection was last updated in SnapTrade. This field is deprecated. Please let us know if you have a valid use case for this field..</param>
         /// <param name="isEligibleForPayout">Whether the connection is eligible for a payout. This is an experimental field that is NOT generally available for all partners. Do not use in production without speaking to the SnapTrade team..</param>
         /// <param name="dataFreshnessMode">dataFreshnessMode.</param>
-        public BrokerageAuthorization(string id = default(string), DateTime createdDate = default(DateTime), Brokerage brokerage = default(Brokerage), string name = default(string), string type = default(string), bool disabled = default(bool), DateTime? disabledDate = default(DateTime?), Dictionary<string, Object> meta = default(Dictionary<string, Object>), DateTime updatedDate = default(DateTime), bool isEligibleForPayout = default(bool), BrokerageAuthorizationDataFreshnessMode dataFreshnessMode = default(BrokerageAuthorizationDataFreshnessMode)) : base()
+        public BrokerageAuthorization(string id = default(string), DateTime createdDate = default(DateTime), Brokerage brokerage = default(Brokerage), string name = default(string), string type = default(string), bool disabled = default(bool), DateTime? disabledDate = default(DateTime?), Dictionary<string, Object> meta = default(Dictionary<string, Object>), DateTime updatedDate = default(DateTime), bool isEligibleForPayout = default(bool), BrokerageAuthorizationDataFreshnessMode dataFreshnessMode = default(BrokerageAuthorizationDataFreshnessMode))
         {
             this.Id = id;
             this.CreatedDate = createdDate;
@@ -153,7 +153,6 @@ namespace SnapTrade.Net.Model
         {
             StringBuilder sb = new StringBuilder();
             sb.Append("class BrokerageAuthorization {\n");
-            sb.Append("  ").Append(base.ToString().Replace("\n", "\n  ")).Append("\n");
             sb.Append("  Id: ").Append(Id).Append("\n");
             sb.Append("  CreatedDate: ").Append(CreatedDate).Append("\n");
             sb.Append("  Brokerage: ").Append(Brokerage).Append("\n");
@@ -174,7 +173,7 @@ namespace SnapTrade.Net.Model
         /// Returns the JSON string presentation of the object
         /// </summary>
         /// <returns>JSON string presentation of the object</returns>
-        public string ToJson()
+        public virtual string ToJson()
         {
             return Newtonsoft.Json.JsonConvert.SerializeObject(this, Newtonsoft.Json.Formatting.Indented);
         }
@@ -200,56 +199,56 @@ namespace SnapTrade.Net.Model
             {
                 return false;
             }
-            return base.Equals(input) && 
+            return 
                 (
                     this.Id == input.Id ||
                     (this.Id != null &&
                     this.Id.Equals(input.Id))
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.CreatedDate == input.CreatedDate ||
                     (this.CreatedDate != null &&
                     this.CreatedDate.Equals(input.CreatedDate))
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.Brokerage == input.Brokerage ||
                     (this.Brokerage != null &&
                     this.Brokerage.Equals(input.Brokerage))
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.Name == input.Name ||
                     (this.Name != null &&
                     this.Name.Equals(input.Name))
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.Type == input.Type ||
                     (this.Type != null &&
                     this.Type.Equals(input.Type))
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.Disabled == input.Disabled ||
                     this.Disabled.Equals(input.Disabled)
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.DisabledDate == input.DisabledDate ||
                     (this.DisabledDate != null &&
                     this.DisabledDate.Equals(input.DisabledDate))
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.Meta == input.Meta ||
                     this.Meta != null &&
                     input.Meta != null &&
                     this.Meta.SequenceEqual(input.Meta)
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.UpdatedDate == input.UpdatedDate ||
                     (this.UpdatedDate != null &&
                     this.UpdatedDate.Equals(input.UpdatedDate))
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.IsEligibleForPayout == input.IsEligibleForPayout ||
                     this.IsEligibleForPayout.Equals(input.IsEligibleForPayout)
-                ) && base.Equals(input) && 
+                ) && 
                 (
                     this.DataFreshnessMode == input.DataFreshnessMode ||
                     (this.DataFreshnessMode != null &&
@@ -266,7 +265,7 @@ namespace SnapTrade.Net.Model
         {
             unchecked // Overflow is fine, just wrap
             {
-                int hashCode = base.GetHashCode();
+                int hashCode = 41;
                 if (this.Id != null)
                 {
                     hashCode = (hashCode * 59) + this.Id.GetHashCode();
@@ -304,10 +303,6 @@ namespace SnapTrade.Net.Model
                 if (this.DataFreshnessMode != null)
                 {
                     hashCode = (hashCode * 59) + this.DataFreshnessMode.GetHashCode();
-                }
-                if (this.AdditionalProperties != null)
-                {
-                    hashCode = (hashCode * 59) + this.AdditionalProperties.GetHashCode();
                 }
                 return hashCode;
             }

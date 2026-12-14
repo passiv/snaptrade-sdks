@@ -76,7 +76,7 @@ public class AccountValueHistoryItem {
    * @return date
   **/
   @javax.annotation.Nullable
-  @ApiModelProperty(example = "Thu Jan 01 00:00:00 UTC 2026", value = "The date of the estimated account value")
+  @ApiModelProperty(example = "2026-01-01", value = "The date of the estimated account value")
 
   public LocalDate getDate() {
     return date;
