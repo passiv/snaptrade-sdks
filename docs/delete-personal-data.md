@@ -1,7 +1,6 @@
 # Delete Your Personal Data
 
-You can delete all of your SnapTrade Personal data from the [SnapTrade Dashboard](https://dashboard.snaptrade.com/home). This works the same whether you signed up on the web, on iOS or on Android.
-
+You can delete all of your SnapTrade Personal data from the [SnapTrade Dashboard](https://dashboard.snaptrade.com/home).
 ## Delete Your Data
 
 1. Sign in to the [SnapTrade Dashboard](https://dashboard.snaptrade.com/home) with the email you use for SnapTrade.
