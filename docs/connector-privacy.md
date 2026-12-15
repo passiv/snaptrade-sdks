@@ -1,6 +1,6 @@
 # SnapTrade Connector Privacy Notice
 
-This notice explains how the SnapTrade MCP server (the "connector") handles data when you connect SnapTrade to an AI assistant such as Claude or ChatGPT. It supplements the [SnapTrade Privacy Policy](https://snaptrade.com/privacy-policy), which governs SnapTrade's services overall and applies in full. SnapTrade is operated by Passiv Inc.
+This notice explains how the SnapTrade MCP server (the "connector") handles data when you connect SnapTrade to an AI assistant or agent, such as Claude, ChatGPT, or Perplexity. It supplements the [SnapTrade Privacy Policy](https://snaptrade.com/privacy-policy), which governs SnapTrade's services overall and applies in full. SnapTrade is operated by Passiv Inc.
 
 SnapTrade offers two MCP servers. **SnapTrade Portfolio** provides read-only account access and can generate a link to connect a new brokerage. It cannot place trades. The separate **SnapTrade Trading** server can also preview, place, and cancel orders on eligible accounts when trading access is enabled and you approve it. Neither server can transfer funds or change account settings.
 
@@ -39,10 +39,16 @@ Retention of the underlying account data that SnapTrade holds is governed by the
 
 ## Third-party sharing
 
-When a connector tool returns data, that data is delivered to the AI provider you chose to use — Anthropic for Claude, or OpenAI for ChatGPT. How those providers handle the data is governed by their own privacy policies:
+When a connector tool returns data, that data is delivered to the AI app or service you chose to connect. How that service handles the data is governed by its own privacy policies. Examples include:
 
-- [Anthropic Privacy Policy](https://www.anthropic.com/legal/privacy)
-- [OpenAI Privacy Policy](https://openai.com/policies/privacy-policy/)
+- Claude and Claude Code — [Anthropic Privacy Policy](https://www.anthropic.com/legal/privacy)
+- ChatGPT and Codex — [OpenAI Privacy Policy](https://openai.com/policies/privacy-policy/)
+- Perplexity — [Perplexity Privacy Notice](https://www.perplexity.ai/hub/legal/privacy-notice)
+- Cursor — [Cursor Privacy Policy](https://cursor.com/privacy)
+- Grok — [Grok Privacy Policy](https://x.ai/legal/privacy-policy)
+- Gemini and Google Antigravity — [Google Privacy Policy](https://policies.google.com/privacy) and [Antigravity Privacy Policies](https://antigravity.google/privacy/)
+
+This is not an exhaustive list. If you connect another app or service, review its privacy policies and data controls. Your chosen app may also use third-party model providers; consult its policies for how it shares data with those providers.
 
 SnapTrade does not sell your personal data. For information on SnapTrade's service providers and other data sharing, see the [SnapTrade Privacy Policy](https://snaptrade.com/privacy-policy).
 
