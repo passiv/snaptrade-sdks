@@ -7,17 +7,30 @@ The version of the OpenAPI document: 1.0.0
 Contact: api@snaptrade.com
 =end
 
-require 'spec_helper'
-require 'json'
 require 'date'
+require 'time'
 
-# Unit tests for SnapTrade::SchemaVersion
-describe SnapTrade::SchemaVersion do
-  let(:instance) { SnapTrade::SchemaVersion.new }
+module SnapTrade
+  class OAuthWebhookBaseSchemaVersion
+    OAUTH_V1 = "oauth_v1".freeze
 
-  describe 'test an instance of SchemaVersion' do
-    it 'should create an instance of SchemaVersion' do
-      expect(instance).to be_instance_of(SnapTrade::SchemaVersion)
+    def self.all_vars
+      @all_vars ||= [OAUTH_V1].freeze
+    end
+
+    # Builds the enum from string
+    # @param [String] The enum value in the form of the string
+    # @return [String] The enum value
+    def self.build_from_hash(value)
+      new.build_from_hash(value)
+    end
+
+    # Builds the enum from string
+    # @param [String] The enum value in the form of the string
+    # @return [String] The enum value
+    def build_from_hash(value)
+      return value if OAuthWebhookBaseSchemaVersion.all_vars.include?(value)
+      raise "Invalid ENUM value #{value} for class #OAuthWebhookBaseSchemaVersion"
     end
   end
 end
