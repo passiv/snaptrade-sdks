@@ -75,7 +75,7 @@ namespace SnapTrade.Net.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="AccountOrderRecordNullable" /> class.
         /// </summary>
-        /// <param name="brokerageOrderId">Order ID returned by brokerage. This is the unique identifier for the order in the brokerage system..</param>
+        /// <param name="brokerageOrderId">The brokerage order ID or Robinhood approval ID. Both remain valid for lookup after approval..</param>
         /// <param name="brokerageGroupOrderId">The brokerage-assigned identifier that links all orders within a complex order (OCO, OTO, OTOCO) together. Null for non-complex orders or when the brokerage does not return a group identifier. .</param>
         /// <param name="orderRole">The role of this order within a complex order group (OCO, OTO, OTOCO). Null for non-complex orders. .</param>
         /// <param name="status">status.</param>
@@ -131,9 +131,9 @@ namespace SnapTrade.Net.Model
         }
 
         /// <summary>
-        /// Order ID returned by brokerage. This is the unique identifier for the order in the brokerage system.
+        /// The brokerage order ID or Robinhood approval ID. Both remain valid for lookup after approval.
         /// </summary>
-        /// <value>Order ID returned by brokerage. This is the unique identifier for the order in the brokerage system.</value>
+        /// <value>The brokerage order ID or Robinhood approval ID. Both remain valid for lookup after approval.</value>
         [DataMember(Name = "brokerage_order_id", EmitDefaultValue = false)]
         public string BrokerageOrderId { get; set; }
 

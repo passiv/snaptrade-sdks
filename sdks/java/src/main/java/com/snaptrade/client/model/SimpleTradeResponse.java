@@ -71,11 +71,11 @@ public class SimpleTradeResponse {
   }
 
    /**
-   * The brokerage-assigned ID of the submitted order.
+   * The brokerage order ID or Robinhood approval ID.
    * @return brokerageOrderId
   **/
   @javax.annotation.Nonnull
-  @ApiModelProperty(example = "123456", required = true, value = "The brokerage-assigned ID of the submitted order.")
+  @ApiModelProperty(example = "123456", required = true, value = "The brokerage order ID or Robinhood approval ID.")
 
   public String getBrokerageOrderId() {
     return brokerageOrderId;

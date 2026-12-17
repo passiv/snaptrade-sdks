@@ -847,7 +847,7 @@ AccountOrderRecord result = client
 
 ##### brokerage_order_id: `String`<a id="brokerage_order_id-string"></a>
 
-Order ID returned by brokerage. This is the unique identifier for the order in the brokerage system.
+The brokerage order ID or Robinhood approval ID. Both remain valid for lookup after approval.
 
 ##### accountId: `UUID`<a id="accountid-uuid"></a>
 
@@ -2423,7 +2423,7 @@ CancelOrderResponse result = client
 
 ##### brokerage_order_id: `String`<a id="brokerage_order_id-string"></a>
 
-Order ID returned by brokerage. This is the unique identifier for the order in the brokerage system.
+The brokerage order ID or Robinhood approval ID. Both remain valid for lookup after approval.
 
 ##### userId: `String`<a id="userid-string"></a>
 
@@ -3216,7 +3216,7 @@ AccountOrderRecord result = client
 
 ##### brokerage_order_id: `String`<a id="brokerage_order_id-string"></a>
 
-Order ID returned by brokerage. This is the unique identifier for the order in the brokerage system.
+The brokerage order ID or Robinhood approval ID. Both remain valid for lookup after approval.
 
 ##### action:<a id="action"></a>
 

@@ -12,7 +12,7 @@ require 'time'
 
 module SnapTrade
   class SimpleTradeResponse
-    # The brokerage-assigned ID of the submitted order.
+    # The brokerage order ID or Robinhood approval ID.
     attr_accessor :brokerage_order_id
 
     attr_accessor :order

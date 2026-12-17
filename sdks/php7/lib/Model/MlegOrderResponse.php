@@ -308,7 +308,7 @@ class MlegOrderResponse implements ModelInterface, ArrayAccess, \JsonSerializabl
     /**
      * Sets brokerage_order_id
      *
-     * @param string $brokerage_order_id Order ID returned by brokerage. This is the unique identifier for the order in the brokerage system.
+     * @param string $brokerage_order_id The brokerage order ID or Robinhood approval ID. Both remain valid for lookup after approval.
      *
      * @return self
      */

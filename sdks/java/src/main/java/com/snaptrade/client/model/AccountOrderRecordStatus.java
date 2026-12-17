@@ -25,7 +25,7 @@ import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
 
 /**
- * Indicates the status of an order. SnapTrade does a best effort to map brokerage statuses to statuses in this enum. Possible values include:   - NONE   - PENDING   - ACCEPTED   - FAILED   - REJECTED   - CANCELED   - PARTIAL_CANCELED   - CANCEL_PENDING   - EXECUTED   - PARTIAL   - REPLACE_PENDING   - REPLACED   - EXPIRED   - QUEUED   - TRIGGERED   - ACTIVATED 
+ * Indicates the status of an order. SnapTrade does a best effort to map brokerage statuses to statuses in this enum. Possible values include:   - AWAITING_USER_APPROVAL - The customer must approve the trade in the Robinhood app before submission. Do not resubmit.   - NONE   - PENDING   - ACCEPTED   - FAILED   - REJECTED   - CANCELED   - PARTIAL_CANCELED   - CANCEL_PENDING   - EXECUTED   - PARTIAL   - REPLACE_PENDING   - REPLACED   - EXPIRED   - QUEUED   - TRIGGERED   - ACTIVATED 
  */
 @JsonAdapter(AccountOrderRecordStatus.Adapter.class)public enum AccountOrderRecordStatus {
   
@@ -67,7 +67,9 @@ import com.google.gson.stream.JsonWriter;
   
   PENDING_RISK_REVIEW("PENDING_RISK_REVIEW"),
   
-  CONTINGENT_ORDER("CONTINGENT_ORDER");
+  CONTINGENT_ORDER("CONTINGENT_ORDER"),
+  
+  AWAITING_USER_APPROVAL("AWAITING_USER_APPROVAL");
 
   private String value;
 

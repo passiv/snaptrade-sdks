@@ -8853,8 +8853,8 @@ components:
           stop_loss_order_id: "12345678"
       properties:
         brokerage_order_id:
-          description: Order ID returned by brokerage. This is the unique identifier
-            for the order in the brokerage system.
+          description: The brokerage order ID or Robinhood approval ID. Both remain
+            valid for lookup after approval.
           example: 66a033fa-da74-4fcf-b527-feefdec9257e
           type: string
           x-konfig-original-example: 66a033fa-da74-4fcf-b527-feefdec9257e
@@ -9309,8 +9309,8 @@ components:
           status: PENDING
       properties:
         brokerage_order_id:
-          description: Order ID returned by brokerage. This is the unique identifier
-            for the order in the brokerage system.
+          description: The brokerage order ID or Robinhood approval ID. Both remain
+            valid for lookup after approval.
           example: 66a033fa-da74-4fcf-b527-feefdec9257e
           type: string
           x-konfig-original-example: 66a033fa-da74-4fcf-b527-feefdec9257e
@@ -9939,8 +9939,8 @@ components:
           status: PENDING
       properties:
         brokerage_order_id:
-          description: Order ID returned by brokerage. This is the unique identifier
-            for the order in the brokerage system.
+          description: The brokerage order ID or Robinhood approval ID. Both remain
+            valid for lookup after approval.
           example: 66a033fa-da74-4fcf-b527-feefdec9257e
           type: string
           x-konfig-original-example: 66a033fa-da74-4fcf-b527-feefdec9257e
@@ -10221,6 +10221,7 @@ components:
       description: |
         Indicates the status of an order. SnapTrade does a best effort to map brokerage statuses to statuses in this enum.
         Possible values include:
+          - AWAITING_USER_APPROVAL - The customer must approve the trade in the Robinhood app before submission. Do not resubmit.
           - NONE
           - PENDING
           - ACCEPTED
@@ -10258,10 +10259,12 @@ components:
       - ACTIVATED
       - PENDING_RISK_REVIEW
       - CONTINGENT_ORDER
+      - AWAITING_USER_APPROVAL
       type: string
     AccountOrderRecordStatusV2:
-      description: Indicates the status of an order. SnapTrade does a best effort
-        to map brokerage statuses to statuses in this enum.
+      description: Indicates the status of an order. `AWAITING_USER_APPROVAL` means
+        the customer must approve the trade in the Robinhood app before submission.
+        Do not resubmit.
       enum:
       - PENDING
       - REJECTED
@@ -10273,6 +10276,7 @@ components:
       - REPLACED
       - REPLACE_PENDING
       - EXPIRED
+      - AWAITING_USER_APPROVAL
       type: string
     OptionQuote:
       additionalProperties: {}
@@ -14166,8 +14170,8 @@ components:
           x-konfig-generated-schema: konfig-generated-schema-components-schemas-ChildBrokerageOrderIDs-properties-stop_loss_order_id
       type: object
     BrokerageOrderID:
-      description: Order ID returned by brokerage. This is the unique identifier for
-        the order in the brokerage system.
+      description: The brokerage order ID or Robinhood approval ID. Both remain valid
+        for lookup after approval.
       example: 66a033fa-da74-4fcf-b527-feefdec9257e
       type: string
       x-konfig-original-example: 66a033fa-da74-4fcf-b527-feefdec9257e
@@ -15024,7 +15028,7 @@ components:
             status: PENDING
       properties:
         brokerage_order_id:
-          description: The brokerage-assigned ID of the submitted order.
+          description: The brokerage order ID or Robinhood approval ID.
           example: "123456"
           type: string
           x-konfig-original-example: "123456"
@@ -15121,8 +15125,8 @@ components:
         units: 10.5
       properties:
         brokerage_order_id:
-          description: Order ID returned by brokerage. This is the unique identifier
-            for the order in the brokerage system.
+          description: The brokerage order ID or Robinhood approval ID. Both remain
+            valid for lookup after approval.
           example: 66a033fa-da74-4fcf-b527-feefdec9257e
           type: string
           x-konfig-original-example: 66a033fa-da74-4fcf-b527-feefdec9257e
@@ -16328,8 +16332,8 @@ components:
             stop_loss_order_id: "12345678"
       properties:
         brokerage_order_id:
-          description: Order ID returned by brokerage. This is the unique identifier
-            for the order in the brokerage system.
+          description: The brokerage order ID or Robinhood approval ID. Both remain
+            valid for lookup after approval.
           example: 66a033fa-da74-4fcf-b527-feefdec9257e
           type: string
           x-konfig-original-example: 66a033fa-da74-4fcf-b527-feefdec9257e
@@ -16349,8 +16353,8 @@ components:
           status: CANCELLED
       properties:
         brokerage_order_id:
-          description: Order ID returned by brokerage. This is the unique identifier
-            for the order in the brokerage system.
+          description: The brokerage order ID or Robinhood approval ID. Both remain
+            valid for lookup after approval.
           example: 66a033fa-da74-4fcf-b527-feefdec9257e
           type: string
           x-konfig-original-example: 66a033fa-da74-4fcf-b527-feefdec9257e
@@ -16647,8 +16651,8 @@ components:
             stop_loss_order_id: "12345678"
       properties:
         brokerage_order_id:
-          description: Order ID returned by brokerage. This is the unique identifier
-            for the order in the brokerage system.
+          description: The brokerage order ID or Robinhood approval ID. Both remain
+            valid for lookup after approval.
           example: 66a033fa-da74-4fcf-b527-feefdec9257e
           type: string
           x-konfig-original-example: 66a033fa-da74-4fcf-b527-feefdec9257e
@@ -21866,22 +21870,6 @@ components:
       example: Traditional Brokerage
       type: string
       x-do-not-generate: true
-    konfig-generated-schema-components-schemas-WebhookBase-properties-webookId:
-      example: 06fe1fd7-fc50-43a7-b564-8a2c5f3bab44
-      type: string
-      x-do-not-generate: true
-    konfig-generated-schema-components-schemas-WebhookBase-properties-clientId:
-      example: WEALTHYCHIPMUNK
-      type: string
-      x-do-not-generate: true
-    konfig-generated-schema-components-schemas-WebhookBase-properties-eventTimestamp:
-      example: 2022-01-21T15:11:19.217000-05:00
-      type: string
-      x-do-not-generate: true
-    konfig-generated-schema-components-schemas-WebhookBase-properties-userId:
-      example: external_user@test.com
-      type: string
-      x-do-not-generate: true
     konfig-generated-schema-components-schemas-OAuthWebhookBase-properties-webhookId:
       example: 06fe1fd7-fc50-43a7-b564-8a2c5f3bab44
       type: string
@@ -24847,8 +24835,9 @@ components:
       x-konfig-original-example: TRIGGER
       x-konfig-generated-schema: konfig-generated-schema-components-schemas-AccountOrderRecordV2OrderRole
     AccountOrderRecordStatusV2Nullable:
-      description: Indicates the status of an order. SnapTrade does a best effort
-        to map brokerage statuses to statuses in this enum.
+      description: Indicates the status of an order. `AWAITING_USER_APPROVAL` means
+        the customer must approve the trade in the Robinhood app before submission.
+        Do not resubmit.
       enum:
       - PENDING
       - REJECTED
@@ -24860,6 +24849,7 @@ components:
       - REPLACED
       - REPLACE_PENDING
       - EXPIRED
+      - AWAITING_USER_APPROVAL
       nullable: true
       type: string
     FigiInstrumentNullable:
@@ -25153,8 +25143,8 @@ components:
       nullable: true
       properties:
         brokerage_order_id:
-          description: Order ID returned by brokerage. This is the unique identifier
-            for the order in the brokerage system.
+          description: The brokerage order ID or Robinhood approval ID. Both remain
+            valid for lookup after approval.
           example: 66a033fa-da74-4fcf-b527-feefdec9257e
           type: string
           x-konfig-original-example: 66a033fa-da74-4fcf-b527-feefdec9257e
@@ -25513,8 +25503,8 @@ components:
     AccountInformation_getUserAccountOrderDetail_request:
       properties:
         brokerage_order_id:
-          description: Order ID returned by brokerage. This is the unique identifier
-            for the order in the brokerage system.
+          description: The brokerage order ID or Robinhood approval ID. Both remain
+            valid for lookup after approval.
           example: 66a033fa-da74-4fcf-b527-feefdec9257e
           type: string
           x-konfig-original-example: 66a033fa-da74-4fcf-b527-feefdec9257e

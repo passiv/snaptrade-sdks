@@ -1447,7 +1447,7 @@ module SnapTrade
     # 
     # This endpoint only returns orders placed through SnapTrade. In other words, orders placed outside of the SnapTrade network are not returned by this endpoint.
     #
-    # @param brokerage_order_id [String] Order ID returned by brokerage. This is the unique identifier for the order in the brokerage system.
+    # @param brokerage_order_id [String] The brokerage order ID or Robinhood approval ID. Both remain valid for lookup after approval.
     # @param account_id [String] 
     # @param user_id [String] 
     # @param user_secret [String] 
@@ -1473,7 +1473,7 @@ module SnapTrade
     # 
     # This endpoint only returns orders placed through SnapTrade. In other words, orders placed outside of the SnapTrade network are not returned by this endpoint.
     #
-    # @param brokerage_order_id [String] Order ID returned by brokerage. This is the unique identifier for the order in the brokerage system.
+    # @param brokerage_order_id [String] The brokerage order ID or Robinhood approval ID. Both remain valid for lookup after approval.
     # @param account_id [String] 
     # @param user_id [String] 
     # @param user_secret [String] 

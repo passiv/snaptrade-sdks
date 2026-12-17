@@ -27,9 +27,9 @@ using OpenAPIDateConverter = SnapTrade.Net.Client.OpenAPIDateConverter;
 namespace SnapTrade.Net.Model
 {
     /// <summary>
-    /// Indicates the status of an order. SnapTrade does a best effort to map brokerage statuses to statuses in this enum.
+    /// Indicates the status of an order. &#x60;AWAITING_USER_APPROVAL&#x60; means the customer must approve the trade in the Robinhood app before submission. Do not resubmit.
     /// </summary>
-    /// <value>Indicates the status of an order. SnapTrade does a best effort to map brokerage statuses to statuses in this enum.</value>
+    /// <value>Indicates the status of an order. &#x60;AWAITING_USER_APPROVAL&#x60; means the customer must approve the trade in the Robinhood app before submission. Do not resubmit.</value>
     [JsonConverter(typeof(StringEnumConverter))]
     public enum AccountOrderRecordStatusV2Nullable
     {
@@ -91,7 +91,13 @@ namespace SnapTrade.Net.Model
         /// Enum EXPIRED for value: EXPIRED
         /// </summary>
         [EnumMember(Value = "EXPIRED")]
-        EXPIRED = 10
+        EXPIRED = 10,
+
+        /// <summary>
+        /// Enum AWAITINGUSERAPPROVAL for value: AWAITING_USER_APPROVAL
+        /// </summary>
+        [EnumMember(Value = "AWAITING_USER_APPROVAL")]
+        AWAITINGUSERAPPROVAL = 11
 
     }
 

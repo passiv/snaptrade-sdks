@@ -775,8 +775,8 @@ p result
 #### ⚙️ Parameters<a id="⚙️-parameters"></a>
 
 ##### brokerage_order_id: `String`<a id="brokerage_order_id-string"></a>
-Order ID returned by brokerage. This is the unique identifier for the order in
-the brokerage system.
+The brokerage order ID or Robinhood approval ID. Both remain valid for lookup
+after approval.
 
 ##### account_id: `String`<a id="account_id-string"></a>
 ##### user_id: `String`<a id="user_id-string"></a>
@@ -2326,8 +2326,8 @@ p result
 #### ⚙️ Parameters<a id="⚙️-parameters"></a>
 
 ##### brokerage_order_id: `String`<a id="brokerage_order_id-string"></a>
-Order ID returned by brokerage. This is the unique identifier for the order in
-the brokerage system.
+The brokerage order ID or Robinhood approval ID. Both remain valid for lookup
+after approval.
 
 ##### user_id: `String`<a id="user_id-string"></a>
 ##### user_secret: `String`<a id="user_secret-string"></a>
@@ -3274,8 +3274,8 @@ p result
 #### ⚙️ Parameters<a id="⚙️-parameters"></a>
 
 ##### brokerage_order_id: `String`<a id="brokerage_order_id-string"></a>
-Order ID returned by brokerage. This is the unique identifier for the order in
-the brokerage system.
+The brokerage order ID or Robinhood approval ID. Both remain valid for lookup
+after approval.
 
 ##### action: [`ActionStrictWithOptions`](./lib/snaptrade/models/action_strict_with_options.rb)<a id="action-actionstrictwithoptionslibsnaptrademodelsaction_strict_with_optionsrb"></a>
 The action describes the intent or side of a trade. This is either `BUY` or

@@ -23,7 +23,7 @@ from snaptrade_client.type.order_type_configuration import OrderTypeConfiguratio
 from snaptrade_client.type.priced_in_instrument_nullable import PricedInInstrumentNullable
 
 class RequiredAccountOrder(TypedDict):
-    # Order ID returned by brokerage. This is the unique identifier for the order in the brokerage system.
+    # The brokerage order ID or Robinhood approval ID. Both remain valid for lookup after approval.
     brokerage_order_id: str
 
     status: AccountOrderRecordStatusV2

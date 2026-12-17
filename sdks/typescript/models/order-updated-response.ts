@@ -78,7 +78,7 @@ export interface OrderUpdatedResponse {
     [key: string]: unknown;
 
     /**
-     * Order ID returned by brokerage. This is the unique identifier for the order in the brokerage system.
+     * The brokerage order ID or Robinhood approval ID. Both remain valid for lookup after approval.
      * @type {string}
      * @memberof OrderUpdatedResponse
      */

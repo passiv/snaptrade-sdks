@@ -25,7 +25,7 @@ import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
 
 /**
- * Indicates the status of an order. SnapTrade does a best effort to map brokerage statuses to statuses in this enum.
+ * Indicates the status of an order. &#x60;AWAITING_USER_APPROVAL&#x60; means the customer must approve the trade in the Robinhood app before submission. Do not resubmit.
  */
 @JsonAdapter(AccountOrderRecordStatusV2.Adapter.class)public enum AccountOrderRecordStatusV2 {
   
@@ -47,7 +47,9 @@ import com.google.gson.stream.JsonWriter;
   
   REPLACE_PENDING("REPLACE_PENDING"),
   
-  EXPIRED("EXPIRED");
+  EXPIRED("EXPIRED"),
+  
+  AWAITING_USER_APPROVAL("AWAITING_USER_APPROVAL");
 
   private String value;
 

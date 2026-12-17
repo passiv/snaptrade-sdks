@@ -1310,7 +1310,7 @@ The client identifies the user in this mode. Do not pass `userId` `userSecret` t
 
 ##### brokerage_order_id: `string`<a id="brokerage_order_id-string"></a>
 
-Order ID returned by brokerage. This is the unique identifier for the order in the brokerage system.
+The brokerage order ID or Robinhood approval ID. Both remain valid for lookup after approval.
 
 ##### accountId: `string`<a id="accountid-string"></a>
 
@@ -3716,7 +3716,7 @@ The client identifies the user in this mode. Do not pass `userId` `userSecret` t
 
 ##### brokerage_order_id: `string`<a id="brokerage_order_id-string"></a>
 
-Order ID returned by brokerage. This is the unique identifier for the order in the brokerage system.
+The brokerage order ID or Robinhood approval ID. Both remain valid for lookup after approval.
 
 ##### accountId: `string`<a id="accountid-string"></a>
 
@@ -5220,7 +5220,7 @@ The client identifies the user in this mode. Do not pass `userId` `userSecret` t
 
 ##### brokerage_order_id: `string`<a id="brokerage_order_id-string"></a>
 
-Order ID returned by brokerage. This is the unique identifier for the order in the brokerage system.
+The brokerage order ID or Robinhood approval ID. Both remain valid for lookup after approval.
 
 ##### action: [`ActionStrictWithOptions`](./models/action-strict-with-options.ts)<a id="action-actionstrictwithoptionsmodelsaction-strict-with-optionsts"></a>
 

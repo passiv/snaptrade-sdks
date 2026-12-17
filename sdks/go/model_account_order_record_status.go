@@ -16,7 +16,7 @@ import (
 	"fmt"
 )
 
-// AccountOrderRecordStatus Indicates the status of an order. SnapTrade does a best effort to map brokerage statuses to statuses in this enum. Possible values include:   - NONE   - PENDING   - ACCEPTED   - FAILED   - REJECTED   - CANCELED   - PARTIAL_CANCELED   - CANCEL_PENDING   - EXECUTED   - PARTIAL   - REPLACE_PENDING   - REPLACED   - EXPIRED   - QUEUED   - TRIGGERED   - ACTIVATED 
+// AccountOrderRecordStatus Indicates the status of an order. SnapTrade does a best effort to map brokerage statuses to statuses in this enum. Possible values include:   - AWAITING_USER_APPROVAL - The customer must approve the trade in the Robinhood app before submission. Do not resubmit.   - NONE   - PENDING   - ACCEPTED   - FAILED   - REJECTED   - CANCELED   - PARTIAL_CANCELED   - CANCEL_PENDING   - EXECUTED   - PARTIAL   - REPLACE_PENDING   - REPLACED   - EXPIRED   - QUEUED   - TRIGGERED   - ACTIVATED 
 type AccountOrderRecordStatus string
 
 // List of AccountOrderRecordStatus
@@ -41,6 +41,7 @@ const (
 	ACCOUNTORDERRECORDSTATUS_ACTIVATED AccountOrderRecordStatus = "ACTIVATED"
 	ACCOUNTORDERRECORDSTATUS_PENDING_RISK_REVIEW AccountOrderRecordStatus = "PENDING_RISK_REVIEW"
 	ACCOUNTORDERRECORDSTATUS_CONTINGENT_ORDER AccountOrderRecordStatus = "CONTINGENT_ORDER"
+	ACCOUNTORDERRECORDSTATUS_AWAITING_USER_APPROVAL AccountOrderRecordStatus = "AWAITING_USER_APPROVAL"
 )
 
 // All allowed values of AccountOrderRecordStatus enum
@@ -65,6 +66,7 @@ var AllowedAccountOrderRecordStatusEnumValues = []AccountOrderRecordStatus{
 	"ACTIVATED",
 	"PENDING_RISK_REVIEW",
 	"CONTINGENT_ORDER",
+	"AWAITING_USER_APPROVAL",
 }
 
 func (v *AccountOrderRecordStatus) UnmarshalJSON(src []byte) error {

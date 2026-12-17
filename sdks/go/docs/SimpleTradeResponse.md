@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**BrokerageOrderId** | **string** | The brokerage-assigned ID of the submitted order. | 
+**BrokerageOrderId** | **string** | The brokerage order ID or Robinhood approval ID. | 
 **Order** | Pointer to [**SimpleTradeResponseOrder**](SimpleTradeResponseOrder.md) |  | [optional] 
 
 ## Methods

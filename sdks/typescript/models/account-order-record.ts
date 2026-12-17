@@ -83,7 +83,7 @@ export interface AccountOrderRecord {
     [key: string]: unknown;
 
     /**
-     * Order ID returned by brokerage. This is the unique identifier for the order in the brokerage system.
+     * The brokerage order ID or Robinhood approval ID. Both remain valid for lookup after approval.
      * @type {string}
      * @memberof AccountOrderRecord
      */
@@ -101,7 +101,7 @@ export interface AccountOrderRecord {
      */
     'order_role'?: AccountOrderRecordOrderRoleEnum;
     /**
-     * Indicates the status of an order. SnapTrade does a best effort to map brokerage statuses to statuses in this enum. Possible values include:   - NONE   - PENDING   - ACCEPTED   - FAILED   - REJECTED   - CANCELED   - PARTIAL_CANCELED   - CANCEL_PENDING   - EXECUTED   - PARTIAL   - REPLACE_PENDING   - REPLACED   - EXPIRED   - QUEUED   - TRIGGERED   - ACTIVATED 
+     * Indicates the status of an order. SnapTrade does a best effort to map brokerage statuses to statuses in this enum. Possible values include:   - AWAITING_USER_APPROVAL - The customer must approve the trade in the Robinhood app before submission. Do not resubmit.   - NONE   - PENDING   - ACCEPTED   - FAILED   - REJECTED   - CANCELED   - PARTIAL_CANCELED   - CANCEL_PENDING   - EXECUTED   - PARTIAL   - REPLACE_PENDING   - REPLACED   - EXPIRED   - QUEUED   - TRIGGERED   - ACTIVATED 
      * @type {AccountOrderRecordStatus}
      * @memberof AccountOrderRecord
      */

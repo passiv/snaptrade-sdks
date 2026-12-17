@@ -305,7 +305,7 @@ class SimpleTradeResponse implements ModelInterface, ArrayAccess, \JsonSerializa
     /**
      * Sets brokerage_order_id
      *
-     * @param string $brokerage_order_id The brokerage-assigned ID of the submitted order.
+     * @param string $brokerage_order_id The brokerage order ID or Robinhood approval ID.
      *
      * @return self
      */

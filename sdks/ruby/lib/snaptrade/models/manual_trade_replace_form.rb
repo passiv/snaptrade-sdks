@@ -13,7 +13,7 @@ require 'time'
 module SnapTrade
   # Inputs for replacing an order with the brokerage.
   class ManualTradeReplaceForm
-    # Order ID returned by brokerage. This is the unique identifier for the order in the brokerage system.
+    # The brokerage order ID or Robinhood approval ID. Both remain valid for lookup after approval.
     attr_accessor :brokerage_order_id
 
     # The action describes the intent or side of a trade. This is either `BUY` or `SELL` for Equity symbols or `BUY_TO_OPEN`, `BUY_TO_CLOSE`, `SELL_TO_OPEN` or `SELL_TO_CLOSE` for Options.

@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**BrokerageOrderId** | **string** | Order ID returned by brokerage. This is the unique identifier for the order in the brokerage system. | 
+**BrokerageOrderId** | **string** | The brokerage order ID or Robinhood approval ID. Both remain valid for lookup after approval. | 
 **Order** | Pointer to [**NullableAccountOrderRecordNullable**](AccountOrderRecordNullable.md) |  | [optional] 
 
 ## Methods

@@ -17,7 +17,7 @@ import (
 
 // CancelOrderResponse struct for CancelOrderResponse
 type CancelOrderResponse struct {
-	// Order ID returned by brokerage. This is the unique identifier for the order in the brokerage system.
+	// The brokerage order ID or Robinhood approval ID. Both remain valid for lookup after approval.
 	BrokerageOrderId string `json:"brokerage_order_id"`
 	// The raw response from the brokerage.
 	RawResponse map[string]interface{} `json:"raw_response,omitempty"`

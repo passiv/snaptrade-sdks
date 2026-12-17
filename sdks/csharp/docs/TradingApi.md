@@ -50,7 +50,7 @@ namespace Example
             var userId = "snaptrade-user-123";
             var userSecret = "adf2aa34-8219-40f7-a6b3-60156985cc61";
             var accountId = "917c8734-8470-4a3e-a18f-57c3f2ee6631";
-            var brokerageOrderId = "66a033fa-da74-4fcf-b527-feefdec9257e"; // Order ID returned by brokerage. This is the unique identifier for the order in the brokerage system.
+            var brokerageOrderId = "66a033fa-da74-4fcf-b527-feefdec9257e"; // The brokerage order ID or Robinhood approval ID. Both remain valid for lookup after approval.
             
             var accountInformationGetUserAccountOrderDetailRequest = new AccountInformationGetUserAccountOrderDetailRequest(
                 brokerageOrderId
@@ -1489,7 +1489,7 @@ namespace Example
             var accountId = "2bcd7cc3-e922-4976-bce1-9858296801c3"; // The ID of the account to execute the trade on.
             var userId = "snaptrade-user-123";
             var userSecret = "adf2aa34-8219-40f7-a6b3-60156985cc61";
-            var brokerageOrderId = "66a033fa-da74-4fcf-b527-feefdec9257e"; // Order ID returned by brokerage. This is the unique identifier for the order in the brokerage system.
+            var brokerageOrderId = "66a033fa-da74-4fcf-b527-feefdec9257e"; // The brokerage order ID or Robinhood approval ID. Both remain valid for lookup after approval.
             var action = ActionStrictWithOptions.BUY;
             var orderType = OrderTypeStrict.Limit;
             var timeInForce = TimeInForceStrict.FOK;

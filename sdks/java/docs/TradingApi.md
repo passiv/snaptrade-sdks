@@ -51,7 +51,7 @@ public class Example {
     configuration.consumerKey = System.getenv("SNAPTRADE_CONSUMER_KEY");
     
     Snaptrade client = new Snaptrade(configuration);
-    String brokerageOrderId = "brokerageOrderId_example"; // Order ID returned by brokerage. This is the unique identifier for the order in the brokerage system.
+    String brokerageOrderId = "brokerageOrderId_example"; // The brokerage order ID or Robinhood approval ID. Both remain valid for lookup after approval.
     String userId = "snaptrade-user-123";
     String userSecret = "adf2aa34-8219-40f7-a6b3-60156985cc61";
     UUID accountId = UUID.fromString("917c8734-8470-4a3e-a18f-57c3f2ee6631");
@@ -1547,7 +1547,7 @@ public class Example {
     configuration.consumerKey = System.getenv("SNAPTRADE_CONSUMER_KEY");
     
     Snaptrade client = new Snaptrade(configuration);
-    String brokerageOrderId = "brokerageOrderId_example"; // Order ID returned by brokerage. This is the unique identifier for the order in the brokerage system.
+    String brokerageOrderId = "brokerageOrderId_example"; // The brokerage order ID or Robinhood approval ID. Both remain valid for lookup after approval.
     ActionStrictWithOptions action = ActionStrictWithOptions.fromValue("BUY");
     OrderTypeStrict orderType = OrderTypeStrict.fromValue("Limit");
     TimeInForceStrict timeInForce = TimeInForceStrict.fromValue("FOK");

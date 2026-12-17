@@ -188,11 +188,11 @@ public class AccountOrderRecordV2 {
   }
 
    /**
-   * Order ID returned by brokerage. This is the unique identifier for the order in the brokerage system.
+   * The brokerage order ID or Robinhood approval ID. Both remain valid for lookup after approval.
    * @return brokerageOrderId
   **/
   @javax.annotation.Nullable
-  @ApiModelProperty(example = "66a033fa-da74-4fcf-b527-feefdec9257e", value = "Order ID returned by brokerage. This is the unique identifier for the order in the brokerage system.")
+  @ApiModelProperty(example = "66a033fa-da74-4fcf-b527-feefdec9257e", value = "The brokerage order ID or Robinhood approval ID. Both remain valid for lookup after approval.")
 
   public String getBrokerageOrderId() {
     return brokerageOrderId;

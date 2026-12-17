@@ -17,7 +17,7 @@ import (
 
 // OrderUpdatedResponse struct for OrderUpdatedResponse
 type OrderUpdatedResponse struct {
-	// Order ID returned by brokerage. This is the unique identifier for the order in the brokerage system.
+	// The brokerage order ID or Robinhood approval ID. Both remain valid for lookup after approval.
 	BrokerageOrderId string `json:"brokerage_order_id"`
 	Order NullableAccountOrderRecordNullable `json:"order,omitempty"`
 	AdditionalProperties map[string]interface{}

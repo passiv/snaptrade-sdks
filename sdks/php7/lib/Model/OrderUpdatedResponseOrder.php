@@ -489,7 +489,7 @@ class OrderUpdatedResponseOrder implements ModelInterface, ArrayAccess, \JsonSer
     /**
      * Sets brokerage_order_id
      *
-     * @param string|null $brokerage_order_id Order ID returned by brokerage. This is the unique identifier for the order in the brokerage system.
+     * @param string|null $brokerage_order_id The brokerage order ID or Robinhood approval ID. Both remain valid for lookup after approval.
      *
      * @return self
      */

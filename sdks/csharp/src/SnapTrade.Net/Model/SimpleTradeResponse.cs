@@ -43,7 +43,7 @@ namespace SnapTrade.Net.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="SimpleTradeResponse" /> class.
         /// </summary>
-        /// <param name="brokerageOrderId">The brokerage-assigned ID of the submitted order. (required).</param>
+        /// <param name="brokerageOrderId">The brokerage order ID or Robinhood approval ID. (required).</param>
         /// <param name="order">order.</param>
         public SimpleTradeResponse(string brokerageOrderId = default(string), SimpleTradeResponseOrder order = default(SimpleTradeResponseOrder))
         {
@@ -58,9 +58,9 @@ namespace SnapTrade.Net.Model
         }
 
         /// <summary>
-        /// The brokerage-assigned ID of the submitted order.
+        /// The brokerage order ID or Robinhood approval ID.
         /// </summary>
-        /// <value>The brokerage-assigned ID of the submitted order.</value>
+        /// <value>The brokerage order ID or Robinhood approval ID.</value>
         [DataMember(Name = "brokerage_order_id", IsRequired = true, EmitDefaultValue = true)]
         public string BrokerageOrderId { get; set; }
 

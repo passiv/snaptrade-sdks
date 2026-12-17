@@ -1,5 +1,5 @@
 # SnapTrade.Net.Model.AccountOrderRecordStatusV2
-Indicates the status of an order. SnapTrade does a best effort to map brokerage statuses to statuses in this enum.
+Indicates the status of an order. `AWAITING_USER_APPROVAL` means the customer must approve the trade in the Robinhood app before submission. Do not resubmit.
 
 ## Properties
 

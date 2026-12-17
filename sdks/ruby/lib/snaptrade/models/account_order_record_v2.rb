@@ -13,7 +13,7 @@ require 'time'
 module SnapTrade
   # Describes a single order in the standardized V2 format.
   class AccountOrderRecordV2
-    # Order ID returned by brokerage. This is the unique identifier for the order in the brokerage system.
+    # The brokerage order ID or Robinhood approval ID. Both remain valid for lookup after approval.
     attr_accessor :brokerage_order_id
 
     # The brokerage-assigned identifier that links all orders within a complex order (OCO, OTO, OTOCO) together. Null for non-complex orders or when the brokerage does not return a group identifier. 
@@ -22,7 +22,7 @@ module SnapTrade
     # The role of this order within a complex order group (OCO, OTO, OTOCO). Null for non-complex orders. 
     attr_accessor :order_role
 
-    # Indicates the status of an order. SnapTrade does a best effort to map brokerage statuses to statuses in this enum. Possible values include:   - NONE   - PENDING   - ACCEPTED   - FAILED   - REJECTED   - CANCELED   - PARTIAL_CANCELED   - CANCEL_PENDING   - EXECUTED   - PARTIAL   - REPLACE_PENDING   - REPLACED   - EXPIRED   - QUEUED   - TRIGGERED   - ACTIVATED 
+    # Indicates the status of an order. SnapTrade does a best effort to map brokerage statuses to statuses in this enum. Possible values include:   - AWAITING_USER_APPROVAL - The customer must approve the trade in the Robinhood app before submission. Do not resubmit.   - NONE   - PENDING   - ACCEPTED   - FAILED   - REJECTED   - CANCELED   - PARTIAL_CANCELED   - CANCEL_PENDING   - EXECUTED   - PARTIAL   - REPLACE_PENDING   - REPLACED   - EXPIRED   - QUEUED   - TRIGGERED   - ACTIVATED 
     attr_accessor :status
 
     # The type of order placed.   - `MARKET`   - `LIMIT`   - `STOP`   - `STOP_LIMIT` 

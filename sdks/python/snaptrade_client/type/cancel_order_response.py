@@ -18,7 +18,7 @@ from typing_extensions import TypedDict, Literal, TYPE_CHECKING
 from snaptrade_client.type.cancel_order_response_raw_response import CancelOrderResponseRawResponse
 
 class RequiredCancelOrderResponse(TypedDict):
-    # Order ID returned by brokerage. This is the unique identifier for the order in the brokerage system.
+    # The brokerage order ID or Robinhood approval ID. Both remain valid for lookup after approval.
     brokerage_order_id: str
 
 
