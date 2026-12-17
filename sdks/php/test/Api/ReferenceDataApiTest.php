@@ -143,6 +143,18 @@ class ReferenceDataApiTest extends TestCase
     }
 
     /**
+     * Test case for listInstitutionInstruments
+     *
+     * List institution instruments.
+     *
+     */
+    public function testListInstitutionInstruments()
+    {
+        // TODO: implement
+        $this->markTestIncomplete('Not implemented');
+    }
+
+    /**
      * Test case for listInstitutions
      *
      * List institutions.

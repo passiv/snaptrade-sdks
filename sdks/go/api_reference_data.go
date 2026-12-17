@@ -1129,6 +1129,227 @@ func (a *ReferenceDataApiService) ListAllBrokeragesExecute(r ReferenceDataApiLis
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
+type ReferenceDataApiListInstitutionInstrumentsRequest struct {
+	ctx context.Context
+	ApiService *ReferenceDataApiService
+	slug string
+	kind *string
+	offset *int32
+	limit *int32
+}
+
+// Only return instruments of this kind.
+func (r *ReferenceDataApiListInstitutionInstrumentsRequest) Kind(kind string) *ReferenceDataApiListInstitutionInstrumentsRequest {
+	r.kind = &kind
+	return r
+}
+
+// An integer that specifies the starting point of the paginated results. Default is 0.
+func (r *ReferenceDataApiListInstitutionInstrumentsRequest) Offset(offset int32) *ReferenceDataApiListInstitutionInstrumentsRequest {
+	r.offset = &offset
+	return r
+}
+
+// An integer that specifies the maximum number of instruments to return. Default and maximum of 1000.
+func (r *ReferenceDataApiListInstitutionInstrumentsRequest) Limit(limit int32) *ReferenceDataApiListInstitutionInstrumentsRequest {
+	r.limit = &limit
+	return r
+}
+
+func (r ReferenceDataApiListInstitutionInstrumentsRequest) Execute() (*PaginatedInstitutionInstruments, *http.Response, error) {
+	return r.ApiService.ListInstitutionInstrumentsExecute(r)
+}
+
+/*
+ListInstitutionInstruments List institution instruments
+
+Returns the instruments an institution lists, and whether each one can be traded, traded in fractional units, or traded outside regular hours. This endpoint is intended to replace `GET /brokerages/{slug}/instruments`.
+
+Each `instrument` uses the same schema as the positions and orders endpoints, and its `id` is the universal symbol ID. An instrument appears once per institution. Results are paginated and in a stable order.
+
+A `null` value in `trading` means the institution doesn't tell us, never that trading is not allowed. Values are refreshed daily for most institutions, so they don't reflect short-lived trading halts. New sessions, kinds and statuses may be added over time, so ignore any you don't recognize.
+
+`trading` describes a standard individual account. Other account types can be more restricted. For example, Robinhood crypto can't be traded in IRAs.
+
+Futures, futures options and instruments we haven't matched to a universal symbol are not included yet. Use `GET /brokerages/{slug}/instruments` to look up native futures tickers. Institutions without a catalog return an empty list.
+
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param slug The institution's `slug` from `GET /institutions`.
+ @return ReferenceDataApiListInstitutionInstrumentsRequest
+*/
+func (a *ReferenceDataApiService) ListInstitutionInstruments(slug string) ReferenceDataApiListInstitutionInstrumentsRequest {
+	return ReferenceDataApiListInstitutionInstrumentsRequest{
+		ApiService: a,
+		ctx: a.client.cfg.Context,
+		slug: slug,
+	}
+}
+
+// Execute executes the request
+//  @return PaginatedInstitutionInstruments
+func (a *ReferenceDataApiService) ListInstitutionInstrumentsExecute(r ReferenceDataApiListInstitutionInstrumentsRequest) (*PaginatedInstitutionInstruments, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodGet
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *PaginatedInstitutionInstruments
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ReferenceDataApiService.ListInstitutionInstruments")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+    subpath := "/institutions/{slug}/instruments"
+	localVarPath := localBasePath + subpath
+	if a.client.cfg.Host != "" {
+		localVarPath = a.client.cfg.Scheme + "://" + a.client.cfg.Host + subpath
+	}
+	localVarPath = strings.Replace(localVarPath, "{"+"slug"+"}", url.PathEscape(parameterToString(r.slug, "")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.offset != nil && *r.offset < 0 {
+		return localVarReturnValue, nil, reportError("offset must be greater than 0")
+	}
+	if r.limit != nil && *r.limit < 1 {
+		return localVarReturnValue, nil, reportError("limit must be greater than 1")
+	}
+	if r.limit != nil && *r.limit > 1000 {
+		return localVarReturnValue, nil, reportError("limit must be less than 1000")
+	}
+
+	if r.kind != nil {
+		localVarQueryParams.Add("kind", parameterToString(*r.kind, ""))
+	}
+	if r.offset != nil {
+		localVarQueryParams.Add("offset", parameterToString(*r.offset, ""))
+	}
+	if r.limit != nil {
+		localVarQueryParams.Add("limit", parameterToString(*r.limit, ""))
+	}
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["PartnerClientId"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarQueryParams.Add("clientId", key)
+			}
+		}
+	}
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["PartnerSignature"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Signature"] = key
+			}
+		}
+	}
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["PartnerTimestamp"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarQueryParams.Add("timestamp", key)
+			}
+		}
+	}
+
+    prepareRequestBefore(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := ioutil.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = ioutil.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		if localVarHTTPResponse.StatusCode == 400 {
+			var v Model400FailedRequestResponse
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+            		newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+            		newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 404 {
+			var v Model404FailedRequestResponse
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+            		newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+            		newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
 type ReferenceDataApiListInstitutionsRequest struct {
 	ctx context.Context
 	ApiService *ReferenceDataApiService

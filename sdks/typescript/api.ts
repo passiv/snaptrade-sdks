@@ -506,6 +506,16 @@ export type {
 } from './api/reference-data-api';
 
 export type {
+    ReferenceDataApiListInstitutionInstrumentsBaseRequest,
+    ReferenceDataApiListInstitutionInstrumentscommercialApiKeyRequest,
+    ReferenceDataApiListInstitutionInstrumentspersonalApiKeyRequest,
+    ReferenceDataApiListInstitutionInstrumentsoauthRequest,
+    ReferenceDataApiListInstitutionInstrumentsRequestByAuthMode,
+    ReferenceDataApiListInstitutionInstrumentsRequest,
+    ReferenceDataApiListInstitutionInstrumentsArgs,
+} from './api/reference-data-api';
+
+export type {
     ReferenceDataApiSymbolSearchUserAccountBaseRequest,
     ReferenceDataApiSymbolSearchUserAccountcommercialApiKeyRequest,
     ReferenceDataApiSymbolSearchUserAccountpersonalApiKeyRequest,

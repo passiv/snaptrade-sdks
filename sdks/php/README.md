@@ -127,6 +127,7 @@ See https://docs.snaptrade.com/docs/ratelimiting.
   * [`snaptrade.referenceData.listAllBrokerageAuthorizationType`](#snaptradereferencedatalistallbrokerageauthorizationtype)
   * [`snaptrade.referenceData.listAllBrokerageInstruments`](#snaptradereferencedatalistallbrokerageinstruments)
   * [`snaptrade.referenceData.listAllBrokerages`](#snaptradereferencedatalistallbrokerages)
+  * [`snaptrade.referenceData.listInstitutionInstruments`](#snaptradereferencedatalistinstitutioninstruments)
   * [`snaptrade.referenceData.listInstitutions`](#snaptradereferencedatalistinstitutions)
   * [`snaptrade.referenceData.symbolSearchUserAccount`](#snaptradereferencedatasymbolsearchuseraccount)
   * [`snaptrade.trading.cancelOrder`](#snaptradetradingcancelorder)
@@ -2299,6 +2300,63 @@ $result = $snaptrade->referenceData->listAllBrokerages();
 #### 🌐 Endpoint<a id="🌐-endpoint"></a>
 
 `/brokerages` `GET`
+
+[🔙 **Back to Table of Contents**](#table-of-contents)
+
+---
+
+
+### `snaptrade.referenceData.listInstitutionInstruments`<a id="snaptradereferencedatalistinstitutioninstruments"></a>
+
+Returns the instruments an institution lists, and whether each one can be traded, traded in fractional units, or traded outside regular hours. This endpoint is intended to replace `GET /brokerages/{slug}/instruments`.
+
+Each `instrument` uses the same schema as the positions and orders endpoints, and its `id` is the universal symbol ID. An instrument appears once per institution. Results are paginated and in a stable order.
+
+A `null` value in `trading` means the institution doesn't tell us, never that trading is not allowed. Values are refreshed daily for most institutions, so they don't reflect short-lived trading halts. New sessions, kinds and statuses may be added over time, so ignore any you don't recognize.
+
+`trading` describes a standard individual account. Other account types can be more restricted. For example, Robinhood crypto can't be traded in IRAs.
+
+Futures, futures options and instruments we haven't matched to a universal symbol are not included yet. Use `GET /brokerages/{slug}/instruments` to look up native futures tickers. Institutions without a catalog return an empty list.
+
+
+
+#### 🛠️ Usage<a id="🛠️-usage"></a>
+
+```php
+$result = $snaptrade->referenceData->listInstitutionInstruments(
+    slug: "ALPACA", 
+    kind: "stock", 
+    offset: 0, 
+    limit: 1
+);
+```
+
+#### ⚙️ Parameters<a id="⚙️-parameters"></a>
+
+##### slug: `string`<a id="slug-string"></a>
+
+The institution's `slug` from `GET /institutions`.
+
+##### kind: `string`<a id="kind-string"></a>
+
+Only return instruments of this kind.
+
+##### offset: `int`<a id="offset-int"></a>
+
+An integer that specifies the starting point of the paginated results. Default is 0.
+
+##### limit: `int`<a id="limit-int"></a>
+
+An integer that specifies the maximum number of instruments to return. Default and maximum of 1000.
+
+
+#### 🔄 Return<a id="🔄-return"></a>
+
+[**PaginatedInstitutionInstruments**](./lib/Model/PaginatedInstitutionInstruments.php)
+
+#### 🌐 Endpoint<a id="🌐-endpoint"></a>
+
+`/institutions/{slug}/instruments` `GET`
 
 [🔙 **Back to Table of Contents**](#table-of-contents)
 

@@ -414,6 +414,22 @@ operation_parameter_map = {
         'parameters': [
         ]
     },
+    '/institutions/{slug}/instruments-GET': {
+        'parameters': [
+            {
+                'name': 'slug'
+            },
+            {
+                'name': 'kind'
+            },
+            {
+                'name': 'offset'
+            },
+            {
+                'name': 'limit'
+            },
+        ]
+    },
     '/institutions-GET': {
         'parameters': [
         ]

@@ -5737,6 +5737,105 @@ paths:
       x-konfig-operation-can-have-single-parameter: true
       x-konfig-single-parameter-schema: konfig-generated-schema-single-parameter-schema-get--institutions
       x-accepts: application/json
+  /institutions/{slug}/instruments:
+    get:
+      description: |
+        Returns the instruments an institution lists, and whether each one can be traded, traded in fractional units, or traded outside regular hours. This endpoint is intended to replace `GET /brokerages/{slug}/instruments`.
+
+        Each `instrument` uses the same schema as the positions and orders endpoints, and its `id` is the universal symbol ID. An instrument appears once per institution. Results are paginated and in a stable order.
+
+        A `null` value in `trading` means the institution doesn't tell us, never that trading is not allowed. Values are refreshed daily for most institutions, so they don't reflect short-lived trading halts. New sessions, kinds and statuses may be added over time, so ignore any you don't recognize.
+
+        `trading` describes a standard individual account. Other account types can be more restricted. For example, Robinhood crypto can't be traded in IRAs.
+
+        Futures, futures options and instruments we haven't matched to a universal symbol are not included yet. Use `GET /brokerages/{slug}/instruments` to look up native futures tickers. Institutions without a catalog return an empty list.
+      operationId: ReferenceData_listInstitutionInstruments
+      parameters:
+      - description: The institution's `slug` from `GET /institutions`.
+        explode: false
+        in: path
+        name: slug
+        required: true
+        schema:
+          example: ALPACA
+          type: string
+          x-konfig-original-example: ALPACA
+          x-konfig-generated-schema: konfig-generated-schema-paths--institutions-slug-instruments-get-parameters-0-schema
+        style: simple
+      - description: Only return instruments of this kind.
+        explode: true
+        in: query
+        name: kind
+        required: false
+        schema:
+          enum:
+          - stock
+          - etf
+          - adr
+          - mutualfund
+          - cef
+          - preferred_stock
+          - crypto
+          - bond
+          - other
+          type: string
+        style: form
+      - description: An integer that specifies the starting point of the paginated
+          results. Default is 0.
+        explode: true
+        in: query
+        name: offset
+        required: false
+        schema:
+          format: int32
+          minimum: 0
+          type: integer
+        style: form
+      - description: An integer that specifies the maximum number of instruments to
+          return. Default and maximum of 1000.
+        explode: true
+        in: query
+        name: limit
+        required: false
+        schema:
+          format: int32
+          maximum: 1000
+          minimum: 1
+          type: integer
+        style: form
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PaginatedInstitutionInstruments"
+          description: A page of the institution's instruments.
+        "400":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/400FailedRequestResponse"
+          description: "Invalid `kind`, `offset` or `limit`."
+          x-do-not-generate: true
+        "404":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/404FailedRequestResponse"
+          description: No institution has this slug.
+          x-do-not-generate: true
+        default:
+          description: Unexpected error.
+      security:
+      - PartnerSignature: []
+        PartnerClientId: []
+        PartnerTimestamp: []
+      summary: List institution instruments
+      tags:
+      - Reference Data
+      x-konfig-operation-can-have-single-parameter: true
+      x-konfig-single-parameter-schema: konfig-generated-schema-single-parameter-schema-get--institutions-slug-instruments
+      x-accepts: application/json
   /brokerages/{slug}/instruments:
     get:
       description: |
@@ -15328,6 +15427,153 @@ components:
       - symbol
       - type
       type: object
+    PaginatedInstitutionInstruments:
+      additionalProperties: {}
+      description: A paginated list of the instruments an institution lists.
+      example:
+        data:
+        - instrument: ""
+          trading:
+            status: tradeable
+            fractional: tradeable
+            sessions:
+            - session: overnight
+              status: tradeable
+              fractional: tradeable
+            - session: overnight
+              status: tradeable
+              fractional: tradeable
+        - instrument: ""
+          trading:
+            status: tradeable
+            fractional: tradeable
+            sessions:
+            - session: overnight
+              status: tradeable
+              fractional: tradeable
+            - session: overnight
+              status: tradeable
+              fractional: tradeable
+        pagination:
+          offset: 0
+          limit: 100
+          total: 1000
+      properties:
+        data:
+          items:
+            $ref: "#/components/schemas/InstitutionInstrument"
+          type: array
+          default: null
+        pagination:
+          $ref: "#/components/schemas/PaginationDetails"
+      required:
+      - data
+      - pagination
+      type: object
+      x-konfig-is-used-in-successful-response: true
+    InstitutionInstrument:
+      additionalProperties: true
+      description: "An instrument an institution lists, and what the institution allows\
+        \ for it."
+      example:
+        instrument: ""
+        trading:
+          status: tradeable
+          fractional: tradeable
+          sessions:
+          - session: overnight
+            status: tradeable
+            fractional: tradeable
+          - session: overnight
+            status: tradeable
+            fractional: tradeable
+      properties:
+        instrument: {}
+        trading:
+          $ref: "#/components/schemas/InstrumentTrading"
+      required:
+      - instrument
+      - trading
+      type: object
+    InstrumentTrading:
+      additionalProperties: {}
+      description: What the institution allows for the instrument in a standard individual
+        account. The top-level `status` and `fractional` describe regular trading
+        hours.
+      example:
+        status: tradeable
+        fractional: tradeable
+        sessions:
+        - session: overnight
+          status: tradeable
+          fractional: tradeable
+        - session: overnight
+          status: tradeable
+          fractional: tradeable
+      properties:
+        status:
+          $ref: "#/components/schemas/InstrumentTradingStatus"
+        fractional:
+          $ref: "#/components/schemas/InstrumentTradingStatus"
+        sessions:
+          description: "Trading outside regular hours. Lists both `pre_post` and `overnight`,\
+            \ with `null` values where the institution doesn't tell us. Empty for\
+            \ crypto and mutual funds, which have no separate sessions."
+          items:
+            $ref: "#/components/schemas/InstrumentTradingSession"
+          type: array
+          default: null
+      required:
+      - fractional
+      - sessions
+      - status
+      type: object
+    InstrumentTradingSession:
+      additionalProperties: {}
+      description: What the institution allows for the instrument in one session outside
+        regular hours.
+      example:
+        session: overnight
+        status: tradeable
+        fractional: tradeable
+      properties:
+        session:
+          description: |
+            The trading session.
+              - `pre_post`: Pre-market and after-hours trading.
+              - `overnight`: Trading between the end of after-hours and the start of pre-market.
+          enum:
+          - pre_post
+          - overnight
+          example: overnight
+          type: string
+          x-konfig-original-example: overnight
+          x-konfig-generated-schema: konfig-generated-schema-components-schemas-InstrumentTradingSession-properties-session
+        status:
+          $ref: "#/components/schemas/InstrumentTradingStatus"
+        fractional:
+          $ref: "#/components/schemas/InstrumentTradingStatus"
+      required:
+      - fractional
+      - session
+      - status
+      type: object
+    InstrumentTradingStatus:
+      description: |
+        Whether trading is allowed. In a `fractional` field, whether trading in fractional units is allowed.
+          - `tradeable`: The instrument can be bought and sold.
+          - `close_only`: Existing positions can only be closed.
+          - `not_tradeable`: The instrument can't be traded.
+          - `null`: The institution doesn't tell us.
+      enum:
+      - tradeable
+      - close_only
+      - not_tradeable
+      example: tradeable
+      nullable: true
+      type: string
+      x-konfig-original-example: tradeable
+      x-konfig-generated-schema: konfig-generated-schema-components-schemas-InstrumentTradingStatus
     BrokerageInstrumentsResponse:
       additionalProperties: {}
       example:
@@ -18383,6 +18629,10 @@ components:
       example: adf2aa34-8219-40f7-a6b3-60156985cc61
       type: string
       x-do-not-generate: true
+    konfig-generated-schema-paths--institutions-slug-instruments-get-parameters-0-schema:
+      example: ALPACA
+      type: string
+      x-do-not-generate: true
     konfig-generated-schema-paths--brokerages-slug-instruments-get-parameters-0-schema:
       example: QUESTRADE
       type: string
@@ -20992,6 +21242,14 @@ components:
       x-do-not-generate: true
     konfig-generated-schema-components-schemas-TradingInstrument-properties-symbol:
       example: AAPL
+      type: string
+      x-do-not-generate: true
+    konfig-generated-schema-components-schemas-InstrumentTradingSession-properties-session:
+      example: overnight
+      type: string
+      x-do-not-generate: true
+    konfig-generated-schema-components-schemas-InstrumentTradingStatus:
+      example: tradeable
       type: string
       x-do-not-generate: true
     konfig-generated-schema-components-schemas-BrokerageInstrument-properties-symbol:
@@ -23858,6 +24116,44 @@ components:
       type: object
       x-do-not-generate: true
       x-konfig-is-parameter: []
+    konfig-generated-schema-single-parameter-schema-get--institutions-slug-instruments:
+      additionalProperties: {}
+      properties:
+        slug:
+          example: ALPACA
+          type: string
+          x-konfig-original-example: ALPACA
+          x-konfig-generated-schema: konfig-generated-schema-paths--institutions-slug-instruments-get-parameters-0-schema
+        kind:
+          enum:
+          - stock
+          - etf
+          - adr
+          - mutualfund
+          - cef
+          - preferred_stock
+          - crypto
+          - bond
+          - other
+          type: string
+        offset:
+          format: int32
+          minimum: 0
+          type: integer
+        limit:
+          format: int32
+          maximum: 1000
+          minimum: 1
+          type: integer
+      required:
+      - slug
+      type: object
+      x-do-not-generate: true
+      x-konfig-is-parameter:
+      - slug
+      - kind
+      - offset
+      - limit
     konfig-generated-schema-single-parameter-schema-get--brokerages-slug-instruments:
       additionalProperties: {}
       properties:

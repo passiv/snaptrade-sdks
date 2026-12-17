@@ -213,6 +213,7 @@ Class | Method | HTTP request | Description
 *ReferenceDataApi* | [**ListAllBrokerageAuthorizationType**](docs/ReferenceDataApi.md#listallbrokerageauthorizationtype) | **Get** /brokerageAuthorizationTypes | Get all brokerage authorization types
 *ReferenceDataApi* | [**ListAllBrokerageInstruments**](docs/ReferenceDataApi.md#listallbrokerageinstruments) | **Get** /brokerages/{slug}/instruments | Get brokerage instruments
 *ReferenceDataApi* | [**ListAllBrokerages**](docs/ReferenceDataApi.md#listallbrokerages) | **Get** /brokerages | Get brokerages
+*ReferenceDataApi* | [**ListInstitutionInstruments**](docs/ReferenceDataApi.md#listinstitutioninstruments) | **Get** /institutions/{slug}/instruments | List institution instruments
 *ReferenceDataApi* | [**ListInstitutions**](docs/ReferenceDataApi.md#listinstitutions) | **Get** /institutions | List institutions
 *ReferenceDataApi* | [**SymbolSearchUserAccount**](docs/ReferenceDataApi.md#symbolsearchuseraccount) | **Post** /accounts/{accountId}/symbols | Search account symbols
 *TradingApi* | [**CancelOrder**](docs/TradingApi.md#cancelorder) | **Post** /accounts/{accountId}/trading/cancel | Cancel order
@@ -341,8 +342,12 @@ Class | Method | HTTP request | Description
  - [Institution](docs/Institution.md)
  - [InstitutionConnection](docs/InstitutionConnection.md)
  - [InstitutionConnectionNullable](docs/InstitutionConnectionNullable.md)
+ - [InstitutionInstrument](docs/InstitutionInstrument.md)
  - [Instrument](docs/Instrument.md)
  - [InstrumentNullable](docs/InstrumentNullable.md)
+ - [InstrumentTrading](docs/InstrumentTrading.md)
+ - [InstrumentTradingSession](docs/InstrumentTradingSession.md)
+ - [InstrumentTradingStatus](docs/InstrumentTradingStatus.md)
  - [InvestmentAccount](docs/InvestmentAccount.md)
  - [InvestmentAccountNetValue](docs/InvestmentAccountNetValue.md)
  - [LimitOrderType](docs/LimitOrderType.md)
@@ -416,6 +421,7 @@ Class | Method | HTTP request | Description
  - [OrderUpdatedResponse](docs/OrderUpdatedResponse.md)
  - [OtherInstrument](docs/OtherInstrument.md)
  - [OtherOrderType](docs/OtherOrderType.md)
+ - [PaginatedInstitutionInstruments](docs/PaginatedInstitutionInstruments.md)
  - [PaginatedUniversalActivity](docs/PaginatedUniversalActivity.md)
  - [PaginationDetails](docs/PaginationDetails.md)
  - [PartnerData](docs/PartnerData.md)

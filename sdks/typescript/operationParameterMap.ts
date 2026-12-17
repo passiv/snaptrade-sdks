@@ -420,6 +420,22 @@ export const operationParameterMap: Record<string, Entry> = {
         parameters: [
         ]
     },
+    '/institutions/{slug}/instruments-GET': {
+        parameters: [
+            {
+                name: 'slug'
+            },
+            {
+                name: 'kind'
+            },
+            {
+                name: 'offset'
+            },
+            {
+                name: 'limit'
+            },
+        ]
+    },
     '/institutions-GET': {
         parameters: [
         ]

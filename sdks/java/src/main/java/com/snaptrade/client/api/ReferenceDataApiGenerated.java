@@ -31,6 +31,7 @@ import com.snaptrade.client.model.BrokerageAuthorizationTypeReadOnly;
 import com.snaptrade.client.model.BrokerageInstrumentsResponse;
 import com.snaptrade.client.model.Exchange;
 import com.snaptrade.client.model.Institution;
+import com.snaptrade.client.model.PaginatedInstitutionInstruments;
 import com.snaptrade.client.model.PartnerData;
 import com.snaptrade.client.model.SymbolQuery;
 import java.util.UUID;
@@ -1177,6 +1178,212 @@ public class ReferenceDataApiGenerated {
      */
     public ReferenceDataApi.ListAllBrokeragesRequestBuilder listAllBrokerages() throws IllegalArgumentException {
         return ((ReferenceDataApi) this).new ListAllBrokeragesRequestBuilder();
+    }
+    private okhttp3.Call listInstitutionInstrumentsCall(String slug, String kind, Integer offset, Integer limit, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/institutions/{slug}/instruments"
+            .replace("{" + "slug" + "}", localVarApiClient.escapeString(slug.toString()));
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        if (kind != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("kind", kind));
+        }
+
+        if (offset != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("offset", offset));
+        }
+
+        if (limit != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("limit", limit));
+        }
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "PartnerClientId", "PartnerSignature", "PartnerTimestamp" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "GET", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call listInstitutionInstrumentsValidateBeforeCall(String slug, String kind, Integer offset, Integer limit, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'slug' is set
+        if (slug == null) {
+            throw new ApiException("Missing the required parameter 'slug' when calling listInstitutionInstruments(Async)");
+        }
+
+        return listInstitutionInstrumentsCall(slug, kind, offset, limit, _callback);
+
+    }
+
+
+    private ApiResponse<PaginatedInstitutionInstruments> listInstitutionInstrumentsWithHttpInfo(String slug, String kind, Integer offset, Integer limit) throws ApiException {
+        okhttp3.Call localVarCall = listInstitutionInstrumentsValidateBeforeCall(slug, kind, offset, limit, null);
+        Type localVarReturnType = new TypeToken<PaginatedInstitutionInstruments>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call listInstitutionInstrumentsAsync(String slug, String kind, Integer offset, Integer limit, final ApiCallback<PaginatedInstitutionInstruments> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = listInstitutionInstrumentsValidateBeforeCall(slug, kind, offset, limit, _callback);
+        Type localVarReturnType = new TypeToken<PaginatedInstitutionInstruments>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public abstract class ListInstitutionInstrumentsRequestBuilderGenerated {
+        final String slug;
+        String kind;
+        Integer offset;
+        Integer limit;
+
+        public ListInstitutionInstrumentsRequestBuilderGenerated(String slug) {
+            this.slug = slug;
+        }
+
+        /**
+         * Set kind
+         * @param kind Only return instruments of this kind. (optional)
+         * @return ReferenceDataApi.ListInstitutionInstrumentsRequestBuilder
+         */
+        public ReferenceDataApi.ListInstitutionInstrumentsRequestBuilder kind(String kind) {
+            this.kind = kind;
+            return (ReferenceDataApi.ListInstitutionInstrumentsRequestBuilder) this;
+        }
+        
+        /**
+         * Set offset
+         * @param offset An integer that specifies the starting point of the paginated results. Default is 0. (optional)
+         * @return ReferenceDataApi.ListInstitutionInstrumentsRequestBuilder
+         */
+        public ReferenceDataApi.ListInstitutionInstrumentsRequestBuilder offset(Integer offset) {
+            this.offset = offset;
+            return (ReferenceDataApi.ListInstitutionInstrumentsRequestBuilder) this;
+        }
+        
+        /**
+         * Set limit
+         * @param limit An integer that specifies the maximum number of instruments to return. Default and maximum of 1000. (optional)
+         * @return ReferenceDataApi.ListInstitutionInstrumentsRequestBuilder
+         */
+        public ReferenceDataApi.ListInstitutionInstrumentsRequestBuilder limit(Integer limit) {
+            this.limit = limit;
+            return (ReferenceDataApi.ListInstitutionInstrumentsRequestBuilder) this;
+        }
+        
+        /**
+         * Build call for listInstitutionInstruments
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> A page of the institution&#39;s instruments. </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Unexpected error. </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return listInstitutionInstrumentsCall(slug, kind, offset, limit, _callback);
+        }
+
+
+        /**
+         * Execute listInstitutionInstruments request
+         * @return PaginatedInstitutionInstruments
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> A page of the institution&#39;s instruments. </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Unexpected error. </td><td>  -  </td></tr>
+         </table>
+         */
+        public PaginatedInstitutionInstruments execute() throws ApiException {
+            ApiResponse<PaginatedInstitutionInstruments> localVarResp = listInstitutionInstrumentsWithHttpInfo(slug, kind, offset, limit);
+            return localVarResp.getResponseBody();
+        }
+
+        /**
+         * Execute listInstitutionInstruments request with HTTP info returned
+         * @return ApiResponse&lt;PaginatedInstitutionInstruments&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> A page of the institution&#39;s instruments. </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Unexpected error. </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<PaginatedInstitutionInstruments> executeWithHttpInfo() throws ApiException {
+            return listInstitutionInstrumentsWithHttpInfo(slug, kind, offset, limit);
+        }
+
+        /**
+         * Execute listInstitutionInstruments request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> A page of the institution&#39;s instruments. </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Unexpected error. </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<PaginatedInstitutionInstruments> _callback) throws ApiException {
+            return listInstitutionInstrumentsAsync(slug, kind, offset, limit, _callback);
+        }
+    }
+
+    /**
+     * List institution instruments
+     * Returns the instruments an institution lists, and whether each one can be traded, traded in fractional units, or traded outside regular hours. This endpoint is intended to replace &#x60;GET /brokerages/{slug}/instruments&#x60;.  Each &#x60;instrument&#x60; uses the same schema as the positions and orders endpoints, and its &#x60;id&#x60; is the universal symbol ID. An instrument appears once per institution. Results are paginated and in a stable order.  A &#x60;null&#x60; value in &#x60;trading&#x60; means the institution doesn&#39;t tell us, never that trading is not allowed. Values are refreshed daily for most institutions, so they don&#39;t reflect short-lived trading halts. New sessions, kinds and statuses may be added over time, so ignore any you don&#39;t recognize.  &#x60;trading&#x60; describes a standard individual account. Other account types can be more restricted. For example, Robinhood crypto can&#39;t be traded in IRAs.  Futures, futures options and instruments we haven&#39;t matched to a universal symbol are not included yet. Use &#x60;GET /brokerages/{slug}/instruments&#x60; to look up native futures tickers. Institutions without a catalog return an empty list. 
+     * @param slug The institution&#39;s &#x60;slug&#x60; from &#x60;GET /institutions&#x60;. (required)
+     * @return ListInstitutionInstrumentsRequestBuilder
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> A page of the institution&#39;s instruments. </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Unexpected error. </td><td>  -  </td></tr>
+     </table>
+     */
+    public ReferenceDataApi.ListInstitutionInstrumentsRequestBuilder listInstitutionInstruments(String slug) throws IllegalArgumentException {
+        if (slug == null) throw new IllegalArgumentException("\"slug\" is required but got null");
+            
+
+        return ((ReferenceDataApi) this).new ListInstitutionInstrumentsRequestBuilder(slug);
     }
     private okhttp3.Call listInstitutionsCall(final ApiCallback _callback) throws ApiException {
         String basePath = null;
