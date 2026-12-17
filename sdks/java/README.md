@@ -63,7 +63,7 @@ backoff with jitter rather than from the headers.
 See https://docs.snaptrade.com/docs/ratelimiting.
 
 
-[![Maven Central](https://img.shields.io/badge/Maven%20Central-v6.1.3-blue)](https://central.sonatype.com/artifact/com.snaptrade/snaptrade-java-sdk/6.1.3)
+[![Maven Central](https://img.shields.io/badge/Maven%20Central-v6.1.4-blue)](https://central.sonatype.com/artifact/com.snaptrade/snaptrade-java-sdk/6.1.4)
 [![More Info](https://img.shields.io/badge/More%20Info-Click%20Here-orange)](https://snaptrade.com/)
 
 </div>
@@ -180,7 +180,7 @@ Add this dependency to your project's POM:
 <dependency>
   <groupId>com.snaptrade</groupId>
   <artifactId>snaptrade-java-sdk</artifactId>
-  <version>6.1.3</version>
+  <version>6.1.4</version>
   <scope>compile</scope>
 </dependency>
 ```
@@ -196,7 +196,7 @@ repositories {
 }
 
 dependencies {
-   implementation "com.snaptrade:snaptrade-java-sdk:6.1.3"
+   implementation "com.snaptrade:snaptrade-java-sdk:6.1.4"
 }
 ```
 
@@ -210,7 +210,7 @@ mvn clean package
 
 Then manually install the following JARs:
 
-* `target/snaptrade-java-sdk-6.1.3.jar`
+* `target/snaptrade-java-sdk-6.1.4.jar`
 * `target/lib/*.jar`
 
 ## Getting Started<a id="getting-started"></a>

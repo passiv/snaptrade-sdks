@@ -105,7 +105,7 @@ type Configuration struct {
 func NewConfiguration() *Configuration {
 	cfg := &Configuration{
 		DefaultHeader:    make(map[string]string),
-		UserAgent:        "Konfig/2.1.3/go",
+		UserAgent:        "Konfig/2.1.4/go",
 		TokenUrl:   	  "",
 		Debug:            false,
         Context: context.Background(),
