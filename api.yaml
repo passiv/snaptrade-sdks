@@ -3764,11 +3764,10 @@ webhooks:
           PartnerTimestamp: []
       description: A webhook that is sent whenever a new connection is added.
       requestBody:
-        description: Information about a new connection in the system
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/WebhookBase"
+              $ref: "#/components/schemas/ConnectionAddedWebhook"
       responses:
         "200":
           description: Return a 200 status to indicate that the connection was successful
@@ -3785,11 +3784,10 @@ webhooks:
           PartnerTimestamp: []
       description: A webhook that is sent whenever an existing connection is deleted.
       requestBody:
-        description: Information about the deleted connection
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/WebhookBase"
+              $ref: "#/components/schemas/ConnectionDeletedWebhook"
       responses:
         "200":
           description:
@@ -3808,11 +3806,10 @@ webhooks:
           PartnerTimestamp: []
       description: A webhook that is sent whenever a user is newly registered.
       requestBody:
-        description: Information about the newly registered user
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/WebhookBase"
+              $ref: "#/components/schemas/UserRegisteredWebhook"
       responses:
         "200":
           description:
@@ -3832,11 +3829,10 @@ webhooks:
           PartnerTimestamp: []
       description: A webhook that is sent whenever an existing user is deleted.
       requestBody:
-        description: Information about the deleted user
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/WebhookBase"
+              $ref: "#/components/schemas/UserDeletedWebhook"
       responses:
         "200":
           description: Return a 200 status to indicate that the user was deleted
@@ -3854,11 +3850,10 @@ webhooks:
           PartnerTimestamp: []
       description: A webhook that is sent whenever a new account is added to an existing brokerage authorization.
       requestBody:
-        description: Information about the newly added account
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/WebhookBase"
+              $ref: "#/components/schemas/AccountAddedWebhook"
       responses:
         "200":
           description:
@@ -3879,11 +3874,10 @@ webhooks:
           PartnerTimestamp: []
       description: A webhook that is sent whenever an existing account under a brokerage authorization is deleted.
       requestBody:
-        description: Information about the deleted account
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/WebhookBase"
+              $ref: "#/components/schemas/AccountDeletedWebhook"
       responses:
         "200":
           description:
@@ -3904,11 +3898,10 @@ webhooks:
           PartnerTimestamp: []
       description: A webhook that is sent whenever transactions have been updated for an account.
       requestBody:
-        description: Information about the account for which transactions have been updated
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/WebhookBase"
+              $ref: "#/components/schemas/TransactionsUpdatedWebhook"
       responses:
         "200":
           description: Return a 200 status to indicate that the update was successful
@@ -3925,16 +3918,235 @@ webhooks:
           PartnerTimestamp: []
       description: Notifies when account balance history has been updated for an account.
       requestBody:
-        description: Information about the account for which account value history has been updated
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/WebhookBase"
+              $ref: "#/components/schemas/AccountBalanceHistoryUpdatedWebhook"
       responses:
         "200":
           description: Return a 200 status to indicate that the update was successful
         "201":
           description: Return a 201 status to indicate the update was successful
+  connectionBroken:
+    post:
+      tags:
+        - Webhooks
+      operationId: Webhooks_connectionBroken
+      security:
+        - PartnerSignature: []
+          PartnerClientId: []
+          PartnerTimestamp: []
+      description: A webhook that is sent whenever a connection breaks and needs to be reconnected.
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ConnectionBrokenWebhook"
+      responses:
+        "200":
+          description: Return a 200 status to acknowledge the webhook
+        "201":
+          description: Return a 201 status to acknowledge the webhook
+  connectionFixed:
+    post:
+      tags:
+        - Webhooks
+      operationId: Webhooks_connectionFixed
+      security:
+        - PartnerSignature: []
+          PartnerClientId: []
+          PartnerTimestamp: []
+      description: A webhook that is sent whenever a broken connection is fixed.
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ConnectionFixedWebhook"
+      responses:
+        "200":
+          description: Return a 200 status to acknowledge the webhook
+        "201":
+          description: Return a 201 status to acknowledge the webhook
+  connectionUpdated:
+    post:
+      tags:
+        - Webhooks
+      operationId: Webhooks_connectionUpdated
+      security:
+        - PartnerSignature: []
+          PartnerClientId: []
+          PartnerTimestamp: []
+      description: A webhook that is sent whenever an existing connection is updated.
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ConnectionUpdatedWebhook"
+      responses:
+        "200":
+          description: Return a 200 status to acknowledge the webhook
+        "201":
+          description: Return a 201 status to acknowledge the webhook
+  connectionFailed:
+    post:
+      tags:
+        - Webhooks
+      operationId: Webhooks_connectionFailed
+      security:
+        - PartnerSignature: []
+          PartnerClientId: []
+          PartnerTimestamp: []
+      description: A webhook that is sent whenever a user's attempt to add a connection fails.
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ConnectionFailedWebhook"
+      responses:
+        "200":
+          description: Return a 200 status to acknowledge the webhook
+        "201":
+          description: Return a 201 status to acknowledge the webhook
+  connectionAttempted:
+    post:
+      tags:
+        - Webhooks
+      operationId: Webhooks_connectionAttempted
+      security:
+        - PartnerSignature: []
+          PartnerClientId: []
+          PartnerTimestamp: []
+      description: A webhook that is sent after each attempt to connect a brokerage, with the result of the attempt.
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ConnectionAttemptedWebhook"
+      responses:
+        "200":
+          description: Return a 200 status to acknowledge the webhook
+        "201":
+          description: Return a 201 status to acknowledge the webhook
+  accountHoldingsUpdated:
+    post:
+      tags:
+        - Webhooks
+      operationId: Webhooks_accountHoldingsUpdated
+      security:
+        - PartnerSignature: []
+          PartnerClientId: []
+          PartnerTimestamp: []
+      description: A webhook that is sent after an account's holdings are synced.
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/AccountHoldingsUpdatedWebhook"
+      responses:
+        "200":
+          description: Return a 200 status to acknowledge the webhook
+        "201":
+          description: Return a 201 status to acknowledge the webhook
+  accountTransactionsInitialUpdate:
+    post:
+      tags:
+        - Webhooks
+      operationId: Webhooks_accountTransactionsInitialUpdate
+      security:
+        - PartnerSignature: []
+          PartnerClientId: []
+          PartnerTimestamp: []
+      description: A webhook that is sent once per account, when its first transaction sync is complete.
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/AccountTransactionsInitialUpdateWebhook"
+      responses:
+        "200":
+          description: Return a 200 status to acknowledge the webhook
+        "201":
+          description: Return a 201 status to acknowledge the webhook
+  tradesPlaced:
+    post:
+      tags:
+        - Webhooks
+      operationId: Webhooks_tradesPlaced
+      security:
+        - PartnerSignature: []
+          PartnerClientId: []
+          PartnerTimestamp: []
+      description: A webhook that is sent whenever new trades are found in an account.
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/TradesPlacedWebhook"
+      responses:
+        "200":
+          description: Return a 200 status to acknowledge the webhook
+        "201":
+          description: Return a 201 status to acknowledge the webhook
+  tradeDetection:
+    post:
+      tags:
+        - Webhooks
+      operationId: Webhooks_tradeDetection
+      security:
+        - PartnerSignature: []
+          PartnerClientId: []
+          PartnerTimestamp: []
+      description: A webhook that is sent when trade detection finds newly executed orders in an account.
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/TradeDetectionWebhook"
+      responses:
+        "200":
+          description: Return a 200 status to acknowledge the webhook
+        "201":
+          description: Return a 201 status to acknowledge the webhook
+  tradeUpdate:
+    post:
+      tags:
+        - Webhooks
+      operationId: Webhooks_tradeUpdate
+      security:
+        - PartnerSignature: []
+          PartnerClientId: []
+          PartnerTimestamp: []
+      description: A webhook that is sent when the status of an order placed through SnapTrade changes.
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/TradeUpdateWebhook"
+      responses:
+        "200":
+          description: Return a 200 status to acknowledge the webhook
+        "201":
+          description: Return a 201 status to acknowledge the webhook
+  testWebhook:
+    post:
+      tags:
+        - Webhooks
+      operationId: Webhooks_testWebhook
+      security:
+        - PartnerSignature: []
+          PartnerClientId: []
+          PartnerTimestamp: []
+      description: A webhook that is sent when you send a test webhook from the SnapTrade dashboard.
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/TestWebhookWebhook"
+      responses:
+        "200":
+          description: Return a 200 status to acknowledge the webhook
+        "201":
+          description: Return a 201 status to acknowledge the webhook
 components:
   headers:
     X-RateLimit-Limit:
@@ -10134,7 +10346,8 @@ components:
           type: string
           example: Traditional Brokerage
     WebhookBase:
-      description: The API-key webhook content.
+      description: Deprecated generic API-key webhook content. Use `ApiKeyWebhookPayload` and the schema for each webhook event instead.
+      deprecated: true
       type: object
       properties:
         webookId:
@@ -10149,6 +10362,742 @@ components:
         userId:
           type: string
           example: external_user@test.com
+    ApiKeyWebhookPayload:
+      description: >-
+        Fields sent with every API-key webhook. Each webhook event adds its own fields; see the schema for the event.
+        Fields may be added to a payload within a schema version, so ignore fields you don't recognize.
+      type: object
+      required:
+        - webhookId
+        - webookId
+        - clientId
+        - eventTimestamp
+        - eventType
+        - webhookSecret
+        - schemaVersion
+      properties:
+        webhookId:
+          description: The ID of this webhook. Retries of the same webhook keep the same ID.
+          type: string
+          format: uuid
+          example: 06fe1fd7-fc50-43a7-b564-8a2c5f3bab44
+        webookId:
+          description: Misspelled copy of `webhookId`, kept for older integrations. Use `webhookId` instead.
+          deprecated: true
+          type: string
+          format: uuid
+          example: 06fe1fd7-fc50-43a7-b564-8a2c5f3bab44
+        clientId:
+          description: The client ID of your SnapTrade API key.
+          type: string
+          example: WEALTHYCHIPMUNK
+        eventTimestamp:
+          description: When the event happened.
+          type: string
+          format: date-time
+          example: 2022-01-21T15:11:19.217000+00:00
+        eventType:
+          description: The type of event. Each event schema lists its exact value.
+          type: string
+          example: CONNECTION_ADDED
+        userId:
+          description: The ID of the user, as registered with SnapTrade. Sent with every event except some `TEST_WEBHOOK` events.
+          type: string
+          example: snaptrade-user-123
+        webhookSecret:
+          description: >-
+            Your webhook secret. Deprecated: verify the `Signature` header with your consumer key instead.
+            Still sent with every webhook.
+          deprecated: true
+          type: string
+          example: aBcDeFgHiJkLmNoPqRsT
+        schemaVersion:
+          description: >-
+            The version of the payload format. The current value is `v1`. A version only changes in
+            backward-compatible ways; a breaking change ships as a new version, which this spec then
+            documents in place of the old one.
+          type: string
+          enum:
+            - v1
+          example: v1
+    ConnectionAddedWebhook:
+      description: Sent when a user adds a new brokerage connection.
+      allOf:
+        - $ref: "#/components/schemas/ApiKeyWebhookPayload"
+        - type: object
+          description: Fields specific to the `CONNECTION_ADDED` event.
+          required:
+            - eventType
+            - userId
+            - brokerageId
+          properties:
+            eventType:
+              description: The type of event. Always `CONNECTION_ADDED` for this webhook.
+              type: string
+              enum:
+                - CONNECTION_ADDED
+            userId:
+              description: The ID of the user, as registered with SnapTrade.
+              type: string
+              example: snaptrade-user-123
+            brokerageId:
+              description: The ID of the brokerage.
+              type: string
+              format: uuid
+              example: 9e0fb25b-4cdd-4841-9507-c8aa19f59d63
+            brokerageAuthorizationId:
+              description: The ID of the connection (brokerage authorization). Not sent if the connection was deleted before the webhook was delivered.
+              type: string
+              format: uuid
+              example: 87b24961-b51e-4db8-9226-f198f6518a89
+    ConnectionDeletedWebhook:
+      description: Sent when a brokerage connection is deleted.
+      allOf:
+        - $ref: "#/components/schemas/ApiKeyWebhookPayload"
+        - type: object
+          description: Fields specific to the `CONNECTION_DELETED` event.
+          required:
+            - eventType
+            - userId
+            - brokerageAuthorizationId
+            - deletedBrokerageAuthorizationId
+          properties:
+            eventType:
+              description: The type of event. Always `CONNECTION_DELETED` for this webhook.
+              type: string
+              enum:
+                - CONNECTION_DELETED
+            userId:
+              description: The ID of the user, as registered with SnapTrade.
+              type: string
+              example: snaptrade-user-123
+            brokerageAuthorizationId:
+              description: The ID of the deleted connection (brokerage authorization).
+              type: string
+              format: uuid
+              example: 87b24961-b51e-4db8-9226-f198f6518a89
+            deletedBrokerageAuthorizationId:
+              description: The ID of the deleted connection. Same value as `brokerageAuthorizationId`.
+              type: string
+              format: uuid
+              example: 87b24961-b51e-4db8-9226-f198f6518a89
+    ConnectionBrokenWebhook:
+      description: Sent when a brokerage connection is disabled and the user needs to reconnect it. SnapTrade stops syncing the connection until it is fixed.
+      allOf:
+        - $ref: "#/components/schemas/ApiKeyWebhookPayload"
+        - type: object
+          description: Fields specific to the `CONNECTION_BROKEN` event.
+          required:
+            - eventType
+            - userId
+            - brokerageId
+          properties:
+            eventType:
+              description: The type of event. Always `CONNECTION_BROKEN` for this webhook.
+              type: string
+              enum:
+                - CONNECTION_BROKEN
+            userId:
+              description: The ID of the user, as registered with SnapTrade.
+              type: string
+              example: snaptrade-user-123
+            brokerageId:
+              description: The ID of the brokerage.
+              type: string
+              format: uuid
+              example: 9e0fb25b-4cdd-4841-9507-c8aa19f59d63
+            brokerageAuthorizationId:
+              description: The ID of the connection (brokerage authorization). Not sent if the connection was deleted before the webhook was delivered.
+              type: string
+              format: uuid
+              example: 87b24961-b51e-4db8-9226-f198f6518a89
+    ConnectionFixedWebhook:
+      description: Sent when a broken brokerage connection works again, usually after the user reconnects it.
+      allOf:
+        - $ref: "#/components/schemas/ApiKeyWebhookPayload"
+        - type: object
+          description: Fields specific to the `CONNECTION_FIXED` event.
+          required:
+            - eventType
+            - userId
+            - brokerageId
+          properties:
+            eventType:
+              description: The type of event. Always `CONNECTION_FIXED` for this webhook.
+              type: string
+              enum:
+                - CONNECTION_FIXED
+            userId:
+              description: The ID of the user, as registered with SnapTrade.
+              type: string
+              example: snaptrade-user-123
+            brokerageId:
+              description: The ID of the brokerage.
+              type: string
+              format: uuid
+              example: 9e0fb25b-4cdd-4841-9507-c8aa19f59d63
+            brokerageAuthorizationId:
+              description: The ID of the connection (brokerage authorization). Not sent if the connection was deleted before the webhook was delivered.
+              type: string
+              format: uuid
+              example: 87b24961-b51e-4db8-9226-f198f6518a89
+    ConnectionUpdatedWebhook:
+      description: Sent when the details of a brokerage connection change.
+      allOf:
+        - $ref: "#/components/schemas/ApiKeyWebhookPayload"
+        - type: object
+          description: Fields specific to the `CONNECTION_UPDATED` event.
+          required:
+            - eventType
+            - userId
+            - brokerageId
+          properties:
+            eventType:
+              description: The type of event. Always `CONNECTION_UPDATED` for this webhook.
+              type: string
+              enum:
+                - CONNECTION_UPDATED
+            userId:
+              description: The ID of the user, as registered with SnapTrade.
+              type: string
+              example: snaptrade-user-123
+            brokerageId:
+              description: The ID of the brokerage.
+              type: string
+              format: uuid
+              example: 9e0fb25b-4cdd-4841-9507-c8aa19f59d63
+            brokerageAuthorizationId:
+              description: The ID of the connection (brokerage authorization). Not sent if the connection was deleted before the webhook was delivered.
+              type: string
+              format: uuid
+              example: 87b24961-b51e-4db8-9226-f198f6518a89
+    ConnectionFailedWebhook:
+      description: Sent when a user's attempt to connect a brokerage through the connection portal fails.
+      allOf:
+        - $ref: "#/components/schemas/ApiKeyWebhookPayload"
+        - type: object
+          description: Fields specific to the `CONNECTION_FAILED` event.
+          required:
+            - eventType
+            - userId
+          properties:
+            eventType:
+              description: The type of event. Always `CONNECTION_FAILED` for this webhook.
+              type: string
+              enum:
+                - CONNECTION_FAILED
+            userId:
+              description: The ID of the user, as registered with SnapTrade.
+              type: string
+              example: snaptrade-user-123
+    ConnectionAttemptedWebhook:
+      description: Sent after each attempt to connect a brokerage, successful or not.
+      allOf:
+        - $ref: "#/components/schemas/ApiKeyWebhookPayload"
+        - type: object
+          description: Fields specific to the `CONNECTION_ATTEMPTED` event.
+          required:
+            - eventType
+            - userId
+            - brokerageId
+            - connectionAttemptedResult
+          properties:
+            eventType:
+              description: The type of event. Always `CONNECTION_ATTEMPTED` for this webhook.
+              type: string
+              enum:
+                - CONNECTION_ATTEMPTED
+            userId:
+              description: The ID of the user, as registered with SnapTrade.
+              type: string
+              example: snaptrade-user-123
+            brokerageId:
+              description: The ID of the brokerage.
+              type: string
+              format: uuid
+              example: 9e0fb25b-4cdd-4841-9507-c8aa19f59d63
+            connectionAttemptedResult:
+              description: >-
+                The result of the connection attempt. More values may be added.
+                Known values: `SUCCESS`, `INVALID_AUTH_CODE`, `AUTH_NOT_IN_PROGRESS`, `DIFFERENT_ACCOUNT`,
+                `UNCAUGHT_ERROR`, `INVALID_CREDENTIALS`, `INVALID_MFA_CODE`, `NO_DATA`, `IBKR_CANADA`,
+                `CONNECTION_LOCK`, `BROKERAGE_MAINTENANCE`, `MOBILE_VERIFICATION_NOT_SUPPORTED`,
+                `BROKERAGE_SERVER_EXCEPTION`, `BROKERAGE_ACCOUNT_LOCKED`, `BROKERAGE_ACCOUNT_NOT_SUPPORTED`,
+                `BROKERAGE_RATE_LIMIT`, `BROKERAGE_SCRAPER_TIMEOUT`, `BROKERAGE_CAPTCHA_FAIL`,
+                `BROKERAGE_BOT_DETECTION`, `USER_INTERVENTION_REQUIRED`, `MFA_NOT_SUPPORTED`.
+              type: string
+              example: SUCCESS
+            brokerageAuthorizationId:
+              description: The ID of the connection (brokerage authorization). Not sent when the attempt has no connection yet, such as a failed first attempt, or if the connection was deleted before the webhook was delivered.
+              type: string
+              format: uuid
+              example: 87b24961-b51e-4db8-9226-f198f6518a89
+            details:
+              $ref: "#/components/schemas/ConnectionAttemptedWebhookDetails"
+    UserRegisteredWebhook:
+      description: Sent when a new user is registered.
+      allOf:
+        - $ref: "#/components/schemas/ApiKeyWebhookPayload"
+        - type: object
+          description: Fields specific to the `USER_REGISTERED` event.
+          required:
+            - eventType
+            - userId
+          properties:
+            eventType:
+              description: The type of event. Always `USER_REGISTERED` for this webhook.
+              type: string
+              enum:
+                - USER_REGISTERED
+            userId:
+              description: The ID of the user, as registered with SnapTrade.
+              type: string
+              example: snaptrade-user-123
+    UserDeletedWebhook:
+      description: Sent when a user is deleted. `userId` is the ID the user was registered with.
+      allOf:
+        - $ref: "#/components/schemas/ApiKeyWebhookPayload"
+        - type: object
+          description: Fields specific to the `USER_DELETED` event.
+          required:
+            - eventType
+            - userId
+          properties:
+            eventType:
+              description: The type of event. Always `USER_DELETED` for this webhook.
+              type: string
+              enum:
+                - USER_DELETED
+            userId:
+              description: The ID of the user, as registered with SnapTrade.
+              type: string
+              example: snaptrade-user-123
+    AccountAddedWebhook:
+      description: Sent when a new account is available on a connection. Also sent when an account that was hidden from the API is shown again.
+      allOf:
+        - $ref: "#/components/schemas/ApiKeyWebhookPayload"
+        - type: object
+          description: Fields specific to the `NEW_ACCOUNT_AVAILABLE` event.
+          required:
+            - eventType
+            - userId
+            - accountId
+            - brokerageId
+          properties:
+            eventType:
+              description: The type of event. Always `NEW_ACCOUNT_AVAILABLE` for this webhook.
+              type: string
+              enum:
+                - NEW_ACCOUNT_AVAILABLE
+            userId:
+              description: The ID of the user, as registered with SnapTrade.
+              type: string
+              example: snaptrade-user-123
+            accountId:
+              description: The ID of the account.
+              type: string
+              format: uuid
+              example: 917c8734-8470-4a3e-a18f-57c3f2ee6631
+            brokerageId:
+              description: The ID of the brokerage.
+              type: string
+              format: uuid
+              example: 9e0fb25b-4cdd-4841-9507-c8aa19f59d63
+            brokerageAuthorizationId:
+              description: The ID of the connection (brokerage authorization). Not sent if the connection was deleted before the webhook was delivered.
+              type: string
+              format: uuid
+              example: 87b24961-b51e-4db8-9226-f198f6518a89
+    AccountDeletedWebhook:
+      description: Sent when an account is removed from a connection, or hidden from the API. No other events are sent for a hidden account until it is shown again.
+      allOf:
+        - $ref: "#/components/schemas/ApiKeyWebhookPayload"
+        - type: object
+          description: Fields specific to the `ACCOUNT_REMOVED` event.
+          required:
+            - eventType
+            - userId
+            - accountId
+            - brokerageId
+          properties:
+            eventType:
+              description: The type of event. Always `ACCOUNT_REMOVED` for this webhook.
+              type: string
+              enum:
+                - ACCOUNT_REMOVED
+            userId:
+              description: The ID of the user, as registered with SnapTrade.
+              type: string
+              example: snaptrade-user-123
+            accountId:
+              description: The ID of the account.
+              type: string
+              format: uuid
+              example: 917c8734-8470-4a3e-a18f-57c3f2ee6631
+            brokerageId:
+              description: The ID of the brokerage.
+              type: string
+              format: uuid
+              example: 9e0fb25b-4cdd-4841-9507-c8aa19f59d63
+            brokerageAuthorizationId:
+              description: The ID of the connection (brokerage authorization). Not sent if the connection was deleted before the webhook was delivered.
+              type: string
+              format: uuid
+              example: 87b24961-b51e-4db8-9226-f198f6518a89
+    AccountHoldingsUpdatedWebhook:
+      description: Sent after SnapTrade syncs an account's holdings. `details` says which parts of the sync succeeded.
+      allOf:
+        - $ref: "#/components/schemas/ApiKeyWebhookPayload"
+        - type: object
+          description: Fields specific to the `ACCOUNT_HOLDINGS_UPDATED` event.
+          required:
+            - eventType
+            - userId
+            - accountId
+            - brokerageId
+            - details
+          properties:
+            eventType:
+              description: The type of event. Always `ACCOUNT_HOLDINGS_UPDATED` for this webhook.
+              type: string
+              enum:
+                - ACCOUNT_HOLDINGS_UPDATED
+            userId:
+              description: The ID of the user, as registered with SnapTrade.
+              type: string
+              example: snaptrade-user-123
+            accountId:
+              description: The ID of the account.
+              type: string
+              format: uuid
+              example: 917c8734-8470-4a3e-a18f-57c3f2ee6631
+            brokerageId:
+              description: The ID of the brokerage.
+              type: string
+              format: uuid
+              example: 9e0fb25b-4cdd-4841-9507-c8aa19f59d63
+            details:
+              $ref: "#/components/schemas/AccountHoldingsUpdatedWebhookDetails"
+            brokerageAuthorizationId:
+              description: The ID of the connection (brokerage authorization). Not sent if the connection was deleted before the webhook was delivered.
+              type: string
+              format: uuid
+              example: 87b24961-b51e-4db8-9226-f198f6518a89
+    AccountBalanceHistoryUpdatedWebhook:
+      description: Sent when the balance history of an account has been updated.
+      allOf:
+        - $ref: "#/components/schemas/ApiKeyWebhookPayload"
+        - type: object
+          description: Fields specific to the `ACCOUNT_BALANCE_HISTORY_UPDATED` event.
+          required:
+            - eventType
+            - userId
+            - accountId
+            - brokerageId
+          properties:
+            eventType:
+              description: The type of event. Always `ACCOUNT_BALANCE_HISTORY_UPDATED` for this webhook.
+              type: string
+              enum:
+                - ACCOUNT_BALANCE_HISTORY_UPDATED
+            userId:
+              description: The ID of the user, as registered with SnapTrade.
+              type: string
+              example: snaptrade-user-123
+            accountId:
+              description: The ID of the account.
+              type: string
+              format: uuid
+              example: 917c8734-8470-4a3e-a18f-57c3f2ee6631
+            brokerageId:
+              description: The ID of the brokerage.
+              type: string
+              format: uuid
+              example: 9e0fb25b-4cdd-4841-9507-c8aa19f59d63
+            brokerageAuthorizationId:
+              description: The ID of the connection (brokerage authorization). Not sent if the connection was deleted before the webhook was delivered.
+              type: string
+              format: uuid
+              example: 87b24961-b51e-4db8-9226-f198f6518a89
+    AccountTransactionsInitialUpdateWebhook:
+      description: Sent once per account, when its first transaction sync is complete.
+      allOf:
+        - $ref: "#/components/schemas/ApiKeyWebhookPayload"
+        - type: object
+          description: Fields specific to the `ACCOUNT_TRANSACTIONS_INITIAL_UPDATE` event.
+          required:
+            - eventType
+            - userId
+            - accountId
+            - brokerageId
+          properties:
+            eventType:
+              description: The type of event. Always `ACCOUNT_TRANSACTIONS_INITIAL_UPDATE` for this webhook.
+              type: string
+              enum:
+                - ACCOUNT_TRANSACTIONS_INITIAL_UPDATE
+            userId:
+              description: The ID of the user, as registered with SnapTrade.
+              type: string
+              example: snaptrade-user-123
+            accountId:
+              description: The ID of the account.
+              type: string
+              format: uuid
+              example: 917c8734-8470-4a3e-a18f-57c3f2ee6631
+            brokerageId:
+              description: The ID of the brokerage.
+              type: string
+              format: uuid
+              example: 9e0fb25b-4cdd-4841-9507-c8aa19f59d63
+            brokerageAuthorizationId:
+              description: The ID of the connection (brokerage authorization). Not sent if the connection was deleted before the webhook was delivered.
+              type: string
+              format: uuid
+              example: 87b24961-b51e-4db8-9226-f198f6518a89
+    TransactionsUpdatedWebhook:
+      description: Sent when new transactions have been synced for an account.
+      allOf:
+        - $ref: "#/components/schemas/ApiKeyWebhookPayload"
+        - type: object
+          description: Fields specific to the `ACCOUNT_TRANSACTIONS_UPDATED` event.
+          required:
+            - eventType
+            - userId
+            - accountId
+            - brokerageId
+          properties:
+            eventType:
+              description: The type of event. Always `ACCOUNT_TRANSACTIONS_UPDATED` for this webhook.
+              type: string
+              enum:
+                - ACCOUNT_TRANSACTIONS_UPDATED
+            userId:
+              description: The ID of the user, as registered with SnapTrade.
+              type: string
+              example: snaptrade-user-123
+            accountId:
+              description: The ID of the account.
+              type: string
+              format: uuid
+              example: 917c8734-8470-4a3e-a18f-57c3f2ee6631
+            brokerageId:
+              description: The ID of the brokerage.
+              type: string
+              format: uuid
+              example: 9e0fb25b-4cdd-4841-9507-c8aa19f59d63
+            brokerageAuthorizationId:
+              description: The ID of the connection (brokerage authorization). Not sent if the connection was deleted before the webhook was delivered.
+              type: string
+              format: uuid
+              example: 87b24961-b51e-4db8-9226-f198f6518a89
+    TradesPlacedWebhook:
+      description: Sent when SnapTrade finds new trades in an account during a sync.
+      allOf:
+        - $ref: "#/components/schemas/ApiKeyWebhookPayload"
+        - type: object
+          description: Fields specific to the `TRADES_PLACED` event.
+          required:
+            - eventType
+            - userId
+            - accountId
+            - brokerageId
+          properties:
+            eventType:
+              description: The type of event. Always `TRADES_PLACED` for this webhook.
+              type: string
+              enum:
+                - TRADES_PLACED
+            userId:
+              description: The ID of the user, as registered with SnapTrade.
+              type: string
+              example: snaptrade-user-123
+            accountId:
+              description: The ID of the account.
+              type: string
+              format: uuid
+              example: 917c8734-8470-4a3e-a18f-57c3f2ee6631
+            brokerageId:
+              description: The ID of the brokerage.
+              type: string
+              format: uuid
+              example: 9e0fb25b-4cdd-4841-9507-c8aa19f59d63
+            brokerageAuthorizationId:
+              description: The ID of the connection (brokerage authorization). Not sent if the connection was deleted before the webhook was delivered.
+              type: string
+              format: uuid
+              example: 87b24961-b51e-4db8-9226-f198f6518a89
+    TradeDetectionWebhook:
+      description: Sent when trade detection finds newly executed orders in an account. Requires trade detection.
+      allOf:
+        - $ref: "#/components/schemas/ApiKeyWebhookPayload"
+        - type: object
+          description: Fields specific to the `TRADE_DETECTION` event.
+          required:
+            - eventType
+            - userId
+            - accountId
+            - brokerageId
+            - details
+          properties:
+            eventType:
+              description: The type of event. Always `TRADE_DETECTION` for this webhook.
+              type: string
+              enum:
+                - TRADE_DETECTION
+            userId:
+              description: The ID of the user, as registered with SnapTrade.
+              type: string
+              example: snaptrade-user-123
+            accountId:
+              description: The ID of the account.
+              type: string
+              format: uuid
+              example: 917c8734-8470-4a3e-a18f-57c3f2ee6631
+            brokerageId:
+              description: The ID of the brokerage.
+              type: string
+              format: uuid
+              example: 9e0fb25b-4cdd-4841-9507-c8aa19f59d63
+            details:
+              $ref: "#/components/schemas/TradeDetectionWebhookDetails"
+            brokerageAuthorizationId:
+              description: The ID of the connection (brokerage authorization). Not sent if the connection was deleted before the webhook was delivered.
+              type: string
+              format: uuid
+              example: 87b24961-b51e-4db8-9226-f198f6518a89
+    TradeUpdateWebhook:
+      description: Sent when the status of an order placed through SnapTrade changes.
+      allOf:
+        - $ref: "#/components/schemas/ApiKeyWebhookPayload"
+        - type: object
+          description: Fields specific to the `TRADE_UPDATE` event.
+          required:
+            - eventType
+            - userId
+            - accountId
+            - brokerageId
+            - details
+          properties:
+            eventType:
+              description: The type of event. Always `TRADE_UPDATE` for this webhook.
+              type: string
+              enum:
+                - TRADE_UPDATE
+            userId:
+              description: The ID of the user, as registered with SnapTrade.
+              type: string
+              example: snaptrade-user-123
+            accountId:
+              description: The ID of the account.
+              type: string
+              format: uuid
+              example: 917c8734-8470-4a3e-a18f-57c3f2ee6631
+            brokerageId:
+              description: The ID of the brokerage.
+              type: string
+              format: uuid
+              example: 9e0fb25b-4cdd-4841-9507-c8aa19f59d63
+            details:
+              $ref: "#/components/schemas/TradeUpdateWebhookDetails"
+            brokerageAuthorizationId:
+              description: The ID of the connection (brokerage authorization). Not sent if the connection was deleted before the webhook was delivered.
+              type: string
+              format: uuid
+              example: 87b24961-b51e-4db8-9226-f198f6518a89
+    TestWebhookWebhook:
+      description: Sent when you send a test webhook from the SnapTrade dashboard. `userId` is only present when the dashboard user is also a registered SnapTrade user.
+      allOf:
+        - $ref: "#/components/schemas/ApiKeyWebhookPayload"
+        - type: object
+          description: Fields specific to the `TEST_WEBHOOK` event.
+          required:
+            - eventType
+          properties:
+            eventType:
+              description: The type of event. Always `TEST_WEBHOOK` for this webhook.
+              type: string
+              enum:
+                - TEST_WEBHOOK
+            userId:
+              description: The ID of the user, as registered with SnapTrade.
+              type: string
+              example: snaptrade-user-123
+    ConnectionAttemptedWebhookDetails:
+      description: Extra information about a connection attempt. Only sent when the attempt was made in a connection portal session.
+      type: object
+      required:
+        - sessionId
+      properties:
+        sessionId:
+          description: The ID of the connection portal session the attempt was made in.
+          type: string
+          format: uuid
+          example: 6d8a4c2e-1b2f-4f3a-9c1d-2e3f4a5b6c7d
+    AccountHoldingsUpdatedWebhookDetails:
+      description: Which parts of the holdings sync succeeded.
+      type: object
+      required:
+        - total_value
+        - positions
+        - balances
+        - orders
+      properties:
+        total_value:
+          $ref: "#/components/schemas/AccountHoldingsSyncResult"
+        positions:
+          $ref: "#/components/schemas/AccountHoldingsSyncResult"
+        balances:
+          $ref: "#/components/schemas/AccountHoldingsSyncResult"
+        orders:
+          $ref: "#/components/schemas/AccountHoldingsSyncResult"
+    AccountHoldingsSyncResult:
+      description: The result of syncing one part of an account's holdings.
+      type: object
+      required:
+        - success
+        - error
+      properties:
+        success:
+          description: Whether this part of the sync succeeded.
+          type: boolean
+          example: true
+        error:
+          description: Why this part of the sync failed, or null if there is no error to report.
+          type: [string, "null"]
+          example: null
+    TradeDetectionWebhookDetails:
+      description: The orders found by trade detection.
+      type: object
+      required:
+        - orders
+        - detection_lag_seconds
+      properties:
+        orders:
+          description: The newly executed orders.
+          type: array
+          minItems: 1
+          items:
+            $ref: "#/components/schemas/AccountOrderRecordV2"
+        detection_lag_seconds:
+          description: >-
+            The longest delay, in seconds, from an order's execution time to this webhook's `eventTimestamp`.
+            Null when no order has an execution time. Can be negative if the brokerage reports an execution
+            time ahead of SnapTrade's clock.
+          type: [number, "null"]
+          example: 7.412
+    TradeUpdateWebhookDetails:
+      description: The order whose status changed.
+      type: object
+      required:
+        - orders
+      properties:
+        orders:
+          description: The order whose status changed.
+          type: array
+          minItems: 1
+          items:
+            $ref: "#/components/schemas/AccountOrderRecordV2"
     OAuthWebhookBase:
       description: The versioned webhook content sent to an authorized OAuth application.
       type: object
