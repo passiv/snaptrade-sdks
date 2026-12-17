@@ -23,6 +23,8 @@
 
 * `EXPIRED` (value: `"EXPIRED"`)
 
+* `AWAITING_USER_APPROVAL` (value: `"AWAITING_USER_APPROVAL"`)
+
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

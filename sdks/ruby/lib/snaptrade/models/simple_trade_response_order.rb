@@ -13,10 +13,10 @@ require 'time'
 module SnapTrade
   # Submission-time snapshot, included when all legs can be represented.
   class SimpleTradeResponseOrder
-    # Order ID returned by brokerage. This is the unique identifier for the order in the brokerage system.
+    # The brokerage order ID or Robinhood approval ID. Both remain valid for lookup after approval.
     attr_accessor :brokerage_order_id
 
-    # Indicates the status of an order. SnapTrade does a best effort to map brokerage statuses to statuses in this enum.
+    # Indicates the status of an order. `AWAITING_USER_APPROVAL` means the customer must approve the trade in the Robinhood app before submission. Do not resubmit.
     attr_accessor :status
 
     attr_accessor :order_type

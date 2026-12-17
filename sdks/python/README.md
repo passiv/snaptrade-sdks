@@ -1365,7 +1365,7 @@ The client identifies the user in this mode. Do not pass `user_id` `user_secret`
 
 ##### brokerage_order_id: `str`<a id="brokerage_order_id-str"></a>
 
-Order ID returned by brokerage. This is the unique identifier for the order in the brokerage system.
+The brokerage order ID or Robinhood approval ID. Both remain valid for lookup after approval.
 
 ##### account_id: `str`<a id="account_id-str"></a>
 
@@ -3801,7 +3801,7 @@ The client identifies the user in this mode. Do not pass `user_id` `user_secret`
 
 ##### brokerage_order_id: `str`<a id="brokerage_order_id-str"></a>
 
-Order ID returned by brokerage. This is the unique identifier for the order in the brokerage system.
+The brokerage order ID or Robinhood approval ID. Both remain valid for lookup after approval.
 
 ##### account_id: `str`<a id="account_id-str"></a>
 
@@ -5282,7 +5282,7 @@ The client identifies the user in this mode. Do not pass `user_id` `user_secret`
 
 ##### brokerage_order_id: `str`<a id="brokerage_order_id-str"></a>
 
-Order ID returned by brokerage. This is the unique identifier for the order in the brokerage system.
+The brokerage order ID or Robinhood approval ID. Both remain valid for lookup after approval.
 
 ##### action: [`ActionStrictWithOptions`](./snaptrade_client/type/action_strict_with_options.py)<a id="action-actionstrictwithoptionssnaptrade_clienttypeaction_strict_with_optionspy"></a>
 

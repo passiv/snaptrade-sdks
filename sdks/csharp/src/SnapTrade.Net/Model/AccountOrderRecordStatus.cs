@@ -27,9 +27,9 @@ using OpenAPIDateConverter = SnapTrade.Net.Client.OpenAPIDateConverter;
 namespace SnapTrade.Net.Model
 {
     /// <summary>
-    /// Indicates the status of an order. SnapTrade does a best effort to map brokerage statuses to statuses in this enum. Possible values include:   - NONE   - PENDING   - ACCEPTED   - FAILED   - REJECTED   - CANCELED   - PARTIAL_CANCELED   - CANCEL_PENDING   - EXECUTED   - PARTIAL   - REPLACE_PENDING   - REPLACED   - EXPIRED   - QUEUED   - TRIGGERED   - ACTIVATED 
+    /// Indicates the status of an order. SnapTrade does a best effort to map brokerage statuses to statuses in this enum. Possible values include:   - AWAITING_USER_APPROVAL - The customer must approve the trade in the Robinhood app before submission. Do not resubmit.   - NONE   - PENDING   - ACCEPTED   - FAILED   - REJECTED   - CANCELED   - PARTIAL_CANCELED   - CANCEL_PENDING   - EXECUTED   - PARTIAL   - REPLACE_PENDING   - REPLACED   - EXPIRED   - QUEUED   - TRIGGERED   - ACTIVATED 
     /// </summary>
-    /// <value>Indicates the status of an order. SnapTrade does a best effort to map brokerage statuses to statuses in this enum. Possible values include:   - NONE   - PENDING   - ACCEPTED   - FAILED   - REJECTED   - CANCELED   - PARTIAL_CANCELED   - CANCEL_PENDING   - EXECUTED   - PARTIAL   - REPLACE_PENDING   - REPLACED   - EXPIRED   - QUEUED   - TRIGGERED   - ACTIVATED </value>
+    /// <value>Indicates the status of an order. SnapTrade does a best effort to map brokerage statuses to statuses in this enum. Possible values include:   - AWAITING_USER_APPROVAL - The customer must approve the trade in the Robinhood app before submission. Do not resubmit.   - NONE   - PENDING   - ACCEPTED   - FAILED   - REJECTED   - CANCELED   - PARTIAL_CANCELED   - CANCEL_PENDING   - EXECUTED   - PARTIAL   - REPLACE_PENDING   - REPLACED   - EXPIRED   - QUEUED   - TRIGGERED   - ACTIVATED </value>
     [JsonConverter(typeof(StringEnumConverter))]
     public enum AccountOrderRecordStatus
     {
@@ -151,7 +151,13 @@ namespace SnapTrade.Net.Model
         /// Enum CONTINGENTORDER for value: CONTINGENT_ORDER
         /// </summary>
         [EnumMember(Value = "CONTINGENT_ORDER")]
-        CONTINGENTORDER = 20
+        CONTINGENTORDER = 20,
+
+        /// <summary>
+        /// Enum AWAITINGUSERAPPROVAL for value: AWAITING_USER_APPROVAL
+        /// </summary>
+        [EnumMember(Value = "AWAITING_USER_APPROVAL")]
+        AWAITINGUSERAPPROVAL = 21
 
     }
 

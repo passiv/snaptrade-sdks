@@ -17,7 +17,7 @@ import (
 
 // SimpleTradeResponse struct for SimpleTradeResponse
 type SimpleTradeResponse struct {
-	// The brokerage-assigned ID of the submitted order.
+	// The brokerage order ID or Robinhood approval ID.
 	BrokerageOrderId string `json:"brokerage_order_id"`
 	Order *SimpleTradeResponseOrder `json:"order,omitempty"`
 	AdditionalProperties map[string]interface{}

@@ -18,7 +18,7 @@ from typing_extensions import TypedDict, Literal, TYPE_CHECKING
 from snaptrade_client.type.account_order import AccountOrder
 
 class RequiredSimpleTradeResponse(TypedDict):
-    # The brokerage-assigned ID of the submitted order.
+    # The brokerage order ID or Robinhood approval ID.
     brokerage_order_id: str
 
 

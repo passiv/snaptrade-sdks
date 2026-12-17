@@ -69,9 +69,9 @@ import type * as buffer from "buffer"
 
 
 /**
- * Indicates the status of an order. SnapTrade does a best effort to map brokerage statuses to statuses in this enum.
+ * Indicates the status of an order. `AWAITING_USER_APPROVAL` means the customer must approve the trade in the Robinhood app before submission. Do not resubmit.
  * @export
  * @enum {string}
  */
-export type AccountOrderRecordStatusV2Nullable = 'PENDING' | 'REJECTED' | 'CANCELED' | 'CANCEL_PENDING' | 'PARTIAL_CANCELED' | 'EXECUTED' | 'PARTIALLY_EXECUTED' | 'REPLACED' | 'REPLACE_PENDING' | 'EXPIRED'
+export type AccountOrderRecordStatusV2Nullable = 'PENDING' | 'REJECTED' | 'CANCELED' | 'CANCEL_PENDING' | 'PARTIAL_CANCELED' | 'EXECUTED' | 'PARTIALLY_EXECUTED' | 'REPLACED' | 'REPLACE_PENDING' | 'EXPIRED' | 'AWAITING_USER_APPROVAL'
 

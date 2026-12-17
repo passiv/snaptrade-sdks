@@ -28,7 +28,7 @@ use \SnapTrade\ObjectSerializer;
  * AccountOrderRecordStatusV2 Class Doc Comment
  *
  * @category Class
- * @description Indicates the status of an order. SnapTrade does a best effort to map brokerage statuses to statuses in this enum.
+ * @description Indicates the status of an order. &#x60;AWAITING_USER_APPROVAL&#x60; means the customer must approve the trade in the Robinhood app before submission. Do not resubmit.
  * @package  SnapTrade
  */
 class AccountOrderRecordStatusV2
@@ -56,6 +56,8 @@ class AccountOrderRecordStatusV2
 
     public const EXPIRED = 'EXPIRED';
 
+    public const AWAITING_USER_APPROVAL = 'AWAITING_USER_APPROVAL';
+
     /**
      * Gets allowable values of the enum
      * @return string[]
@@ -72,7 +74,8 @@ class AccountOrderRecordStatusV2
             self::PARTIALLY_EXECUTED,
             self::REPLACED,
             self::REPLACE_PENDING,
-            self::EXPIRED
+            self::EXPIRED,
+            self::AWAITING_USER_APPROVAL
         ];
     }
 }

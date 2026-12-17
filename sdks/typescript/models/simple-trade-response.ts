@@ -78,7 +78,7 @@ export interface SimpleTradeResponse {
     [key: string]: unknown;
 
     /**
-     * The brokerage-assigned ID of the submitted order.
+     * The brokerage order ID or Robinhood approval ID.
      * @type {string}
      * @memberof SimpleTradeResponse
      */

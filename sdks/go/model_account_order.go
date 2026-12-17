@@ -19,7 +19,7 @@ import (
 
 // AccountOrder A single order. Single-leg orders have exactly one entry in `legs`; multi-leg orders (spreads, strangles, covered calls) have one entry per leg.
 type AccountOrder struct {
-	// Order ID returned by brokerage. This is the unique identifier for the order in the brokerage system.
+	// The brokerage order ID or Robinhood approval ID. Both remain valid for lookup after approval.
 	BrokerageOrderId string `json:"brokerage_order_id"`
 	Status AccountOrderRecordStatusV2 `json:"status"`
 	OrderType OrderTypeConfiguration `json:"order_type"`

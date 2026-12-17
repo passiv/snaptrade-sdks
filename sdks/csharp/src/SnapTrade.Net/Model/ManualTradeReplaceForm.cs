@@ -58,7 +58,7 @@ namespace SnapTrade.Net.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="ManualTradeReplaceForm" /> class.
         /// </summary>
-        /// <param name="brokerageOrderId">Order ID returned by brokerage. This is the unique identifier for the order in the brokerage system. (required).</param>
+        /// <param name="brokerageOrderId">The brokerage order ID or Robinhood approval ID. Both remain valid for lookup after approval. (required).</param>
         /// <param name="action">action (required).</param>
         /// <param name="orderType">orderType (required).</param>
         /// <param name="timeInForce">timeInForce (required).</param>
@@ -84,9 +84,9 @@ namespace SnapTrade.Net.Model
         }
 
         /// <summary>
-        /// Order ID returned by brokerage. This is the unique identifier for the order in the brokerage system.
+        /// The brokerage order ID or Robinhood approval ID. Both remain valid for lookup after approval.
         /// </summary>
-        /// <value>Order ID returned by brokerage. This is the unique identifier for the order in the brokerage system.</value>
+        /// <value>The brokerage order ID or Robinhood approval ID. Both remain valid for lookup after approval.</value>
         [DataMember(Name = "brokerage_order_id", IsRequired = true, EmitDefaultValue = true)]
         public string BrokerageOrderId { get; set; }
 

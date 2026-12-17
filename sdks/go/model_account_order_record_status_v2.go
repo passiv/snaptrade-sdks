@@ -16,7 +16,7 @@ import (
 	"fmt"
 )
 
-// AccountOrderRecordStatusV2 Indicates the status of an order. SnapTrade does a best effort to map brokerage statuses to statuses in this enum.
+// AccountOrderRecordStatusV2 Indicates the status of an order. `AWAITING_USER_APPROVAL` means the customer must approve the trade in the Robinhood app before submission. Do not resubmit.
 type AccountOrderRecordStatusV2 string
 
 // List of AccountOrderRecordStatusV2
@@ -31,6 +31,7 @@ const (
 	ACCOUNTORDERRECORDSTATUSV2_REPLACED AccountOrderRecordStatusV2 = "REPLACED"
 	ACCOUNTORDERRECORDSTATUSV2_REPLACE_PENDING AccountOrderRecordStatusV2 = "REPLACE_PENDING"
 	ACCOUNTORDERRECORDSTATUSV2_EXPIRED AccountOrderRecordStatusV2 = "EXPIRED"
+	ACCOUNTORDERRECORDSTATUSV2_AWAITING_USER_APPROVAL AccountOrderRecordStatusV2 = "AWAITING_USER_APPROVAL"
 )
 
 // All allowed values of AccountOrderRecordStatusV2 enum
@@ -45,6 +46,7 @@ var AllowedAccountOrderRecordStatusV2EnumValues = []AccountOrderRecordStatusV2{
 	"REPLACED",
 	"REPLACE_PENDING",
 	"EXPIRED",
+	"AWAITING_USER_APPROVAL",
 }
 
 func (v *AccountOrderRecordStatusV2) UnmarshalJSON(src []byte) error {

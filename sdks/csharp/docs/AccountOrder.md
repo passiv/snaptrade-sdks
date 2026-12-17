@@ -5,7 +5,7 @@ A single order. Single-leg orders have exactly one entry in `legs`; multi-leg or
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**BrokerageOrderId** | **string** | Order ID returned by brokerage. This is the unique identifier for the order in the brokerage system. | 
+**BrokerageOrderId** | **string** | The brokerage order ID or Robinhood approval ID. Both remain valid for lookup after approval. | 
 **Status** | **AccountOrderRecordStatusV2** |  | 
 **OrderType** | [**OrderTypeConfiguration**](OrderTypeConfiguration.md) | The order type and the prices that belong to it. Use &#x60;kind&#x60; to determine which fields are present. | 
 **TimeInForce** | **string** | How long the order remains active. Brokerage values that cannot be mapped to this list are returned as &#x60;OTHER&#x60;.   - &#x60;DAY&#x60; - valid only for the trading day on which it is placed.   - &#x60;GTC&#x60; - Good Til Canceled.   - &#x60;FOK&#x60; - Fill Or Kill.   - &#x60;IOC&#x60; - Immediate Or Cancel.   - &#x60;GTD&#x60; - Good Til Date; see &#x60;expiry_date&#x60;.   - &#x60;MOO&#x60; - Market On Open.   - &#x60;EHP&#x60; - Extended Hours P.M.   - &#x60;EHA&#x60; - Extended Hours A.M.   - &#x60;OTHER&#x60; - the brokerage reported a value outside this list.  | 

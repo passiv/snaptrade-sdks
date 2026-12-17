@@ -8,7 +8,7 @@ Describes a single order in the standardized V2 format.
 
 | Name | Type | Description | Notes |
 |------------ | ------------- | ------------- | -------------|
-|**brokerageOrderId** | **String** | Order ID returned by brokerage. This is the unique identifier for the order in the brokerage system. |  [optional] |
+|**brokerageOrderId** | **String** | The brokerage order ID or Robinhood approval ID. Both remain valid for lookup after approval. |  [optional] |
 |**brokerageGroupOrderId** | **String** | The brokerage-assigned identifier that links all orders within a complex order (OCO, OTO, OTOCO) together. Null for non-complex orders or when the brokerage does not return a group identifier.  |  [optional] |
 |**orderRole** | **AccountOrderRecordV2OrderRoleNullable** |  |  [optional] |
 |**status** | **AccountOrderRecordStatus** |  |  [optional] |

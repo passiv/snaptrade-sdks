@@ -8,7 +8,7 @@ Inputs for replacing an order with the brokerage.
 
 | Name | Type | Description | Notes |
 |------------ | ------------- | ------------- | -------------|
-|**brokerageOrderId** | **String** | Order ID returned by brokerage. This is the unique identifier for the order in the brokerage system. |  |
+|**brokerageOrderId** | **String** | The brokerage order ID or Robinhood approval ID. Both remain valid for lookup after approval. |  |
 |**action** | **ActionStrictWithOptions** |  |  |
 |**orderType** | **OrderTypeStrict** |  |  |
 |**timeInForce** | **TimeInForceStrict** |  |  |

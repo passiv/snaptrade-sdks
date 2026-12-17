@@ -25,5 +25,7 @@
 
 * `EXPIRED` (value: `"EXPIRED"`)
 
+* `AWAITING_USER_APPROVAL` (value: `"AWAITING_USER_APPROVAL"`)
+
 
 
