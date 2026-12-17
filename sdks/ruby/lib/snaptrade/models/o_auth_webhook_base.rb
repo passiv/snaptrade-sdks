@@ -62,7 +62,7 @@ module SnapTrade
     # Attribute type mapping.
     def self.openapi_types
       {
-        :'schema_version' => :'SchemaVersion',
+        :'schema_version' => :'OAuthWebhookBaseSchemaVersion',
         :'webhook_id' => :'String',
         :'oauth_client_id' => :'String',
         :'event_timestamp' => :'Time',
