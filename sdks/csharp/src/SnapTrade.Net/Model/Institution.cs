@@ -127,7 +127,9 @@ namespace SnapTrade.Net.Model
         /// <param name="isPaper">Whether this is a paper-trading, practice or simulated-trading variant of a brokerage rather than real accounts. Filter these out to list real brokerages only. (required).</param>
         /// <param name="regions">Regions where end users can connect to this institution. - &#x60;US&#x60;: United States - &#x60;CA&#x60;: Canada - &#x60;EUROPE&#x60;: Europe, including the United Kingdom - &#x60;AU&#x60;: Australia - &#x60;IN&#x60;: India  (required).</param>
         /// <param name="connection">connection (required).</param>
-        public Institution(string slug = default(string), string name = default(string), string displayName = default(string), string description = default(string), string website = default(string), string logoUrl = default(string), string squareLogoUrl = default(string), string squareLogoThumbnailUrl = default(string), ReleaseStageEnum releaseStage = default(ReleaseStageEnum), bool isPaper = default(bool), List<RegionsEnum> regions = default(List<RegionsEnum>), InstitutionConnectionNullable connection = default(InstitutionConnectionNullable))
+        /// <param name="maintenanceMode">Whether the institution is currently in maintenance mode. An institution in maintenance mode is not available for new connections. The catalog is cached for a few minutes, so this can lag the same field in &#x60;GET /brokerages&#x60;. (required).</param>
+        /// <param name="isDegraded">Whether the institution is currently degraded. A degraded institution may have reduced functionality or be experiencing technical issues. (required).</param>
+        public Institution(string slug = default(string), string name = default(string), string displayName = default(string), string description = default(string), string website = default(string), string logoUrl = default(string), string squareLogoUrl = default(string), string squareLogoThumbnailUrl = default(string), ReleaseStageEnum releaseStage = default(ReleaseStageEnum), bool isPaper = default(bool), List<RegionsEnum> regions = default(List<RegionsEnum>), InstitutionConnectionNullable connection = default(InstitutionConnectionNullable), bool maintenanceMode = default(bool), bool isDegraded = default(bool))
         {
             // to ensure "slug" is required (not null)
             if (slug == null)
@@ -191,6 +193,8 @@ namespace SnapTrade.Net.Model
                 throw new ArgumentNullException("connection is a required property for Institution and cannot be null");
             }
             this.Connection = connection;
+            this.MaintenanceMode = maintenanceMode;
+            this.IsDegraded = isDegraded;
             this.AdditionalProperties = new Dictionary<string, object>();
         }
 
@@ -271,6 +275,20 @@ namespace SnapTrade.Net.Model
         public InstitutionConnectionNullable Connection { get; set; }
 
         /// <summary>
+        /// Whether the institution is currently in maintenance mode. An institution in maintenance mode is not available for new connections. The catalog is cached for a few minutes, so this can lag the same field in &#x60;GET /brokerages&#x60;.
+        /// </summary>
+        /// <value>Whether the institution is currently in maintenance mode. An institution in maintenance mode is not available for new connections. The catalog is cached for a few minutes, so this can lag the same field in &#x60;GET /brokerages&#x60;.</value>
+        [DataMember(Name = "maintenance_mode", IsRequired = true, EmitDefaultValue = true)]
+        public bool MaintenanceMode { get; set; }
+
+        /// <summary>
+        /// Whether the institution is currently degraded. A degraded institution may have reduced functionality or be experiencing technical issues.
+        /// </summary>
+        /// <value>Whether the institution is currently degraded. A degraded institution may have reduced functionality or be experiencing technical issues.</value>
+        [DataMember(Name = "is_degraded", IsRequired = true, EmitDefaultValue = true)]
+        public bool IsDegraded { get; set; }
+
+        /// <summary>
         /// Gets or Sets additional properties
         /// </summary>
         [JsonExtensionData]
@@ -296,6 +314,8 @@ namespace SnapTrade.Net.Model
             sb.Append("  IsPaper: ").Append(IsPaper).Append("\n");
             sb.Append("  Regions: ").Append(Regions).Append("\n");
             sb.Append("  Connection: ").Append(Connection).Append("\n");
+            sb.Append("  MaintenanceMode: ").Append(MaintenanceMode).Append("\n");
+            sb.Append("  IsDegraded: ").Append(IsDegraded).Append("\n");
             sb.Append("  AdditionalProperties: ").Append(AdditionalProperties).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
@@ -390,6 +410,14 @@ namespace SnapTrade.Net.Model
                     this.Connection == input.Connection ||
                     (this.Connection != null &&
                     this.Connection.Equals(input.Connection))
+                ) && 
+                (
+                    this.MaintenanceMode == input.MaintenanceMode ||
+                    this.MaintenanceMode.Equals(input.MaintenanceMode)
+                ) && 
+                (
+                    this.IsDegraded == input.IsDegraded ||
+                    this.IsDegraded.Equals(input.IsDegraded)
                 )
                 && (this.AdditionalProperties.Count == input.AdditionalProperties.Count && !this.AdditionalProperties.Except(input.AdditionalProperties).Any());
         }
@@ -445,6 +473,8 @@ namespace SnapTrade.Net.Model
                 {
                     hashCode = (hashCode * 59) + this.Connection.GetHashCode();
                 }
+                hashCode = (hashCode * 59) + this.MaintenanceMode.GetHashCode();
+                hashCode = (hashCode * 59) + this.IsDegraded.GetHashCode();
                 return hashCode;
             }
         }

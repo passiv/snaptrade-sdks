@@ -179,4 +179,22 @@ class InstitutionTest extends TestCase
         // TODO: implement
         $this->markTestIncomplete('Not implemented');
     }
+
+    /**
+     * Test attribute "maintenance_mode"
+     */
+    public function testPropertyMaintenanceMode()
+    {
+        // TODO: implement
+        $this->markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test attribute "is_degraded"
+     */
+    public function testPropertyIsDegraded()
+    {
+        // TODO: implement
+        $this->markTestIncomplete('Not implemented');
+    }
 }

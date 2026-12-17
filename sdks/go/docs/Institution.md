@@ -16,12 +16,14 @@ Name | Type | Description | Notes
 **IsPaper** | **bool** | Whether this is a paper-trading, practice or simulated-trading variant of a brokerage rather than real accounts. Filter these out to list real brokerages only. | 
 **Regions** | **[]string** | Regions where end users can connect to this institution. - &#x60;US&#x60;: United States - &#x60;CA&#x60;: Canada - &#x60;EUROPE&#x60;: Europe, including the United Kingdom - &#x60;AU&#x60;: Australia - &#x60;IN&#x60;: India  | 
 **Connection** | [**NullableInstitutionConnectionNullable**](InstitutionConnectionNullable.md) |  | 
+**MaintenanceMode** | **bool** | Whether the institution is currently in maintenance mode. An institution in maintenance mode is not available for new connections. The catalog is cached for a few minutes, so this can lag the same field in &#x60;GET /brokerages&#x60;. | 
+**IsDegraded** | **bool** | Whether the institution is currently degraded. A degraded institution may have reduced functionality or be experiencing technical issues. | 
 
 ## Methods
 
 ### NewInstitution
 
-`func NewInstitution(slug string, name string, displayName string, description NullableString, website NullableString, logoUrl string, squareLogoUrl NullableString, squareLogoThumbnailUrl NullableString, releaseStage string, isPaper bool, regions []string, connection NullableInstitutionConnectionNullable, ) *Institution`
+`func NewInstitution(slug string, name string, displayName string, description NullableString, website NullableString, logoUrl string, squareLogoUrl NullableString, squareLogoThumbnailUrl NullableString, releaseStage string, isPaper bool, regions []string, connection NullableInstitutionConnectionNullable, maintenanceMode bool, isDegraded bool, ) *Institution`
 
 NewInstitution instantiates a new Institution object
 This constructor will assign default values to properties that have it defined,
@@ -336,6 +338,46 @@ SetConnection sets Connection field to given value.
 `func (o *Institution) UnsetConnection()`
 
 UnsetConnection ensures that no value is present for Connection, not even an explicit nil
+### GetMaintenanceMode
+
+`func (o *Institution) GetMaintenanceMode() bool`
+
+GetMaintenanceMode returns the MaintenanceMode field if non-nil, zero value otherwise.
+
+### GetMaintenanceModeOk
+
+`func (o *Institution) GetMaintenanceModeOk() (*bool, bool)`
+
+GetMaintenanceModeOk returns a tuple with the MaintenanceMode field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetMaintenanceMode
+
+`func (o *Institution) SetMaintenanceMode(v bool)`
+
+SetMaintenanceMode sets MaintenanceMode field to given value.
+
+
+### GetIsDegraded
+
+`func (o *Institution) GetIsDegraded() bool`
+
+GetIsDegraded returns the IsDegraded field if non-nil, zero value otherwise.
+
+### GetIsDegradedOk
+
+`func (o *Institution) GetIsDegradedOk() (*bool, bool)`
+
+GetIsDegradedOk returns a tuple with the IsDegraded field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetIsDegraded
+
+`func (o *Institution) SetIsDegraded(v bool)`
+
+SetIsDegraded sets IsDegraded field to given value.
+
+
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

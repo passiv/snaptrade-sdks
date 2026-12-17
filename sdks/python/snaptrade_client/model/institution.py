@@ -39,14 +39,16 @@ class Institution(
             "square_logo_url",
             "website",
             "regions",
-            "release_stage",
             "logo_url",
+            "maintenance_mode",
             "square_logo_thumbnail_url",
-            "name",
             "description",
-            "connection",
             "is_paper",
             "display_name",
+            "is_degraded",
+            "release_stage",
+            "name",
+            "connection",
             "slug",
         }
         
@@ -182,6 +184,8 @@ class Institution(
             @staticmethod
             def connection() -> typing.Type['InstitutionConnectionNullable']:
                 return InstitutionConnectionNullable
+            maintenance_mode = schemas.BoolSchema
+            is_degraded = schemas.BoolSchema
             __annotations__ = {
                 "slug": slug,
                 "name": name,
@@ -195,20 +199,24 @@ class Institution(
                 "is_paper": is_paper,
                 "regions": regions,
                 "connection": connection,
+                "maintenance_mode": maintenance_mode,
+                "is_degraded": is_degraded,
             }
         additional_properties = schemas.AnyTypeSchema
     
     square_logo_url: MetaOapg.properties.square_logo_url
     website: MetaOapg.properties.website
     regions: 'InstitutionRegions'
-    release_stage: MetaOapg.properties.release_stage
     logo_url: MetaOapg.properties.logo_url
+    maintenance_mode: MetaOapg.properties.maintenance_mode
     square_logo_thumbnail_url: MetaOapg.properties.square_logo_thumbnail_url
-    name: MetaOapg.properties.name
     description: MetaOapg.properties.description
-    connection: 'InstitutionConnectionNullable'
     is_paper: MetaOapg.properties.is_paper
     display_name: MetaOapg.properties.display_name
+    is_degraded: MetaOapg.properties.is_degraded
+    release_stage: MetaOapg.properties.release_stage
+    name: MetaOapg.properties.name
+    connection: 'InstitutionConnectionNullable'
     slug: MetaOapg.properties.slug
     
     @typing.overload
@@ -221,22 +229,16 @@ class Institution(
     def __getitem__(self, name: typing_extensions.Literal["regions"]) -> 'InstitutionRegions': ...
     
     @typing.overload
-    def __getitem__(self, name: typing_extensions.Literal["release_stage"]) -> MetaOapg.properties.release_stage: ...
+    def __getitem__(self, name: typing_extensions.Literal["logo_url"]) -> MetaOapg.properties.logo_url: ...
     
     @typing.overload
-    def __getitem__(self, name: typing_extensions.Literal["logo_url"]) -> MetaOapg.properties.logo_url: ...
+    def __getitem__(self, name: typing_extensions.Literal["maintenance_mode"]) -> MetaOapg.properties.maintenance_mode: ...
     
     @typing.overload
     def __getitem__(self, name: typing_extensions.Literal["square_logo_thumbnail_url"]) -> MetaOapg.properties.square_logo_thumbnail_url: ...
     
     @typing.overload
-    def __getitem__(self, name: typing_extensions.Literal["name"]) -> MetaOapg.properties.name: ...
-    
-    @typing.overload
     def __getitem__(self, name: typing_extensions.Literal["description"]) -> MetaOapg.properties.description: ...
-    
-    @typing.overload
-    def __getitem__(self, name: typing_extensions.Literal["connection"]) -> 'InstitutionConnectionNullable': ...
     
     @typing.overload
     def __getitem__(self, name: typing_extensions.Literal["is_paper"]) -> MetaOapg.properties.is_paper: ...
@@ -245,12 +247,24 @@ class Institution(
     def __getitem__(self, name: typing_extensions.Literal["display_name"]) -> MetaOapg.properties.display_name: ...
     
     @typing.overload
+    def __getitem__(self, name: typing_extensions.Literal["is_degraded"]) -> MetaOapg.properties.is_degraded: ...
+    
+    @typing.overload
+    def __getitem__(self, name: typing_extensions.Literal["release_stage"]) -> MetaOapg.properties.release_stage: ...
+    
+    @typing.overload
+    def __getitem__(self, name: typing_extensions.Literal["name"]) -> MetaOapg.properties.name: ...
+    
+    @typing.overload
+    def __getitem__(self, name: typing_extensions.Literal["connection"]) -> 'InstitutionConnectionNullable': ...
+    
+    @typing.overload
     def __getitem__(self, name: typing_extensions.Literal["slug"]) -> MetaOapg.properties.slug: ...
     
     @typing.overload
     def __getitem__(self, name: str) -> MetaOapg.additional_properties: ...
     
-    def __getitem__(self, name: typing.Union[typing_extensions.Literal["square_logo_url"], typing_extensions.Literal["website"], typing_extensions.Literal["regions"], typing_extensions.Literal["release_stage"], typing_extensions.Literal["logo_url"], typing_extensions.Literal["square_logo_thumbnail_url"], typing_extensions.Literal["name"], typing_extensions.Literal["description"], typing_extensions.Literal["connection"], typing_extensions.Literal["is_paper"], typing_extensions.Literal["display_name"], typing_extensions.Literal["slug"], str, ]):
+    def __getitem__(self, name: typing.Union[typing_extensions.Literal["square_logo_url"], typing_extensions.Literal["website"], typing_extensions.Literal["regions"], typing_extensions.Literal["logo_url"], typing_extensions.Literal["maintenance_mode"], typing_extensions.Literal["square_logo_thumbnail_url"], typing_extensions.Literal["description"], typing_extensions.Literal["is_paper"], typing_extensions.Literal["display_name"], typing_extensions.Literal["is_degraded"], typing_extensions.Literal["release_stage"], typing_extensions.Literal["name"], typing_extensions.Literal["connection"], typing_extensions.Literal["slug"], str, ]):
         # dict_instance[name] accessor
         return super().__getitem__(name)
     
@@ -264,22 +278,16 @@ class Institution(
     def get_item_oapg(self, name: typing_extensions.Literal["regions"]) -> 'InstitutionRegions': ...
     
     @typing.overload
-    def get_item_oapg(self, name: typing_extensions.Literal["release_stage"]) -> MetaOapg.properties.release_stage: ...
+    def get_item_oapg(self, name: typing_extensions.Literal["logo_url"]) -> MetaOapg.properties.logo_url: ...
     
     @typing.overload
-    def get_item_oapg(self, name: typing_extensions.Literal["logo_url"]) -> MetaOapg.properties.logo_url: ...
+    def get_item_oapg(self, name: typing_extensions.Literal["maintenance_mode"]) -> MetaOapg.properties.maintenance_mode: ...
     
     @typing.overload
     def get_item_oapg(self, name: typing_extensions.Literal["square_logo_thumbnail_url"]) -> MetaOapg.properties.square_logo_thumbnail_url: ...
     
     @typing.overload
-    def get_item_oapg(self, name: typing_extensions.Literal["name"]) -> MetaOapg.properties.name: ...
-    
-    @typing.overload
     def get_item_oapg(self, name: typing_extensions.Literal["description"]) -> MetaOapg.properties.description: ...
-    
-    @typing.overload
-    def get_item_oapg(self, name: typing_extensions.Literal["connection"]) -> 'InstitutionConnectionNullable': ...
     
     @typing.overload
     def get_item_oapg(self, name: typing_extensions.Literal["is_paper"]) -> MetaOapg.properties.is_paper: ...
@@ -288,12 +296,24 @@ class Institution(
     def get_item_oapg(self, name: typing_extensions.Literal["display_name"]) -> MetaOapg.properties.display_name: ...
     
     @typing.overload
+    def get_item_oapg(self, name: typing_extensions.Literal["is_degraded"]) -> MetaOapg.properties.is_degraded: ...
+    
+    @typing.overload
+    def get_item_oapg(self, name: typing_extensions.Literal["release_stage"]) -> MetaOapg.properties.release_stage: ...
+    
+    @typing.overload
+    def get_item_oapg(self, name: typing_extensions.Literal["name"]) -> MetaOapg.properties.name: ...
+    
+    @typing.overload
+    def get_item_oapg(self, name: typing_extensions.Literal["connection"]) -> 'InstitutionConnectionNullable': ...
+    
+    @typing.overload
     def get_item_oapg(self, name: typing_extensions.Literal["slug"]) -> MetaOapg.properties.slug: ...
     
     @typing.overload
     def get_item_oapg(self, name: str) -> typing.Union[MetaOapg.additional_properties, schemas.Unset]: ...
     
-    def get_item_oapg(self, name: typing.Union[typing_extensions.Literal["square_logo_url"], typing_extensions.Literal["website"], typing_extensions.Literal["regions"], typing_extensions.Literal["release_stage"], typing_extensions.Literal["logo_url"], typing_extensions.Literal["square_logo_thumbnail_url"], typing_extensions.Literal["name"], typing_extensions.Literal["description"], typing_extensions.Literal["connection"], typing_extensions.Literal["is_paper"], typing_extensions.Literal["display_name"], typing_extensions.Literal["slug"], str, ]):
+    def get_item_oapg(self, name: typing.Union[typing_extensions.Literal["square_logo_url"], typing_extensions.Literal["website"], typing_extensions.Literal["regions"], typing_extensions.Literal["logo_url"], typing_extensions.Literal["maintenance_mode"], typing_extensions.Literal["square_logo_thumbnail_url"], typing_extensions.Literal["description"], typing_extensions.Literal["is_paper"], typing_extensions.Literal["display_name"], typing_extensions.Literal["is_degraded"], typing_extensions.Literal["release_stage"], typing_extensions.Literal["name"], typing_extensions.Literal["connection"], typing_extensions.Literal["slug"], str, ]):
         return super().get_item_oapg(name)
 
     def __new__(
@@ -302,14 +322,16 @@ class Institution(
         square_logo_url: typing.Union[MetaOapg.properties.square_logo_url, None, str, ],
         website: typing.Union[MetaOapg.properties.website, None, str, ],
         regions: 'InstitutionRegions',
-        release_stage: typing.Union[MetaOapg.properties.release_stage, str, ],
         logo_url: typing.Union[MetaOapg.properties.logo_url, str, ],
+        maintenance_mode: typing.Union[MetaOapg.properties.maintenance_mode, bool, ],
         square_logo_thumbnail_url: typing.Union[MetaOapg.properties.square_logo_thumbnail_url, None, str, ],
-        name: typing.Union[MetaOapg.properties.name, str, ],
         description: typing.Union[MetaOapg.properties.description, None, str, ],
-        connection: 'InstitutionConnectionNullable',
         is_paper: typing.Union[MetaOapg.properties.is_paper, bool, ],
         display_name: typing.Union[MetaOapg.properties.display_name, str, ],
+        is_degraded: typing.Union[MetaOapg.properties.is_degraded, bool, ],
+        release_stage: typing.Union[MetaOapg.properties.release_stage, str, ],
+        name: typing.Union[MetaOapg.properties.name, str, ],
+        connection: 'InstitutionConnectionNullable',
         slug: typing.Union[MetaOapg.properties.slug, str, ],
         _configuration: typing.Optional[schemas.Configuration] = None,
         **kwargs: typing.Union[MetaOapg.additional_properties, dict, frozendict.frozendict, str, date, datetime, uuid.UUID, int, float, decimal.Decimal, bool, None, list, tuple, bytes, io.FileIO, io.BufferedReader, ],
@@ -320,14 +342,16 @@ class Institution(
             square_logo_url=square_logo_url,
             website=website,
             regions=regions,
-            release_stage=release_stage,
             logo_url=logo_url,
+            maintenance_mode=maintenance_mode,
             square_logo_thumbnail_url=square_logo_thumbnail_url,
-            name=name,
             description=description,
-            connection=connection,
             is_paper=is_paper,
             display_name=display_name,
+            is_degraded=is_degraded,
+            release_stage=release_stage,
+            name=name,
+            connection=connection,
             slug=slug,
             _configuration=_configuration,
             **kwargs,

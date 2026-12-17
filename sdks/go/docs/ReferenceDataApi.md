@@ -476,6 +476,8 @@ func main() {
     fmt.Fprintf(os.Stdout, "Response from `Institution.ListInstitutions.IsPaper`: %v\n", resp.IsPaper)
     fmt.Fprintf(os.Stdout, "Response from `Institution.ListInstitutions.Regions`: %v\n", resp.Regions)
     fmt.Fprintf(os.Stdout, "Response from `Institution.ListInstitutions.Connection`: %v\n", resp.Connection)
+    fmt.Fprintf(os.Stdout, "Response from `Institution.ListInstitutions.MaintenanceMode`: %v\n", resp.MaintenanceMode)
+    fmt.Fprintf(os.Stdout, "Response from `Institution.ListInstitutions.IsDegraded`: %v\n", resp.IsDegraded)
 }
 ```
 

@@ -40,6 +40,10 @@ type Institution struct {
 	// Regions where end users can connect to this institution. - `US`: United States - `CA`: Canada - `EUROPE`: Europe, including the United Kingdom - `AU`: Australia - `IN`: India 
 	Regions []string `json:"regions"`
 	Connection NullableInstitutionConnectionNullable `json:"connection"`
+	// Whether the institution is currently in maintenance mode. An institution in maintenance mode is not available for new connections. The catalog is cached for a few minutes, so this can lag the same field in `GET /brokerages`.
+	MaintenanceMode bool `json:"maintenance_mode"`
+	// Whether the institution is currently degraded. A degraded institution may have reduced functionality or be experiencing technical issues.
+	IsDegraded bool `json:"is_degraded"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -49,7 +53,7 @@ type _Institution Institution
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewInstitution(slug string, name string, displayName string, description NullableString, website NullableString, logoUrl string, squareLogoUrl NullableString, squareLogoThumbnailUrl NullableString, releaseStage string, isPaper bool, regions []string, connection NullableInstitutionConnectionNullable) *Institution {
+func NewInstitution(slug string, name string, displayName string, description NullableString, website NullableString, logoUrl string, squareLogoUrl NullableString, squareLogoThumbnailUrl NullableString, releaseStage string, isPaper bool, regions []string, connection NullableInstitutionConnectionNullable, maintenanceMode bool, isDegraded bool) *Institution {
 	this := Institution{}
 	this.Slug = slug
 	this.Name = name
@@ -63,6 +67,8 @@ func NewInstitution(slug string, name string, displayName string, description Nu
 	this.IsPaper = isPaper
 	this.Regions = regions
 	this.Connection = connection
+	this.MaintenanceMode = maintenanceMode
+	this.IsDegraded = isDegraded
 	return &this
 }
 
@@ -374,6 +380,54 @@ func (o *Institution) SetConnection(v InstitutionConnectionNullable) {
 	o.Connection.Set(&v)
 }
 
+// GetMaintenanceMode returns the MaintenanceMode field value
+func (o *Institution) GetMaintenanceMode() bool {
+	if o == nil {
+		var ret bool
+		return ret
+	}
+
+	return o.MaintenanceMode
+}
+
+// GetMaintenanceModeOk returns a tuple with the MaintenanceMode field value
+// and a boolean to check if the value has been set.
+func (o *Institution) GetMaintenanceModeOk() (*bool, bool) {
+	if o == nil {
+    return nil, false
+	}
+	return &o.MaintenanceMode, true
+}
+
+// SetMaintenanceMode sets field value
+func (o *Institution) SetMaintenanceMode(v bool) {
+	o.MaintenanceMode = v
+}
+
+// GetIsDegraded returns the IsDegraded field value
+func (o *Institution) GetIsDegraded() bool {
+	if o == nil {
+		var ret bool
+		return ret
+	}
+
+	return o.IsDegraded
+}
+
+// GetIsDegradedOk returns a tuple with the IsDegraded field value
+// and a boolean to check if the value has been set.
+func (o *Institution) GetIsDegradedOk() (*bool, bool) {
+	if o == nil {
+    return nil, false
+	}
+	return &o.IsDegraded, true
+}
+
+// SetIsDegraded sets field value
+func (o *Institution) SetIsDegraded(v bool) {
+	o.IsDegraded = v
+}
+
 func (o Institution) MarshalJSON() ([]byte, error) {
 	toSerialize := map[string]interface{}{}
 	if true {
@@ -412,6 +466,12 @@ func (o Institution) MarshalJSON() ([]byte, error) {
 	if true {
 		toSerialize["connection"] = o.Connection.Get()
 	}
+	if true {
+		toSerialize["maintenance_mode"] = o.MaintenanceMode
+	}
+	if true {
+		toSerialize["is_degraded"] = o.IsDegraded
+	}
 
 	for key, value := range o.AdditionalProperties {
 		toSerialize[key] = value
@@ -442,6 +502,8 @@ func (o *Institution) UnmarshalJSON(bytes []byte) error {
 	delete(additionalProperties, "is_paper")
 	delete(additionalProperties, "regions")
 	delete(additionalProperties, "connection")
+	delete(additionalProperties, "maintenance_mode")
+	delete(additionalProperties, "is_degraded")
 	decoded.AdditionalProperties = additionalProperties
 	// Commit the complete result only after typed fields and additional properties
 	// succeed; a failed decode must not partially replace an existing value.

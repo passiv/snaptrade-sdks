@@ -20,6 +20,8 @@ An institution in SnapTrade's public catalog and what it supports. A `null` fiel
 |**isPaper** | **Boolean** | Whether this is a paper-trading, practice or simulated-trading variant of a brokerage rather than real accounts. Filter these out to list real brokerages only. |  |
 |**regions** | [**List&lt;RegionsEnum&gt;**](#List&lt;RegionsEnum&gt;) | Regions where end users can connect to this institution. - &#x60;US&#x60;: United States - &#x60;CA&#x60;: Canada - &#x60;EUROPE&#x60;: Europe, including the United Kingdom - &#x60;AU&#x60;: Australia - &#x60;IN&#x60;: India  |  |
 |**connection** | [**InstitutionConnectionNullable**](InstitutionConnectionNullable.md) |  |  |
+|**maintenanceMode** | **Boolean** | Whether the institution is currently in maintenance mode. An institution in maintenance mode is not available for new connections. The catalog is cached for a few minutes, so this can lag the same field in &#x60;GET /brokerages&#x60;. |  |
+|**isDegraded** | **Boolean** | Whether the institution is currently degraded. A degraded institution may have reduced functionality or be experiencing technical issues. |  |
 
 
 
