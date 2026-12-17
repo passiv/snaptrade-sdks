@@ -183,6 +183,35 @@ namespace SnapTrade.Net.Api
         /// <returns>ApiResponse of List&lt;Brokerage&gt;</returns>
         ApiResponse<List<Brokerage>> ListAllBrokeragesWithHttpInfo(int operationIndex = 0);
         /// <summary>
+        /// List institution instruments
+        /// </summary>
+        /// <remarks>
+        /// Returns the instruments an institution lists, and whether each one can be traded, traded in fractional units, or traded outside regular hours. This endpoint is intended to replace &#x60;GET /brokerages/{slug}/instruments&#x60;.  Each &#x60;instrument&#x60; uses the same schema as the positions and orders endpoints, and its &#x60;id&#x60; is the universal symbol ID. An instrument appears once per institution. Results are paginated and in a stable order.  A &#x60;null&#x60; value in &#x60;trading&#x60; means the institution doesn&#39;t tell us, never that trading is not allowed. Values are refreshed daily for most institutions, so they don&#39;t reflect short-lived trading halts. New sessions, kinds and statuses may be added over time, so ignore any you don&#39;t recognize.  &#x60;trading&#x60; describes a standard individual account. Other account types can be more restricted. For example, Robinhood crypto can&#39;t be traded in IRAs.  Futures, futures options and instruments we haven&#39;t matched to a universal symbol are not included yet. Use &#x60;GET /brokerages/{slug}/instruments&#x60; to look up native futures tickers. Institutions without a catalog return an empty list. 
+        /// </remarks>
+        /// <exception cref="SnapTrade.Net.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="slug">The institution&#39;s &#x60;slug&#x60; from &#x60;GET /institutions&#x60;.</param>
+        /// <param name="kind">Only return instruments of this kind. (optional)</param>
+        /// <param name="offset">An integer that specifies the starting point of the paginated results. Default is 0. (optional)</param>
+        /// <param name="limit">An integer that specifies the maximum number of instruments to return. Default and maximum of 1000. (optional)</param>
+        /// <param name="operationIndex">Index associated with the operation.</param>
+        /// <returns>PaginatedInstitutionInstruments</returns>
+        PaginatedInstitutionInstruments ListInstitutionInstruments(string slug, string kind = default(string), int? offset = default(int?), int? limit = default(int?), int operationIndex = 0);
+
+        /// <summary>
+        /// List institution instruments
+        /// </summary>
+        /// <remarks>
+        /// Returns the instruments an institution lists, and whether each one can be traded, traded in fractional units, or traded outside regular hours. This endpoint is intended to replace &#x60;GET /brokerages/{slug}/instruments&#x60;.  Each &#x60;instrument&#x60; uses the same schema as the positions and orders endpoints, and its &#x60;id&#x60; is the universal symbol ID. An instrument appears once per institution. Results are paginated and in a stable order.  A &#x60;null&#x60; value in &#x60;trading&#x60; means the institution doesn&#39;t tell us, never that trading is not allowed. Values are refreshed daily for most institutions, so they don&#39;t reflect short-lived trading halts. New sessions, kinds and statuses may be added over time, so ignore any you don&#39;t recognize.  &#x60;trading&#x60; describes a standard individual account. Other account types can be more restricted. For example, Robinhood crypto can&#39;t be traded in IRAs.  Futures, futures options and instruments we haven&#39;t matched to a universal symbol are not included yet. Use &#x60;GET /brokerages/{slug}/instruments&#x60; to look up native futures tickers. Institutions without a catalog return an empty list. 
+        /// </remarks>
+        /// <exception cref="SnapTrade.Net.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="slug">The institution&#39;s &#x60;slug&#x60; from &#x60;GET /institutions&#x60;.</param>
+        /// <param name="kind">Only return instruments of this kind. (optional)</param>
+        /// <param name="offset">An integer that specifies the starting point of the paginated results. Default is 0. (optional)</param>
+        /// <param name="limit">An integer that specifies the maximum number of instruments to return. Default and maximum of 1000. (optional)</param>
+        /// <param name="operationIndex">Index associated with the operation.</param>
+        /// <returns>ApiResponse of PaginatedInstitutionInstruments</returns>
+        ApiResponse<PaginatedInstitutionInstruments> ListInstitutionInstrumentsWithHttpInfo(string slug, string kind = default(string), int? offset = default(int?), int? limit = default(int?), int operationIndex = 0);
+        /// <summary>
         /// List institutions
         /// </summary>
         /// <remarks>
@@ -410,6 +439,37 @@ namespace SnapTrade.Net.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (List&lt;Brokerage&gt;)</returns>
         System.Threading.Tasks.Task<ApiResponse<List<Brokerage>>> ListAllBrokeragesWithHttpInfoAsync(int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken));
+        /// <summary>
+        /// List institution instruments
+        /// </summary>
+        /// <remarks>
+        /// Returns the instruments an institution lists, and whether each one can be traded, traded in fractional units, or traded outside regular hours. This endpoint is intended to replace &#x60;GET /brokerages/{slug}/instruments&#x60;.  Each &#x60;instrument&#x60; uses the same schema as the positions and orders endpoints, and its &#x60;id&#x60; is the universal symbol ID. An instrument appears once per institution. Results are paginated and in a stable order.  A &#x60;null&#x60; value in &#x60;trading&#x60; means the institution doesn&#39;t tell us, never that trading is not allowed. Values are refreshed daily for most institutions, so they don&#39;t reflect short-lived trading halts. New sessions, kinds and statuses may be added over time, so ignore any you don&#39;t recognize.  &#x60;trading&#x60; describes a standard individual account. Other account types can be more restricted. For example, Robinhood crypto can&#39;t be traded in IRAs.  Futures, futures options and instruments we haven&#39;t matched to a universal symbol are not included yet. Use &#x60;GET /brokerages/{slug}/instruments&#x60; to look up native futures tickers. Institutions without a catalog return an empty list. 
+        /// </remarks>
+        /// <exception cref="SnapTrade.Net.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="slug">The institution&#39;s &#x60;slug&#x60; from &#x60;GET /institutions&#x60;.</param>
+        /// <param name="kind">Only return instruments of this kind. (optional)</param>
+        /// <param name="offset">An integer that specifies the starting point of the paginated results. Default is 0. (optional)</param>
+        /// <param name="limit">An integer that specifies the maximum number of instruments to return. Default and maximum of 1000. (optional)</param>
+        /// <param name="operationIndex">Index associated with the operation.</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of PaginatedInstitutionInstruments</returns>
+        System.Threading.Tasks.Task<PaginatedInstitutionInstruments> ListInstitutionInstrumentsAsync(string slug, string kind = default(string), int? offset = default(int?), int? limit = default(int?), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken));
+
+        /// <summary>
+        /// List institution instruments
+        /// </summary>
+        /// <remarks>
+        /// Returns the instruments an institution lists, and whether each one can be traded, traded in fractional units, or traded outside regular hours. This endpoint is intended to replace &#x60;GET /brokerages/{slug}/instruments&#x60;.  Each &#x60;instrument&#x60; uses the same schema as the positions and orders endpoints, and its &#x60;id&#x60; is the universal symbol ID. An instrument appears once per institution. Results are paginated and in a stable order.  A &#x60;null&#x60; value in &#x60;trading&#x60; means the institution doesn&#39;t tell us, never that trading is not allowed. Values are refreshed daily for most institutions, so they don&#39;t reflect short-lived trading halts. New sessions, kinds and statuses may be added over time, so ignore any you don&#39;t recognize.  &#x60;trading&#x60; describes a standard individual account. Other account types can be more restricted. For example, Robinhood crypto can&#39;t be traded in IRAs.  Futures, futures options and instruments we haven&#39;t matched to a universal symbol are not included yet. Use &#x60;GET /brokerages/{slug}/instruments&#x60; to look up native futures tickers. Institutions without a catalog return an empty list. 
+        /// </remarks>
+        /// <exception cref="SnapTrade.Net.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="slug">The institution&#39;s &#x60;slug&#x60; from &#x60;GET /institutions&#x60;.</param>
+        /// <param name="kind">Only return instruments of this kind. (optional)</param>
+        /// <param name="offset">An integer that specifies the starting point of the paginated results. Default is 0. (optional)</param>
+        /// <param name="limit">An integer that specifies the maximum number of instruments to return. Default and maximum of 1000. (optional)</param>
+        /// <param name="operationIndex">Index associated with the operation.</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (PaginatedInstitutionInstruments)</returns>
+        System.Threading.Tasks.Task<ApiResponse<PaginatedInstitutionInstruments>> ListInstitutionInstrumentsWithHttpInfoAsync(string slug, string kind = default(string), int? offset = default(int?), int? limit = default(int?), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken));
         /// <summary>
         /// List institutions
         /// </summary>
@@ -1723,6 +1783,216 @@ namespace SnapTrade.Net.Api
             if (this.ExceptionFactory != null)
             {
                 Exception _exception = this.ExceptionFactory("ListAllBrokerages", localVarResponse);
+                if (_exception != null)
+                {
+                    throw _exception;
+                }
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// List institution instruments Returns the instruments an institution lists, and whether each one can be traded, traded in fractional units, or traded outside regular hours. This endpoint is intended to replace &#x60;GET /brokerages/{slug}/instruments&#x60;.  Each &#x60;instrument&#x60; uses the same schema as the positions and orders endpoints, and its &#x60;id&#x60; is the universal symbol ID. An instrument appears once per institution. Results are paginated and in a stable order.  A &#x60;null&#x60; value in &#x60;trading&#x60; means the institution doesn&#39;t tell us, never that trading is not allowed. Values are refreshed daily for most institutions, so they don&#39;t reflect short-lived trading halts. New sessions, kinds and statuses may be added over time, so ignore any you don&#39;t recognize.  &#x60;trading&#x60; describes a standard individual account. Other account types can be more restricted. For example, Robinhood crypto can&#39;t be traded in IRAs.  Futures, futures options and instruments we haven&#39;t matched to a universal symbol are not included yet. Use &#x60;GET /brokerages/{slug}/instruments&#x60; to look up native futures tickers. Institutions without a catalog return an empty list. 
+        /// </summary>
+        /// <exception cref="SnapTrade.Net.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="slug">The institution&#39;s &#x60;slug&#x60; from &#x60;GET /institutions&#x60;.</param>
+        /// <param name="kind">Only return instruments of this kind. (optional)</param>
+        /// <param name="offset">An integer that specifies the starting point of the paginated results. Default is 0. (optional)</param>
+        /// <param name="limit">An integer that specifies the maximum number of instruments to return. Default and maximum of 1000. (optional)</param>
+        /// <param name="operationIndex">Index associated with the operation.</param>
+        /// <returns>PaginatedInstitutionInstruments</returns>
+        public PaginatedInstitutionInstruments ListInstitutionInstruments(string slug, string kind = default(string), int? offset = default(int?), int? limit = default(int?), int operationIndex = 0)
+        {
+            SnapTrade.Net.Client.ApiResponse<PaginatedInstitutionInstruments> localVarResponse = ListInstitutionInstrumentsWithHttpInfo(slug, kind, offset, limit);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// List institution instruments Returns the instruments an institution lists, and whether each one can be traded, traded in fractional units, or traded outside regular hours. This endpoint is intended to replace &#x60;GET /brokerages/{slug}/instruments&#x60;.  Each &#x60;instrument&#x60; uses the same schema as the positions and orders endpoints, and its &#x60;id&#x60; is the universal symbol ID. An instrument appears once per institution. Results are paginated and in a stable order.  A &#x60;null&#x60; value in &#x60;trading&#x60; means the institution doesn&#39;t tell us, never that trading is not allowed. Values are refreshed daily for most institutions, so they don&#39;t reflect short-lived trading halts. New sessions, kinds and statuses may be added over time, so ignore any you don&#39;t recognize.  &#x60;trading&#x60; describes a standard individual account. Other account types can be more restricted. For example, Robinhood crypto can&#39;t be traded in IRAs.  Futures, futures options and instruments we haven&#39;t matched to a universal symbol are not included yet. Use &#x60;GET /brokerages/{slug}/instruments&#x60; to look up native futures tickers. Institutions without a catalog return an empty list. 
+        /// </summary>
+        /// <exception cref="SnapTrade.Net.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="slug">The institution&#39;s &#x60;slug&#x60; from &#x60;GET /institutions&#x60;.</param>
+        /// <param name="kind">Only return instruments of this kind. (optional)</param>
+        /// <param name="offset">An integer that specifies the starting point of the paginated results. Default is 0. (optional)</param>
+        /// <param name="limit">An integer that specifies the maximum number of instruments to return. Default and maximum of 1000. (optional)</param>
+        /// <param name="operationIndex">Index associated with the operation.</param>
+        /// <returns>ApiResponse of PaginatedInstitutionInstruments</returns>
+        public SnapTrade.Net.Client.ApiResponse<PaginatedInstitutionInstruments> ListInstitutionInstrumentsWithHttpInfo(string slug, string kind = default(string), int? offset = default(int?), int? limit = default(int?), int operationIndex = 0)
+        {
+            // verify the required parameter 'slug' is set
+            if (slug == null)
+            {
+                throw new SnapTrade.Net.Client.ApiException(400, "Missing required parameter 'slug' when calling ReferenceDataApi->ListInstitutionInstruments");
+            }
+
+            SnapTrade.Net.Client.RequestOptions localVarRequestOptions = new SnapTrade.Net.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = SnapTrade.Net.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+            }
+
+            var localVarAccept = SnapTrade.Net.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+            }
+
+            localVarRequestOptions.PathParameters.Add("slug", SnapTrade.Net.Client.ClientUtils.ParameterToString(slug)); // path parameter
+            if (kind != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(SnapTrade.Net.Client.ClientUtils.ParameterToMultiMap("", "kind", kind, ""));
+            }
+            if (offset != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(SnapTrade.Net.Client.ClientUtils.ParameterToMultiMap("", "offset", offset, "int32"));
+            }
+            if (limit != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(SnapTrade.Net.Client.ClientUtils.ParameterToMultiMap("", "limit", limit, "int32"));
+            }
+
+            localVarRequestOptions.Operation = "ReferenceDataApi.ListInstitutionInstruments";
+            localVarRequestOptions.OperationIndex = operationIndex;
+
+            // authentication (PartnerClientId) required
+            if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("clientId")))
+            {
+                localVarRequestOptions.QueryParameters.Add(SnapTrade.Net.Client.ClientUtils.ParameterToMultiMap("", "clientId", this.Configuration.GetApiKeyWithPrefix("clientId")));
+            }
+            // authentication (PartnerSignature) required
+            if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("Signature")))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Signature", this.Configuration.GetApiKeyWithPrefix("Signature"));
+            }
+            // authentication (PartnerTimestamp) required
+            if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("timestamp")))
+            {
+                localVarRequestOptions.QueryParameters.Add(SnapTrade.Net.Client.ClientUtils.ParameterToMultiMap("", "timestamp", this.Configuration.GetApiKeyWithPrefix("timestamp")));
+            }
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Get<PaginatedInstitutionInstruments>("/institutions/{slug}/instruments", localVarRequestOptions, this.Configuration);
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("ListInstitutionInstruments", localVarResponse);
+                if (_exception != null)
+                {
+                    throw _exception;
+                }
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// List institution instruments Returns the instruments an institution lists, and whether each one can be traded, traded in fractional units, or traded outside regular hours. This endpoint is intended to replace &#x60;GET /brokerages/{slug}/instruments&#x60;.  Each &#x60;instrument&#x60; uses the same schema as the positions and orders endpoints, and its &#x60;id&#x60; is the universal symbol ID. An instrument appears once per institution. Results are paginated and in a stable order.  A &#x60;null&#x60; value in &#x60;trading&#x60; means the institution doesn&#39;t tell us, never that trading is not allowed. Values are refreshed daily for most institutions, so they don&#39;t reflect short-lived trading halts. New sessions, kinds and statuses may be added over time, so ignore any you don&#39;t recognize.  &#x60;trading&#x60; describes a standard individual account. Other account types can be more restricted. For example, Robinhood crypto can&#39;t be traded in IRAs.  Futures, futures options and instruments we haven&#39;t matched to a universal symbol are not included yet. Use &#x60;GET /brokerages/{slug}/instruments&#x60; to look up native futures tickers. Institutions without a catalog return an empty list. 
+        /// </summary>
+        /// <exception cref="SnapTrade.Net.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="slug">The institution&#39;s &#x60;slug&#x60; from &#x60;GET /institutions&#x60;.</param>
+        /// <param name="kind">Only return instruments of this kind. (optional)</param>
+        /// <param name="offset">An integer that specifies the starting point of the paginated results. Default is 0. (optional)</param>
+        /// <param name="limit">An integer that specifies the maximum number of instruments to return. Default and maximum of 1000. (optional)</param>
+        /// <param name="operationIndex">Index associated with the operation.</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of PaginatedInstitutionInstruments</returns>
+        public async System.Threading.Tasks.Task<PaginatedInstitutionInstruments> ListInstitutionInstrumentsAsync(string slug, string kind = default(string), int? offset = default(int?), int? limit = default(int?), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken))
+        {
+            SnapTrade.Net.Client.ApiResponse<PaginatedInstitutionInstruments> localVarResponse = await ListInstitutionInstrumentsWithHttpInfoAsync(slug, kind, offset, limit, operationIndex, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// List institution instruments Returns the instruments an institution lists, and whether each one can be traded, traded in fractional units, or traded outside regular hours. This endpoint is intended to replace &#x60;GET /brokerages/{slug}/instruments&#x60;.  Each &#x60;instrument&#x60; uses the same schema as the positions and orders endpoints, and its &#x60;id&#x60; is the universal symbol ID. An instrument appears once per institution. Results are paginated and in a stable order.  A &#x60;null&#x60; value in &#x60;trading&#x60; means the institution doesn&#39;t tell us, never that trading is not allowed. Values are refreshed daily for most institutions, so they don&#39;t reflect short-lived trading halts. New sessions, kinds and statuses may be added over time, so ignore any you don&#39;t recognize.  &#x60;trading&#x60; describes a standard individual account. Other account types can be more restricted. For example, Robinhood crypto can&#39;t be traded in IRAs.  Futures, futures options and instruments we haven&#39;t matched to a universal symbol are not included yet. Use &#x60;GET /brokerages/{slug}/instruments&#x60; to look up native futures tickers. Institutions without a catalog return an empty list. 
+        /// </summary>
+        /// <exception cref="SnapTrade.Net.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="slug">The institution&#39;s &#x60;slug&#x60; from &#x60;GET /institutions&#x60;.</param>
+        /// <param name="kind">Only return instruments of this kind. (optional)</param>
+        /// <param name="offset">An integer that specifies the starting point of the paginated results. Default is 0. (optional)</param>
+        /// <param name="limit">An integer that specifies the maximum number of instruments to return. Default and maximum of 1000. (optional)</param>
+        /// <param name="operationIndex">Index associated with the operation.</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (PaginatedInstitutionInstruments)</returns>
+        public virtual async System.Threading.Tasks.Task<SnapTrade.Net.Client.ApiResponse<PaginatedInstitutionInstruments>> ListInstitutionInstrumentsWithHttpInfoAsync(string slug, string kind = default(string), int? offset = default(int?), int? limit = default(int?), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken))
+        {
+            // verify the required parameter 'slug' is set
+            if (slug == null)
+            {
+                throw new SnapTrade.Net.Client.ApiException(400, "Missing required parameter 'slug' when calling ReferenceDataApi->ListInstitutionInstruments");
+            }
+
+
+            SnapTrade.Net.Client.RequestOptions localVarRequestOptions = new SnapTrade.Net.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = SnapTrade.Net.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+            }
+
+            var localVarAccept = SnapTrade.Net.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+            }
+
+            localVarRequestOptions.PathParameters.Add("slug", SnapTrade.Net.Client.ClientUtils.ParameterToString(slug)); // path parameter
+            if (kind != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(SnapTrade.Net.Client.ClientUtils.ParameterToMultiMap("", "kind", kind, ""));
+            }
+            if (offset != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(SnapTrade.Net.Client.ClientUtils.ParameterToMultiMap("", "offset", offset, "int32"));
+            }
+            if (limit != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(SnapTrade.Net.Client.ClientUtils.ParameterToMultiMap("", "limit", limit, "int32"));
+            }
+
+            localVarRequestOptions.Operation = "ReferenceDataApi.ListInstitutionInstruments";
+            localVarRequestOptions.OperationIndex = operationIndex;
+
+            // authentication (PartnerClientId) required
+            if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("clientId")))
+            {
+                localVarRequestOptions.QueryParameters.Add(SnapTrade.Net.Client.ClientUtils.ParameterToMultiMap("", "clientId", this.Configuration.GetApiKeyWithPrefix("clientId")));
+            }
+            // authentication (PartnerSignature) required
+            if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("Signature")))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Signature", this.Configuration.GetApiKeyWithPrefix("Signature"));
+            }
+            // authentication (PartnerTimestamp) required
+            if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("timestamp")))
+            {
+                localVarRequestOptions.QueryParameters.Add(SnapTrade.Net.Client.ClientUtils.ParameterToMultiMap("", "timestamp", this.Configuration.GetApiKeyWithPrefix("timestamp")));
+            }
+
+            // make the HTTP request
+            var localVarResponse = await this.AsynchronousClient.GetAsync<PaginatedInstitutionInstruments>("/institutions/{slug}/instruments", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("ListInstitutionInstruments", localVarResponse);
                 if (_exception != null)
                 {
                     throw _exception;

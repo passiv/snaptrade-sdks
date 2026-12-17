@@ -64,6 +64,7 @@ class PathValues(str, enum.Enum):
     ACCOUNTS_ACCOUNT_ID_SYMBOLS = "/accounts/{accountId}/symbols"
     BROKERAGES = "/brokerages"
     INSTITUTIONS = "/institutions"
+    INSTITUTIONS_SLUG_INSTRUMENTS = "/institutions/{slug}/instruments"
     BROKERAGES_SLUG_INSTRUMENTS = "/brokerages/{slug}/instruments"
     BROKERAGE_AUTHORIZATION_TYPES = "/brokerageAuthorizationTypes"
     EXCHANGES = "/exchanges"

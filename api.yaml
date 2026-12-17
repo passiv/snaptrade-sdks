@@ -2513,6 +2513,93 @@ paths:
                   $ref: "#/components/schemas/Institution"
         default:
           description: Unexpected error.
+  "/institutions/{slug}/instruments":
+    get:
+      tags:
+        - Reference Data
+      summary: List institution instruments
+      description: |
+        Returns the instruments an institution lists, and whether each one can be traded, traded in fractional units, or traded outside regular hours. This endpoint is intended to replace `GET /brokerages/{slug}/instruments`.
+
+        Each `instrument` uses the same schema as the positions and orders endpoints, and its `id` is the universal symbol ID. An instrument appears once per institution. Results are paginated and in a stable order.
+
+        A `null` value in `trading` means the institution doesn't tell us, never that trading is not allowed. Values are refreshed daily for most institutions, so they don't reflect short-lived trading halts. New sessions, kinds and statuses may be added over time, so ignore any you don't recognize.
+
+        `trading` describes a standard individual account. Other account types can be more restricted. For example, Robinhood crypto can't be traded in IRAs.
+
+        Futures, futures options and instruments we haven't matched to a universal symbol are not included yet. Use `GET /brokerages/{slug}/instruments` to look up native futures tickers. Institutions without a catalog return an empty list.
+      operationId: ReferenceData_listInstitutionInstruments
+      security:
+        - PartnerSignature: []
+          PartnerClientId: []
+          PartnerTimestamp: []
+        - PersonalSignature: []
+          PersonalClientId: []
+          PersonalTimestamp: []
+        - OAuthBearer:
+            - read
+      parameters:
+        - in: path
+          name: slug
+          required: true
+          description: The institution's `slug` from `GET /institutions`.
+          schema:
+            type: string
+            example: ALPACA
+        - in: query
+          name: kind
+          required: false
+          description: Only return instruments of this kind.
+          schema:
+            type: string
+            enum:
+              - stock
+              - etf
+              - adr
+              - mutualfund
+              - cef
+              - preferred_stock
+              - crypto
+              - bond
+              - other
+        - in: query
+          name: offset
+          required: false
+          description: An integer that specifies the starting point of the paginated results. Default is 0.
+          schema:
+            type: integer
+            format: int32
+            minimum: 0
+        - in: query
+          name: limit
+          required: false
+          description: An integer that specifies the maximum number of instruments to return. Default and maximum of 1000.
+          schema:
+            type: integer
+            format: int32
+            minimum: 1
+            maximum: 1000
+      responses:
+        "200":
+          description: A page of the institution's instruments.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PaginatedInstitutionInstruments"
+        "400":
+          description: Invalid `kind`, `offset` or `limit`.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/400FailedRequestResponse"
+        "404":
+          description: No institution has this slug.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/404FailedRequestResponse"
+        default:
+          description: Unexpected error.
   "/brokerages/{slug}/instruments":
     get:
       tags:
@@ -9060,6 +9147,79 @@ components:
             - OPTION
             - CRYPTOCURRENCY
             - CRYPTOCURRENCY_PAIR
+    PaginatedInstitutionInstruments:
+      description: A paginated list of the instruments an institution lists.
+      type: object
+      required:
+        - data
+        - pagination
+      properties:
+        data:
+          type: array
+          items:
+            $ref: "#/components/schemas/InstitutionInstrument"
+        pagination:
+          $ref: "#/components/schemas/PaginationDetails"
+    InstitutionInstrument:
+      description: An instrument an institution lists, and what the institution allows for it.
+      type: object
+      required:
+        - instrument
+        - trading
+      properties:
+        instrument:
+          $ref: "#/components/schemas/Instrument"
+        trading:
+          $ref: "#/components/schemas/InstrumentTrading"
+    InstrumentTrading:
+      description: What the institution allows for the instrument in a standard individual account. The top-level `status` and `fractional` describe regular trading hours.
+      type: object
+      required:
+        - status
+        - fractional
+        - sessions
+      properties:
+        status:
+          $ref: "#/components/schemas/InstrumentTradingStatus"
+        fractional:
+          $ref: "#/components/schemas/InstrumentTradingStatus"
+        sessions:
+          description: Trading outside regular hours. Lists both `pre_post` and `overnight`, with `null` values where the institution doesn't tell us. Empty for crypto and mutual funds, which have no separate sessions.
+          type: array
+          items:
+            $ref: "#/components/schemas/InstrumentTradingSession"
+    InstrumentTradingSession:
+      description: What the institution allows for the instrument in one session outside regular hours.
+      type: object
+      required:
+        - session
+        - status
+        - fractional
+      properties:
+        session:
+          description: |
+            The trading session.
+              - `pre_post`: Pre-market and after-hours trading.
+              - `overnight`: Trading between the end of after-hours and the start of pre-market.
+          type: string
+          enum:
+            - pre_post
+            - overnight
+          example: overnight
+        status:
+          $ref: "#/components/schemas/InstrumentTradingStatus"
+        fractional:
+          $ref: "#/components/schemas/InstrumentTradingStatus"
+    InstrumentTradingStatus:
+      description: |
+        Whether trading is allowed. In a `fractional` field, whether trading in fractional units is allowed.
+          - `tradeable`: The instrument can be bought and sold.
+          - `close_only`: Existing positions can only be closed.
+          - `not_tradeable`: The instrument can't be traded.
+          - `null`: The institution doesn't tell us.
+      type: [string, "null"]
+      enum: [tradeable, close_only, not_tradeable, null]
+      example: tradeable
     BrokerageInstrumentsResponse:
       type: object
       properties:

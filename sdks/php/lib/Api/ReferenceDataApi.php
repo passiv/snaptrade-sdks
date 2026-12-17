@@ -83,6 +83,9 @@ class ReferenceDataApi extends \SnapTrade\CustomApi
         'listAllBrokerages' => [
             'application/json',
         ],
+        'listInstitutionInstruments' => [
+            'application/json',
+        ],
         'listInstitutions' => [
             'application/json',
         ],
@@ -2511,6 +2514,466 @@ class ReferenceDataApi extends \SnapTrade\CustomApi
 
 
 
+
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json', ],
+            $contentType,
+            $multipart
+        );
+
+        // for model (json/xml)
+        if (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the form parameters
+                $httpBody = \GuzzleHttp\json_encode($formParams);
+            } else {
+                // for HTTP post (form)
+                $httpBody = ObjectSerializer::buildQuery($formParams);
+            }
+        }
+
+        // this endpoint requires API key authentication
+        $apiKey = $this->config->getApiKeyWithPrefix('clientId');
+        if ($apiKey !== null) {
+            $queryParams['clientId'] = $apiKey;
+        }
+        // this endpoint requires API key authentication
+        $apiKey = $this->config->getApiKeyWithPrefix('Signature');
+        if ($apiKey !== null) {
+            $headers['Signature'] = $apiKey;
+        }
+        // this endpoint requires API key authentication
+        $apiKey = $this->config->getApiKeyWithPrefix('timestamp');
+        if ($apiKey !== null) {
+            $queryParams['timestamp'] = $apiKey;
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $method = 'GET';
+        $this->beforeCreateRequestHook($method, $resourcePath, $queryParams, $headers, $httpBody);
+
+        $operationHost = $this->config->getHost();
+        $query = ObjectSerializer::buildQuery($queryParams);
+        return [
+            "request" => new Request(
+                $method,
+                $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
+                $headers,
+                $httpBody
+            ),
+            "serializedBody" => $httpBody
+        ];
+    }
+
+    /**
+     * Operation listInstitutionInstruments
+     *
+     * List institution instruments
+     *
+     * Returns the instruments an institution lists, and whether each one can be traded, traded in fractional units, or traded outside regular hours. This endpoint is intended to replace &#x60;GET /brokerages/{slug}/instruments&#x60;.  Each &#x60;instrument&#x60; uses the same schema as the positions and orders endpoints, and its &#x60;id&#x60; is the universal symbol ID. An instrument appears once per institution. Results are paginated and in a stable order.  A &#x60;null&#x60; value in &#x60;trading&#x60; means the institution doesn&#39;t tell us, never that trading is not allowed. Values are refreshed daily for most institutions, so they don&#39;t reflect short-lived trading halts. New sessions, kinds and statuses may be added over time, so ignore any you don&#39;t recognize.  &#x60;trading&#x60; describes a standard individual account. Other account types can be more restricted. For example, Robinhood crypto can&#39;t be traded in IRAs.  Futures, futures options and instruments we haven&#39;t matched to a universal symbol are not included yet. Use &#x60;GET /brokerages/{slug}/instruments&#x60; to look up native futures tickers. Institutions without a catalog return an empty list.
+     *
+     * @param  string $slug The institution&#39;s &#x60;slug&#x60; from &#x60;GET /institutions&#x60;. (required)
+     * @param  string $kind Only return instruments of this kind. (optional)
+     * @param  int $offset An integer that specifies the starting point of the paginated results. Default is 0. (optional)
+     * @param  int $limit An integer that specifies the maximum number of instruments to return. Default and maximum of 1000. (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listInstitutionInstruments'] to see the possible values for this operation
+     *
+     * @throws \SnapTrade\ApiException on non-2xx response
+     * @throws \InvalidArgumentException
+     * @return \SnapTrade\Model\PaginatedInstitutionInstruments|\SnapTrade\Model\Model400FailedRequestResponse|\SnapTrade\Model\Model404FailedRequestResponse
+     */
+    public function listInstitutionInstruments(
+        $slug,
+        $kind = SENTINEL_VALUE,
+        $offset = SENTINEL_VALUE,
+        $limit = SENTINEL_VALUE,
+
+        string $contentType = self::contentTypes['listInstitutionInstruments'][0]
+    )
+    {
+
+        list($response) = $this->listInstitutionInstrumentsWithHttpInfo($slug, $kind, $offset, $limit, $contentType);
+        return $response;
+    }
+
+    /**
+     * Operation listInstitutionInstrumentsWithHttpInfo
+     *
+     * List institution instruments
+     *
+     * Returns the instruments an institution lists, and whether each one can be traded, traded in fractional units, or traded outside regular hours. This endpoint is intended to replace &#x60;GET /brokerages/{slug}/instruments&#x60;.  Each &#x60;instrument&#x60; uses the same schema as the positions and orders endpoints, and its &#x60;id&#x60; is the universal symbol ID. An instrument appears once per institution. Results are paginated and in a stable order.  A &#x60;null&#x60; value in &#x60;trading&#x60; means the institution doesn&#39;t tell us, never that trading is not allowed. Values are refreshed daily for most institutions, so they don&#39;t reflect short-lived trading halts. New sessions, kinds and statuses may be added over time, so ignore any you don&#39;t recognize.  &#x60;trading&#x60; describes a standard individual account. Other account types can be more restricted. For example, Robinhood crypto can&#39;t be traded in IRAs.  Futures, futures options and instruments we haven&#39;t matched to a universal symbol are not included yet. Use &#x60;GET /brokerages/{slug}/instruments&#x60; to look up native futures tickers. Institutions without a catalog return an empty list.
+     *
+     * @param  string $slug The institution&#39;s &#x60;slug&#x60; from &#x60;GET /institutions&#x60;. (required)
+     * @param  string $kind Only return instruments of this kind. (optional)
+     * @param  int $offset An integer that specifies the starting point of the paginated results. Default is 0. (optional)
+     * @param  int $limit An integer that specifies the maximum number of instruments to return. Default and maximum of 1000. (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listInstitutionInstruments'] to see the possible values for this operation
+     *
+     * @throws \SnapTrade\ApiException on non-2xx response
+     * @throws \InvalidArgumentException
+     * @return array of \SnapTrade\Model\PaginatedInstitutionInstruments|\SnapTrade\Model\Model400FailedRequestResponse|\SnapTrade\Model\Model404FailedRequestResponse, HTTP status code, HTTP response headers (array of strings)
+     */
+    public function listInstitutionInstrumentsWithHttpInfo($slug, $kind = null, $offset = null, $limit = null, string $contentType = self::contentTypes['listInstitutionInstruments'][0], \SnapTrade\RequestOptions $requestOptions = new \SnapTrade\RequestOptions())
+    {
+        ["request" => $request, "serializedBody" => $serializedBody] = $this->listInstitutionInstrumentsRequest($slug, $kind, $offset, $limit, $contentType);
+
+        // Customization hook
+        $this->beforeSendHook($request, $requestOptions, $this->config);
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                if (
+                    ($e->getCode() == 401 || $e->getCode() == 403) &&
+                    !empty($this->getConfig()->getAccessToken()) &&
+                    $requestOptions->shouldRetryOAuth()
+                ) {
+                    return $this->listInstitutionInstrumentsWithHttpInfo(
+                        $slug,
+                        $kind,
+                        $offset,
+                        $limit,
+                        $contentType,
+                        $requestOptions->setRetryOAuth(false)
+                    );
+                }
+
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                );
+            } catch (ConnectException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            switch($statusCode) {
+                case 200:
+                    if ('\SnapTrade\Model\PaginatedInstitutionInstruments' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ('\SnapTrade\Model\PaginatedInstitutionInstruments' !== 'string') {
+                            $content = json_decode($content);
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\SnapTrade\Model\PaginatedInstitutionInstruments', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 400:
+                    if ('\SnapTrade\Model\Model400FailedRequestResponse' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ('\SnapTrade\Model\Model400FailedRequestResponse' !== 'string') {
+                            $content = json_decode($content);
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\SnapTrade\Model\Model400FailedRequestResponse', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 404:
+                    if ('\SnapTrade\Model\Model404FailedRequestResponse' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ('\SnapTrade\Model\Model404FailedRequestResponse' !== 'string') {
+                            $content = json_decode($content);
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\SnapTrade\Model\Model404FailedRequestResponse', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+            }
+
+            $returnType = '\SnapTrade\Model\PaginatedInstitutionInstruments';
+            if ($returnType === '\SplFileObject') {
+                $content = $response->getBody(); //stream goes to serializer
+            } else {
+                $content = (string) $response->getBody();
+                if ($returnType !== 'string') {
+                    $content = json_decode($content);
+                }
+            }
+
+            return [
+                ObjectSerializer::deserialize($content, $returnType, []),
+                $response->getStatusCode(),
+                $response->getHeaders()
+            ];
+
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 200:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\SnapTrade\Model\PaginatedInstitutionInstruments',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 400:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\SnapTrade\Model\Model400FailedRequestResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 404:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\SnapTrade\Model\Model404FailedRequestResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+            }
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation listInstitutionInstrumentsAsync
+     *
+     * List institution instruments
+     *
+     * Returns the instruments an institution lists, and whether each one can be traded, traded in fractional units, or traded outside regular hours. This endpoint is intended to replace &#x60;GET /brokerages/{slug}/instruments&#x60;.  Each &#x60;instrument&#x60; uses the same schema as the positions and orders endpoints, and its &#x60;id&#x60; is the universal symbol ID. An instrument appears once per institution. Results are paginated and in a stable order.  A &#x60;null&#x60; value in &#x60;trading&#x60; means the institution doesn&#39;t tell us, never that trading is not allowed. Values are refreshed daily for most institutions, so they don&#39;t reflect short-lived trading halts. New sessions, kinds and statuses may be added over time, so ignore any you don&#39;t recognize.  &#x60;trading&#x60; describes a standard individual account. Other account types can be more restricted. For example, Robinhood crypto can&#39;t be traded in IRAs.  Futures, futures options and instruments we haven&#39;t matched to a universal symbol are not included yet. Use &#x60;GET /brokerages/{slug}/instruments&#x60; to look up native futures tickers. Institutions without a catalog return an empty list.
+     *
+     * @param  string $slug The institution&#39;s &#x60;slug&#x60; from &#x60;GET /institutions&#x60;. (required)
+     * @param  string $kind Only return instruments of this kind. (optional)
+     * @param  int $offset An integer that specifies the starting point of the paginated results. Default is 0. (optional)
+     * @param  int $limit An integer that specifies the maximum number of instruments to return. Default and maximum of 1000. (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listInstitutionInstruments'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function listInstitutionInstrumentsAsync(
+        $slug,
+        $kind = SENTINEL_VALUE,
+        $offset = SENTINEL_VALUE,
+        $limit = SENTINEL_VALUE,
+
+        string $contentType = self::contentTypes['listInstitutionInstruments'][0]
+    )
+    {
+
+        return $this->listInstitutionInstrumentsAsyncWithHttpInfo($slug, $kind, $offset, $limit, $contentType)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation listInstitutionInstrumentsAsyncWithHttpInfo
+     *
+     * List institution instruments
+     *
+     * Returns the instruments an institution lists, and whether each one can be traded, traded in fractional units, or traded outside regular hours. This endpoint is intended to replace &#x60;GET /brokerages/{slug}/instruments&#x60;.  Each &#x60;instrument&#x60; uses the same schema as the positions and orders endpoints, and its &#x60;id&#x60; is the universal symbol ID. An instrument appears once per institution. Results are paginated and in a stable order.  A &#x60;null&#x60; value in &#x60;trading&#x60; means the institution doesn&#39;t tell us, never that trading is not allowed. Values are refreshed daily for most institutions, so they don&#39;t reflect short-lived trading halts. New sessions, kinds and statuses may be added over time, so ignore any you don&#39;t recognize.  &#x60;trading&#x60; describes a standard individual account. Other account types can be more restricted. For example, Robinhood crypto can&#39;t be traded in IRAs.  Futures, futures options and instruments we haven&#39;t matched to a universal symbol are not included yet. Use &#x60;GET /brokerages/{slug}/instruments&#x60; to look up native futures tickers. Institutions without a catalog return an empty list.
+     *
+     * @param  string $slug The institution&#39;s &#x60;slug&#x60; from &#x60;GET /institutions&#x60;. (required)
+     * @param  string $kind Only return instruments of this kind. (optional)
+     * @param  int $offset An integer that specifies the starting point of the paginated results. Default is 0. (optional)
+     * @param  int $limit An integer that specifies the maximum number of instruments to return. Default and maximum of 1000. (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listInstitutionInstruments'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function listInstitutionInstrumentsAsyncWithHttpInfo($slug, $kind = null, $offset = null, $limit = null, string $contentType = self::contentTypes['listInstitutionInstruments'][0], \SnapTrade\RequestOptions $requestOptions = new \SnapTrade\RequestOptions())
+    {
+        $returnType = '\SnapTrade\Model\PaginatedInstitutionInstruments';
+        ["request" => $request, "serializedBody" => $serializedBody] = $this->listInstitutionInstrumentsRequest($slug, $kind, $offset, $limit, $contentType);
+
+        // Customization hook
+        $this->beforeSendHook($request, $requestOptions, $this->config);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    if ($returnType === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ($returnType !== 'string') {
+                            $content = json_decode($content);
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    $response = $exception->getResponse();
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'listInstitutionInstruments'
+     *
+     * @param  string $slug The institution&#39;s &#x60;slug&#x60; from &#x60;GET /institutions&#x60;. (required)
+     * @param  string $kind Only return instruments of this kind. (optional)
+     * @param  int $offset An integer that specifies the starting point of the paginated results. Default is 0. (optional)
+     * @param  int $limit An integer that specifies the maximum number of instruments to return. Default and maximum of 1000. (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listInstitutionInstruments'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function listInstitutionInstrumentsRequest($slug, $kind = SENTINEL_VALUE, $offset = SENTINEL_VALUE, $limit = SENTINEL_VALUE, string $contentType = self::contentTypes['listInstitutionInstruments'][0])
+    {
+
+        // Check if $slug is a string
+        if ($slug !== SENTINEL_VALUE && !is_string($slug)) {
+            throw new \InvalidArgumentException(sprintf('Invalid value %s, please provide a string, %s given', var_export($slug, true), gettype($slug)));
+        }
+        // verify the required parameter 'slug' is set
+        if ($slug === SENTINEL_VALUE || (is_array($slug) && count($slug) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter slug when calling listInstitutionInstruments'
+            );
+        }
+        // Check if $kind is a string
+        if ($kind !== SENTINEL_VALUE && !is_string($kind)) {
+            throw new \InvalidArgumentException(sprintf('Invalid value %s, please provide a string, %s given', var_export($kind, true), gettype($kind)));
+        }
+        if ($offset !== SENTINEL_VALUE && $offset < 0) {
+            throw new \InvalidArgumentException('invalid value for "offset" when calling ReferenceDataApi.listInstitutionInstruments, must be bigger than or equal to 0.');
+        }
+                if ($limit !== SENTINEL_VALUE && $limit > 1000) {
+            throw new \InvalidArgumentException('invalid value for "limit" when calling ReferenceDataApi.listInstitutionInstruments, must be smaller than or equal to 1000.');
+        }
+        if ($limit !== SENTINEL_VALUE && $limit < 1) {
+            throw new \InvalidArgumentException('invalid value for "limit" when calling ReferenceDataApi.listInstitutionInstruments, must be bigger than or equal to 1.');
+        }
+        
+
+        $resourcePath = '/institutions/{slug}/instruments';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+        if ($kind !== SENTINEL_VALUE) {
+            // query params
+            $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+                $kind,
+                'kind', // param base name
+                'string', // openApiType
+                'form', // style
+                true, // explode
+                false // required
+            ) ?? []);
+        }
+        if ($offset !== SENTINEL_VALUE) {
+            // query params
+            $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+                $offset,
+                'offset', // param base name
+                'integer', // openApiType
+                'form', // style
+                true, // explode
+                false // required
+            ) ?? []);
+        }
+        if ($limit !== SENTINEL_VALUE) {
+            // query params
+            $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+                $limit,
+                'limit', // param base name
+                'integer', // openApiType
+                'form', // style
+                true, // explode
+                false // required
+            ) ?? []);
+        }
+
+
+        // path params
+        if ($slug !== SENTINEL_VALUE) {
+            $resourcePath = str_replace(
+                '{' . 'slug' . '}',
+                ObjectSerializer::toPathValue($slug),
+                $resourcePath
+            );
+        }
 
 
         $headers = $this->headerSelector->selectHeaders(

@@ -11,6 +11,7 @@ All URIs are relative to *https://api.snaptrade.com*
 | [**listAllBrokerageAuthorizationType**](ReferenceDataApi.md#listAllBrokerageAuthorizationType) | **GET** /brokerageAuthorizationTypes | Get all brokerage authorization types |
 | [**listAllBrokerageInstruments**](ReferenceDataApi.md#listAllBrokerageInstruments) | **GET** /brokerages/{slug}/instruments | Get brokerage instruments |
 | [**listAllBrokerages**](ReferenceDataApi.md#listAllBrokerages) | **GET** /brokerages | Get brokerages |
+| [**listInstitutionInstruments**](ReferenceDataApi.md#listInstitutionInstruments) | **GET** /institutions/{slug}/instruments | List institution instruments |
 | [**listInstitutions**](ReferenceDataApi.md#listInstitutions) | **GET** /institutions | List institutions |
 | [**symbolSearchUserAccount**](ReferenceDataApi.md#symbolSearchUserAccount) | **POST** /accounts/{accountId}/symbols | Search account symbols |
 
@@ -678,6 +679,113 @@ This endpoint does not need any parameter.
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 | **200** | A list of all defined Brokerage objects. |  -  |
+| **0** | Unexpected error. |  -  |
+
+<a name="listInstitutionInstruments"></a>
+# **listInstitutionInstruments**
+> PaginatedInstitutionInstruments listInstitutionInstruments(slug).kind(kind).offset(offset).limit(limit).execute();
+
+List institution instruments
+
+Returns the instruments an institution lists, and whether each one can be traded, traded in fractional units, or traded outside regular hours. This endpoint is intended to replace &#x60;GET /brokerages/{slug}/instruments&#x60;.  Each &#x60;instrument&#x60; uses the same schema as the positions and orders endpoints, and its &#x60;id&#x60; is the universal symbol ID. An instrument appears once per institution. Results are paginated and in a stable order.  A &#x60;null&#x60; value in &#x60;trading&#x60; means the institution doesn&#39;t tell us, never that trading is not allowed. Values are refreshed daily for most institutions, so they don&#39;t reflect short-lived trading halts. New sessions, kinds and statuses may be added over time, so ignore any you don&#39;t recognize.  &#x60;trading&#x60; describes a standard individual account. Other account types can be more restricted. For example, Robinhood crypto can&#39;t be traded in IRAs.  Futures, futures options and instruments we haven&#39;t matched to a universal symbol are not included yet. Use &#x60;GET /brokerages/{slug}/instruments&#x60; to look up native futures tickers. Institutions without a catalog return an empty list. 
+
+### Example
+```java
+import com.snaptrade.client.ApiClient;
+import com.snaptrade.client.ApiException;
+import com.snaptrade.client.ApiResponse;
+import com.snaptrade.client.Snaptrade;
+import com.snaptrade.client.Configuration;
+import com.snaptrade.client.auth.*;
+import com.snaptrade.client.model.*;
+import com.snaptrade.client.api.ReferenceDataApi;
+import java.util.List;
+import java.util.Map;
+import java.util.UUID;
+
+public class Example {
+  public static void main(String[] args) {
+    Configuration configuration = new Configuration();
+    configuration.host = "https://api.snaptrade.com";
+    configuration.clientId = System.getenv("SNAPTRADE_CLIENT_ID");
+    configuration.consumerKey = System.getenv("SNAPTRADE_CONSUMER_KEY");
+    
+    Snaptrade client = new Snaptrade(configuration);
+    String slug = "ALPACA"; // The institution's `slug` from `GET /institutions`.
+    String kind = "stock"; // Only return instruments of this kind.
+    Integer offset = 56; // An integer that specifies the starting point of the paginated results. Default is 0.
+    Integer limit = 56; // An integer that specifies the maximum number of instruments to return. Default and maximum of 1000.
+    try {
+      PaginatedInstitutionInstruments result = client
+              .referenceData
+              .listInstitutionInstruments(slug)
+              .kind(kind)
+              .offset(offset)
+              .limit(limit)
+              .execute();
+      System.out.println(result);
+      System.out.println(result.getData());
+      System.out.println(result.getPagination());
+    } catch (ApiException e) {
+      System.err.println("Exception when calling ReferenceDataApi#listInstitutionInstruments");
+      System.err.println("Status code: " + e.getStatusCode());
+      System.err.println("Reason: " + e.getResponseBody());
+      System.err.println("Response headers: " + e.getResponseHeaders());
+      e.printStackTrace();
+    }
+
+    // Use .executeWithHttpInfo() to retrieve HTTP Status Code, Headers and Request
+    try {
+      ApiResponse<PaginatedInstitutionInstruments> response = client
+              .referenceData
+              .listInstitutionInstruments(slug)
+              .kind(kind)
+              .offset(offset)
+              .limit(limit)
+              .executeWithHttpInfo();
+      System.out.println(response.getResponseBody());
+      System.out.println(response.getResponseHeaders());
+      System.out.println(response.getStatusCode());
+      System.out.println(response.getRoundTripTime());
+      System.out.println(response.getRequest());
+    } catch (ApiException e) {
+      System.err.println("Exception when calling ReferenceDataApi#listInstitutionInstruments");
+      System.err.println("Status code: " + e.getStatusCode());
+      System.err.println("Reason: " + e.getResponseBody());
+      System.err.println("Response headers: " + e.getResponseHeaders());
+      e.printStackTrace();
+    }
+  }
+}
+
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **slug** | **String**| The institution&#39;s &#x60;slug&#x60; from &#x60;GET /institutions&#x60;. | |
+| **kind** | **String**| Only return instruments of this kind. | [optional] [enum: stock, etf, adr, mutualfund, cef, preferred_stock, crypto, bond, other] |
+| **offset** | **Integer**| An integer that specifies the starting point of the paginated results. Default is 0. | [optional] |
+| **limit** | **Integer**| An integer that specifies the maximum number of instruments to return. Default and maximum of 1000. | [optional] |
+
+### Return type
+
+[**PaginatedInstitutionInstruments**](PaginatedInstitutionInstruments.md)
+
+### Authorization
+
+[PartnerClientId](../README.md#PartnerClientId), [PartnerSignature](../README.md#PartnerSignature), [PartnerTimestamp](../README.md#PartnerTimestamp)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | A page of the institution&#39;s instruments. |  -  |
 | **0** | Unexpected error. |  -  |
 
 <a name="listInstitutions"></a>

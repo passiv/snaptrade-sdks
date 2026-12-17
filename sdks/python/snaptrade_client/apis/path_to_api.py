@@ -59,6 +59,7 @@ from snaptrade_client.apis.paths.accounts_account_id_recent_orders_v2 import Acc
 from snaptrade_client.apis.paths.accounts_account_id_symbols import AccountsAccountIdSymbols
 from snaptrade_client.apis.paths.brokerages import Brokerages
 from snaptrade_client.apis.paths.institutions import Institutions
+from snaptrade_client.apis.paths.institutions_slug_instruments import InstitutionsSlugInstruments
 from snaptrade_client.apis.paths.brokerages_slug_instruments import BrokeragesSlugInstruments
 from snaptrade_client.apis.paths.brokerage_authorization_types import BrokerageAuthorizationTypes
 from snaptrade_client.apis.paths.exchanges import Exchanges
@@ -127,6 +128,7 @@ PathToApi = typing_extensions.TypedDict(
         PathValues.ACCOUNTS_ACCOUNT_ID_SYMBOLS: AccountsAccountIdSymbols,
         PathValues.BROKERAGES: Brokerages,
         PathValues.INSTITUTIONS: Institutions,
+        PathValues.INSTITUTIONS_SLUG_INSTRUMENTS: InstitutionsSlugInstruments,
         PathValues.BROKERAGES_SLUG_INSTRUMENTS: BrokeragesSlugInstruments,
         PathValues.BROKERAGE_AUTHORIZATION_TYPES: BrokerageAuthorizationTypes,
         PathValues.EXCHANGES: Exchanges,
@@ -196,6 +198,7 @@ path_to_api = PathToApi(
         PathValues.ACCOUNTS_ACCOUNT_ID_SYMBOLS: AccountsAccountIdSymbols,
         PathValues.BROKERAGES: Brokerages,
         PathValues.INSTITUTIONS: Institutions,
+        PathValues.INSTITUTIONS_SLUG_INSTRUMENTS: InstitutionsSlugInstruments,
         PathValues.BROKERAGES_SLUG_INSTRUMENTS: BrokeragesSlugInstruments,
         PathValues.BROKERAGE_AUTHORIZATION_TYPES: BrokerageAuthorizationTypes,
         PathValues.EXCHANGES: Exchanges,

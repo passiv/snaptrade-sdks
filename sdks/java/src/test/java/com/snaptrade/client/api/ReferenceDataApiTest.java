@@ -21,6 +21,7 @@ import com.snaptrade.client.model.BrokerageAuthorizationTypeReadOnly;
 import com.snaptrade.client.model.BrokerageInstrumentsResponse;
 import com.snaptrade.client.model.Exchange;
 import com.snaptrade.client.model.Institution;
+import com.snaptrade.client.model.PaginatedInstitutionInstruments;
 import com.snaptrade.client.model.PartnerData;
 import com.snaptrade.client.model.SymbolQuery;
 import java.util.UUID;
@@ -149,6 +150,27 @@ public class ReferenceDataApiTest {
     @Test
     public void listAllBrokeragesTest() throws ApiException {
         List<Brokerage> response = api.listAllBrokerages()
+                .execute();
+        // TODO: test validations
+    }
+
+    /**
+     * List institution instruments
+     *
+     * Returns the instruments an institution lists, and whether each one can be traded, traded in fractional units, or traded outside regular hours. This endpoint is intended to replace &#x60;GET /brokerages/{slug}/instruments&#x60;.  Each &#x60;instrument&#x60; uses the same schema as the positions and orders endpoints, and its &#x60;id&#x60; is the universal symbol ID. An instrument appears once per institution. Results are paginated and in a stable order.  A &#x60;null&#x60; value in &#x60;trading&#x60; means the institution doesn&#39;t tell us, never that trading is not allowed. Values are refreshed daily for most institutions, so they don&#39;t reflect short-lived trading halts. New sessions, kinds and statuses may be added over time, so ignore any you don&#39;t recognize.  &#x60;trading&#x60; describes a standard individual account. Other account types can be more restricted. For example, Robinhood crypto can&#39;t be traded in IRAs.  Futures, futures options and instruments we haven&#39;t matched to a universal symbol are not included yet. Use &#x60;GET /brokerages/{slug}/instruments&#x60; to look up native futures tickers. Institutions without a catalog return an empty list. 
+     *
+     * @throws ApiException if the Api call fails
+     */
+    @Test
+    public void listInstitutionInstrumentsTest() throws ApiException {
+        String slug = null;
+        String kind = null;
+        Integer offset = null;
+        Integer limit = null;
+        PaginatedInstitutionInstruments response = api.listInstitutionInstruments(slug)
+                .kind(kind)
+                .offset(offset)
+                .limit(limit)
                 .execute();
         // TODO: test validations
     }

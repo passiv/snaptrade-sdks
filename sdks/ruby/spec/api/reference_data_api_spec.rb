@@ -108,6 +108,21 @@ describe 'ReferenceDataApi' do
     end
   end
 
+  # unit tests for list_institution_instruments
+  # List institution instruments
+  # Returns the instruments an institution lists, and whether each one can be traded, traded in fractional units, or traded outside regular hours. This endpoint is intended to replace &#x60;GET /brokerages/{slug}/instruments&#x60;.  Each &#x60;instrument&#x60; uses the same schema as the positions and orders endpoints, and its &#x60;id&#x60; is the universal symbol ID. An instrument appears once per institution. Results are paginated and in a stable order.  A &#x60;null&#x60; value in &#x60;trading&#x60; means the institution doesn&#39;t tell us, never that trading is not allowed. Values are refreshed daily for most institutions, so they don&#39;t reflect short-lived trading halts. New sessions, kinds and statuses may be added over time, so ignore any you don&#39;t recognize.  &#x60;trading&#x60; describes a standard individual account. Other account types can be more restricted. For example, Robinhood crypto can&#39;t be traded in IRAs.  Futures, futures options and instruments we haven&#39;t matched to a universal symbol are not included yet. Use &#x60;GET /brokerages/{slug}/instruments&#x60; to look up native futures tickers. Institutions without a catalog return an empty list. 
+  # @param slug The institution&#39;s &#x60;slug&#x60; from &#x60;GET /institutions&#x60;.
+  # @param [Hash] opts the optional parameters
+  # @option opts [String] :kind Only return instruments of this kind.
+  # @option opts [Integer] :offset An integer that specifies the starting point of the paginated results. Default is 0.
+  # @option opts [Integer] :limit An integer that specifies the maximum number of instruments to return. Default and maximum of 1000.
+  # @return [PaginatedInstitutionInstruments]
+  describe 'list_institution_instruments test' do
+    it 'should work' do
+      # assertion here. ref: https://www.relishapp.com/rspec/rspec-expectations/docs/built-in-matchers
+    end
+  end
+
   # unit tests for list_institutions
   # List institutions
   # Returns the public catalog of institutions SnapTrade supports and what each one supports. The response is the same for every caller and needs no authentication. To list the brokerages a specific Client ID can connect to right now, use &#x60;GET /brokerages&#x60; instead.  A &#x60;null&#x60; field means the information is not documented yet, never that the institution lacks it. New fields and new enum values may be added over time, so ignore any you don&#39;t recognize. 

@@ -598,6 +598,144 @@ module SnapTrade
     end
 
 
+    # List institution instruments
+    #
+    # Returns the instruments an institution lists, and whether each one can be traded, traded in fractional units, or traded outside regular hours. This endpoint is intended to replace `GET /brokerages/{slug}/instruments`.
+    # 
+    # Each `instrument` uses the same schema as the positions and orders endpoints, and its `id` is the universal symbol ID. An instrument appears once per institution. Results are paginated and in a stable order.
+    # 
+    # A `null` value in `trading` means the institution doesn't tell us, never that trading is not allowed. Values are refreshed daily for most institutions, so they don't reflect short-lived trading halts. New sessions, kinds and statuses may be added over time, so ignore any you don't recognize.
+    # 
+    # `trading` describes a standard individual account. Other account types can be more restricted. For example, Robinhood crypto can't be traded in IRAs.
+    # 
+    # Futures, futures options and instruments we haven't matched to a universal symbol are not included yet. Use `GET /brokerages/{slug}/instruments` to look up native futures tickers. Institutions without a catalog return an empty list.
+    #
+    # @param slug [String] The institution's `slug` from `GET /institutions`.
+    # @param kind [String] Only return instruments of this kind.
+    # @param offset [Integer] An integer that specifies the starting point of the paginated results. Default is 0.
+    # @param limit [Integer] An integer that specifies the maximum number of instruments to return. Default and maximum of 1000.
+    # @param [Hash] extra additional parameters to pass along through :header_params, :query_params, or parameter name
+    def list_institution_instruments(slug:, kind: SENTINEL, offset: SENTINEL, limit: SENTINEL, extra: {})
+      extra[:kind] = kind if kind != SENTINEL
+      extra[:offset] = offset if offset != SENTINEL
+      extra[:limit] = limit if limit != SENTINEL
+      data, _status_code, _headers = list_institution_instruments_with_http_info_impl(slug, extra)
+      data
+    end
+
+    # List institution instruments
+    #
+    # Returns the instruments an institution lists, and whether each one can be traded, traded in fractional units, or traded outside regular hours. This endpoint is intended to replace `GET /brokerages/{slug}/instruments`.
+    # 
+    # Each `instrument` uses the same schema as the positions and orders endpoints, and its `id` is the universal symbol ID. An instrument appears once per institution. Results are paginated and in a stable order.
+    # 
+    # A `null` value in `trading` means the institution doesn't tell us, never that trading is not allowed. Values are refreshed daily for most institutions, so they don't reflect short-lived trading halts. New sessions, kinds and statuses may be added over time, so ignore any you don't recognize.
+    # 
+    # `trading` describes a standard individual account. Other account types can be more restricted. For example, Robinhood crypto can't be traded in IRAs.
+    # 
+    # Futures, futures options and instruments we haven't matched to a universal symbol are not included yet. Use `GET /brokerages/{slug}/instruments` to look up native futures tickers. Institutions without a catalog return an empty list.
+    #
+    # @param slug [String] The institution's `slug` from `GET /institutions`.
+    # @param kind [String] Only return instruments of this kind.
+    # @param offset [Integer] An integer that specifies the starting point of the paginated results. Default is 0.
+    # @param limit [Integer] An integer that specifies the maximum number of instruments to return. Default and maximum of 1000.
+    # @param [Hash] extra additional parameters to pass along through :header_params, :query_params, or parameter name
+    def list_institution_instruments_with_http_info(slug:, kind: SENTINEL, offset: SENTINEL, limit: SENTINEL, extra: {})
+      extra[:kind] = kind if kind != SENTINEL
+      extra[:offset] = offset if offset != SENTINEL
+      extra[:limit] = limit if limit != SENTINEL
+      list_institution_instruments_with_http_info_impl(slug, extra)
+    end
+
+    # List institution instruments
+    # Returns the instruments an institution lists, and whether each one can be traded, traded in fractional units, or traded outside regular hours. This endpoint is intended to replace `GET /brokerages/{slug}/instruments`.  Each `instrument` uses the same schema as the positions and orders endpoints, and its `id` is the universal symbol ID. An instrument appears once per institution. Results are paginated and in a stable order.  A `null` value in `trading` means the institution doesn't tell us, never that trading is not allowed. Values are refreshed daily for most institutions, so they don't reflect short-lived trading halts. New sessions, kinds and statuses may be added over time, so ignore any you don't recognize.  `trading` describes a standard individual account. Other account types can be more restricted. For example, Robinhood crypto can't be traded in IRAs.  Futures, futures options and instruments we haven't matched to a universal symbol are not included yet. Use `GET /brokerages/{slug}/instruments` to look up native futures tickers. Institutions without a catalog return an empty list. 
+    # @param slug [String] The institution's `slug` from `GET /institutions`.
+    # @param [Hash] opts the optional parameters
+    # @option opts [String] :kind Only return instruments of this kind.
+    # @option opts [Integer] :offset An integer that specifies the starting point of the paginated results. Default is 0.
+    # @option opts [Integer] :limit An integer that specifies the maximum number of instruments to return. Default and maximum of 1000.
+    # @return [PaginatedInstitutionInstruments]
+    private def list_institution_instruments_impl(slug, opts = {})
+      data, _status_code, _headers = list_institution_instruments_with_http_info(slug, opts)
+      data
+    end
+
+    # List institution instruments
+    # Returns the instruments an institution lists, and whether each one can be traded, traded in fractional units, or traded outside regular hours. This endpoint is intended to replace &#x60;GET /brokerages/{slug}/instruments&#x60;.  Each &#x60;instrument&#x60; uses the same schema as the positions and orders endpoints, and its &#x60;id&#x60; is the universal symbol ID. An instrument appears once per institution. Results are paginated and in a stable order.  A &#x60;null&#x60; value in &#x60;trading&#x60; means the institution doesn&#39;t tell us, never that trading is not allowed. Values are refreshed daily for most institutions, so they don&#39;t reflect short-lived trading halts. New sessions, kinds and statuses may be added over time, so ignore any you don&#39;t recognize.  &#x60;trading&#x60; describes a standard individual account. Other account types can be more restricted. For example, Robinhood crypto can&#39;t be traded in IRAs.  Futures, futures options and instruments we haven&#39;t matched to a universal symbol are not included yet. Use &#x60;GET /brokerages/{slug}/instruments&#x60; to look up native futures tickers. Institutions without a catalog return an empty list. 
+    # @param slug [String] The institution's `slug` from `GET /institutions`.
+    # @param [Hash] opts the optional parameters
+    # @option opts [String] :kind Only return instruments of this kind.
+    # @option opts [Integer] :offset An integer that specifies the starting point of the paginated results. Default is 0.
+    # @option opts [Integer] :limit An integer that specifies the maximum number of instruments to return. Default and maximum of 1000.
+    # @return [Array<(PaginatedInstitutionInstruments, Integer, Hash)>] PaginatedInstitutionInstruments data, response status code and response headers
+    private def list_institution_instruments_with_http_info_impl(slug, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: ReferenceDataApi.list_institution_instruments ...'
+      end
+      # verify the required parameter 'slug' is set
+      if @api_client.config.client_side_validation && slug.nil?
+        fail ArgumentError, "Missing the required parameter 'slug' when calling ReferenceDataApi.list_institution_instruments"
+      end
+      allowable_values = ["stock", "etf", "adr", "mutualfund", "cef", "preferred_stock", "crypto", "bond", "other"]
+      if @api_client.config.client_side_validation && opts[:'kind'] && !allowable_values.include?(opts[:'kind'])
+        fail ArgumentError, "invalid value for \"kind\", must be one of #{allowable_values}"
+      end
+      if @api_client.config.client_side_validation && !opts[:'offset'].nil? && opts[:'offset'] < 0
+        fail ArgumentError, 'invalid value for "opts[:"offset"]" when calling ReferenceDataApi.list_institution_instruments, must be greater than or equal to 0.'
+      end
+
+      if @api_client.config.client_side_validation && !opts[:'limit'].nil? && opts[:'limit'] > 1000
+        fail ArgumentError, 'invalid value for "opts[:"limit"]" when calling ReferenceDataApi.list_institution_instruments, must be smaller than or equal to 1000.'
+      end
+
+      if @api_client.config.client_side_validation && !opts[:'limit'].nil? && opts[:'limit'] < 1
+        fail ArgumentError, 'invalid value for "opts[:"limit"]" when calling ReferenceDataApi.list_institution_instruments, must be greater than or equal to 1.'
+      end
+
+      # resource path
+      local_var_path = '/institutions/{slug}/instruments'.sub('{' + 'slug' + '}', CGI.escape(slug.to_s))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+      query_params[:'kind'] = opts[:'kind'] if !opts[:'kind'].nil?
+      query_params[:'offset'] = opts[:'offset'] if !opts[:'offset'].nil?
+      query_params[:'limit'] = opts[:'limit'] if !opts[:'limit'].nil?
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'PaginatedInstitutionInstruments'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['PartnerClientId', 'PartnerSignature', 'PartnerTimestamp']
+
+      new_options = opts.merge(
+        :operation => :"ReferenceDataApi.list_institution_instruments",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers, response = @api_client.call_api(:GET, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: ReferenceDataApi#list_institution_instruments\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers, response
+    end
+
+
     # List institutions
     #
     # Returns the public catalog of institutions SnapTrade supports and what each one supports. The response is the same for every caller and needs no authentication. To list the brokerages a specific Client ID can connect to right now, use `GET /brokerages` instead.

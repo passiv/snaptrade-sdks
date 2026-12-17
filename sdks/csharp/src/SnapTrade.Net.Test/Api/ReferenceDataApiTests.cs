@@ -244,6 +244,37 @@ namespace SnapTrade.Net.Test.Api
         }
 
         /// <summary>
+        /// Test ListInstitutionInstruments
+        /// </summary>
+        [Fact]
+        public void ListInstitutionInstrumentsTest()
+        {
+            var slug = "ALPACA"; // The institution's `slug` from `GET /institutions`.
+            var kind = "stock"; // Only return instruments of this kind. (optional) 
+            var offset = 56; // An integer that specifies the starting point of the paginated results. Default is 0. (optional) 
+            var limit = 56; // An integer that specifies the maximum number of instruments to return. Default and maximum of 1000. (optional) 
+            
+            try
+            {
+                // List institution instruments
+                PaginatedInstitutionInstruments result = client.ReferenceData.ListInstitutionInstruments(slug, kind, offset, limit);
+                Console.WriteLine(result);
+            }
+            catch (ApiException e)
+            {
+                Console.WriteLine("Exception when calling ReferenceDataApi.ListInstitutionInstruments: " + e.Message);
+                Console.WriteLine("Status Code: "+ e.ErrorCode);
+                Console.WriteLine(e.StackTrace);
+            }
+            catch (ClientException e)
+            {
+                Console.WriteLine(e.Response.StatusCode);
+                Console.WriteLine(e.Response.RawContent);
+                Console.WriteLine(e.InnerException);
+            }
+        }
+
+        /// <summary>
         /// Test ListInstitutions
         /// </summary>
         [Fact]

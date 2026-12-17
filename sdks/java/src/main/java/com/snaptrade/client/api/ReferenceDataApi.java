@@ -6,6 +6,7 @@ import com.snaptrade.client.model.BrokerageAuthorizationTypeReadOnly;
 import com.snaptrade.client.model.BrokerageInstrumentsResponse;
 import com.snaptrade.client.model.Exchange;
 import com.snaptrade.client.model.Institution;
+import com.snaptrade.client.model.PaginatedInstitutionInstruments;
 import com.snaptrade.client.model.PartnerData;
 import com.snaptrade.client.model.SymbolQuery;
 import java.util.UUID;
@@ -53,6 +54,11 @@ public class ReferenceDataApi extends ReferenceDataApiGenerated {
     public class ListAllBrokeragesRequestBuilder extends ListAllBrokeragesRequestBuilderGenerated {
         public ListAllBrokeragesRequestBuilder() {
             super();
+        }
+    }
+    public class ListInstitutionInstrumentsRequestBuilder extends ListInstitutionInstrumentsRequestBuilderGenerated {
+        public ListInstitutionInstrumentsRequestBuilder(String slug) {
+            super(slug);
         }
     }
     public class ListInstitutionsRequestBuilder extends ListInstitutionsRequestBuilderGenerated {

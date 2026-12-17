@@ -11,6 +11,7 @@ All URIs are relative to *https://api.snaptrade.com*
 | [**ListAllBrokerageAuthorizationType**](ReferenceDataApi.md#listallbrokerageauthorizationtype) | **GET** /brokerageAuthorizationTypes | Get all brokerage authorization types |
 | [**ListAllBrokerageInstruments**](ReferenceDataApi.md#listallbrokerageinstruments) | **GET** /brokerages/{slug}/instruments | Get brokerage instruments |
 | [**ListAllBrokerages**](ReferenceDataApi.md#listallbrokerages) | **GET** /brokerages | Get brokerages |
+| [**ListInstitutionInstruments**](ReferenceDataApi.md#listinstitutioninstruments) | **GET** /institutions/{slug}/instruments | List institution instruments |
 | [**ListInstitutions**](ReferenceDataApi.md#listinstitutions) | **GET** /institutions | List institutions |
 | [**SymbolSearchUserAccount**](ReferenceDataApi.md#symbolsearchuseraccount) | **POST** /accounts/{accountId}/symbols | Search account symbols |
 
@@ -639,6 +640,105 @@ This endpoint does not need any parameter.
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 | **200** | A list of all defined Brokerage objects. |  -  |
+| **0** | Unexpected error. |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+# **ListInstitutionInstruments**
+
+
+
+Returns the instruments an institution lists, and whether each one can be traded, traded in fractional units, or traded outside regular hours. This endpoint is intended to replace `GET /brokerages/{slug}/instruments`.  Each `instrument` uses the same schema as the positions and orders endpoints, and its `id` is the universal symbol ID. An instrument appears once per institution. Results are paginated and in a stable order.  A `null` value in `trading` means the institution doesn't tell us, never that trading is not allowed. Values are refreshed daily for most institutions, so they don't reflect short-lived trading halts. New sessions, kinds and statuses may be added over time, so ignore any you don't recognize.  `trading` describes a standard individual account. Other account types can be more restricted. For example, Robinhood crypto can't be traded in IRAs.  Futures, futures options and instruments we haven't matched to a universal symbol are not included yet. Use `GET /brokerages/{slug}/instruments` to look up native futures tickers. Institutions without a catalog return an empty list. 
+
+### Example
+```csharp
+using System;
+using System.Collections.Generic;
+using System.Diagnostics;
+using SnapTrade.Net.Client;
+using SnapTrade.Net.Model;
+
+namespace Example
+{
+    public class ListInstitutionInstrumentsExample
+    {
+        public static void Main()
+        {
+            Snaptrade client = new Snaptrade();
+            // Configure custom BasePath if desired
+            // client.SetBasePath("https://api.snaptrade.com/api/v1");
+            client.SetClientId(System.Environment.GetEnvironmentVariable("SNAPTRADE_CLIENT_ID"));
+            client.SetConsumerKey(System.Environment.GetEnvironmentVariable("SNAPTRADE_CONSUMER_KEY"));
+
+            var slug = "ALPACA"; // The institution's `slug` from `GET /institutions`.
+            var kind = "stock"; // Only return instruments of this kind. (optional) 
+            var offset = 56; // An integer that specifies the starting point of the paginated results. Default is 0. (optional) 
+            var limit = 56; // An integer that specifies the maximum number of instruments to return. Default and maximum of 1000. (optional) 
+            
+            try
+            {
+                // List institution instruments
+                PaginatedInstitutionInstruments result = client.ReferenceData.ListInstitutionInstruments(slug, kind, offset, limit);
+                Console.WriteLine(result);
+            }
+            catch (ApiException e)
+            {
+                Console.WriteLine("Exception when calling ReferenceDataApi.ListInstitutionInstruments: " + e.Message);
+                Console.WriteLine("Status Code: "+ e.ErrorCode);
+                Console.WriteLine(e.StackTrace);
+            }
+            catch (ClientException e)
+            {
+                Console.WriteLine(e.Response.StatusCode);
+                Console.WriteLine(e.Response.RawContent);
+                Console.WriteLine(e.InnerException);
+            }
+        }
+    }
+}
+```
+
+#### Using the ListInstitutionInstrumentsWithHttpInfo variant
+This returns an ApiResponse object which contains the response data, status code and headers.
+
+```csharp
+try
+{
+    // List institution instruments
+    ApiResponse<PaginatedInstitutionInstruments> response = apiInstance.ListInstitutionInstrumentsWithHttpInfo(slug, kind, offset, limit);
+    Debug.Write("Status Code: " + response.StatusCode);
+    Debug.Write("Response Headers: " + response.Headers);
+    Debug.Write("Response Body: " + response.Data);
+}
+catch (ApiException e)
+{
+    Debug.Print("Exception when calling ReferenceDataApi.ListInstitutionInstrumentsWithHttpInfo: " + e.Message);
+    Debug.Print("Status Code: " + e.ErrorCode);
+    Debug.Print(e.StackTrace);
+}
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+|------|------|-------------|-------|
+| **slug** | **string** | The institution&#39;s &#x60;slug&#x60; from &#x60;GET /institutions&#x60;. |  |
+| **kind** | **string** | Only return instruments of this kind. | [optional]  |
+| **offset** | **int?** | An integer that specifies the starting point of the paginated results. Default is 0. | [optional]  |
+| **limit** | **int?** | An integer that specifies the maximum number of instruments to return. Default and maximum of 1000. | [optional]  |
+
+### Return type
+
+[**PaginatedInstitutionInstruments**](PaginatedInstitutionInstruments.md)
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | A page of the institution&#39;s instruments. |  -  |
+| **400** | Invalid &#x60;kind&#x60;, &#x60;offset&#x60; or &#x60;limit&#x60;. |  -  |
+| **404** | No institution has this slug. |  -  |
 | **0** | Unexpected error. |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)

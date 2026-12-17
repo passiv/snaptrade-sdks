@@ -11,6 +11,7 @@ Method | Path | Description
 [**ListAllBrokerageAuthorizationType**](ReferenceDataApi.md#ListAllBrokerageAuthorizationType) | **Get** /brokerageAuthorizationTypes | Get all brokerage authorization types
 [**ListAllBrokerageInstruments**](ReferenceDataApi.md#ListAllBrokerageInstruments) | **Get** /brokerages/{slug}/instruments | Get brokerage instruments
 [**ListAllBrokerages**](ReferenceDataApi.md#ListAllBrokerages) | **Get** /brokerages | Get brokerages
+[**ListInstitutionInstruments**](ReferenceDataApi.md#ListInstitutionInstruments) | **Get** /institutions/{slug}/instruments | List institution instruments
 [**ListInstitutions**](ReferenceDataApi.md#ListInstitutions) | **Get** /institutions | List institutions
 [**SymbolSearchUserAccount**](ReferenceDataApi.md#SymbolSearchUserAccount) | **Post** /accounts/{accountId}/symbols | Search account symbols
 
@@ -373,6 +374,54 @@ func main() {
     fmt.Fprintf(os.Stdout, "Response from `Brokerage.ListAllBrokerages.BrokerageType`: %v\n", *resp.BrokerageType)
     fmt.Fprintf(os.Stdout, "Response from `Brokerage.ListAllBrokerages.Exchanges`: %v\n", *resp.Exchanges)
     fmt.Fprintf(os.Stdout, "Response from `Brokerage.ListAllBrokerages.OpenUrl`: %v\n", *resp.OpenUrl)
+}
+```
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## ListInstitutionInstruments
+
+List institution instruments
+
+
+
+### Example
+
+```go
+package main
+
+import (
+    "fmt"
+    "os"
+    snaptrade "github.com/passiv/snaptrade-sdks/sdks/go"
+)
+
+func main() {
+    configuration := snaptrade.NewConfiguration()
+    configuration.SetPartnerClientId(os.Getenv("SNAPTRADE_CLIENT_ID"))
+    configuration.SetConsumerKey(os.Getenv("SNAPTRADE_CONSUMER_KEY"))
+    client := snaptrade.NewAPIClient(configuration)
+
+    request := client.ReferenceDataApi.ListInstitutionInstruments(
+        "ALPACA",
+    )
+    request.Kind("kind_example")
+    request.Offset(56)
+    request.Limit(56)
+    
+    resp, httpRes, err := request.Execute()
+
+    if err != nil {
+        fmt.Fprintf(os.Stderr, "Error when calling `ReferenceDataApi.ListInstitutionInstruments``: %v\n", err)
+        fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", httpRes)
+    }
+    // response from `ListInstitutionInstruments`: PaginatedInstitutionInstruments
+    fmt.Fprintf(os.Stdout, "Response from `ReferenceDataApi.ListInstitutionInstruments`: %v\n", resp)
+    fmt.Fprintf(os.Stdout, "Response from `PaginatedInstitutionInstruments.ListInstitutionInstruments.Data`: %v\n", resp.Data)
+    fmt.Fprintf(os.Stdout, "Response from `PaginatedInstitutionInstruments.ListInstitutionInstruments.Pagination`: %v\n", resp.Pagination)
 }
 ```
 

@@ -93,6 +93,8 @@ import { Model401FailedRequestResponse } from '../models';
 // @ts-ignore
 import { Model404FailedRequestResponse } from '../models';
 // @ts-ignore
+import { PaginatedInstitutionInstruments } from '../models';
+// @ts-ignore
 import { PartnerData } from '../models';
 // @ts-ignore
 import { SymbolQuery } from '../models';
@@ -487,6 +489,77 @@ export const ReferenceDataApiAxiosParamCreator = function (configuration?: Confi
             };
         },
         /**
+         * Returns the instruments an institution lists, and whether each one can be traded, traded in fractional units, or traded outside regular hours. This endpoint is intended to replace `GET /brokerages/{slug}/instruments`.  Each `instrument` uses the same schema as the positions and orders endpoints, and its `id` is the universal symbol ID. An instrument appears once per institution. Results are paginated and in a stable order.  A `null` value in `trading` means the institution doesn\'t tell us, never that trading is not allowed. Values are refreshed daily for most institutions, so they don\'t reflect short-lived trading halts. New sessions, kinds and statuses may be added over time, so ignore any you don\'t recognize.  `trading` describes a standard individual account. Other account types can be more restricted. For example, Robinhood crypto can\'t be traded in IRAs.  Futures, futures options and instruments we haven\'t matched to a universal symbol are not included yet. Use `GET /brokerages/{slug}/instruments` to look up native futures tickers. Institutions without a catalog return an empty list. 
+         * @summary List institution instruments
+         * @param {string} slug The institution\&#39;s &#x60;slug&#x60; from &#x60;GET /institutions&#x60;.
+         * @param {'stock' | 'etf' | 'adr' | 'mutualfund' | 'cef' | 'preferred_stock' | 'crypto' | 'bond' | 'other'} [kind] Only return instruments of this kind.
+         * @param {number} [offset] An integer that specifies the starting point of the paginated results. Default is 0.
+         * @param {number} [limit] An integer that specifies the maximum number of instruments to return. Default and maximum of 1000.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        listInstitutionInstruments: async (slug: string, kind?: 'stock' | 'etf' | 'adr' | 'mutualfund' | 'cef' | 'preferred_stock' | 'crypto' | 'bond' | 'other', offset?: number, limit?: number, options: AxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'slug' is not null or undefined
+            assertParamExists('listInstitutionInstruments', 'slug', slug)
+            const localVarPath = `/institutions/{slug}/instruments`
+                .replace(`{${"slug"}}`, encodeURIComponent(String(slug !== undefined ? slug : `-slug-`)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions: AxiosRequestConfig = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = configuration && !isBrowser() ? { "User-Agent": configuration.userAgent } : {} as any;
+            const localVarQueryParameter = {} as any;
+
+            if (configuration?.authMode === "commercialApiKey") {
+                // authentication PartnerClientId required
+                await setApiKeyToObject({object: localVarQueryParameter, key: "clientId", keyParamName: "clientId", configuration})
+            }
+            if (configuration?.authMode === "personalApiKey") {
+                // authentication PersonalClientId required
+                await setApiKeyToObject({object: localVarQueryParameter, key: "clientId", keyParamName: "clientId", configuration})
+            }
+            if (configuration?.authMode === "oauth") {
+                // authentication OAuthBearer required
+                await setBearerAuthToObject(localVarHeaderParameter, configuration)
+            }
+            if (kind !== undefined) {
+                localVarQueryParameter['kind'] = kind;
+            }
+
+            if (offset !== undefined) {
+                localVarQueryParameter['offset'] = offset;
+            }
+
+            if (limit !== undefined) {
+                localVarQueryParameter['limit'] = limit;
+            }
+
+
+    
+            const localVarOperationAuth = { ...{ authModes: ["commercialApiKey", "personalApiKey", "oauth"], requestSigningByAuthMode: { "commercialApiKey": { secretParameter: "consumerKey", signedSecuritySchemes: ["PartnerSignature", "PartnerTimestamp"] }, "personalApiKey": { secretParameter: "consumerKey", signedSecuritySchemes: ["PersonalSignature", "PersonalTimestamp"] } } }, selectedAuthMode: configuration?.authMode };
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            requestBeforeHook({
+                queryParameters: localVarQueryParameter,
+                requestConfig: localVarRequestOptions,
+                path: localVarPath,
+                configuration,
+                pathTemplate: '/institutions/{slug}/instruments',
+                httpMethod: 'GET',
+                operationAuth: localVarOperationAuth
+            });
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
          * Returns the public catalog of institutions SnapTrade supports and what each one supports. The response is the same for every caller and needs no authentication. To list the brokerages a specific Client ID can connect to right now, use `GET /brokerages` instead.  A `null` field means the information is not documented yet, never that the institution lacks it. New fields and new enum values may be added over time, so ignore any you don\'t recognize. 
          * @summary List institutions
          * @param {*} [options] Override http request option.
@@ -689,6 +762,18 @@ export const ReferenceDataApiFp = function<TAuth extends ClientAuth>(configurati
             return createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration, { authModes: ["commercialApiKey", "personalApiKey", "oauth"], requestSigningByAuthMode: { "commercialApiKey": { secretParameter: "consumerKey", signedSecuritySchemes: ["PartnerSignature", "PartnerTimestamp"] }, "personalApiKey": { secretParameter: "consumerKey", signedSecuritySchemes: ["PersonalSignature", "PersonalTimestamp"] } } });
         },
         /**
+         * Returns the instruments an institution lists, and whether each one can be traded, traded in fractional units, or traded outside regular hours. This endpoint is intended to replace `GET /brokerages/{slug}/instruments`.  Each `instrument` uses the same schema as the positions and orders endpoints, and its `id` is the universal symbol ID. An instrument appears once per institution. Results are paginated and in a stable order.  A `null` value in `trading` means the institution doesn\'t tell us, never that trading is not allowed. Values are refreshed daily for most institutions, so they don\'t reflect short-lived trading halts. New sessions, kinds and statuses may be added over time, so ignore any you don\'t recognize.  `trading` describes a standard individual account. Other account types can be more restricted. For example, Robinhood crypto can\'t be traded in IRAs.  Futures, futures options and instruments we haven\'t matched to a universal symbol are not included yet. Use `GET /brokerages/{slug}/instruments` to look up native futures tickers. Institutions without a catalog return an empty list. 
+         * @summary List institution instruments
+         * @param {ReferenceDataApiListInstitutionInstrumentsRequest<TAuth>} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async listInstitutionInstruments(...args: ReferenceDataApiListInstitutionInstrumentsArgs<TAuth>): Promise<(axios?: AxiosInstance, basePath?: string) => Promise<AxiosResponse<PaginatedInstitutionInstruments, unknown>>> {
+            const [requestParameters = {} as ReferenceDataApiListInstitutionInstrumentsRequest<TAuth>, options] = args;
+            const localVarAxiosArgs = await localVarAxiosParamCreator.listInstitutionInstruments(requestParameters.slug, requestParameters.kind, requestParameters.offset, requestParameters.limit, options);
+            return createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration, { authModes: ["commercialApiKey", "personalApiKey", "oauth"], requestSigningByAuthMode: { "commercialApiKey": { secretParameter: "consumerKey", signedSecuritySchemes: ["PartnerSignature", "PartnerTimestamp"] }, "personalApiKey": { secretParameter: "consumerKey", signedSecuritySchemes: ["PersonalSignature", "PersonalTimestamp"] } } });
+        },
+        /**
          * Returns the public catalog of institutions SnapTrade supports and what each one supports. The response is the same for every caller and needs no authentication. To list the brokerages a specific Client ID can connect to right now, use `GET /brokerages` instead.  A `null` field means the information is not documented yet, never that the institution lacks it. New fields and new enum values may be added over time, so ignore any you don\'t recognize. 
          * @summary List institutions
          * @param {*} [options] Override http request option.
@@ -789,6 +874,16 @@ export const ReferenceDataApiFactory = function<TAuth extends ClientAuth>(config
          */
         listAllBrokerages(...args: AuthModeName<TAuth> extends "commercialApiKey" | "personalApiKey" | "oauth" ? [options?: AxiosRequestConfig] : [never]): Promise<AxiosResponse<Array<Brokerage>, unknown>> {
             return localVarFp.listAllBrokerages(...args).then((request) => request(axios, basePath));
+        },
+        /**
+         * Returns the instruments an institution lists, and whether each one can be traded, traded in fractional units, or traded outside regular hours. This endpoint is intended to replace `GET /brokerages/{slug}/instruments`.  Each `instrument` uses the same schema as the positions and orders endpoints, and its `id` is the universal symbol ID. An instrument appears once per institution. Results are paginated and in a stable order.  A `null` value in `trading` means the institution doesn\'t tell us, never that trading is not allowed. Values are refreshed daily for most institutions, so they don\'t reflect short-lived trading halts. New sessions, kinds and statuses may be added over time, so ignore any you don\'t recognize.  `trading` describes a standard individual account. Other account types can be more restricted. For example, Robinhood crypto can\'t be traded in IRAs.  Futures, futures options and instruments we haven\'t matched to a universal symbol are not included yet. Use `GET /brokerages/{slug}/instruments` to look up native futures tickers. Institutions without a catalog return an empty list. 
+         * @summary List institution instruments
+         * @param {ReferenceDataApiListInstitutionInstrumentsRequest<TAuth>} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        listInstitutionInstruments(...args: ReferenceDataApiListInstitutionInstrumentsArgs<TAuth>): Promise<AxiosResponse<PaginatedInstitutionInstruments, unknown>> {
+            return localVarFp.listInstitutionInstruments(...args).then((request) => request(axios, basePath));
         },
         /**
          * Returns the public catalog of institutions SnapTrade supports and what each one supports. The response is the same for every caller and needs no authentication. To list the brokerages a specific Client ID can connect to right now, use `GET /brokerages` instead.  A `null` field means the information is not documented yet, never that the institution lacks it. New fields and new enum values may be added over time, so ignore any you don\'t recognize. 
@@ -939,6 +1034,61 @@ export type ReferenceDataApiListAllBrokerageInstrumentsArgs<TAuth extends Client
         : [requestParameters: ReferenceDataApiListAllBrokerageInstrumentsRequest<TAuth>, options?: AxiosRequestConfig];
 
 /**
+ * Request parameters for listInstitutionInstruments operation in ReferenceDataApi.
+ * @export
+ */
+export type ReferenceDataApiListInstitutionInstrumentsBaseRequest = {
+    
+    /**
+    * The institution\'s `slug` from `GET /institutions`.
+    * @type {string}
+    * @memberof ReferenceDataApiListInstitutionInstruments
+    */
+    readonly slug: string
+    
+    /**
+    * Only return instruments of this kind.
+    * @type {'stock' | 'etf' | 'adr' | 'mutualfund' | 'cef' | 'preferred_stock' | 'crypto' | 'bond' | 'other'}
+    * @memberof ReferenceDataApiListInstitutionInstruments
+    */
+    readonly kind?: 'stock' | 'etf' | 'adr' | 'mutualfund' | 'cef' | 'preferred_stock' | 'crypto' | 'bond' | 'other'
+    
+    /**
+    * An integer that specifies the starting point of the paginated results. Default is 0.
+    * @type {number}
+    * @memberof ReferenceDataApiListInstitutionInstruments
+    */
+    readonly offset?: number
+    
+    /**
+    * An integer that specifies the maximum number of instruments to return. Default and maximum of 1000.
+    * @type {number}
+    * @memberof ReferenceDataApiListInstitutionInstruments
+    */
+    readonly limit?: number
+    
+}
+export type ReferenceDataApiListInstitutionInstrumentscommercialApiKeyRequest = ReferenceDataApiListInstitutionInstrumentsBaseRequest & {
+}
+export type ReferenceDataApiListInstitutionInstrumentspersonalApiKeyRequest = ReferenceDataApiListInstitutionInstrumentsBaseRequest & {
+}
+export type ReferenceDataApiListInstitutionInstrumentsoauthRequest = ReferenceDataApiListInstitutionInstrumentsBaseRequest & {
+}
+export type ReferenceDataApiListInstitutionInstrumentsRequestByAuthMode = {
+    "commercialApiKey": ReferenceDataApiListInstitutionInstrumentscommercialApiKeyRequest;
+    "personalApiKey": ReferenceDataApiListInstitutionInstrumentspersonalApiKeyRequest;
+    "oauth": ReferenceDataApiListInstitutionInstrumentsoauthRequest;
+}
+export type ReferenceDataApiListInstitutionInstrumentsRequest<TAuth extends ClientAuth> =
+    ReferenceDataApiListInstitutionInstrumentsRequestByAuthMode[AuthModeName<TAuth> & keyof ReferenceDataApiListInstitutionInstrumentsRequestByAuthMode]
+
+/** Request argument optionality depends on the selected authentication mode. */
+export type ReferenceDataApiListInstitutionInstrumentsArgs<TAuth extends ClientAuth> =
+    AuthModeName<TAuth> extends never
+        ? [requestParameters?: ReferenceDataApiListInstitutionInstrumentsRequest<TAuth>, options?: AxiosRequestConfig]
+        : [requestParameters: ReferenceDataApiListInstitutionInstrumentsRequest<TAuth>, options?: AxiosRequestConfig];
+
+/**
  * Request parameters for symbolSearchUserAccount operation in ReferenceDataApi.
  * @export
  */
@@ -1068,6 +1218,19 @@ export class ReferenceDataApiGenerated<TAuth extends ClientAuth> extends BaseAPI
      */
     public listAllBrokerages(...args: AuthModeName<TAuth> extends "commercialApiKey" | "personalApiKey" | "oauth" ? [options?: AxiosRequestConfig] : [never]) {
         return ReferenceDataApiFp(this.configuration).listAllBrokerages(...args).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Returns the instruments an institution lists, and whether each one can be traded, traded in fractional units, or traded outside regular hours. This endpoint is intended to replace `GET /brokerages/{slug}/instruments`.  Each `instrument` uses the same schema as the positions and orders endpoints, and its `id` is the universal symbol ID. An instrument appears once per institution. Results are paginated and in a stable order.  A `null` value in `trading` means the institution doesn\'t tell us, never that trading is not allowed. Values are refreshed daily for most institutions, so they don\'t reflect short-lived trading halts. New sessions, kinds and statuses may be added over time, so ignore any you don\'t recognize.  `trading` describes a standard individual account. Other account types can be more restricted. For example, Robinhood crypto can\'t be traded in IRAs.  Futures, futures options and instruments we haven\'t matched to a universal symbol are not included yet. Use `GET /brokerages/{slug}/instruments` to look up native futures tickers. Institutions without a catalog return an empty list. 
+     * @summary List institution instruments
+     * @param {ReferenceDataApiListInstitutionInstrumentsRequest<TAuth>} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof ReferenceDataApiGenerated
+     */
+    public listInstitutionInstruments(...args: ReferenceDataApiListInstitutionInstrumentsArgs<TAuth>) {
+        return ReferenceDataApiFp(this.configuration).listInstitutionInstruments(...args).then((request) => request(this.axios, this.basePath));
+
     }
 
     /**
