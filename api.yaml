@@ -8069,6 +8069,8 @@ components:
         - is_paper
         - regions
         - connection
+        - maintenance_mode
+        - is_degraded
       properties:
         slug:
           description: A short, unique identifier for the institution. It is usually the name in capital letters and will never change. It matches the `slug` of the same brokerage in `GET /brokerages`.
@@ -8145,6 +8147,14 @@ components:
           anyOf:
             - $ref: "#/components/schemas/InstitutionConnection"
             - type: "null"
+        maintenance_mode:
+          description: Whether the institution is currently in maintenance mode. An institution in maintenance mode is not available for new connections. The catalog is cached for a few minutes, so this can lag the same field in `GET /brokerages`.
+          type: boolean
+          example: false
+        is_degraded:
+          description: Whether the institution is currently degraded. A degraded institution may have reduced functionality or be experiencing technical issues.
+          type: boolean
+          example: false
     InstitutionConnection:
       description: How end users connect to the institution and what the connection allows.
       type: object
