@@ -6034,6 +6034,7 @@ components:
       description: |
         Indicates the status of an order. SnapTrade does a best effort to map brokerage statuses to statuses in this enum.
         Possible values include:
+          - AWAITING_USER_APPROVAL - The customer must approve the trade in the Robinhood app before submission. Do not resubmit.
           - NONE
           - PENDING
           - ACCEPTED
@@ -6072,9 +6073,10 @@ components:
         - ACTIVATED
         - PENDING_RISK_REVIEW
         - CONTINGENT_ORDER
+        - AWAITING_USER_APPROVAL
 
     AccountOrderRecordStatusV2:
-      description: Indicates the status of an order. SnapTrade does a best effort to map brokerage statuses to statuses in this enum.
+      description: Indicates the status of an order. `AWAITING_USER_APPROVAL` means the customer must approve the trade in the Robinhood app before submission. Do not resubmit.
       type: string
       enum:
         - PENDING
@@ -6087,6 +6089,7 @@ components:
         - REPLACED
         - REPLACE_PENDING
         - EXPIRED
+        - AWAITING_USER_APPROVAL
     OptionQuote:
       description: Real-time quote for a single option contract.
       type: object
@@ -8470,7 +8473,7 @@ components:
           description: The brokerage order ID for the stop loss leg of the bracket order
           example: "12345678"
     BrokerageOrderID:
-      description: Order ID returned by brokerage. This is the unique identifier for the order in the brokerage system.
+      description: The brokerage order ID or Robinhood approval ID. Both remain valid for lookup after approval.
       type: string
       example: 66a033fa-da74-4fcf-b527-feefdec9257e
     TradeID:
@@ -8860,7 +8863,7 @@ components:
       properties:
         brokerage_order_id:
           type: string
-          description: The brokerage-assigned ID of the submitted order.
+          description: The brokerage order ID or Robinhood approval ID.
           example: "123456"
         order:
           description: Submission-time snapshot, included when all legs can be represented.
