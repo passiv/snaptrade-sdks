@@ -188,7 +188,7 @@ public class ApiClient extends ApiClientCustom {
         json = new JSON();
 
         // Set default User-Agent.
-        setUserAgent("Konfig/6.1.2/java");
+        setUserAgent("Konfig/6.1.3/java");
 
         authentications = new HashMap<String, Authentication>();
     }
