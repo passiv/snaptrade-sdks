@@ -48,6 +48,12 @@ module SnapTrade
 
     attr_accessor :connection
 
+    # Whether the institution is currently in maintenance mode. An institution in maintenance mode is not available for new connections. The catalog is cached for a few minutes, so this can lag the same field in `GET /brokerages`.
+    attr_accessor :maintenance_mode
+
+    # Whether the institution is currently degraded. A degraded institution may have reduced functionality or be experiencing technical issues.
+    attr_accessor :is_degraded
+
     class EnumAttributeValidator
       attr_reader :datatype
       attr_reader :allowable_values
@@ -84,7 +90,9 @@ module SnapTrade
         :'release_stage' => :'release_stage',
         :'is_paper' => :'is_paper',
         :'regions' => :'regions',
-        :'connection' => :'connection'
+        :'connection' => :'connection',
+        :'maintenance_mode' => :'maintenance_mode',
+        :'is_degraded' => :'is_degraded'
       }
     end
 
@@ -107,7 +115,9 @@ module SnapTrade
         :'release_stage' => :'ReleaseStage',
         :'is_paper' => :'Boolean',
         :'regions' => :'Array<String>',
-        :'connection' => :'InstitutionConnection'
+        :'connection' => :'InstitutionConnection',
+        :'maintenance_mode' => :'Boolean',
+        :'is_degraded' => :'Boolean'
       }
     end
 
@@ -119,7 +129,7 @@ module SnapTrade
         :'square_logo_url',
         :'square_logo_thumbnail_url',
         :'regions',
-        :'connection'
+        :'connection',
       ])
     end
 
@@ -187,6 +197,14 @@ module SnapTrade
       if attributes.key?(:'connection')
         self.connection = attributes[:'connection']
       end
+
+      if attributes.key?(:'maintenance_mode')
+        self.maintenance_mode = attributes[:'maintenance_mode']
+      end
+
+      if attributes.key?(:'is_degraded')
+        self.is_degraded = attributes[:'is_degraded']
+      end
     end
 
     # Show invalid properties with the reasons. Usually used together with valid?
@@ -217,6 +235,14 @@ module SnapTrade
         invalid_properties.push('invalid value for "is_paper", is_paper cannot be nil.')
       end
 
+      if @maintenance_mode.nil?
+        invalid_properties.push('invalid value for "maintenance_mode", maintenance_mode cannot be nil.')
+      end
+
+      if @is_degraded.nil?
+        invalid_properties.push('invalid value for "is_degraded", is_degraded cannot be nil.')
+      end
+
       invalid_properties
     end
 
@@ -229,6 +255,8 @@ module SnapTrade
       return false if @logo_url.nil?
       return false if @release_stage.nil?
       return false if @is_paper.nil?
+      return false if @maintenance_mode.nil?
+      return false if @is_degraded.nil?
       true
     end
 
@@ -248,7 +276,9 @@ module SnapTrade
           release_stage == o.release_stage &&
           is_paper == o.is_paper &&
           regions == o.regions &&
-          connection == o.connection
+          connection == o.connection &&
+          maintenance_mode == o.maintenance_mode &&
+          is_degraded == o.is_degraded
     end
 
     # @see the `==` method
@@ -260,7 +290,7 @@ module SnapTrade
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [slug, name, display_name, description, website, logo_url, square_logo_url, square_logo_thumbnail_url, release_stage, is_paper, regions, connection].hash
+      [slug, name, display_name, description, website, logo_url, square_logo_url, square_logo_thumbnail_url, release_stage, is_paper, regions, connection, maintenance_mode, is_degraded].hash
     end
 
     # Builds the object from hash

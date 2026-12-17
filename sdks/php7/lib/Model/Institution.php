@@ -62,7 +62,9 @@ class Institution implements ModelInterface, ArrayAccess, \JsonSerializable
         'release_stage' => 'string',
         'is_paper' => 'bool',
         'regions' => 'string[]',
-        'connection' => '\SnapTrade\Model\InstitutionConnection'
+        'connection' => '\SnapTrade\Model\InstitutionConnection',
+        'maintenance_mode' => 'bool',
+        'is_degraded' => 'bool'
     ];
 
     /**
@@ -84,7 +86,9 @@ class Institution implements ModelInterface, ArrayAccess, \JsonSerializable
         'release_stage' => null,
         'is_paper' => null,
         'regions' => null,
-        'connection' => null
+        'connection' => null,
+        'maintenance_mode' => null,
+        'is_degraded' => null
     ];
 
     /**
@@ -104,7 +108,9 @@ class Institution implements ModelInterface, ArrayAccess, \JsonSerializable
 		'release_stage' => false,
 		'is_paper' => false,
 		'regions' => true,
-		'connection' => true
+		'connection' => true,
+		'maintenance_mode' => false,
+		'is_degraded' => false
     ];
 
     /**
@@ -204,7 +210,9 @@ class Institution implements ModelInterface, ArrayAccess, \JsonSerializable
         'release_stage' => 'release_stage',
         'is_paper' => 'is_paper',
         'regions' => 'regions',
-        'connection' => 'connection'
+        'connection' => 'connection',
+        'maintenance_mode' => 'maintenance_mode',
+        'is_degraded' => 'is_degraded'
     ];
 
     /**
@@ -224,7 +232,9 @@ class Institution implements ModelInterface, ArrayAccess, \JsonSerializable
         'release_stage' => 'setReleaseStage',
         'is_paper' => 'setIsPaper',
         'regions' => 'setRegions',
-        'connection' => 'setConnection'
+        'connection' => 'setConnection',
+        'maintenance_mode' => 'setMaintenanceMode',
+        'is_degraded' => 'setIsDegraded'
     ];
 
     /**
@@ -244,7 +254,9 @@ class Institution implements ModelInterface, ArrayAccess, \JsonSerializable
         'release_stage' => 'getReleaseStage',
         'is_paper' => 'getIsPaper',
         'regions' => 'getRegions',
-        'connection' => 'getConnection'
+        'connection' => 'getConnection',
+        'maintenance_mode' => 'getMaintenanceMode',
+        'is_degraded' => 'getIsDegraded'
     ];
 
     /**
@@ -354,6 +366,8 @@ class Institution implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('is_paper', $data ?? [], null);
         $this->setIfExists('regions', $data ?? [], null);
         $this->setIfExists('connection', $data ?? [], null);
+        $this->setIfExists('maintenance_mode', $data ?? [], null);
+        $this->setIfExists('is_degraded', $data ?? [], null);
     }
 
     /**
@@ -427,6 +441,12 @@ class Institution implements ModelInterface, ArrayAccess, \JsonSerializable
         }
         if ($this->container['connection'] === null) {
             $invalidProperties[] = "'connection' can't be null";
+        }
+        if ($this->container['maintenance_mode'] === null) {
+            $invalidProperties[] = "'maintenance_mode' can't be null";
+        }
+        if ($this->container['is_degraded'] === null) {
+            $invalidProperties[] = "'is_degraded' can't be null";
         }
         return $invalidProperties;
     }
@@ -848,6 +868,64 @@ class Institution implements ModelInterface, ArrayAccess, \JsonSerializable
         }
 
         $this->container['connection'] = $connection;
+
+        return $this;
+    }
+
+    /**
+     * Gets maintenance_mode
+     *
+     * @return bool
+     */
+    public function getMaintenanceMode()
+    {
+        return $this->container['maintenance_mode'];
+    }
+
+    /**
+     * Sets maintenance_mode
+     *
+     * @param bool $maintenance_mode Whether the institution is currently in maintenance mode. An institution in maintenance mode is not available for new connections. The catalog is cached for a few minutes, so this can lag the same field in `GET /brokerages`.
+     *
+     * @return self
+     */
+    public function setMaintenanceMode($maintenance_mode)
+    {
+
+        if (is_null($maintenance_mode)) {
+            throw new \InvalidArgumentException('non-nullable maintenance_mode cannot be null');
+        }
+
+        $this->container['maintenance_mode'] = $maintenance_mode;
+
+        return $this;
+    }
+
+    /**
+     * Gets is_degraded
+     *
+     * @return bool
+     */
+    public function getIsDegraded()
+    {
+        return $this->container['is_degraded'];
+    }
+
+    /**
+     * Sets is_degraded
+     *
+     * @param bool $is_degraded Whether the institution is currently degraded. A degraded institution may have reduced functionality or be experiencing technical issues.
+     *
+     * @return self
+     */
+    public function setIsDegraded($is_degraded)
+    {
+
+        if (is_null($is_degraded)) {
+            throw new \InvalidArgumentException('non-nullable is_degraded cannot be null');
+        }
+
+        $this->container['is_degraded'] = $is_degraded;
 
         return $this;
     }

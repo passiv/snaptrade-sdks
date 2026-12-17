@@ -213,6 +213,14 @@ public class Institution {
   @SerializedName(SERIALIZED_NAME_CONNECTION)
   private InstitutionConnectionNullable connection;
 
+  public static final String SERIALIZED_NAME_MAINTENANCE_MODE = "maintenance_mode";
+  @SerializedName(SERIALIZED_NAME_MAINTENANCE_MODE)
+  private Boolean maintenanceMode;
+
+  public static final String SERIALIZED_NAME_IS_DEGRADED = "is_degraded";
+  @SerializedName(SERIALIZED_NAME_IS_DEGRADED)
+  private Boolean isDegraded;
+
   public Institution() {
   }
 
@@ -568,6 +576,64 @@ public class Institution {
     this.connection = connection;
   }
 
+
+  public Institution maintenanceMode(Boolean maintenanceMode) {
+    
+    
+    
+    
+    this.maintenanceMode = maintenanceMode;
+    return this;
+  }
+
+   /**
+   * Whether the institution is currently in maintenance mode. An institution in maintenance mode is not available for new connections. The catalog is cached for a few minutes, so this can lag the same field in &#x60;GET /brokerages&#x60;.
+   * @return maintenanceMode
+  **/
+  @javax.annotation.Nonnull
+  @ApiModelProperty(example = "false", required = true, value = "Whether the institution is currently in maintenance mode. An institution in maintenance mode is not available for new connections. The catalog is cached for a few minutes, so this can lag the same field in `GET /brokerages`.")
+
+  public Boolean getMaintenanceMode() {
+    return maintenanceMode;
+  }
+
+
+  public void setMaintenanceMode(Boolean maintenanceMode) {
+    
+    
+    
+    this.maintenanceMode = maintenanceMode;
+  }
+
+
+  public Institution isDegraded(Boolean isDegraded) {
+    
+    
+    
+    
+    this.isDegraded = isDegraded;
+    return this;
+  }
+
+   /**
+   * Whether the institution is currently degraded. A degraded institution may have reduced functionality or be experiencing technical issues.
+   * @return isDegraded
+  **/
+  @javax.annotation.Nonnull
+  @ApiModelProperty(example = "false", required = true, value = "Whether the institution is currently degraded. A degraded institution may have reduced functionality or be experiencing technical issues.")
+
+  public Boolean getIsDegraded() {
+    return isDegraded;
+  }
+
+
+  public void setIsDegraded(Boolean isDegraded) {
+    
+    
+    
+    this.isDegraded = isDegraded;
+  }
+
   /**
    * A container for additional, undeclared properties.
    * This is a holder for any undeclared properties as specified with
@@ -634,13 +700,15 @@ public class Institution {
         Objects.equals(this.releaseStage, institution.releaseStage) &&
         Objects.equals(this.isPaper, institution.isPaper) &&
         Objects.equals(this.regions, institution.regions) &&
-        Objects.equals(this.connection, institution.connection)&&
+        Objects.equals(this.connection, institution.connection) &&
+        Objects.equals(this.maintenanceMode, institution.maintenanceMode) &&
+        Objects.equals(this.isDegraded, institution.isDegraded)&&
         Objects.equals(this.additionalProperties, institution.additionalProperties);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(slug, name, displayName, description, website, logoUrl, squareLogoUrl, squareLogoThumbnailUrl, releaseStage, isPaper, regions, connection, additionalProperties);
+    return Objects.hash(slug, name, displayName, description, website, logoUrl, squareLogoUrl, squareLogoThumbnailUrl, releaseStage, isPaper, regions, connection, maintenanceMode, isDegraded, additionalProperties);
   }
 
   @Override
@@ -659,6 +727,8 @@ public class Institution {
     sb.append("    isPaper: ").append(toIndentedString(isPaper)).append("\n");
     sb.append("    regions: ").append(toIndentedString(regions)).append("\n");
     sb.append("    connection: ").append(toIndentedString(connection)).append("\n");
+    sb.append("    maintenanceMode: ").append(toIndentedString(maintenanceMode)).append("\n");
+    sb.append("    isDegraded: ").append(toIndentedString(isDegraded)).append("\n");
     sb.append("    additionalProperties: ").append(toIndentedString(additionalProperties)).append("\n");
     sb.append("}");
     return sb.toString();
@@ -695,6 +765,8 @@ public class Institution {
     openapiFields.add("is_paper");
     openapiFields.add("regions");
     openapiFields.add("connection");
+    openapiFields.add("maintenance_mode");
+    openapiFields.add("is_degraded");
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>();
@@ -710,6 +782,8 @@ public class Institution {
     openapiRequiredFields.add("is_paper");
     openapiRequiredFields.add("regions");
     openapiRequiredFields.add("connection");
+    openapiRequiredFields.add("maintenance_mode");
+    openapiRequiredFields.add("is_degraded");
   }
 
  /**

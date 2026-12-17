@@ -149,6 +149,18 @@ export interface Institution {
      * @memberof Institution
      */
     'connection': InstitutionConnectionNullable | null;
+    /**
+     * Whether the institution is currently in maintenance mode. An institution in maintenance mode is not available for new connections. The catalog is cached for a few minutes, so this can lag the same field in `GET /brokerages`.
+     * @type {boolean}
+     * @memberof Institution
+     */
+    'maintenance_mode': boolean;
+    /**
+     * Whether the institution is currently degraded. A degraded institution may have reduced functionality or be experiencing technical issues.
+     * @type {boolean}
+     * @memberof Institution
+     */
+    'is_degraded': boolean;
 }
 
 type InstitutionReleaseStageEnum = 'GENERALLY_AVAILABLE' | 'BETA' | 'ALPHA'

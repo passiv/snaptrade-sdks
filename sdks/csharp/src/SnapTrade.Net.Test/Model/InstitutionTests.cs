@@ -153,6 +153,22 @@ namespace SnapTrade.Net.Test.Model
         {
             // TODO unit test for the property 'Connection'
         }
+        /// <summary>
+        /// Test the property 'MaintenanceMode'
+        /// </summary>
+        [Fact]
+        public void MaintenanceModeTest()
+        {
+            // TODO unit test for the property 'MaintenanceMode'
+        }
+        /// <summary>
+        /// Test the property 'IsDegraded'
+        /// </summary>
+        [Fact]
+        public void IsDegradedTest()
+        {
+            // TODO unit test for the property 'IsDegraded'
+        }
 
     }
 

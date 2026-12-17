@@ -13491,6 +13491,8 @@ components:
           scopes:
           - READ
           - TRADE
+        maintenance_mode: false
+        is_degraded: false
       properties:
         slug:
           description: "A short, unique identifier for the institution. It is usually\
@@ -13602,12 +13604,30 @@ components:
           default: null
         connection:
           $ref: "#/components/schemas/InstitutionConnectionNullable"
+        maintenance_mode:
+          description: "Whether the institution is currently in maintenance mode.\
+            \ An institution in maintenance mode is not available for new connections.\
+            \ The catalog is cached for a few minutes, so this can lag the same field\
+            \ in `GET /brokerages`."
+          example: false
+          type: boolean
+          x-konfig-original-example: false
+          x-konfig-generated-schema: konfig-generated-schema-components-schemas-Institution-properties-maintenance_mode
+        is_degraded:
+          description: Whether the institution is currently degraded. A degraded institution
+            may have reduced functionality or be experiencing technical issues.
+          example: false
+          type: boolean
+          x-konfig-original-example: false
+          x-konfig-generated-schema: konfig-generated-schema-components-schemas-Institution-properties-is_degraded
       required:
       - connection
       - description
       - display_name
+      - is_degraded
       - is_paper
       - logo_url
+      - maintenance_mode
       - name
       - regions
       - release_stage
@@ -21004,6 +21024,14 @@ components:
       type: array
       x-do-not-generate: true
       default: null
+    konfig-generated-schema-components-schemas-Institution-properties-maintenance_mode:
+      example: false
+      type: boolean
+      x-do-not-generate: true
+    konfig-generated-schema-components-schemas-Institution-properties-is_degraded:
+      example: false
+      type: boolean
+      x-do-not-generate: true
     konfig-generated-schema-components-schemas-InstitutionConnection-properties-methods:
       example:
       - OAUTH

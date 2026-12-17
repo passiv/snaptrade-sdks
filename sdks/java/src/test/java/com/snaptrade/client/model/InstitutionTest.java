@@ -136,4 +136,20 @@ public class InstitutionTest {
         // TODO: test connection
     }
 
+    /**
+     * Test the property 'maintenanceMode'
+     */
+    @Test
+    public void maintenanceModeTest() {
+        // TODO: test maintenanceMode
+    }
+
+    /**
+     * Test the property 'isDegraded'
+     */
+    @Test
+    public void isDegradedTest() {
+        // TODO: test isDegraded
+    }
+
 }

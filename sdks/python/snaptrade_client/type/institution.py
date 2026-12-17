@@ -53,6 +53,12 @@ class RequiredInstitution(TypedDict):
 
     connection: typing.Optional[InstitutionConnectionNullable]
 
+    # Whether the institution is currently in maintenance mode. An institution in maintenance mode is not available for new connections. The catalog is cached for a few minutes, so this can lag the same field in `GET /brokerages`.
+    maintenance_mode: bool
+
+    # Whether the institution is currently degraded. A degraded institution may have reduced functionality or be experiencing technical issues.
+    is_degraded: bool
+
 class OptionalInstitution(TypedDict, total=False):
     pass
 
