@@ -35,9 +35,6 @@ portal:
   cta:
     url: https://snaptrade.com/contact-sales
     label: Book A Demo
-  logo:
-    light: portal-logo-light.svg
-    dark: portal-logo-dark.svg
   socials:
     website: https://snaptrade.com
   documentation:
