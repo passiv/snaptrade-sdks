@@ -17409,7 +17409,9 @@ components:
           x-konfig-original-example: 2024-03-22T16:27:55Z
           x-konfig-generated-schema: konfig-generated-schema-components-schemas-AccountUniversalActivity-properties-trade_date
         settlement_date:
-          description: The date on which the transaction is settled.
+          description: "The date on which the transaction settled. If the brokerage\
+            \ does not provide a settlement date, this field has the same value as\
+            \ `trade_date`."
           example: 2024-03-26T00:00:00Z
           format: date-time
           type: string
@@ -17578,7 +17580,9 @@ components:
           x-konfig-original-example: 2024-03-22T16:27:55Z
           x-konfig-generated-schema: konfig-generated-schema-components-schemas-UniversalActivity-properties-trade_date
         settlement_date:
-          description: The date on which the transaction is settled.
+          description: "The date on which the transaction settled. If the brokerage\
+            \ does not provide a settlement date, this field has the same value as\
+            \ `trade_date`."
           example: 2024-03-26T00:00:00Z
           format: date-time
           type: string

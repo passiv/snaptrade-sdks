@@ -58,7 +58,7 @@ class OptionalUniversalActivity(TypedDict, total=False):
     # The recorded time for the transaction. The granularity of this timestamp depends on the brokerage. Some brokerages provide the exact time of the transaction, while others provide only the date. Please check the [integrations page](https://support.snaptrade.com/brokerages-table?v=6fab8012ade6441fa0c6d9af9c55ce3a) for the specific brokerage to see the granularity of the timestamps. Note that even though the field is named `trade_date`, it can represent any type of transaction, not just trades.
     trade_date: typing.Optional[datetime]
 
-    # The date on which the transaction is settled.
+    # The date on which the transaction settled. If the brokerage does not provide a settlement date, this field has the same value as `trade_date`.
     settlement_date: datetime
 
     # Any fee associated with the transaction if provided by the brokerage.

@@ -834,7 +834,7 @@ class UniversalActivity implements ModelInterface, ArrayAccess, \JsonSerializabl
     /**
      * Sets settlement_date
      *
-     * @param \DateTime|null $settlement_date The date on which the transaction is settled.
+     * @param \DateTime|null $settlement_date The date on which the transaction settled. If the brokerage does not provide a settlement date, this field has the same value as `trade_date`.
      *
      * @return self
      */

@@ -159,7 +159,7 @@ export interface UniversalActivity {
      */
     'trade_date'?: string | null;
     /**
-     * The date on which the transaction is settled.
+     * The date on which the transaction settled. If the brokerage does not provide a settlement date, this field has the same value as `trade_date`.
      * @type {string}
      * @memberof UniversalActivity
      */

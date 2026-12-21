@@ -545,11 +545,11 @@ public class UniversalActivity {
   }
 
    /**
-   * The date on which the transaction is settled.
+   * The date on which the transaction settled. If the brokerage does not provide a settlement date, this field has the same value as &#x60;trade_date&#x60;.
    * @return settlementDate
   **/
   @javax.annotation.Nullable
-  @ApiModelProperty(example = "2024-03-26T00:00:00Z", value = "The date on which the transaction is settled.")
+  @ApiModelProperty(example = "2024-03-26T00:00:00Z", value = "The date on which the transaction settled. If the brokerage does not provide a settlement date, this field has the same value as `trade_date`.")
 
   public OffsetDateTime getSettlementDate() {
     return settlementDate;
