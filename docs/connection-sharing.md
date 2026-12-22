@@ -56,7 +56,7 @@ The user sees the access level before confirming. Sharing never changes the type
 | `CONNECTION_DELETED` | Sent when a share ends. |
 | `CONNECTION_BROKEN`, `CONNECTION_FIXED`, `CONNECTION_UPDATED`, `ACCOUNT_REMOVED`, `ACCOUNT_HOLDINGS_UPDATED`, `ACCOUNT_TRANSACTIONS_UPDATED` | Sent as usual. |
 | `TRADE_UPDATE` | Sent only for orders your app placed. |
-| `CONNECTION_ATTEMPTED`, `CONNECTION_FAILED`, `TRADE_DETECTION` | Not sent. These stay with the owner. |
+| `CONNECTION_ATTEMPTED`, `TRADE_DETECTION` | Not sent. These stay with the owner. |
 
 ### What Works Differently
 
