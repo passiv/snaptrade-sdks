@@ -1760,7 +1760,6 @@ $result = $snaptrade->connections->syncBrokerageAuthorizationTransactions(
 ### `snaptrade.experimentalEndpoints.addSubscription`<a id="snaptradeexperimentalendpointsaddsubscription"></a>
 
 Adds or restores a Trade Detection subscription for a connected brokerage account.
-This endpoint requires `userId` and `userSecret` in addition to the partner signature.
 
 
 
@@ -2310,13 +2309,17 @@ $result = $snaptrade->referenceData->listAllBrokerages();
 
 Returns the instruments an institution lists, and whether each one can be traded, traded in fractional units, or traded outside regular hours. This endpoint is intended to replace `GET /brokerages/{slug}/instruments`.
 
-Each `instrument` uses the same schema as the positions and orders endpoints, and its `id` is the universal symbol ID. An instrument appears once per institution. Results are paginated and in a stable order.
+Each `instrument` uses the same schema as the positions and orders endpoints. Its `id` is the universal symbol ID, or for a future or futures option the ID of the contract. An instrument appears once per institution. Results are paginated and in a stable order.
 
 A `null` value in `trading` means the institution doesn't tell us, never that trading is not allowed. Values are refreshed daily for most institutions, so they don't reflect short-lived trading halts. New sessions, kinds and statuses may be added over time, so ignore any you don't recognize.
 
 `trading` describes a standard individual account. Other account types can be more restricted. For example, Robinhood crypto can't be traded in IRAs.
 
-Futures, futures options and instruments we haven't matched to a universal symbol are not included yet. Use `GET /brokerages/{slug}/instruments` to look up native futures tickers. Institutions without a catalog return an empty list.
+Futures are listed for tastytrade, TradeStation and Webull. Each one is a dated contract with a normalized `symbol` such as `ESM26`. Continuous contracts are not included. Use `GET /brokerages/{slug}/instruments` to look up the institution's own futures tickers.
+
+Futures options are listed for tastytrade. Each one is returned with its underlying futures contract.
+
+Instruments we haven't matched to a universal symbol are not included yet. Institutions without a catalog return an empty list.
 
 
 

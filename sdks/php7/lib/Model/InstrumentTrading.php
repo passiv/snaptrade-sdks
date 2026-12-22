@@ -391,7 +391,7 @@ class InstrumentTrading implements ModelInterface, ArrayAccess, \JsonSerializabl
     /**
      * Sets sessions
      *
-     * @param \SnapTrade\Model\InstrumentTradingSession[] $sessions Trading outside regular hours. Lists both `pre_post` and `overnight`, with `null` values where the institution doesn't tell us. Empty for crypto and mutual funds, which have no separate sessions.
+     * @param \SnapTrade\Model\InstrumentTradingSession[] $sessions Trading outside regular hours. Lists both `pre_post` and `overnight`, with `null` values where the institution doesn't tell us. Empty for crypto, mutual funds and futures, which have no separate sessions.
      *
      * @return self
      */

@@ -20,7 +20,6 @@ module SnapTrade
     # Add a Trade Detection subscription
     #
     # Adds or restores a Trade Detection subscription for a connected brokerage account.
-    # This endpoint requires `userId` and `userSecret` in addition to the partner signature.
     #
     # @param account_id [String] Unique identifier for the connected brokerage account. This is the UUID used to reference the account in SnapTrade.
     # @param check_interval_seconds [Integer] How often the subscribed account should be checked for new trades. Must match an active Trade Detection plan.
@@ -40,7 +39,6 @@ module SnapTrade
     # Add a Trade Detection subscription
     #
     # Adds or restores a Trade Detection subscription for a connected brokerage account.
-    # This endpoint requires `userId` and `userSecret` in addition to the partner signature.
     #
     # @param account_id [String] Unique identifier for the connected brokerage account. This is the UUID used to reference the account in SnapTrade.
     # @param check_interval_seconds [Integer] How often the subscribed account should be checked for new trades. Must match an active Trade Detection plan.
@@ -57,7 +55,7 @@ module SnapTrade
     end
 
     # Add a Trade Detection subscription
-    # Adds or restores a Trade Detection subscription for a connected brokerage account. This endpoint requires `userId` and `userSecret` in addition to the partner signature. 
+    # Adds or restores a Trade Detection subscription for a connected brokerage account. 
     # @param user_id [String] 
     # @param user_secret [String] 
     # @param trade_detection_add_subscription_request [TradeDetectionAddSubscriptionRequest] 
@@ -69,7 +67,7 @@ module SnapTrade
     end
 
     # Add a Trade Detection subscription
-    # Adds or restores a Trade Detection subscription for a connected brokerage account. This endpoint requires &#x60;userId&#x60; and &#x60;userSecret&#x60; in addition to the partner signature. 
+    # Adds or restores a Trade Detection subscription for a connected brokerage account. 
     # @param user_id [String] 
     # @param user_secret [String] 
     # @param trade_detection_add_subscription_request [TradeDetectionAddSubscriptionRequest] 

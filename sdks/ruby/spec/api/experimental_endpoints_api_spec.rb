@@ -29,7 +29,7 @@ describe 'ExperimentalEndpointsApi' do
 
   # unit tests for add_subscription
   # Add a Trade Detection subscription
-  # Adds or restores a Trade Detection subscription for a connected brokerage account. This endpoint requires &#x60;userId&#x60; and &#x60;userSecret&#x60; in addition to the partner signature. 
+  # Adds or restores a Trade Detection subscription for a connected brokerage account. 
   # @param user_id 
   # @param user_secret 
   # @param trade_detection_add_subscription_request 

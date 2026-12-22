@@ -666,7 +666,7 @@ class AddSubscription(BaseApi, typing.Generic[TAuth]):
         ApiResponseFor201,
         api_client.ApiResponseWithoutDeserialization,
     ]:
-        """ Adds or restores a Trade Detection subscription for a connected brokerage account. This endpoint requires `userId` and `userSecret` in addition to the partner signature.  """
+        """ Adds or restores a Trade Detection subscription for a connected brokerage account.  """
         args = self._add_subscription_mapped_args(
             body=body,
             account_id=account_id,
@@ -729,7 +729,7 @@ class ApiForpost(BaseApi, typing.Generic[TAuth]):
         ApiResponseFor201,
         api_client.ApiResponseWithoutDeserialization,
     ]:
-        """ Adds or restores a Trade Detection subscription for a connected brokerage account. This endpoint requires `userId` and `userSecret` in addition to the partner signature.  """
+        """ Adds or restores a Trade Detection subscription for a connected brokerage account.  """
         args = self._add_subscription_mapped_args(
             body=body,
             account_id=account_id,

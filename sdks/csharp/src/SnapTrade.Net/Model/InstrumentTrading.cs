@@ -57,7 +57,7 @@ namespace SnapTrade.Net.Model
         /// </summary>
         /// <param name="status">status (required).</param>
         /// <param name="fractional">fractional (required).</param>
-        /// <param name="sessions">Trading outside regular hours. Lists both &#x60;pre_post&#x60; and &#x60;overnight&#x60;, with &#x60;null&#x60; values where the institution doesn&#39;t tell us. Empty for crypto and mutual funds, which have no separate sessions. (required).</param>
+        /// <param name="sessions">Trading outside regular hours. Lists both &#x60;pre_post&#x60; and &#x60;overnight&#x60;, with &#x60;null&#x60; values where the institution doesn&#39;t tell us. Empty for crypto, mutual funds and futures, which have no separate sessions. (required).</param>
         public InstrumentTrading(InstrumentTradingStatus status = default(InstrumentTradingStatus), InstrumentTradingStatus fractional = default(InstrumentTradingStatus), List<InstrumentTradingSession> sessions = default(List<InstrumentTradingSession>))
         {
             this.Status = status;
@@ -72,9 +72,9 @@ namespace SnapTrade.Net.Model
         }
 
         /// <summary>
-        /// Trading outside regular hours. Lists both &#x60;pre_post&#x60; and &#x60;overnight&#x60;, with &#x60;null&#x60; values where the institution doesn&#39;t tell us. Empty for crypto and mutual funds, which have no separate sessions.
+        /// Trading outside regular hours. Lists both &#x60;pre_post&#x60; and &#x60;overnight&#x60;, with &#x60;null&#x60; values where the institution doesn&#39;t tell us. Empty for crypto, mutual funds and futures, which have no separate sessions.
         /// </summary>
-        /// <value>Trading outside regular hours. Lists both &#x60;pre_post&#x60; and &#x60;overnight&#x60;, with &#x60;null&#x60; values where the institution doesn&#39;t tell us. Empty for crypto and mutual funds, which have no separate sessions.</value>
+        /// <value>Trading outside regular hours. Lists both &#x60;pre_post&#x60; and &#x60;overnight&#x60;, with &#x60;null&#x60; values where the institution doesn&#39;t tell us. Empty for crypto, mutual funds and futures, which have no separate sessions.</value>
         [DataMember(Name = "sessions", IsRequired = true, EmitDefaultValue = true)]
         public List<InstrumentTradingSession> Sessions { get; set; }
 

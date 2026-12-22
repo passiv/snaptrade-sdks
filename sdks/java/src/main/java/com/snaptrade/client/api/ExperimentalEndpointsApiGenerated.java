@@ -261,7 +261,7 @@ public class ExperimentalEndpointsApiGenerated {
 
     /**
      * Add a Trade Detection subscription
-     * Adds or restores a Trade Detection subscription for a connected brokerage account. This endpoint requires &#x60;userId&#x60; and &#x60;userSecret&#x60; in addition to the partner signature. 
+     * Adds or restores a Trade Detection subscription for a connected brokerage account. 
      * @param userId  (required)
      * @param userSecret  (required)
      * @param tradeDetectionAddSubscriptionRequest  (required)
