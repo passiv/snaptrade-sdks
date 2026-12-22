@@ -185,6 +185,8 @@ Example payload is below:
 }
 ```
 
+Failed attempts are also sent as this event, with the failure reported in `connectionAttemptedResult`.
+
 Possible values for the `connectionAttemptedResult` field are:
 
 - `SUCCESS`
@@ -286,23 +288,6 @@ Example payload is below:
   "eventType": "CONNECTION_UPDATED",
   "webhookSecret": "oHdlCBoExKtosDtTLVDc",
   "brokerageAuthorizationId": "7ed55083-7128-46ff-9317-43cd788f43ff"
-}
-```
-
-## CONNECTION_FAILED
-
-Sent when a user’s attempt to connect to a brokerage has failed.
-
-Example payload is below:
-
-```json
-{
-  "webhookId": "57a293e4-f7eb-49ad-92e2-80ac16e01af7",
-  "clientId": "IZtBuuKXEA",
-  "eventTimestamp": "2022-05-31T11:53:09.437310+00:00",
-  "userId": "sXQQcRdQEmGSMizpv45gBlBANBeCWgEn9uSmLlEpa1YsZ7oAW8",
-  "eventType": "CONNECTION_FAILED",
-  "webhookSecret": "oHdlCBoExKtosDtTLVDc"
 }
 ```
 
