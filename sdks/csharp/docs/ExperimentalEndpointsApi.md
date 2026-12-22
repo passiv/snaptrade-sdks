@@ -16,7 +16,7 @@ All URIs are relative to *https://api.snaptrade.com*
 
 
 
-Adds or restores a Trade Detection subscription for a connected brokerage account. This endpoint requires `userId` and `userSecret` in addition to the partner signature. 
+Adds or restores a Trade Detection subscription for a connected brokerage account. 
 
 ### Example
 ```csharp

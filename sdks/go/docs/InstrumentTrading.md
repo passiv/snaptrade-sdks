@@ -6,7 +6,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Status** | [**NullableInstrumentTradingStatus**](InstrumentTradingStatus.md) |  | 
 **Fractional** | [**NullableInstrumentTradingStatus**](InstrumentTradingStatus.md) |  | 
-**Sessions** | [**[]InstrumentTradingSession**](InstrumentTradingSession.md) | Trading outside regular hours. Lists both &#x60;pre_post&#x60; and &#x60;overnight&#x60;, with &#x60;null&#x60; values where the institution doesn&#39;t tell us. Empty for crypto and mutual funds, which have no separate sessions. | 
+**Sessions** | [**[]InstrumentTradingSession**](InstrumentTradingSession.md) | Trading outside regular hours. Lists both &#x60;pre_post&#x60; and &#x60;overnight&#x60;, with &#x60;null&#x60; values where the institution doesn&#39;t tell us. Empty for crypto, mutual funds and futures, which have no separate sessions. | 
 
 ## Methods
 

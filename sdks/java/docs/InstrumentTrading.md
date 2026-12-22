@@ -10,7 +10,7 @@ What the institution allows for the instrument in a standard individual account.
 |------------ | ------------- | ------------- | -------------|
 |**status** | **InstrumentTradingStatus** |  |  |
 |**fractional** | **InstrumentTradingStatus** |  |  |
-|**sessions** | [**List&lt;InstrumentTradingSession&gt;**](InstrumentTradingSession.md) | Trading outside regular hours. Lists both &#x60;pre_post&#x60; and &#x60;overnight&#x60;, with &#x60;null&#x60; values where the institution doesn&#39;t tell us. Empty for crypto and mutual funds, which have no separate sessions. |  |
+|**sessions** | [**List&lt;InstrumentTradingSession&gt;**](InstrumentTradingSession.md) | Trading outside regular hours. Lists both &#x60;pre_post&#x60; and &#x60;overnight&#x60;, with &#x60;null&#x60; values where the institution doesn&#39;t tell us. Empty for crypto, mutual funds and futures, which have no separate sessions. |  |
 
 
 

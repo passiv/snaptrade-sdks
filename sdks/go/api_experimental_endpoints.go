@@ -40,7 +40,6 @@ func (r ExperimentalEndpointsApiAddSubscriptionRequest) Execute() (*TradeDetecti
 AddSubscription Add a Trade Detection subscription
 
 Adds or restores a Trade Detection subscription for a connected brokerage account.
-This endpoint requires `userId` and `userSecret` in addition to the partner signature.
 
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().

@@ -142,11 +142,11 @@ public class InstrumentTrading {
   }
 
    /**
-   * Trading outside regular hours. Lists both &#x60;pre_post&#x60; and &#x60;overnight&#x60;, with &#x60;null&#x60; values where the institution doesn&#39;t tell us. Empty for crypto and mutual funds, which have no separate sessions.
+   * Trading outside regular hours. Lists both &#x60;pre_post&#x60; and &#x60;overnight&#x60;, with &#x60;null&#x60; values where the institution doesn&#39;t tell us. Empty for crypto, mutual funds and futures, which have no separate sessions.
    * @return sessions
   **/
   @javax.annotation.Nonnull
-  @ApiModelProperty(required = true, value = "Trading outside regular hours. Lists both `pre_post` and `overnight`, with `null` values where the institution doesn't tell us. Empty for crypto and mutual funds, which have no separate sessions.")
+  @ApiModelProperty(required = true, value = "Trading outside regular hours. Lists both `pre_post` and `overnight`, with `null` values where the institution doesn't tell us. Empty for crypto, mutual funds and futures, which have no separate sessions.")
 
   public List<InstrumentTradingSession> getSessions() {
     return sessions;

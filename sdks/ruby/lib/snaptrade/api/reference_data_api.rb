@@ -602,13 +602,17 @@ module SnapTrade
     #
     # Returns the instruments an institution lists, and whether each one can be traded, traded in fractional units, or traded outside regular hours. This endpoint is intended to replace `GET /brokerages/{slug}/instruments`.
     # 
-    # Each `instrument` uses the same schema as the positions and orders endpoints, and its `id` is the universal symbol ID. An instrument appears once per institution. Results are paginated and in a stable order.
+    # Each `instrument` uses the same schema as the positions and orders endpoints. Its `id` is the universal symbol ID, or for a future or futures option the ID of the contract. An instrument appears once per institution. Results are paginated and in a stable order.
     # 
     # A `null` value in `trading` means the institution doesn't tell us, never that trading is not allowed. Values are refreshed daily for most institutions, so they don't reflect short-lived trading halts. New sessions, kinds and statuses may be added over time, so ignore any you don't recognize.
     # 
     # `trading` describes a standard individual account. Other account types can be more restricted. For example, Robinhood crypto can't be traded in IRAs.
     # 
-    # Futures, futures options and instruments we haven't matched to a universal symbol are not included yet. Use `GET /brokerages/{slug}/instruments` to look up native futures tickers. Institutions without a catalog return an empty list.
+    # Futures are listed for tastytrade, TradeStation and Webull. Each one is a dated contract with a normalized `symbol` such as `ESM26`. Continuous contracts are not included. Use `GET /brokerages/{slug}/instruments` to look up the institution's own futures tickers.
+    # 
+    # Futures options are listed for tastytrade. Each one is returned with its underlying futures contract.
+    # 
+    # Instruments we haven't matched to a universal symbol are not included yet. Institutions without a catalog return an empty list.
     #
     # @param slug [String] The institution's `slug` from `GET /institutions`.
     # @param kind [String] Only return instruments of this kind.
@@ -627,13 +631,17 @@ module SnapTrade
     #
     # Returns the instruments an institution lists, and whether each one can be traded, traded in fractional units, or traded outside regular hours. This endpoint is intended to replace `GET /brokerages/{slug}/instruments`.
     # 
-    # Each `instrument` uses the same schema as the positions and orders endpoints, and its `id` is the universal symbol ID. An instrument appears once per institution. Results are paginated and in a stable order.
+    # Each `instrument` uses the same schema as the positions and orders endpoints. Its `id` is the universal symbol ID, or for a future or futures option the ID of the contract. An instrument appears once per institution. Results are paginated and in a stable order.
     # 
     # A `null` value in `trading` means the institution doesn't tell us, never that trading is not allowed. Values are refreshed daily for most institutions, so they don't reflect short-lived trading halts. New sessions, kinds and statuses may be added over time, so ignore any you don't recognize.
     # 
     # `trading` describes a standard individual account. Other account types can be more restricted. For example, Robinhood crypto can't be traded in IRAs.
     # 
-    # Futures, futures options and instruments we haven't matched to a universal symbol are not included yet. Use `GET /brokerages/{slug}/instruments` to look up native futures tickers. Institutions without a catalog return an empty list.
+    # Futures are listed for tastytrade, TradeStation and Webull. Each one is a dated contract with a normalized `symbol` such as `ESM26`. Continuous contracts are not included. Use `GET /brokerages/{slug}/instruments` to look up the institution's own futures tickers.
+    # 
+    # Futures options are listed for tastytrade. Each one is returned with its underlying futures contract.
+    # 
+    # Instruments we haven't matched to a universal symbol are not included yet. Institutions without a catalog return an empty list.
     #
     # @param slug [String] The institution's `slug` from `GET /institutions`.
     # @param kind [String] Only return instruments of this kind.
@@ -648,7 +656,7 @@ module SnapTrade
     end
 
     # List institution instruments
-    # Returns the instruments an institution lists, and whether each one can be traded, traded in fractional units, or traded outside regular hours. This endpoint is intended to replace `GET /brokerages/{slug}/instruments`.  Each `instrument` uses the same schema as the positions and orders endpoints, and its `id` is the universal symbol ID. An instrument appears once per institution. Results are paginated and in a stable order.  A `null` value in `trading` means the institution doesn't tell us, never that trading is not allowed. Values are refreshed daily for most institutions, so they don't reflect short-lived trading halts. New sessions, kinds and statuses may be added over time, so ignore any you don't recognize.  `trading` describes a standard individual account. Other account types can be more restricted. For example, Robinhood crypto can't be traded in IRAs.  Futures, futures options and instruments we haven't matched to a universal symbol are not included yet. Use `GET /brokerages/{slug}/instruments` to look up native futures tickers. Institutions without a catalog return an empty list. 
+    # Returns the instruments an institution lists, and whether each one can be traded, traded in fractional units, or traded outside regular hours. This endpoint is intended to replace `GET /brokerages/{slug}/instruments`.  Each `instrument` uses the same schema as the positions and orders endpoints. Its `id` is the universal symbol ID, or for a future or futures option the ID of the contract. An instrument appears once per institution. Results are paginated and in a stable order.  A `null` value in `trading` means the institution doesn't tell us, never that trading is not allowed. Values are refreshed daily for most institutions, so they don't reflect short-lived trading halts. New sessions, kinds and statuses may be added over time, so ignore any you don't recognize.  `trading` describes a standard individual account. Other account types can be more restricted. For example, Robinhood crypto can't be traded in IRAs.  Futures are listed for tastytrade, TradeStation and Webull. Each one is a dated contract with a normalized `symbol` such as `ESM26`. Continuous contracts are not included. Use `GET /brokerages/{slug}/instruments` to look up the institution's own futures tickers.  Futures options are listed for tastytrade. Each one is returned with its underlying futures contract.  Instruments we haven't matched to a universal symbol are not included yet. Institutions without a catalog return an empty list. 
     # @param slug [String] The institution's `slug` from `GET /institutions`.
     # @param [Hash] opts the optional parameters
     # @option opts [String] :kind Only return instruments of this kind.
@@ -661,7 +669,7 @@ module SnapTrade
     end
 
     # List institution instruments
-    # Returns the instruments an institution lists, and whether each one can be traded, traded in fractional units, or traded outside regular hours. This endpoint is intended to replace &#x60;GET /brokerages/{slug}/instruments&#x60;.  Each &#x60;instrument&#x60; uses the same schema as the positions and orders endpoints, and its &#x60;id&#x60; is the universal symbol ID. An instrument appears once per institution. Results are paginated and in a stable order.  A &#x60;null&#x60; value in &#x60;trading&#x60; means the institution doesn&#39;t tell us, never that trading is not allowed. Values are refreshed daily for most institutions, so they don&#39;t reflect short-lived trading halts. New sessions, kinds and statuses may be added over time, so ignore any you don&#39;t recognize.  &#x60;trading&#x60; describes a standard individual account. Other account types can be more restricted. For example, Robinhood crypto can&#39;t be traded in IRAs.  Futures, futures options and instruments we haven&#39;t matched to a universal symbol are not included yet. Use &#x60;GET /brokerages/{slug}/instruments&#x60; to look up native futures tickers. Institutions without a catalog return an empty list. 
+    # Returns the instruments an institution lists, and whether each one can be traded, traded in fractional units, or traded outside regular hours. This endpoint is intended to replace &#x60;GET /brokerages/{slug}/instruments&#x60;.  Each &#x60;instrument&#x60; uses the same schema as the positions and orders endpoints. Its &#x60;id&#x60; is the universal symbol ID, or for a future or futures option the ID of the contract. An instrument appears once per institution. Results are paginated and in a stable order.  A &#x60;null&#x60; value in &#x60;trading&#x60; means the institution doesn&#39;t tell us, never that trading is not allowed. Values are refreshed daily for most institutions, so they don&#39;t reflect short-lived trading halts. New sessions, kinds and statuses may be added over time, so ignore any you don&#39;t recognize.  &#x60;trading&#x60; describes a standard individual account. Other account types can be more restricted. For example, Robinhood crypto can&#39;t be traded in IRAs.  Futures are listed for tastytrade, TradeStation and Webull. Each one is a dated contract with a normalized &#x60;symbol&#x60; such as &#x60;ESM26&#x60;. Continuous contracts are not included. Use &#x60;GET /brokerages/{slug}/instruments&#x60; to look up the institution&#39;s own futures tickers.  Futures options are listed for tastytrade. Each one is returned with its underlying futures contract.  Instruments we haven&#39;t matched to a universal symbol are not included yet. Institutions without a catalog return an empty list. 
     # @param slug [String] The institution's `slug` from `GET /institutions`.
     # @param [Hash] opts the optional parameters
     # @option opts [String] :kind Only return instruments of this kind.
@@ -676,7 +684,7 @@ module SnapTrade
       if @api_client.config.client_side_validation && slug.nil?
         fail ArgumentError, "Missing the required parameter 'slug' when calling ReferenceDataApi.list_institution_instruments"
       end
-      allowable_values = ["stock", "etf", "adr", "mutualfund", "cef", "preferred_stock", "crypto", "bond", "other"]
+      allowable_values = ["stock", "etf", "adr", "mutualfund", "cef", "preferred_stock", "crypto", "bond", "other", "future", "future_option"]
       if @api_client.config.client_side_validation && opts[:'kind'] && !allowable_values.include?(opts[:'kind'])
         fail ArgumentError, "invalid value for \"kind\", must be one of #{allowable_values}"
       end

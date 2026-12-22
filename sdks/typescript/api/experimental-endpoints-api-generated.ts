@@ -112,7 +112,7 @@ import { requestBeforeHook } from '../requestBeforeHook';
 export const ExperimentalEndpointsApiAxiosParamCreator = function (configuration?: Configuration<ClientAuth>) {
     return {
         /**
-         * Adds or restores a Trade Detection subscription for a connected brokerage account. This endpoint requires `userId` and `userSecret` in addition to the partner signature. 
+         * Adds or restores a Trade Detection subscription for a connected brokerage account. 
          * @summary Add a Trade Detection subscription
          * @param {TradeDetectionAddSubscriptionRequest} tradeDetectionAddSubscriptionRequest 
          * @param {string} [userId] 
@@ -496,7 +496,7 @@ export const ExperimentalEndpointsApiFp = function<TAuth extends ClientAuth>(con
     const localVarAxiosParamCreator = ExperimentalEndpointsApiAxiosParamCreator(configuration)
     return {
         /**
-         * Adds or restores a Trade Detection subscription for a connected brokerage account. This endpoint requires `userId` and `userSecret` in addition to the partner signature. 
+         * Adds or restores a Trade Detection subscription for a connected brokerage account. 
          * @summary Add a Trade Detection subscription
          * @param {ExperimentalEndpointsApiAddSubscriptionRequest<TAuth>} requestParameters Request parameters.
          * @param {*} [options] Override http request option.
@@ -587,7 +587,7 @@ export const ExperimentalEndpointsApiFactory = function<TAuth extends ClientAuth
     const localVarFp = ExperimentalEndpointsApiFp(configuration)
     return {
         /**
-         * Adds or restores a Trade Detection subscription for a connected brokerage account. This endpoint requires `userId` and `userSecret` in addition to the partner signature. 
+         * Adds or restores a Trade Detection subscription for a connected brokerage account. 
          * @summary Add a Trade Detection subscription
          * @param {ExperimentalEndpointsApiAddSubscriptionRequest<TAuth>} requestParameters Request parameters.
          * @param {*} [options] Override http request option.
@@ -859,7 +859,7 @@ export type ExperimentalEndpointsApiGetUserAccountRecentOrdersV2Args<TAuth exten
  */
 export class ExperimentalEndpointsApiGenerated<TAuth extends ClientAuth> extends BaseAPI<TAuth> {
     /**
-     * Adds or restores a Trade Detection subscription for a connected brokerage account. This endpoint requires `userId` and `userSecret` in addition to the partner signature. 
+     * Adds or restores a Trade Detection subscription for a connected brokerage account. 
      * @summary Add a Trade Detection subscription
      * @param {ExperimentalEndpointsApiAddSubscriptionRequest<TAuth>} requestParameters Request parameters.
      * @param {*} [options] Override http request option.

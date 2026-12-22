@@ -19,7 +19,7 @@ import (
 type InstrumentTrading struct {
 	Status NullableInstrumentTradingStatus `json:"status"`
 	Fractional NullableInstrumentTradingStatus `json:"fractional"`
-	// Trading outside regular hours. Lists both `pre_post` and `overnight`, with `null` values where the institution doesn't tell us. Empty for crypto and mutual funds, which have no separate sessions.
+	// Trading outside regular hours. Lists both `pre_post` and `overnight`, with `null` values where the institution doesn't tell us. Empty for crypto, mutual funds and futures, which have no separate sessions.
 	Sessions []InstrumentTradingSession `json:"sessions"`
 	AdditionalProperties map[string]interface{}
 }

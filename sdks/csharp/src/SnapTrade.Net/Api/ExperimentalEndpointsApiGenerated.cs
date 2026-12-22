@@ -31,7 +31,7 @@ namespace SnapTrade.Net.Api
         /// Add a Trade Detection subscription
         /// </summary>
         /// <remarks>
-        /// Adds or restores a Trade Detection subscription for a connected brokerage account. This endpoint requires &#x60;userId&#x60; and &#x60;userSecret&#x60; in addition to the partner signature. 
+        /// Adds or restores a Trade Detection subscription for a connected brokerage account. 
         /// </remarks>
         /// <exception cref="SnapTrade.Net.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="userId"></param>
@@ -45,7 +45,7 @@ namespace SnapTrade.Net.Api
         /// Add a Trade Detection subscription
         /// </summary>
         /// <remarks>
-        /// Adds or restores a Trade Detection subscription for a connected brokerage account. This endpoint requires &#x60;userId&#x60; and &#x60;userSecret&#x60; in addition to the partner signature. 
+        /// Adds or restores a Trade Detection subscription for a connected brokerage account. 
         /// </remarks>
         /// <exception cref="SnapTrade.Net.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="userId"></param>
@@ -206,7 +206,7 @@ namespace SnapTrade.Net.Api
         /// Add a Trade Detection subscription
         /// </summary>
         /// <remarks>
-        /// Adds or restores a Trade Detection subscription for a connected brokerage account. This endpoint requires &#x60;userId&#x60; and &#x60;userSecret&#x60; in addition to the partner signature. 
+        /// Adds or restores a Trade Detection subscription for a connected brokerage account. 
         /// </remarks>
         /// <exception cref="SnapTrade.Net.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="userId"></param>
@@ -221,7 +221,7 @@ namespace SnapTrade.Net.Api
         /// Add a Trade Detection subscription
         /// </summary>
         /// <remarks>
-        /// Adds or restores a Trade Detection subscription for a connected brokerage account. This endpoint requires &#x60;userId&#x60; and &#x60;userSecret&#x60; in addition to the partner signature. 
+        /// Adds or restores a Trade Detection subscription for a connected brokerage account. 
         /// </remarks>
         /// <exception cref="SnapTrade.Net.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="userId"></param>
@@ -501,7 +501,7 @@ namespace SnapTrade.Net.Api
         }
 
         /// <summary>
-        /// Add a Trade Detection subscription Adds or restores a Trade Detection subscription for a connected brokerage account. This endpoint requires &#x60;userId&#x60; and &#x60;userSecret&#x60; in addition to the partner signature. 
+        /// Add a Trade Detection subscription Adds or restores a Trade Detection subscription for a connected brokerage account. 
         /// </summary>
         /// <exception cref="SnapTrade.Net.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="userId"></param>
@@ -516,7 +516,7 @@ namespace SnapTrade.Net.Api
         }
 
         /// <summary>
-        /// Add a Trade Detection subscription Adds or restores a Trade Detection subscription for a connected brokerage account. This endpoint requires &#x60;userId&#x60; and &#x60;userSecret&#x60; in addition to the partner signature. 
+        /// Add a Trade Detection subscription Adds or restores a Trade Detection subscription for a connected brokerage account. 
         /// </summary>
         /// <exception cref="SnapTrade.Net.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="userId"></param>
@@ -605,7 +605,7 @@ namespace SnapTrade.Net.Api
         }
 
         /// <summary>
-        /// Add a Trade Detection subscription Adds or restores a Trade Detection subscription for a connected brokerage account. This endpoint requires &#x60;userId&#x60; and &#x60;userSecret&#x60; in addition to the partner signature. 
+        /// Add a Trade Detection subscription Adds or restores a Trade Detection subscription for a connected brokerage account. 
         /// </summary>
         /// <exception cref="SnapTrade.Net.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="userId"></param>
@@ -621,7 +621,7 @@ namespace SnapTrade.Net.Api
         }
 
         /// <summary>
-        /// Add a Trade Detection subscription Adds or restores a Trade Detection subscription for a connected brokerage account. This endpoint requires &#x60;userId&#x60; and &#x60;userSecret&#x60; in addition to the partner signature. 
+        /// Add a Trade Detection subscription Adds or restores a Trade Detection subscription for a connected brokerage account. 
         /// </summary>
         /// <exception cref="SnapTrade.Net.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="userId"></param>

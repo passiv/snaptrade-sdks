@@ -19,7 +19,7 @@ module SnapTrade
     # Whether trading is allowed. In a `fractional` field, whether trading in fractional units is allowed.   - `tradeable`: The instrument can be bought and sold.   - `close_only`: Existing positions can only be closed.   - `not_tradeable`: The instrument can't be traded.   - `null`: The institution doesn't tell us. 
     attr_accessor :fractional
 
-    # Trading outside regular hours. Lists both `pre_post` and `overnight`, with `null` values where the institution doesn't tell us. Empty for crypto and mutual funds, which have no separate sessions.
+    # Trading outside regular hours. Lists both `pre_post` and `overnight`, with `null` values where the institution doesn't tell us. Empty for crypto, mutual funds and futures, which have no separate sessions.
     attr_accessor :sessions
 
     # Attribute mapping from ruby-style variable name to JSON key.
