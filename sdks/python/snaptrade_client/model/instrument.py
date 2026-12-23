@@ -45,6 +45,8 @@ class Instrument(
                     'CefInstrument': CefInstrument,
                     'CfdInstrument': CfdInstrument,
                     'CryptoInstrument': CryptoInstrument,
+                    'EmployeeStockOptionInstrument': EmployeeStockOptionInstrument,
+                    'EquityAwardInstrument': EquityAwardInstrument,
                     'EtfInstrument': EtfInstrument,
                     'FutureInstrument': FutureInstrument,
                     'FutureOptionInstrument': FutureOptionInstrument,
@@ -52,7 +54,11 @@ class Instrument(
                     'MutualFundInstrument': MutualFundInstrument,
                     'OptionInstrument': OptionInstrument,
                     'OtherInstrument': OtherInstrument,
+                    'PerformanceAwardInstrument': PerformanceAwardInstrument,
                     'PreferredStockInstrument': PreferredStockInstrument,
+                    'RestrictedStockAwardInstrument': RestrictedStockAwardInstrument,
+                    'RestrictedStockUnitInstrument': RestrictedStockUnitInstrument,
+                    'StockAppreciationRightInstrument': StockAppreciationRightInstrument,
                     'StockInstrument': StockInstrument,
                     'TokenizedAssetInstrument': TokenizedAssetInstrument,
                     'adr': AdrInstrument,
@@ -61,6 +67,8 @@ class Instrument(
                     'cef': CefInstrument,
                     'cfd': CfdInstrument,
                     'crypto': CryptoInstrument,
+                    'employee_stock_option': EmployeeStockOptionInstrument,
+                    'equity_award': EquityAwardInstrument,
                     'etf': EtfInstrument,
                     'future': FutureInstrument,
                     'future_option': FutureOptionInstrument,
@@ -68,8 +76,12 @@ class Instrument(
                     'mutualfund': MutualFundInstrument,
                     'option': OptionInstrument,
                     'other': OtherInstrument,
+                    'performance_award': PerformanceAwardInstrument,
                     'preferred_stock': PreferredStockInstrument,
+                    'restricted_stock_award': RestrictedStockAwardInstrument,
+                    'restricted_stock_unit': RestrictedStockUnitInstrument,
                     'stock': StockInstrument,
+                    'stock_appreciation_right': StockAppreciationRightInstrument,
                     'tokenized_asset': TokenizedAssetInstrument,
                 }
             }
@@ -100,6 +112,12 @@ class Instrument(
                 CashInstrument,
                 PreferredStockInstrument,
                 IndexInstrument,
+                RestrictedStockUnitInstrument,
+                EmployeeStockOptionInstrument,
+                StockAppreciationRightInstrument,
+                RestrictedStockAwardInstrument,
+                PerformanceAwardInstrument,
+                EquityAwardInstrument,
             ]
 
 
@@ -121,6 +139,8 @@ from snaptrade_client.model.cash_instrument import CashInstrument
 from snaptrade_client.model.cef_instrument import CefInstrument
 from snaptrade_client.model.cfd_instrument import CfdInstrument
 from snaptrade_client.model.crypto_instrument import CryptoInstrument
+from snaptrade_client.model.employee_stock_option_instrument import EmployeeStockOptionInstrument
+from snaptrade_client.model.equity_award_instrument import EquityAwardInstrument
 from snaptrade_client.model.etf_instrument import EtfInstrument
 from snaptrade_client.model.future_instrument import FutureInstrument
 from snaptrade_client.model.future_option_instrument import FutureOptionInstrument
@@ -128,6 +148,10 @@ from snaptrade_client.model.index_instrument import IndexInstrument
 from snaptrade_client.model.mutual_fund_instrument import MutualFundInstrument
 from snaptrade_client.model.option_instrument import OptionInstrument
 from snaptrade_client.model.other_instrument import OtherInstrument
+from snaptrade_client.model.performance_award_instrument import PerformanceAwardInstrument
 from snaptrade_client.model.preferred_stock_instrument import PreferredStockInstrument
+from snaptrade_client.model.restricted_stock_award_instrument import RestrictedStockAwardInstrument
+from snaptrade_client.model.restricted_stock_unit_instrument import RestrictedStockUnitInstrument
+from snaptrade_client.model.stock_appreciation_right_instrument import StockAppreciationRightInstrument
 from snaptrade_client.model.stock_instrument import StockInstrument
 from snaptrade_client.model.tokenized_asset_instrument import TokenizedAssetInstrument

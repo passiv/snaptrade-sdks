@@ -50,6 +50,8 @@ class Instrument implements ModelInterface, ArrayAccess, \JsonSerializable
         'cef' => \SnapTrade\Model\CefInstrument::class,
         'cfd' => \SnapTrade\Model\CfdInstrument::class,
         'crypto' => \SnapTrade\Model\CryptoInstrument::class,
+        'employee_stock_option' => \SnapTrade\Model\EmployeeStockOptionInstrument::class,
+        'equity_award' => \SnapTrade\Model\EquityAwardInstrument::class,
         'etf' => \SnapTrade\Model\EtfInstrument::class,
         'future' => \SnapTrade\Model\FutureInstrument::class,
         'future_option' => \SnapTrade\Model\FutureOptionInstrument::class,
@@ -57,8 +59,12 @@ class Instrument implements ModelInterface, ArrayAccess, \JsonSerializable
         'mutualfund' => \SnapTrade\Model\MutualFundInstrument::class,
         'option' => \SnapTrade\Model\OptionInstrument::class,
         'other' => \SnapTrade\Model\OtherInstrument::class,
+        'performance_award' => \SnapTrade\Model\PerformanceAwardInstrument::class,
         'preferred_stock' => \SnapTrade\Model\PreferredStockInstrument::class,
+        'restricted_stock_award' => \SnapTrade\Model\RestrictedStockAwardInstrument::class,
+        'restricted_stock_unit' => \SnapTrade\Model\RestrictedStockUnitInstrument::class,
         'stock' => \SnapTrade\Model\StockInstrument::class,
+        'stock_appreciation_right' => \SnapTrade\Model\StockAppreciationRightInstrument::class,
         'tokenized_asset' => \SnapTrade\Model\TokenizedAssetInstrument::class,
     ];
 
@@ -87,11 +93,14 @@ class Instrument implements ModelInterface, ArrayAccess, \JsonSerializable
         'strike_price' => 'float',
         'expiration_date' => '\DateTime',
         'multiplier' => 'float',
-        'underlying' => '\SnapTrade\Model\FutureInstrument',
+        'underlying' => '\SnapTrade\Model\UnderlyingOptionInstrument',
         'root_symbol' => 'string',
         'expiration_code' => 'string',
         'underlying_instrument' => '\SnapTrade\Model\UnderlyingTokenizedAssetInstrument',
-        'code' => 'string'
+        'code' => 'string',
+        'grant_id' => 'string',
+        'grant_date' => '\DateTime',
+        'tax_qualification' => 'string'
     ];
 
     /**
@@ -118,7 +127,10 @@ class Instrument implements ModelInterface, ArrayAccess, \JsonSerializable
         'root_symbol' => null,
         'expiration_code' => null,
         'underlying_instrument' => null,
-        'code' => null
+        'code' => null,
+        'grant_id' => null,
+        'grant_date' => 'date',
+        'tax_qualification' => null
     ];
 
     /**
@@ -132,7 +144,7 @@ class Instrument implements ModelInterface, ArrayAccess, \JsonSerializable
 		'symbol' => false,
 		'raw_symbol' => false,
 		'description' => true,
-		'currency' => true,
+		'currency' => false,
 		'exchange' => true,
 		'figi_instrument' => true,
 		'option_type' => false,
@@ -143,7 +155,10 @@ class Instrument implements ModelInterface, ArrayAccess, \JsonSerializable
 		'root_symbol' => false,
 		'expiration_code' => false,
 		'underlying_instrument' => false,
-		'code' => false
+		'code' => false,
+		'grant_id' => false,
+		'grant_date' => false,
+		'tax_qualification' => false
     ];
 
     /**
@@ -248,7 +263,10 @@ class Instrument implements ModelInterface, ArrayAccess, \JsonSerializable
         'root_symbol' => 'root_symbol',
         'expiration_code' => 'expiration_code',
         'underlying_instrument' => 'underlying_instrument',
-        'code' => 'code'
+        'code' => 'code',
+        'grant_id' => 'grant_id',
+        'grant_date' => 'grant_date',
+        'tax_qualification' => 'tax_qualification'
     ];
 
     /**
@@ -273,7 +291,10 @@ class Instrument implements ModelInterface, ArrayAccess, \JsonSerializable
         'root_symbol' => 'setRootSymbol',
         'expiration_code' => 'setExpirationCode',
         'underlying_instrument' => 'setUnderlyingInstrument',
-        'code' => 'setCode'
+        'code' => 'setCode',
+        'grant_id' => 'setGrantId',
+        'grant_date' => 'setGrantDate',
+        'tax_qualification' => 'setTaxQualification'
     ];
 
     /**
@@ -298,7 +319,10 @@ class Instrument implements ModelInterface, ArrayAccess, \JsonSerializable
         'root_symbol' => 'getRootSymbol',
         'expiration_code' => 'getExpirationCode',
         'underlying_instrument' => 'getUnderlyingInstrument',
-        'code' => 'getCode'
+        'code' => 'getCode',
+        'grant_id' => 'getGrantId',
+        'grant_date' => 'getGrantDate',
+        'tax_qualification' => 'getTaxQualification'
     ];
 
     /**
@@ -342,9 +366,11 @@ class Instrument implements ModelInterface, ArrayAccess, \JsonSerializable
         return self::$openAPIModelName;
     }
 
-    public const KIND_INDEX = 'index';
+    public const KIND_EQUITY_AWARD = 'equity_award';
     public const OPTION_TYPE_CALL = 'CALL';
     public const OPTION_TYPE_PUT = 'PUT';
+    public const TAX_QUALIFICATION_INCENTIVE = 'incentive';
+    public const TAX_QUALIFICATION_NON_QUALIFIED = 'non_qualified';
 
     /**
      * Gets allowable values of the enum
@@ -354,7 +380,7 @@ class Instrument implements ModelInterface, ArrayAccess, \JsonSerializable
     public function getKindAllowableValues()
     {
         return [
-            self::KIND_INDEX,
+            self::KIND_EQUITY_AWARD,
         ];
     }
 
@@ -368,6 +394,19 @@ class Instrument implements ModelInterface, ArrayAccess, \JsonSerializable
         return [
             self::OPTION_TYPE_CALL,
             self::OPTION_TYPE_PUT,
+        ];
+    }
+
+    /**
+     * Gets allowable values of the enum
+     *
+     * @return string[]
+     */
+    public function getTaxQualificationAllowableValues()
+    {
+        return [
+            self::TAX_QUALIFICATION_INCENTIVE,
+            self::TAX_QUALIFICATION_NON_QUALIFIED,
         ];
     }
 
@@ -403,6 +442,9 @@ class Instrument implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('expiration_code', $data ?? [], null);
         $this->setIfExists('underlying_instrument', $data ?? [], null);
         $this->setIfExists('code', $data ?? [], null);
+        $this->setIfExists('grant_id', $data ?? [], null);
+        $this->setIfExists('grant_date', $data ?? [], null);
+        $this->setIfExists('tax_qualification', $data ?? [], null);
 
         // Initialize discriminator property with the model name.
         $this->container['kind'] = static::$openAPIModelName;
@@ -492,6 +534,15 @@ class Instrument implements ModelInterface, ArrayAccess, \JsonSerializable
         if ($this->container['code'] === null) {
             $invalidProperties[] = "'code' can't be null";
         }
+        $allowedValues = $this->getTaxQualificationAllowableValues();
+        if (!is_null($this->container['tax_qualification']) && !in_array($this->container['tax_qualification'], $allowedValues, true)) {
+            $invalidProperties[] = sprintf(
+                "invalid value '%s' for 'tax_qualification', must be one of '%s'",
+                $this->container['tax_qualification'],
+                implode("', '", $allowedValues)
+            );
+        }
+
         return $invalidProperties;
     }
 
@@ -520,7 +571,7 @@ class Instrument implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets kind
      *
-     * @param string $kind Type of security instrument.
+     * @param string $kind Type of instrument.
      *
      * @return self
      */
@@ -559,7 +610,7 @@ class Instrument implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets id
      *
-     * @param string $id Unique identifier for the instrument.
+     * @param string $id Unique identifier for the award. It belongs to one account and stays the same across syncs. The exception is awards the institution does not tell apart (same type, symbol, grant date and grant ID), where an ID can change when one of them is removed.
      *
      * @return self
      */
@@ -588,7 +639,7 @@ class Instrument implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets symbol
      *
-     * @param string $symbol The formatted symbol for the index.
+     * @param string $symbol The formatted trading symbol of the underlying security. Omitted when the award is not tied to a security SnapTrade recognizes, such as a cash-settled or private-company plan.
      *
      * @return self
      */
@@ -617,7 +668,7 @@ class Instrument implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets raw_symbol
      *
-     * @param string $raw_symbol The raw symbol without any exchange suffix.
+     * @param string $raw_symbol The ticker or plan code the institution reports for the award.
      *
      * @return self
      */
@@ -682,7 +733,7 @@ class Instrument implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets currency
      *
-     * @param string|null $currency ISO-4217 currency code the index is quoted in.
+     * @param string|null $currency ISO-4217 currency code for the award.
      *
      * @return self
      */
@@ -690,14 +741,7 @@ class Instrument implements ModelInterface, ArrayAccess, \JsonSerializable
     {
 
         if (is_null($currency)) {
-            array_push($this->openAPINullablesSetToNull, 'currency');
-        } else {
-            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
-            $index = array_search('currency', $nullablesSetToNull);
-            if ($index !== FALSE) {
-                unset($nullablesSetToNull[$index]);
-                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
-            }
+            throw new \InvalidArgumentException('non-nullable currency cannot be null');
         }
 
         $this->container['currency'] = $currency;
@@ -829,7 +873,7 @@ class Instrument implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets strike_price
      *
-     * @param float $strike_price Strike price for the option contract.
+     * @param float $strike_price Price at which the award can be exercised. Omitted when the institution does not report it.
      *
      * @return self
      */
@@ -858,7 +902,7 @@ class Instrument implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets expiration_date
      *
-     * @param \DateTime $expiration_date Expiration date of the option contract.
+     * @param \DateTime $expiration_date Date the award expires. Omitted when the institution does not report it.
      *
      * @return self
      */
@@ -913,7 +957,7 @@ class Instrument implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Gets underlying
      *
-     * @return \SnapTrade\Model\FutureInstrument
+     * @return \SnapTrade\Model\UnderlyingOptionInstrument
      */
     public function getUnderlying()
     {
@@ -923,7 +967,7 @@ class Instrument implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets underlying
      *
-     * @param \SnapTrade\Model\FutureInstrument $underlying underlying
+     * @param \SnapTrade\Model\UnderlyingOptionInstrument $underlying underlying
      *
      * @return self
      */
@@ -1051,6 +1095,103 @@ class Instrument implements ModelInterface, ArrayAccess, \JsonSerializable
         }
 
         $this->container['code'] = $code;
+
+        return $this;
+    }
+
+    /**
+     * Gets grant_id
+     *
+     * @return string|null
+     */
+    public function getGrantId()
+    {
+        return $this->container['grant_id'];
+    }
+
+    /**
+     * Sets grant_id
+     *
+     * @param string|null $grant_id The institution's identifier for the grant. It is not always unique within an account.
+     *
+     * @return self
+     */
+    public function setGrantId($grant_id)
+    {
+
+        if (is_null($grant_id)) {
+            throw new \InvalidArgumentException('non-nullable grant_id cannot be null');
+        }
+
+        $this->container['grant_id'] = $grant_id;
+
+        return $this;
+    }
+
+    /**
+     * Gets grant_date
+     *
+     * @return \DateTime|null
+     */
+    public function getGrantDate()
+    {
+        return $this->container['grant_date'];
+    }
+
+    /**
+     * Sets grant_date
+     *
+     * @param \DateTime|null $grant_date Date the award was granted.
+     *
+     * @return self
+     */
+    public function setGrantDate($grant_date)
+    {
+
+        if (is_null($grant_date)) {
+            throw new \InvalidArgumentException('non-nullable grant_date cannot be null');
+        }
+
+        $this->container['grant_date'] = $grant_date;
+
+        return $this;
+    }
+
+    /**
+     * Gets tax_qualification
+     *
+     * @return string|null
+     */
+    public function getTaxQualification()
+    {
+        return $this->container['tax_qualification'];
+    }
+
+    /**
+     * Sets tax_qualification
+     *
+     * @param string|null $tax_qualification US tax treatment of the option. Omitted when the institution does not report it.
+     *
+     * @return self
+     */
+    public function setTaxQualification($tax_qualification)
+    {
+        $allowedValues = $this->getTaxQualificationAllowableValues();
+        if (!is_null($tax_qualification) && !in_array($tax_qualification, $allowedValues, true)) {
+            throw new \InvalidArgumentException(
+                sprintf(
+                    "Invalid value '%s' for 'tax_qualification', must be one of '%s'",
+                    $tax_qualification,
+                    implode("', '", $allowedValues)
+                )
+            );
+        }
+
+        if (is_null($tax_qualification)) {
+            throw new \InvalidArgumentException('non-nullable tax_qualification cannot be null');
+        }
+
+        $this->container['tax_qualification'] = $tax_qualification;
 
         return $this;
     }

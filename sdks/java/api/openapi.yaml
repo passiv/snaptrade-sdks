@@ -11872,6 +11872,19 @@ components:
           cost_basis: "118.2"
           currency: USD
           cash_equivalent: false
+          granted_units: "791"
+          vested_units: "264"
+          vesting_schedule:
+          - date: 2026-02-15
+            status: exercisable
+            vested_units: "264"
+            unvested_units: "263"
+            strike_price: "157.92"
+          - date: 2026-02-15
+            status: exercisable
+            vested_units: "264"
+            unvested_units: "263"
+            strike_price: "157.92"
           tax_lots:
           - original_purchase_date: 2022-01-15T10:30:00Z
             quantity: "10"
@@ -11893,6 +11906,19 @@ components:
           cost_basis: "118.2"
           currency: USD
           cash_equivalent: false
+          granted_units: "791"
+          vested_units: "264"
+          vesting_schedule:
+          - date: 2026-02-15
+            status: exercisable
+            vested_units: "264"
+            unvested_units: "263"
+            strike_price: "157.92"
+          - date: 2026-02-15
+            status: exercisable
+            vested_units: "264"
+            unvested_units: "263"
+            strike_price: "157.92"
           tax_lots:
           - original_purchase_date: 2022-01-15T10:30:00Z
             quantity: "10"
@@ -11934,6 +11960,19 @@ components:
         cost_basis: "118.2"
         currency: USD
         cash_equivalent: false
+        granted_units: "791"
+        vested_units: "264"
+        vesting_schedule:
+        - date: 2026-02-15
+          status: exercisable
+          vested_units: "264"
+          unvested_units: "263"
+          strike_price: "157.92"
+        - date: 2026-02-15
+          status: exercisable
+          vested_units: "264"
+          unvested_units: "263"
+          strike_price: "157.92"
         tax_lots:
         - original_purchase_date: 2022-01-15T10:30:00Z
           quantity: "10"
@@ -11952,8 +11991,9 @@ components:
       properties:
         instrument: {}
         units:
-          description: The number of units held in the position. Positive numbers
-            indicate long positions and negative numbers indicate short positions.
+          description: "The number of units held in the position. Positive numbers\
+            \ indicate long positions and negative numbers indicate short positions.\
+            \ For equity awards, the units still in the award, vested and unvested."
           example: "10.5"
           format: decimal
           nullable: true
@@ -11964,7 +12004,10 @@ components:
           description: "Last known market price _per share_. The freshness of this\
             \ price depends on the brokerage. Some brokerages provide real-time prices,\
             \ while others provide delayed prices. It is recommended that you rely\
-            \ on your own third-party market data provider for most up to date prices."
+            \ on your own third-party market data provider for most up to date prices.\
+            \ For equity awards, the value of one unit implied by the institution's\
+            \ own figures; for employee stock options and stock appreciation rights\
+            \ that is the intrinsic value of one option, not the share price."
           example: "123.45"
           format: decimal
           nullable: true
@@ -11995,6 +12038,30 @@ components:
           type: boolean
           x-konfig-original-example: false
           x-konfig-generated-schema: konfig-generated-schema-components-schemas-AccountPosition-properties-cash_equivalent
+        granted_units:
+          description: "Equity award positions only. The original size of the grant,\
+            \ when the institution reports it."
+          example: "791"
+          format: decimal
+          type: string
+          x-konfig-original-example: "791"
+          x-konfig-generated-schema: konfig-generated-schema-components-schemas-AccountPosition-properties-granted_units
+        vested_units:
+          description: "Equity award positions only. The part of `units` that has\
+            \ vested and is still in the award: shares awaiting delivery, or options\
+            \ and rights that can be exercised."
+          example: "264"
+          format: decimal
+          type: string
+          x-konfig-original-example: "264"
+          x-konfig-generated-schema: konfig-generated-schema-components-schemas-AccountPosition-properties-vested_units
+        vesting_schedule:
+          description: "Equity award positions only. The award's vesting tranches\
+            \ or vesting rows, as the institution reports them."
+          items:
+            $ref: "#/components/schemas/VestingScheduleEntry"
+          type: array
+          default: null
         tax_lots:
           description: "List of tax lots for the given position. Disabled by default;\
             \ enable via the Customer Dashboard Add-ons page. When enabled, this field\
@@ -12931,6 +12998,478 @@ components:
       - strike_price
       - symbol
       - underlying
+      type: object
+    RestrictedStockUnitInstrument:
+      additionalProperties: {}
+      description: "A restricted stock unit (RSU) award: shares the employer delivers\
+        \ as the award vests. These are not shares the user owns yet. Only returned\
+        \ on positions."
+      properties:
+        kind:
+          description: Type of instrument.
+          enum:
+          - restricted_stock_unit
+          example: restricted_stock_unit
+          type: string
+          x-konfig-original-example: restricted_stock_unit
+          x-konfig-generated-schema: konfig-generated-schema-components-schemas-RestrictedStockUnitInstrument-properties-kind
+        id:
+          description: "Unique identifier for the award. It belongs to one account\
+            \ and stays the same across syncs. The exception is awards the institution\
+            \ does not tell apart (same type, symbol, grant date and grant ID), where\
+            \ an ID can change when one of them is removed."
+          example: 6f1c1c0e-0a0e-5c8e-9d3b-2f4a7c1b9e10
+          format: uuid
+          type: string
+          x-konfig-original-example: 6f1c1c0e-0a0e-5c8e-9d3b-2f4a7c1b9e10
+          x-konfig-generated-schema: konfig-generated-schema-components-schemas-RestrictedStockUnitInstrument-properties-id
+        symbol:
+          description: "The formatted trading symbol of the underlying security. Omitted\
+            \ when the award is not tied to a security SnapTrade recognizes, such\
+            \ as a cash-settled or private-company plan."
+          example: JNJ
+          type: string
+          x-konfig-original-example: JNJ
+          x-konfig-generated-schema: konfig-generated-schema-components-schemas-RestrictedStockUnitInstrument-properties-symbol
+        raw_symbol:
+          description: The ticker or plan code the institution reports for the award.
+          example: JNJ
+          type: string
+          x-konfig-original-example: JNJ
+          x-konfig-generated-schema: konfig-generated-schema-components-schemas-RestrictedStockUnitInstrument-properties-raw_symbol
+        currency:
+          description: ISO-4217 currency code for the award.
+          example: USD
+          type: string
+          x-konfig-original-example: USD
+          x-konfig-generated-schema: konfig-generated-schema-components-schemas-RestrictedStockUnitInstrument-properties-currency
+        grant_id:
+          description: The institution's identifier for the grant. It is not always
+            unique within an account.
+          example: "100000003"
+          type: string
+          x-konfig-original-example: "100000003"
+          x-konfig-generated-schema: konfig-generated-schema-components-schemas-RestrictedStockUnitInstrument-properties-grant_id
+        grant_date:
+          description: Date the award was granted.
+          example: 2024-02-15
+          format: date
+          type: string
+          x-konfig-original-example: 2024-02-15
+          x-konfig-generated-schema: konfig-generated-schema-components-schemas-RestrictedStockUnitInstrument-properties-grant_date
+        underlying: {}
+      required:
+      - id
+      - kind
+      type: object
+    EmployeeStockOptionInstrument:
+      additionalProperties: {}
+      description: "An employee stock option grant: the right to buy the underlying\
+        \ shares at `strike_price`. This is not an exchange-traded option contract.\
+        \ Only returned on positions."
+      properties:
+        kind:
+          description: Type of instrument.
+          enum:
+          - employee_stock_option
+          example: employee_stock_option
+          type: string
+          x-konfig-original-example: employee_stock_option
+          x-konfig-generated-schema: konfig-generated-schema-components-schemas-EmployeeStockOptionInstrument-properties-kind
+        id:
+          description: "Unique identifier for the award. It belongs to one account\
+            \ and stays the same across syncs. The exception is awards the institution\
+            \ does not tell apart (same type, symbol, grant date and grant ID), where\
+            \ an ID can change when one of them is removed."
+          example: 6f1c1c0e-0a0e-5c8e-9d3b-2f4a7c1b9e10
+          format: uuid
+          type: string
+          x-konfig-original-example: 6f1c1c0e-0a0e-5c8e-9d3b-2f4a7c1b9e10
+          x-konfig-generated-schema: konfig-generated-schema-components-schemas-EmployeeStockOptionInstrument-properties-id
+        symbol:
+          description: "The formatted trading symbol of the underlying security. Omitted\
+            \ when the award is not tied to a security SnapTrade recognizes, such\
+            \ as a cash-settled or private-company plan."
+          example: JNJ
+          type: string
+          x-konfig-original-example: JNJ
+          x-konfig-generated-schema: konfig-generated-schema-components-schemas-EmployeeStockOptionInstrument-properties-symbol
+        raw_symbol:
+          description: The ticker or plan code the institution reports for the award.
+          example: JNJ
+          type: string
+          x-konfig-original-example: JNJ
+          x-konfig-generated-schema: konfig-generated-schema-components-schemas-EmployeeStockOptionInstrument-properties-raw_symbol
+        currency:
+          description: ISO-4217 currency code for the award.
+          example: USD
+          type: string
+          x-konfig-original-example: USD
+          x-konfig-generated-schema: konfig-generated-schema-components-schemas-EmployeeStockOptionInstrument-properties-currency
+        grant_id:
+          description: The institution's identifier for the grant. It is not always
+            unique within an account.
+          example: "100000003"
+          type: string
+          x-konfig-original-example: "100000003"
+          x-konfig-generated-schema: konfig-generated-schema-components-schemas-EmployeeStockOptionInstrument-properties-grant_id
+        grant_date:
+          description: Date the award was granted.
+          example: 2024-02-15
+          format: date
+          type: string
+          x-konfig-original-example: 2024-02-15
+          x-konfig-generated-schema: konfig-generated-schema-components-schemas-EmployeeStockOptionInstrument-properties-grant_date
+        strike_price:
+          description: Price at which the award can be exercised. Omitted when the
+            institution does not report it.
+          example: "157.92"
+          format: decimal
+          type: string
+          x-konfig-original-example: "157.92"
+          x-konfig-generated-schema: konfig-generated-schema-components-schemas-EmployeeStockOptionInstrument-properties-strike_price
+        expiration_date:
+          description: Date the award expires. Omitted when the institution does not
+            report it.
+          example: 2034-02-15
+          format: date
+          type: string
+          x-konfig-original-example: 2034-02-15
+          x-konfig-generated-schema: konfig-generated-schema-components-schemas-EmployeeStockOptionInstrument-properties-expiration_date
+        tax_qualification:
+          description: US tax treatment of the option. Omitted when the institution
+            does not report it.
+          enum:
+          - incentive
+          - non_qualified
+          example: non_qualified
+          type: string
+          x-konfig-original-example: non_qualified
+          x-konfig-generated-schema: konfig-generated-schema-components-schemas-EmployeeStockOptionInstrument-properties-tax_qualification
+        underlying: {}
+      required:
+      - id
+      - kind
+      type: object
+    StockAppreciationRightInstrument:
+      additionalProperties: {}
+      description: "A stock appreciation right (SAR): pays the rise of the underlying\
+        \ share price above `strike_price`. Only returned on positions."
+      properties:
+        kind:
+          description: Type of instrument.
+          enum:
+          - stock_appreciation_right
+          example: stock_appreciation_right
+          type: string
+          x-konfig-original-example: stock_appreciation_right
+          x-konfig-generated-schema: konfig-generated-schema-components-schemas-StockAppreciationRightInstrument-properties-kind
+        id:
+          description: "Unique identifier for the award. It belongs to one account\
+            \ and stays the same across syncs. The exception is awards the institution\
+            \ does not tell apart (same type, symbol, grant date and grant ID), where\
+            \ an ID can change when one of them is removed."
+          example: 6f1c1c0e-0a0e-5c8e-9d3b-2f4a7c1b9e10
+          format: uuid
+          type: string
+          x-konfig-original-example: 6f1c1c0e-0a0e-5c8e-9d3b-2f4a7c1b9e10
+          x-konfig-generated-schema: konfig-generated-schema-components-schemas-StockAppreciationRightInstrument-properties-id
+        symbol:
+          description: "The formatted trading symbol of the underlying security. Omitted\
+            \ when the award is not tied to a security SnapTrade recognizes, such\
+            \ as a cash-settled or private-company plan."
+          example: JNJ
+          type: string
+          x-konfig-original-example: JNJ
+          x-konfig-generated-schema: konfig-generated-schema-components-schemas-StockAppreciationRightInstrument-properties-symbol
+        raw_symbol:
+          description: The ticker or plan code the institution reports for the award.
+          example: JNJ
+          type: string
+          x-konfig-original-example: JNJ
+          x-konfig-generated-schema: konfig-generated-schema-components-schemas-StockAppreciationRightInstrument-properties-raw_symbol
+        currency:
+          description: ISO-4217 currency code for the award.
+          example: USD
+          type: string
+          x-konfig-original-example: USD
+          x-konfig-generated-schema: konfig-generated-schema-components-schemas-StockAppreciationRightInstrument-properties-currency
+        grant_id:
+          description: The institution's identifier for the grant. It is not always
+            unique within an account.
+          example: "100000003"
+          type: string
+          x-konfig-original-example: "100000003"
+          x-konfig-generated-schema: konfig-generated-schema-components-schemas-StockAppreciationRightInstrument-properties-grant_id
+        grant_date:
+          description: Date the award was granted.
+          example: 2024-02-15
+          format: date
+          type: string
+          x-konfig-original-example: 2024-02-15
+          x-konfig-generated-schema: konfig-generated-schema-components-schemas-StockAppreciationRightInstrument-properties-grant_date
+        strike_price:
+          description: Price at which the award can be exercised. Omitted when the
+            institution does not report it.
+          example: "157.92"
+          format: decimal
+          type: string
+          x-konfig-original-example: "157.92"
+          x-konfig-generated-schema: konfig-generated-schema-components-schemas-StockAppreciationRightInstrument-properties-strike_price
+        expiration_date:
+          description: Date the award expires. Omitted when the institution does not
+            report it.
+          example: 2034-02-15
+          format: date
+          type: string
+          x-konfig-original-example: 2034-02-15
+          x-konfig-generated-schema: konfig-generated-schema-components-schemas-StockAppreciationRightInstrument-properties-expiration_date
+        underlying: {}
+      required:
+      - id
+      - kind
+      type: object
+    RestrictedStockAwardInstrument:
+      additionalProperties: {}
+      description: "A restricted stock award (RSA): shares granted up front that can\
+        \ be forfeited until they vest. Only returned on positions."
+      properties:
+        kind:
+          description: Type of instrument.
+          enum:
+          - restricted_stock_award
+          example: restricted_stock_award
+          type: string
+          x-konfig-original-example: restricted_stock_award
+          x-konfig-generated-schema: konfig-generated-schema-components-schemas-RestrictedStockAwardInstrument-properties-kind
+        id:
+          description: "Unique identifier for the award. It belongs to one account\
+            \ and stays the same across syncs. The exception is awards the institution\
+            \ does not tell apart (same type, symbol, grant date and grant ID), where\
+            \ an ID can change when one of them is removed."
+          example: 6f1c1c0e-0a0e-5c8e-9d3b-2f4a7c1b9e10
+          format: uuid
+          type: string
+          x-konfig-original-example: 6f1c1c0e-0a0e-5c8e-9d3b-2f4a7c1b9e10
+          x-konfig-generated-schema: konfig-generated-schema-components-schemas-RestrictedStockAwardInstrument-properties-id
+        symbol:
+          description: "The formatted trading symbol of the underlying security. Omitted\
+            \ when the award is not tied to a security SnapTrade recognizes, such\
+            \ as a cash-settled or private-company plan."
+          example: JNJ
+          type: string
+          x-konfig-original-example: JNJ
+          x-konfig-generated-schema: konfig-generated-schema-components-schemas-RestrictedStockAwardInstrument-properties-symbol
+        raw_symbol:
+          description: The ticker or plan code the institution reports for the award.
+          example: JNJ
+          type: string
+          x-konfig-original-example: JNJ
+          x-konfig-generated-schema: konfig-generated-schema-components-schemas-RestrictedStockAwardInstrument-properties-raw_symbol
+        currency:
+          description: ISO-4217 currency code for the award.
+          example: USD
+          type: string
+          x-konfig-original-example: USD
+          x-konfig-generated-schema: konfig-generated-schema-components-schemas-RestrictedStockAwardInstrument-properties-currency
+        grant_id:
+          description: The institution's identifier for the grant. It is not always
+            unique within an account.
+          example: "100000003"
+          type: string
+          x-konfig-original-example: "100000003"
+          x-konfig-generated-schema: konfig-generated-schema-components-schemas-RestrictedStockAwardInstrument-properties-grant_id
+        grant_date:
+          description: Date the award was granted.
+          example: 2024-02-15
+          format: date
+          type: string
+          x-konfig-original-example: 2024-02-15
+          x-konfig-generated-schema: konfig-generated-schema-components-schemas-RestrictedStockAwardInstrument-properties-grant_date
+        underlying: {}
+      required:
+      - id
+      - kind
+      type: object
+    PerformanceAwardInstrument:
+      additionalProperties: {}
+      description: "A performance award: units whose final number depends on performance\
+        \ targets. Only returned on positions."
+      properties:
+        kind:
+          description: Type of instrument.
+          enum:
+          - performance_award
+          example: performance_award
+          type: string
+          x-konfig-original-example: performance_award
+          x-konfig-generated-schema: konfig-generated-schema-components-schemas-PerformanceAwardInstrument-properties-kind
+        id:
+          description: "Unique identifier for the award. It belongs to one account\
+            \ and stays the same across syncs. The exception is awards the institution\
+            \ does not tell apart (same type, symbol, grant date and grant ID), where\
+            \ an ID can change when one of them is removed."
+          example: 6f1c1c0e-0a0e-5c8e-9d3b-2f4a7c1b9e10
+          format: uuid
+          type: string
+          x-konfig-original-example: 6f1c1c0e-0a0e-5c8e-9d3b-2f4a7c1b9e10
+          x-konfig-generated-schema: konfig-generated-schema-components-schemas-PerformanceAwardInstrument-properties-id
+        symbol:
+          description: "The formatted trading symbol of the underlying security. Omitted\
+            \ when the award is not tied to a security SnapTrade recognizes, such\
+            \ as a cash-settled or private-company plan."
+          example: JNJ
+          type: string
+          x-konfig-original-example: JNJ
+          x-konfig-generated-schema: konfig-generated-schema-components-schemas-PerformanceAwardInstrument-properties-symbol
+        raw_symbol:
+          description: The ticker or plan code the institution reports for the award.
+          example: JNJ
+          type: string
+          x-konfig-original-example: JNJ
+          x-konfig-generated-schema: konfig-generated-schema-components-schemas-PerformanceAwardInstrument-properties-raw_symbol
+        currency:
+          description: ISO-4217 currency code for the award.
+          example: USD
+          type: string
+          x-konfig-original-example: USD
+          x-konfig-generated-schema: konfig-generated-schema-components-schemas-PerformanceAwardInstrument-properties-currency
+        grant_id:
+          description: The institution's identifier for the grant. It is not always
+            unique within an account.
+          example: "100000003"
+          type: string
+          x-konfig-original-example: "100000003"
+          x-konfig-generated-schema: konfig-generated-schema-components-schemas-PerformanceAwardInstrument-properties-grant_id
+        grant_date:
+          description: Date the award was granted.
+          example: 2024-02-15
+          format: date
+          type: string
+          x-konfig-original-example: 2024-02-15
+          x-konfig-generated-schema: konfig-generated-schema-components-schemas-PerformanceAwardInstrument-properties-grant_date
+        underlying: {}
+      required:
+      - id
+      - kind
+      type: object
+    EquityAwardInstrument:
+      additionalProperties: {}
+      description: An equity award whose type the institution does not report. Only
+        returned on positions.
+      properties:
+        kind:
+          description: Type of instrument.
+          enum:
+          - equity_award
+          example: equity_award
+          type: string
+          x-konfig-original-example: equity_award
+          x-konfig-generated-schema: konfig-generated-schema-components-schemas-EquityAwardInstrument-properties-kind
+        id:
+          description: "Unique identifier for the award. It belongs to one account\
+            \ and stays the same across syncs. The exception is awards the institution\
+            \ does not tell apart (same type, symbol, grant date and grant ID), where\
+            \ an ID can change when one of them is removed."
+          example: 6f1c1c0e-0a0e-5c8e-9d3b-2f4a7c1b9e10
+          format: uuid
+          type: string
+          x-konfig-original-example: 6f1c1c0e-0a0e-5c8e-9d3b-2f4a7c1b9e10
+          x-konfig-generated-schema: konfig-generated-schema-components-schemas-EquityAwardInstrument-properties-id
+        symbol:
+          description: "The formatted trading symbol of the underlying security. Omitted\
+            \ when the award is not tied to a security SnapTrade recognizes, such\
+            \ as a cash-settled or private-company plan."
+          example: JNJ
+          type: string
+          x-konfig-original-example: JNJ
+          x-konfig-generated-schema: konfig-generated-schema-components-schemas-EquityAwardInstrument-properties-symbol
+        raw_symbol:
+          description: The ticker or plan code the institution reports for the award.
+          example: JNJ
+          type: string
+          x-konfig-original-example: JNJ
+          x-konfig-generated-schema: konfig-generated-schema-components-schemas-EquityAwardInstrument-properties-raw_symbol
+        currency:
+          description: ISO-4217 currency code for the award.
+          example: USD
+          type: string
+          x-konfig-original-example: USD
+          x-konfig-generated-schema: konfig-generated-schema-components-schemas-EquityAwardInstrument-properties-currency
+        grant_id:
+          description: The institution's identifier for the grant. It is not always
+            unique within an account.
+          example: "100000003"
+          type: string
+          x-konfig-original-example: "100000003"
+          x-konfig-generated-schema: konfig-generated-schema-components-schemas-EquityAwardInstrument-properties-grant_id
+        grant_date:
+          description: Date the award was granted.
+          example: 2024-02-15
+          format: date
+          type: string
+          x-konfig-original-example: 2024-02-15
+          x-konfig-generated-schema: konfig-generated-schema-components-schemas-EquityAwardInstrument-properties-grant_date
+        underlying: {}
+      required:
+      - id
+      - kind
+      type: object
+    VestingScheduleEntry:
+      additionalProperties: {}
+      description: One vesting tranche or vesting row of an equity award. Every field
+        is optional and appears only when the institution reports it.
+      example:
+        date: 2026-02-15
+        status: exercisable
+        vested_units: "264"
+        unvested_units: "263"
+        strike_price: "157.92"
+      properties:
+        date:
+          description: The vesting date.
+          example: 2026-02-15
+          format: date
+          type: string
+          x-konfig-original-example: 2026-02-15
+          x-konfig-generated-schema: konfig-generated-schema-components-schemas-VestingScheduleEntry-properties-date
+        status:
+          description: |
+            State of the tranche.
+              - unvested
+              - vested
+              - exercisable
+              - exercised
+              - cancelled
+              - distributed
+          example: exercisable
+          type: string
+          x-konfig-original-example: exercisable
+          x-konfig-generated-schema: konfig-generated-schema-components-schemas-VestingScheduleEntry-properties-status
+        vested_units:
+          description: "Vested units, as the institution reports them. Usually the\
+            \ vested units of this tranche. Some institutions instead report the award's\
+            \ running total as of `date`."
+          example: "264"
+          format: decimal
+          type: string
+          x-konfig-original-example: "264"
+          x-konfig-generated-schema: konfig-generated-schema-components-schemas-VestingScheduleEntry-properties-vested_units
+        unvested_units:
+          description: "Unvested units, as the institution reports them. Some institutions\
+            \ report the award's remaining total as of `date`."
+          example: "263"
+          format: decimal
+          type: string
+          x-konfig-original-example: "263"
+          x-konfig-generated-schema: konfig-generated-schema-components-schemas-VestingScheduleEntry-properties-unvested_units
+        strike_price:
+          description: "Exercise price of this tranche, when it is reported per tranche."
+          example: "157.92"
+          format: decimal
+          type: string
+          x-konfig-original-example: "157.92"
+          x-konfig-generated-schema: konfig-generated-schema-components-schemas-VestingScheduleEntry-properties-strike_price
       type: object
     SnapTradeRegisterUserRequestBody:
       description: Data required to register a user via SnapTrade Partner
@@ -20216,6 +20755,14 @@ components:
       example: false
       type: boolean
       x-do-not-generate: true
+    konfig-generated-schema-components-schemas-AccountPosition-properties-granted_units:
+      example: "791"
+      type: string
+      x-do-not-generate: true
+    konfig-generated-schema-components-schemas-AccountPosition-properties-vested_units:
+      example: "264"
+      type: string
+      x-do-not-generate: true
     konfig-generated-schema-components-schemas-StockInstrument-properties-kind:
       example: stock
       type: string
@@ -20619,6 +21166,214 @@ components:
       x-do-not-generate: true
     konfig-generated-schema-components-schemas-OptionInstrument-properties-description:
       example: AAPL Dec 18 2026 240 CALL
+      type: string
+      x-do-not-generate: true
+    konfig-generated-schema-components-schemas-RestrictedStockUnitInstrument-properties-kind:
+      example: restricted_stock_unit
+      type: string
+      x-do-not-generate: true
+    konfig-generated-schema-components-schemas-RestrictedStockUnitInstrument-properties-id:
+      example: 6f1c1c0e-0a0e-5c8e-9d3b-2f4a7c1b9e10
+      type: string
+      x-do-not-generate: true
+    konfig-generated-schema-components-schemas-RestrictedStockUnitInstrument-properties-symbol:
+      example: JNJ
+      type: string
+      x-do-not-generate: true
+    konfig-generated-schema-components-schemas-RestrictedStockUnitInstrument-properties-raw_symbol:
+      example: JNJ
+      type: string
+      x-do-not-generate: true
+    konfig-generated-schema-components-schemas-RestrictedStockUnitInstrument-properties-currency:
+      example: USD
+      type: string
+      x-do-not-generate: true
+    konfig-generated-schema-components-schemas-RestrictedStockUnitInstrument-properties-grant_id:
+      example: "100000003"
+      type: string
+      x-do-not-generate: true
+    konfig-generated-schema-components-schemas-RestrictedStockUnitInstrument-properties-grant_date:
+      example: 2024-02-15
+      type: string
+      x-do-not-generate: true
+    konfig-generated-schema-components-schemas-EmployeeStockOptionInstrument-properties-kind:
+      example: employee_stock_option
+      type: string
+      x-do-not-generate: true
+    konfig-generated-schema-components-schemas-EmployeeStockOptionInstrument-properties-id:
+      example: 6f1c1c0e-0a0e-5c8e-9d3b-2f4a7c1b9e10
+      type: string
+      x-do-not-generate: true
+    konfig-generated-schema-components-schemas-EmployeeStockOptionInstrument-properties-symbol:
+      example: JNJ
+      type: string
+      x-do-not-generate: true
+    konfig-generated-schema-components-schemas-EmployeeStockOptionInstrument-properties-raw_symbol:
+      example: JNJ
+      type: string
+      x-do-not-generate: true
+    konfig-generated-schema-components-schemas-EmployeeStockOptionInstrument-properties-currency:
+      example: USD
+      type: string
+      x-do-not-generate: true
+    konfig-generated-schema-components-schemas-EmployeeStockOptionInstrument-properties-grant_id:
+      example: "100000003"
+      type: string
+      x-do-not-generate: true
+    konfig-generated-schema-components-schemas-EmployeeStockOptionInstrument-properties-grant_date:
+      example: 2024-02-15
+      type: string
+      x-do-not-generate: true
+    konfig-generated-schema-components-schemas-EmployeeStockOptionInstrument-properties-strike_price:
+      example: "157.92"
+      type: string
+      x-do-not-generate: true
+    konfig-generated-schema-components-schemas-EmployeeStockOptionInstrument-properties-expiration_date:
+      example: 2034-02-15
+      type: string
+      x-do-not-generate: true
+    konfig-generated-schema-components-schemas-EmployeeStockOptionInstrument-properties-tax_qualification:
+      example: non_qualified
+      type: string
+      x-do-not-generate: true
+    konfig-generated-schema-components-schemas-StockAppreciationRightInstrument-properties-kind:
+      example: stock_appreciation_right
+      type: string
+      x-do-not-generate: true
+    konfig-generated-schema-components-schemas-StockAppreciationRightInstrument-properties-id:
+      example: 6f1c1c0e-0a0e-5c8e-9d3b-2f4a7c1b9e10
+      type: string
+      x-do-not-generate: true
+    konfig-generated-schema-components-schemas-StockAppreciationRightInstrument-properties-symbol:
+      example: JNJ
+      type: string
+      x-do-not-generate: true
+    konfig-generated-schema-components-schemas-StockAppreciationRightInstrument-properties-raw_symbol:
+      example: JNJ
+      type: string
+      x-do-not-generate: true
+    konfig-generated-schema-components-schemas-StockAppreciationRightInstrument-properties-currency:
+      example: USD
+      type: string
+      x-do-not-generate: true
+    konfig-generated-schema-components-schemas-StockAppreciationRightInstrument-properties-grant_id:
+      example: "100000003"
+      type: string
+      x-do-not-generate: true
+    konfig-generated-schema-components-schemas-StockAppreciationRightInstrument-properties-grant_date:
+      example: 2024-02-15
+      type: string
+      x-do-not-generate: true
+    konfig-generated-schema-components-schemas-StockAppreciationRightInstrument-properties-strike_price:
+      example: "157.92"
+      type: string
+      x-do-not-generate: true
+    konfig-generated-schema-components-schemas-StockAppreciationRightInstrument-properties-expiration_date:
+      example: 2034-02-15
+      type: string
+      x-do-not-generate: true
+    konfig-generated-schema-components-schemas-RestrictedStockAwardInstrument-properties-kind:
+      example: restricted_stock_award
+      type: string
+      x-do-not-generate: true
+    konfig-generated-schema-components-schemas-RestrictedStockAwardInstrument-properties-id:
+      example: 6f1c1c0e-0a0e-5c8e-9d3b-2f4a7c1b9e10
+      type: string
+      x-do-not-generate: true
+    konfig-generated-schema-components-schemas-RestrictedStockAwardInstrument-properties-symbol:
+      example: JNJ
+      type: string
+      x-do-not-generate: true
+    konfig-generated-schema-components-schemas-RestrictedStockAwardInstrument-properties-raw_symbol:
+      example: JNJ
+      type: string
+      x-do-not-generate: true
+    konfig-generated-schema-components-schemas-RestrictedStockAwardInstrument-properties-currency:
+      example: USD
+      type: string
+      x-do-not-generate: true
+    konfig-generated-schema-components-schemas-RestrictedStockAwardInstrument-properties-grant_id:
+      example: "100000003"
+      type: string
+      x-do-not-generate: true
+    konfig-generated-schema-components-schemas-RestrictedStockAwardInstrument-properties-grant_date:
+      example: 2024-02-15
+      type: string
+      x-do-not-generate: true
+    konfig-generated-schema-components-schemas-PerformanceAwardInstrument-properties-kind:
+      example: performance_award
+      type: string
+      x-do-not-generate: true
+    konfig-generated-schema-components-schemas-PerformanceAwardInstrument-properties-id:
+      example: 6f1c1c0e-0a0e-5c8e-9d3b-2f4a7c1b9e10
+      type: string
+      x-do-not-generate: true
+    konfig-generated-schema-components-schemas-PerformanceAwardInstrument-properties-symbol:
+      example: JNJ
+      type: string
+      x-do-not-generate: true
+    konfig-generated-schema-components-schemas-PerformanceAwardInstrument-properties-raw_symbol:
+      example: JNJ
+      type: string
+      x-do-not-generate: true
+    konfig-generated-schema-components-schemas-PerformanceAwardInstrument-properties-currency:
+      example: USD
+      type: string
+      x-do-not-generate: true
+    konfig-generated-schema-components-schemas-PerformanceAwardInstrument-properties-grant_id:
+      example: "100000003"
+      type: string
+      x-do-not-generate: true
+    konfig-generated-schema-components-schemas-PerformanceAwardInstrument-properties-grant_date:
+      example: 2024-02-15
+      type: string
+      x-do-not-generate: true
+    konfig-generated-schema-components-schemas-EquityAwardInstrument-properties-kind:
+      example: equity_award
+      type: string
+      x-do-not-generate: true
+    konfig-generated-schema-components-schemas-EquityAwardInstrument-properties-id:
+      example: 6f1c1c0e-0a0e-5c8e-9d3b-2f4a7c1b9e10
+      type: string
+      x-do-not-generate: true
+    konfig-generated-schema-components-schemas-EquityAwardInstrument-properties-symbol:
+      example: JNJ
+      type: string
+      x-do-not-generate: true
+    konfig-generated-schema-components-schemas-EquityAwardInstrument-properties-raw_symbol:
+      example: JNJ
+      type: string
+      x-do-not-generate: true
+    konfig-generated-schema-components-schemas-EquityAwardInstrument-properties-currency:
+      example: USD
+      type: string
+      x-do-not-generate: true
+    konfig-generated-schema-components-schemas-EquityAwardInstrument-properties-grant_id:
+      example: "100000003"
+      type: string
+      x-do-not-generate: true
+    konfig-generated-schema-components-schemas-EquityAwardInstrument-properties-grant_date:
+      example: 2024-02-15
+      type: string
+      x-do-not-generate: true
+    konfig-generated-schema-components-schemas-VestingScheduleEntry-properties-date:
+      example: 2026-02-15
+      type: string
+      x-do-not-generate: true
+    konfig-generated-schema-components-schemas-VestingScheduleEntry-properties-status:
+      example: exercisable
+      type: string
+      x-do-not-generate: true
+    konfig-generated-schema-components-schemas-VestingScheduleEntry-properties-vested_units:
+      example: "264"
+      type: string
+      x-do-not-generate: true
+    konfig-generated-schema-components-schemas-VestingScheduleEntry-properties-unvested_units:
+      example: "263"
+      type: string
+      x-do-not-generate: true
+    konfig-generated-schema-components-schemas-VestingScheduleEntry-properties-strike_price:
+      example: "157.92"
       type: string
       x-do-not-generate: true
     konfig-generated-schema-components-schemas-SnapTradeLoginUserRequestBody-properties-broker:

@@ -22,6 +22,8 @@ module SnapTrade
           :'CefInstrument',
           :'CfdInstrument',
           :'CryptoInstrument',
+          :'EmployeeStockOptionInstrument',
+          :'EquityAwardInstrument',
           :'EtfInstrument',
           :'FutureInstrument',
           :'FutureOptionInstrument',
@@ -29,7 +31,11 @@ module SnapTrade
           :'MutualFundInstrument',
           :'OptionInstrument',
           :'OtherInstrument',
+          :'PerformanceAwardInstrument',
           :'PreferredStockInstrument',
+          :'RestrictedStockAwardInstrument',
+          :'RestrictedStockUnitInstrument',
+          :'StockAppreciationRightInstrument',
           :'StockInstrument',
           :'TokenizedAssetInstrument'
         ]
@@ -49,6 +55,8 @@ module SnapTrade
           :'cef' => :'CefInstrument',
           :'cfd' => :'CfdInstrument',
           :'crypto' => :'CryptoInstrument',
+          :'employee_stock_option' => :'EmployeeStockOptionInstrument',
+          :'equity_award' => :'EquityAwardInstrument',
           :'etf' => :'EtfInstrument',
           :'future' => :'FutureInstrument',
           :'future_option' => :'FutureOptionInstrument',
@@ -56,8 +64,12 @@ module SnapTrade
           :'mutualfund' => :'MutualFundInstrument',
           :'option' => :'OptionInstrument',
           :'other' => :'OtherInstrument',
+          :'performance_award' => :'PerformanceAwardInstrument',
           :'preferred_stock' => :'PreferredStockInstrument',
+          :'restricted_stock_award' => :'RestrictedStockAwardInstrument',
+          :'restricted_stock_unit' => :'RestrictedStockUnitInstrument',
           :'stock' => :'StockInstrument',
+          :'stock_appreciation_right' => :'StockAppreciationRightInstrument',
           :'tokenized_asset' => :'TokenizedAssetInstrument'
         }
       end

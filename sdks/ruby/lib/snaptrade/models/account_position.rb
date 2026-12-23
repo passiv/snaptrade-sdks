@@ -15,10 +15,10 @@ module SnapTrade
   class AccountPosition
     attr_accessor :instrument
 
-    # The number of units held in the position. Positive numbers indicate long positions and negative numbers indicate short positions.
+    # The number of units held in the position. Positive numbers indicate long positions and negative numbers indicate short positions. For equity awards, the units still in the award, vested and unvested.
     attr_accessor :units
 
-    # Last known market price _per share_. The freshness of this price depends on the brokerage. Some brokerages provide real-time prices, while others provide delayed prices. It is recommended that you rely on your own third-party market data provider for most up to date prices.
+    # Last known market price _per share_. The freshness of this price depends on the brokerage. Some brokerages provide real-time prices, while others provide delayed prices. It is recommended that you rely on your own third-party market data provider for most up to date prices. For equity awards, the value of one unit implied by the institution's own figures; for employee stock options and stock appreciation rights that is the intrinsic value of one option, not the share price.
     attr_accessor :price
 
     # Book price or average purchase price for the position. For options, this is per-share.
@@ -29,6 +29,15 @@ module SnapTrade
 
     # Present for mutual fund positions and for other instrument kinds when true. A true value means the position is also counted in cash balance or buying power.
     attr_accessor :cash_equivalent
+
+    # Equity award positions only. The original size of the grant, when the institution reports it.
+    attr_accessor :granted_units
+
+    # Equity award positions only. The part of `units` that has vested and is still in the award: shares awaiting delivery, or options and rights that can be exercised.
+    attr_accessor :vested_units
+
+    # Equity award positions only. The award's vesting tranches or vesting rows, as the institution reports them.
+    attr_accessor :vesting_schedule
 
     # List of tax lots for the given position. Disabled by default; enable via the Customer Dashboard Add-ons page. When enabled, this field is included for security positions (`stock`, `preferred_stock`, `adr`, `etf`, `mutualfund`, `cef`, `crypto`, `bond`, and `other`). For these positions, an empty list means no tax lot data is available. Availability varies by brokerage and position. This field is omitted for options, futures, future options, CFDs, tokenized assets, and cash, or when the feature is disabled.
     attr_accessor :tax_lots
@@ -42,6 +51,9 @@ module SnapTrade
         :'cost_basis' => :'cost_basis',
         :'currency' => :'currency',
         :'cash_equivalent' => :'cash_equivalent',
+        :'granted_units' => :'granted_units',
+        :'vested_units' => :'vested_units',
+        :'vesting_schedule' => :'vesting_schedule',
         :'tax_lots' => :'tax_lots'
       }
     end
@@ -60,6 +72,9 @@ module SnapTrade
         :'cost_basis' => :'Float',
         :'currency' => :'String',
         :'cash_equivalent' => :'Boolean',
+        :'granted_units' => :'Float',
+        :'vested_units' => :'Float',
+        :'vesting_schedule' => :'Array<VestingScheduleEntry>',
         :'tax_lots' => :'Array<TaxLot>'
       }
     end
@@ -113,6 +128,20 @@ module SnapTrade
         self.cash_equivalent = attributes[:'cash_equivalent']
       end
 
+      if attributes.key?(:'granted_units')
+        self.granted_units = attributes[:'granted_units']
+      end
+
+      if attributes.key?(:'vested_units')
+        self.vested_units = attributes[:'vested_units']
+      end
+
+      if attributes.key?(:'vesting_schedule')
+        if (value = attributes[:'vesting_schedule']).is_a?(Array)
+          self.vesting_schedule = value
+        end
+      end
+
       if attributes.key?(:'tax_lots')
         if (value = attributes[:'tax_lots']).is_a?(Array)
           self.tax_lots = value
@@ -149,6 +178,9 @@ module SnapTrade
           cost_basis == o.cost_basis &&
           currency == o.currency &&
           cash_equivalent == o.cash_equivalent &&
+          granted_units == o.granted_units &&
+          vested_units == o.vested_units &&
+          vesting_schedule == o.vesting_schedule &&
           tax_lots == o.tax_lots
     end
 
@@ -161,7 +193,7 @@ module SnapTrade
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [instrument, units, price, cost_basis, currency, cash_equivalent, tax_lots].hash
+      [instrument, units, price, cost_basis, currency, cash_equivalent, granted_units, vested_units, vesting_schedule, tax_lots].hash
     end
 
     # Builds the object from hash

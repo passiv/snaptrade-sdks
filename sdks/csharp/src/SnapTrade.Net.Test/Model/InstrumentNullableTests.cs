@@ -193,6 +193,30 @@ namespace SnapTrade.Net.Test.Model
         {
             // TODO unit test for the property 'Code'
         }
+        /// <summary>
+        /// Test the property 'GrantId'
+        /// </summary>
+        [Fact]
+        public void GrantIdTest()
+        {
+            // TODO unit test for the property 'GrantId'
+        }
+        /// <summary>
+        /// Test the property 'GrantDate'
+        /// </summary>
+        [Fact]
+        public void GrantDateTest()
+        {
+            // TODO unit test for the property 'GrantDate'
+        }
+        /// <summary>
+        /// Test the property 'TaxQualification'
+        /// </summary>
+        [Fact]
+        public void TaxQualificationTest()
+        {
+            // TODO unit test for the property 'TaxQualification'
+        }
 
     }
 

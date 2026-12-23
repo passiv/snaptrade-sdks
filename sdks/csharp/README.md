@@ -319,8 +319,10 @@ Class | Method | HTTP request | Description
  - [DepositAccountNetValue](docs/DepositAccountNetValue.md)
  - [DepositAccountSyncStatus](docs/DepositAccountSyncStatus.md)
  - [DividendAtDate](docs/DividendAtDate.md)
+ - [EmployeeStockOptionInstrument](docs/EmployeeStockOptionInstrument.md)
  - [EncryptedResponse](docs/EncryptedResponse.md)
  - [EncryptedResponseEncryptedMessageData](docs/EncryptedResponseEncryptedMessageData.md)
+ - [EquityAwardInstrument](docs/EquityAwardInstrument.md)
  - [EtfInstrument](docs/EtfInstrument.md)
  - [Exchange](docs/Exchange.md)
  - [ExchangeRatePairs](docs/ExchangeRatePairs.md)
@@ -418,6 +420,7 @@ Class | Method | HTTP request | Description
  - [PartnerData](docs/PartnerData.md)
  - [PartnerStats](docs/PartnerStats.md)
  - [PastValue](docs/PastValue.md)
+ - [PerformanceAwardInstrument](docs/PerformanceAwardInstrument.md)
  - [PerformanceCustom](docs/PerformanceCustom.md)
  - [Position](docs/Position.md)
  - [PositionCurrency](docs/PositionCurrency.md)
@@ -428,6 +431,8 @@ Class | Method | HTTP request | Description
  - [RateOfReturnObject](docs/RateOfReturnObject.md)
  - [RateOfReturnResponse](docs/RateOfReturnResponse.md)
  - [RecentOrdersResponse](docs/RecentOrdersResponse.md)
+ - [RestrictedStockAwardInstrument](docs/RestrictedStockAwardInstrument.md)
+ - [RestrictedStockUnitInstrument](docs/RestrictedStockUnitInstrument.md)
  - [SecurityType](docs/SecurityType.md)
  - [SessionEvent](docs/SessionEvent.md)
  - [SimpleOrderForm](docs/SimpleOrderForm.md)
@@ -441,6 +446,7 @@ Class | Method | HTTP request | Description
  - [SnapTradeLoginUserRequestBody](docs/SnapTradeLoginUserRequestBody.md)
  - [SnapTradeRegisterUserRequestBody](docs/SnapTradeRegisterUserRequestBody.md)
  - [Status](docs/Status.md)
+ - [StockAppreciationRightInstrument](docs/StockAppreciationRightInstrument.md)
  - [StockInstrument](docs/StockInstrument.md)
  - [StockPlanAccount](docs/StockPlanAccount.md)
  - [StockPlanAccountNetValue](docs/StockPlanAccountNetValue.md)
@@ -491,6 +497,7 @@ Class | Method | HTTP request | Description
  - [UniversalSymbolNullable](docs/UniversalSymbolNullable.md)
  - [UserIDandSecret](docs/UserIDandSecret.md)
  - [ValidatedTradeBody](docs/ValidatedTradeBody.md)
+ - [VestingScheduleEntry](docs/VestingScheduleEntry.md)
 
 
 ## Dependencies

@@ -17,16 +17,17 @@ from typing_extensions import TypedDict, Literal, TYPE_CHECKING
 
 from snaptrade_client.type.instrument import Instrument
 from snaptrade_client.type.tax_lot import TaxLot
+from snaptrade_client.type.vesting_schedule_entry import VestingScheduleEntry
 
 class RequiredAccountPosition(TypedDict):
     instrument: Instrument
 
 
 class OptionalAccountPosition(TypedDict, total=False):
-    # The number of units held in the position. Positive numbers indicate long positions and negative numbers indicate short positions.
+    # The number of units held in the position. Positive numbers indicate long positions and negative numbers indicate short positions. For equity awards, the units still in the award, vested and unvested.
     units: typing.Optional[str]
 
-    # Last known market price _per share_. The freshness of this price depends on the brokerage. Some brokerages provide real-time prices, while others provide delayed prices. It is recommended that you rely on your own third-party market data provider for most up to date prices.
+    # Last known market price _per share_. The freshness of this price depends on the brokerage. Some brokerages provide real-time prices, while others provide delayed prices. It is recommended that you rely on your own third-party market data provider for most up to date prices. For equity awards, the value of one unit implied by the institution's own figures; for employee stock options and stock appreciation rights that is the intrinsic value of one option, not the share price.
     price: typing.Optional[str]
 
     # Book price or average purchase price for the position. For options, this is per-share.
@@ -37,6 +38,15 @@ class OptionalAccountPosition(TypedDict, total=False):
 
     # Present for mutual fund positions and for other instrument kinds when true. A true value means the position is also counted in cash balance or buying power.
     cash_equivalent: bool
+
+    # Equity award positions only. The original size of the grant, when the institution reports it.
+    granted_units: str
+
+    # Equity award positions only. The part of `units` that has vested and is still in the award: shares awaiting delivery, or options and rights that can be exercised.
+    vested_units: str
+
+    # Equity award positions only. The award's vesting tranches or vesting rows, as the institution reports them.
+    vesting_schedule: typing.List[VestingScheduleEntry]
 
     # List of tax lots for the given position. Disabled by default; enable via the Customer Dashboard Add-ons page. When enabled, this field is included for security positions (`stock`, `preferred_stock`, `adr`, `etf`, `mutualfund`, `cef`, `crypto`, `bond`, and `other`). For these positions, an empty list means no tax lot data is available. Availability varies by brokerage and position. This field is omitted for options, futures, future options, CFDs, tokenized assets, and cash, or when the feature is disabled.
     tax_lots: typing.List[TaxLot]

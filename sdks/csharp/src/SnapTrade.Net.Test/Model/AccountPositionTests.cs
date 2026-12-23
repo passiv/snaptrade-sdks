@@ -106,6 +106,30 @@ namespace SnapTrade.Net.Test.Model
             // TODO unit test for the property 'CashEquivalent'
         }
         /// <summary>
+        /// Test the property 'GrantedUnits'
+        /// </summary>
+        [Fact]
+        public void GrantedUnitsTest()
+        {
+            // TODO unit test for the property 'GrantedUnits'
+        }
+        /// <summary>
+        /// Test the property 'VestedUnits'
+        /// </summary>
+        [Fact]
+        public void VestedUnitsTest()
+        {
+            // TODO unit test for the property 'VestedUnits'
+        }
+        /// <summary>
+        /// Test the property 'VestingSchedule'
+        /// </summary>
+        [Fact]
+        public void VestingScheduleTest()
+        {
+            // TODO unit test for the property 'VestingSchedule'
+        }
+        /// <summary>
         /// Test the property 'TaxLots'
         /// </summary>
         [Fact]

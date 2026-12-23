@@ -127,6 +127,33 @@ class AccountPositionTest extends TestCase
     }
 
     /**
+     * Test attribute "granted_units"
+     */
+    public function testPropertyGrantedUnits()
+    {
+        // TODO: implement
+        $this->markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test attribute "vested_units"
+     */
+    public function testPropertyVestedUnits()
+    {
+        // TODO: implement
+        $this->markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test attribute "vesting_schedule"
+     */
+    public function testPropertyVestingSchedule()
+    {
+        // TODO: implement
+        $this->markTestIncomplete('Not implemented');
+    }
+
+    /**
      * Test attribute "tax_lots"
      */
     public function testPropertyTaxLots()

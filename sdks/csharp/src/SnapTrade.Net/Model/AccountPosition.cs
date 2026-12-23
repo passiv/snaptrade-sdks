@@ -44,13 +44,16 @@ namespace SnapTrade.Net.Model
         /// Initializes a new instance of the <see cref="AccountPosition" /> class.
         /// </summary>
         /// <param name="instrument">Instrument metadata for a V2 position. Use &#x60;kind&#x60; to determine which schema is present. (required).</param>
-        /// <param name="units">The number of units held in the position. Positive numbers indicate long positions and negative numbers indicate short positions..</param>
-        /// <param name="price">Last known market price _per share_. The freshness of this price depends on the brokerage. Some brokerages provide real-time prices, while others provide delayed prices. It is recommended that you rely on your own third-party market data provider for most up to date prices..</param>
+        /// <param name="units">The number of units held in the position. Positive numbers indicate long positions and negative numbers indicate short positions. For equity awards, the units still in the award, vested and unvested..</param>
+        /// <param name="price">Last known market price _per share_. The freshness of this price depends on the brokerage. Some brokerages provide real-time prices, while others provide delayed prices. It is recommended that you rely on your own third-party market data provider for most up to date prices. For equity awards, the value of one unit implied by the institution&#39;s own figures; for employee stock options and stock appreciation rights that is the intrinsic value of one option, not the share price..</param>
         /// <param name="costBasis">Book price or average purchase price for the position. For options, this is per-share..</param>
         /// <param name="currency">ISO-4217 currency code for the position &#x60;price&#x60; and &#x60;cost_basis&#x60;..</param>
         /// <param name="cashEquivalent">Present for mutual fund positions and for other instrument kinds when true. A true value means the position is also counted in cash balance or buying power..</param>
+        /// <param name="grantedUnits">Equity award positions only. The original size of the grant, when the institution reports it..</param>
+        /// <param name="vestedUnits">Equity award positions only. The part of &#x60;units&#x60; that has vested and is still in the award: shares awaiting delivery, or options and rights that can be exercised..</param>
+        /// <param name="vestingSchedule">Equity award positions only. The award&#39;s vesting tranches or vesting rows, as the institution reports them..</param>
         /// <param name="taxLots">List of tax lots for the given position. Disabled by default; enable via the Customer Dashboard Add-ons page. When enabled, this field is included for security positions (&#x60;stock&#x60;, &#x60;preferred_stock&#x60;, &#x60;adr&#x60;, &#x60;etf&#x60;, &#x60;mutualfund&#x60;, &#x60;cef&#x60;, &#x60;crypto&#x60;, &#x60;bond&#x60;, and &#x60;other&#x60;). For these positions, an empty list means no tax lot data is available. Availability varies by brokerage and position. This field is omitted for options, futures, future options, CFDs, tokenized assets, and cash, or when the feature is disabled..</param>
-        public AccountPosition(Instrument instrument = default(Instrument), decimal? units = default(decimal?), decimal? price = default(decimal?), decimal? costBasis = default(decimal?), string currency = default(string), bool cashEquivalent = default(bool), List<TaxLot> taxLots = default(List<TaxLot>))
+        public AccountPosition(Instrument instrument = default(Instrument), decimal? units = default(decimal?), decimal? price = default(decimal?), decimal? costBasis = default(decimal?), string currency = default(string), bool cashEquivalent = default(bool), decimal grantedUnits = default(decimal), decimal vestedUnits = default(decimal), List<VestingScheduleEntry> vestingSchedule = default(List<VestingScheduleEntry>), List<TaxLot> taxLots = default(List<TaxLot>))
         {
             // to ensure "instrument" is required (not null)
             if (instrument == null)
@@ -63,6 +66,9 @@ namespace SnapTrade.Net.Model
             this.CostBasis = costBasis;
             this.Currency = currency;
             this.CashEquivalent = cashEquivalent;
+            this.GrantedUnits = grantedUnits;
+            this.VestedUnits = vestedUnits;
+            this.VestingSchedule = vestingSchedule;
             this.TaxLots = taxLots;
             this.AdditionalProperties = new Dictionary<string, object>();
         }
@@ -75,17 +81,17 @@ namespace SnapTrade.Net.Model
         public Instrument Instrument { get; set; }
 
         /// <summary>
-        /// The number of units held in the position. Positive numbers indicate long positions and negative numbers indicate short positions.
+        /// The number of units held in the position. Positive numbers indicate long positions and negative numbers indicate short positions. For equity awards, the units still in the award, vested and unvested.
         /// </summary>
-        /// <value>The number of units held in the position. Positive numbers indicate long positions and negative numbers indicate short positions.</value>
+        /// <value>The number of units held in the position. Positive numbers indicate long positions and negative numbers indicate short positions. For equity awards, the units still in the award, vested and unvested.</value>
         [DataMember(Name = "units", EmitDefaultValue = true)]
         [JsonConverter(typeof(SnapTrade.Net.Client.DecimalStringJsonConverter))]
         public decimal? Units { get; set; }
 
         /// <summary>
-        /// Last known market price _per share_. The freshness of this price depends on the brokerage. Some brokerages provide real-time prices, while others provide delayed prices. It is recommended that you rely on your own third-party market data provider for most up to date prices.
+        /// Last known market price _per share_. The freshness of this price depends on the brokerage. Some brokerages provide real-time prices, while others provide delayed prices. It is recommended that you rely on your own third-party market data provider for most up to date prices. For equity awards, the value of one unit implied by the institution&#39;s own figures; for employee stock options and stock appreciation rights that is the intrinsic value of one option, not the share price.
         /// </summary>
-        /// <value>Last known market price _per share_. The freshness of this price depends on the brokerage. Some brokerages provide real-time prices, while others provide delayed prices. It is recommended that you rely on your own third-party market data provider for most up to date prices.</value>
+        /// <value>Last known market price _per share_. The freshness of this price depends on the brokerage. Some brokerages provide real-time prices, while others provide delayed prices. It is recommended that you rely on your own third-party market data provider for most up to date prices. For equity awards, the value of one unit implied by the institution&#39;s own figures; for employee stock options and stock appreciation rights that is the intrinsic value of one option, not the share price.</value>
         [DataMember(Name = "price", EmitDefaultValue = true)]
         [JsonConverter(typeof(SnapTrade.Net.Client.DecimalStringJsonConverter))]
         public decimal? Price { get; set; }
@@ -111,6 +117,29 @@ namespace SnapTrade.Net.Model
         /// <value>Present for mutual fund positions and for other instrument kinds when true. A true value means the position is also counted in cash balance or buying power.</value>
         [DataMember(Name = "cash_equivalent", EmitDefaultValue = true)]
         public bool CashEquivalent { get; set; }
+
+        /// <summary>
+        /// Equity award positions only. The original size of the grant, when the institution reports it.
+        /// </summary>
+        /// <value>Equity award positions only. The original size of the grant, when the institution reports it.</value>
+        [DataMember(Name = "granted_units", EmitDefaultValue = false)]
+        [JsonConverter(typeof(SnapTrade.Net.Client.DecimalStringJsonConverter))]
+        public decimal GrantedUnits { get; set; }
+
+        /// <summary>
+        /// Equity award positions only. The part of &#x60;units&#x60; that has vested and is still in the award: shares awaiting delivery, or options and rights that can be exercised.
+        /// </summary>
+        /// <value>Equity award positions only. The part of &#x60;units&#x60; that has vested and is still in the award: shares awaiting delivery, or options and rights that can be exercised.</value>
+        [DataMember(Name = "vested_units", EmitDefaultValue = false)]
+        [JsonConverter(typeof(SnapTrade.Net.Client.DecimalStringJsonConverter))]
+        public decimal VestedUnits { get; set; }
+
+        /// <summary>
+        /// Equity award positions only. The award&#39;s vesting tranches or vesting rows, as the institution reports them.
+        /// </summary>
+        /// <value>Equity award positions only. The award&#39;s vesting tranches or vesting rows, as the institution reports them.</value>
+        [DataMember(Name = "vesting_schedule", EmitDefaultValue = false)]
+        public List<VestingScheduleEntry> VestingSchedule { get; set; }
 
         /// <summary>
         /// List of tax lots for the given position. Disabled by default; enable via the Customer Dashboard Add-ons page. When enabled, this field is included for security positions (&#x60;stock&#x60;, &#x60;preferred_stock&#x60;, &#x60;adr&#x60;, &#x60;etf&#x60;, &#x60;mutualfund&#x60;, &#x60;cef&#x60;, &#x60;crypto&#x60;, &#x60;bond&#x60;, and &#x60;other&#x60;). For these positions, an empty list means no tax lot data is available. Availability varies by brokerage and position. This field is omitted for options, futures, future options, CFDs, tokenized assets, and cash, or when the feature is disabled.
@@ -139,6 +168,9 @@ namespace SnapTrade.Net.Model
             sb.Append("  CostBasis: ").Append(CostBasis).Append("\n");
             sb.Append("  Currency: ").Append(Currency).Append("\n");
             sb.Append("  CashEquivalent: ").Append(CashEquivalent).Append("\n");
+            sb.Append("  GrantedUnits: ").Append(GrantedUnits).Append("\n");
+            sb.Append("  VestedUnits: ").Append(VestedUnits).Append("\n");
+            sb.Append("  VestingSchedule: ").Append(VestingSchedule).Append("\n");
             sb.Append("  TaxLots: ").Append(TaxLots).Append("\n");
             sb.Append("  AdditionalProperties: ").Append(AdditionalProperties).Append("\n");
             sb.Append("}\n");
@@ -206,6 +238,20 @@ namespace SnapTrade.Net.Model
                     this.CashEquivalent.Equals(input.CashEquivalent)
                 ) && 
                 (
+                    this.GrantedUnits == input.GrantedUnits ||
+                    this.GrantedUnits.Equals(input.GrantedUnits)
+                ) && 
+                (
+                    this.VestedUnits == input.VestedUnits ||
+                    this.VestedUnits.Equals(input.VestedUnits)
+                ) && 
+                (
+                    this.VestingSchedule == input.VestingSchedule ||
+                    this.VestingSchedule != null &&
+                    input.VestingSchedule != null &&
+                    this.VestingSchedule.SequenceEqual(input.VestingSchedule)
+                ) && 
+                (
                     this.TaxLots == input.TaxLots ||
                     this.TaxLots != null &&
                     input.TaxLots != null &&
@@ -244,6 +290,12 @@ namespace SnapTrade.Net.Model
                     hashCode = (hashCode * 59) + this.Currency.GetHashCode();
                 }
                 hashCode = (hashCode * 59) + this.CashEquivalent.GetHashCode();
+                hashCode = (hashCode * 59) + this.GrantedUnits.GetHashCode();
+                hashCode = (hashCode * 59) + this.VestedUnits.GetHashCode();
+                if (this.VestingSchedule != null)
+                {
+                    hashCode = (hashCode * 59) + this.VestingSchedule.GetHashCode();
+                }
                 if (this.TaxLots != null)
                 {
                     hashCode = (hashCode * 59) + this.TaxLots.GetHashCode();

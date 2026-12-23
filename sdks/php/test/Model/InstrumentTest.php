@@ -224,4 +224,31 @@ class InstrumentTest extends TestCase
         // TODO: implement
         $this->markTestIncomplete('Not implemented');
     }
+
+    /**
+     * Test attribute "grant_id"
+     */
+    public function testPropertyGrantId()
+    {
+        // TODO: implement
+        $this->markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test attribute "grant_date"
+     */
+    public function testPropertyGrantDate()
+    {
+        // TODO: implement
+        $this->markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test attribute "tax_qualification"
+     */
+    public function testPropertyTaxQualification()
+    {
+        // TODO: implement
+        $this->markTestIncomplete('Not implemented');
+    }
 }

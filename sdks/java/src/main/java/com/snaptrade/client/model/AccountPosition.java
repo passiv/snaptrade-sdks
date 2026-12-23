@@ -20,6 +20,7 @@ import com.google.gson.annotations.SerializedName;
 import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
 import com.snaptrade.client.model.TaxLot;
+import com.snaptrade.client.model.VestingScheduleEntry;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
@@ -79,6 +80,18 @@ public class AccountPosition {
   @SerializedName(SERIALIZED_NAME_CASH_EQUIVALENT)
   private Boolean cashEquivalent;
 
+  public static final String SERIALIZED_NAME_GRANTED_UNITS = "granted_units";
+  @SerializedName(SERIALIZED_NAME_GRANTED_UNITS)
+  private BigDecimal grantedUnits;
+
+  public static final String SERIALIZED_NAME_VESTED_UNITS = "vested_units";
+  @SerializedName(SERIALIZED_NAME_VESTED_UNITS)
+  private BigDecimal vestedUnits;
+
+  public static final String SERIALIZED_NAME_VESTING_SCHEDULE = "vesting_schedule";
+  @SerializedName(SERIALIZED_NAME_VESTING_SCHEDULE)
+  private List<VestingScheduleEntry> vestingSchedule = null;
+
   public static final String SERIALIZED_NAME_TAX_LOTS = "tax_lots";
   @SerializedName(SERIALIZED_NAME_TAX_LOTS)
   private List<TaxLot> taxLots = null;
@@ -125,11 +138,11 @@ public class AccountPosition {
   }
 
    /**
-   * The number of units held in the position. Positive numbers indicate long positions and negative numbers indicate short positions.
+   * The number of units held in the position. Positive numbers indicate long positions and negative numbers indicate short positions. For equity awards, the units still in the award, vested and unvested.
    * @return units
   **/
   @javax.annotation.Nullable
-  @ApiModelProperty(example = "10.5", value = "The number of units held in the position. Positive numbers indicate long positions and negative numbers indicate short positions.")
+  @ApiModelProperty(example = "10.5", value = "The number of units held in the position. Positive numbers indicate long positions and negative numbers indicate short positions. For equity awards, the units still in the award, vested and unvested.")
 
   public BigDecimal getUnits() {
     return units;
@@ -154,11 +167,11 @@ public class AccountPosition {
   }
 
    /**
-   * Last known market price _per share_. The freshness of this price depends on the brokerage. Some brokerages provide real-time prices, while others provide delayed prices. It is recommended that you rely on your own third-party market data provider for most up to date prices.
+   * Last known market price _per share_. The freshness of this price depends on the brokerage. Some brokerages provide real-time prices, while others provide delayed prices. It is recommended that you rely on your own third-party market data provider for most up to date prices. For equity awards, the value of one unit implied by the institution&#39;s own figures; for employee stock options and stock appreciation rights that is the intrinsic value of one option, not the share price.
    * @return price
   **/
   @javax.annotation.Nullable
-  @ApiModelProperty(example = "123.45", value = "Last known market price _per share_. The freshness of this price depends on the brokerage. Some brokerages provide real-time prices, while others provide delayed prices. It is recommended that you rely on your own third-party market data provider for most up to date prices.")
+  @ApiModelProperty(example = "123.45", value = "Last known market price _per share_. The freshness of this price depends on the brokerage. Some brokerages provide real-time prices, while others provide delayed prices. It is recommended that you rely on your own third-party market data provider for most up to date prices. For equity awards, the value of one unit implied by the institution's own figures; for employee stock options and stock appreciation rights that is the intrinsic value of one option, not the share price.")
 
   public BigDecimal getPrice() {
     return price;
@@ -260,6 +273,101 @@ public class AccountPosition {
   }
 
 
+  public AccountPosition grantedUnits(BigDecimal grantedUnits) {
+    
+    
+    
+    
+    this.grantedUnits = grantedUnits;
+    return this;
+  }
+
+   /**
+   * Equity award positions only. The original size of the grant, when the institution reports it.
+   * @return grantedUnits
+  **/
+  @javax.annotation.Nullable
+  @ApiModelProperty(example = "791", value = "Equity award positions only. The original size of the grant, when the institution reports it.")
+
+  public BigDecimal getGrantedUnits() {
+    return grantedUnits;
+  }
+
+
+  public void setGrantedUnits(BigDecimal grantedUnits) {
+    
+    
+    
+    this.grantedUnits = grantedUnits;
+  }
+
+
+  public AccountPosition vestedUnits(BigDecimal vestedUnits) {
+    
+    
+    
+    
+    this.vestedUnits = vestedUnits;
+    return this;
+  }
+
+   /**
+   * Equity award positions only. The part of &#x60;units&#x60; that has vested and is still in the award: shares awaiting delivery, or options and rights that can be exercised.
+   * @return vestedUnits
+  **/
+  @javax.annotation.Nullable
+  @ApiModelProperty(example = "264", value = "Equity award positions only. The part of `units` that has vested and is still in the award: shares awaiting delivery, or options and rights that can be exercised.")
+
+  public BigDecimal getVestedUnits() {
+    return vestedUnits;
+  }
+
+
+  public void setVestedUnits(BigDecimal vestedUnits) {
+    
+    
+    
+    this.vestedUnits = vestedUnits;
+  }
+
+
+  public AccountPosition vestingSchedule(List<VestingScheduleEntry> vestingSchedule) {
+    
+    
+    
+    
+    this.vestingSchedule = vestingSchedule;
+    return this;
+  }
+
+  public AccountPosition addVestingScheduleItem(VestingScheduleEntry vestingScheduleItem) {
+    if (this.vestingSchedule == null) {
+      this.vestingSchedule = new ArrayList<>();
+    }
+    this.vestingSchedule.add(vestingScheduleItem);
+    return this;
+  }
+
+   /**
+   * Equity award positions only. The award&#39;s vesting tranches or vesting rows, as the institution reports them.
+   * @return vestingSchedule
+  **/
+  @javax.annotation.Nullable
+  @ApiModelProperty(value = "Equity award positions only. The award's vesting tranches or vesting rows, as the institution reports them.")
+
+  public List<VestingScheduleEntry> getVestingSchedule() {
+    return vestingSchedule;
+  }
+
+
+  public void setVestingSchedule(List<VestingScheduleEntry> vestingSchedule) {
+    
+    
+    
+    this.vestingSchedule = vestingSchedule;
+  }
+
+
   public AccountPosition taxLots(List<TaxLot> taxLots) {
     
     
@@ -357,6 +465,9 @@ public class AccountPosition {
         Objects.equals(this.costBasis, accountPosition.costBasis) &&
         Objects.equals(this.currency, accountPosition.currency) &&
         Objects.equals(this.cashEquivalent, accountPosition.cashEquivalent) &&
+        Objects.equals(this.grantedUnits, accountPosition.grantedUnits) &&
+        Objects.equals(this.vestedUnits, accountPosition.vestedUnits) &&
+        Objects.equals(this.vestingSchedule, accountPosition.vestingSchedule) &&
         Objects.equals(this.taxLots, accountPosition.taxLots)&&
         Objects.equals(this.additionalProperties, accountPosition.additionalProperties);
   }
@@ -367,7 +478,7 @@ public class AccountPosition {
 
   @Override
   public int hashCode() {
-    return Objects.hash(instrument, units, price, costBasis, currency, cashEquivalent, taxLots, additionalProperties);
+    return Objects.hash(instrument, units, price, costBasis, currency, cashEquivalent, grantedUnits, vestedUnits, vestingSchedule, taxLots, additionalProperties);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -387,6 +498,9 @@ public class AccountPosition {
     sb.append("    costBasis: ").append(toIndentedString(costBasis)).append("\n");
     sb.append("    currency: ").append(toIndentedString(currency)).append("\n");
     sb.append("    cashEquivalent: ").append(toIndentedString(cashEquivalent)).append("\n");
+    sb.append("    grantedUnits: ").append(toIndentedString(grantedUnits)).append("\n");
+    sb.append("    vestedUnits: ").append(toIndentedString(vestedUnits)).append("\n");
+    sb.append("    vestingSchedule: ").append(toIndentedString(vestingSchedule)).append("\n");
     sb.append("    taxLots: ").append(toIndentedString(taxLots)).append("\n");
     sb.append("    additionalProperties: ").append(toIndentedString(additionalProperties)).append("\n");
     sb.append("}");
@@ -418,6 +532,9 @@ public class AccountPosition {
     openapiFields.add("cost_basis");
     openapiFields.add("currency");
     openapiFields.add("cash_equivalent");
+    openapiFields.add("granted_units");
+    openapiFields.add("vested_units");
+    openapiFields.add("vesting_schedule");
     openapiFields.add("tax_lots");
 
     // a set of required properties/fields (JSON key names)
@@ -455,6 +572,26 @@ public class AccountPosition {
       }
       if (!jsonObj.get("currency").isJsonNull() && (jsonObj.get("currency") != null && !jsonObj.get("currency").isJsonNull()) && !jsonObj.get("currency").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format("Expected the field `currency` to be a primitive type in the JSON string but got `%s`", jsonObj.get("currency").toString()));
+      }
+      if ((jsonObj.get("granted_units") != null && !jsonObj.get("granted_units").isJsonNull()) && !jsonObj.get("granted_units").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format("Expected the field `granted_units` to be a primitive type in the JSON string but got `%s`", jsonObj.get("granted_units").toString()));
+      }
+      if ((jsonObj.get("vested_units") != null && !jsonObj.get("vested_units").isJsonNull()) && !jsonObj.get("vested_units").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format("Expected the field `vested_units` to be a primitive type in the JSON string but got `%s`", jsonObj.get("vested_units").toString()));
+      }
+      if (jsonObj.get("vesting_schedule") != null && !jsonObj.get("vesting_schedule").isJsonNull()) {
+        JsonArray jsonArrayvestingSchedule = jsonObj.getAsJsonArray("vesting_schedule");
+        if (jsonArrayvestingSchedule != null) {
+          // ensure the json data is an array
+          if (!jsonObj.get("vesting_schedule").isJsonArray()) {
+            throw new IllegalArgumentException(String.format("Expected the field `vesting_schedule` to be an array in the JSON string but got `%s`", jsonObj.get("vesting_schedule").toString()));
+          }
+
+          // validate the optional field `vesting_schedule` (array)
+          for (int i = 0; i < jsonArrayvestingSchedule.size(); i++) {
+            VestingScheduleEntry.validateJsonObject(jsonArrayvestingSchedule.get(i).getAsJsonObject());
+          };
+        }
       }
       if (jsonObj.get("tax_lots") != null && !jsonObj.get("tax_lots").isJsonNull()) {
         JsonArray jsonArraytaxLots = jsonObj.getAsJsonArray("tax_lots");

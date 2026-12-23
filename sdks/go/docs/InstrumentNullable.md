@@ -4,29 +4,32 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Kind** | **string** | Type of security instrument. | 
-**Id** | **string** | Unique identifier for the instrument. | 
-**Symbol** | **string** | The formatted symbol for the index. | 
-**RawSymbol** | **string** | The raw symbol without any exchange suffix. | 
+**Kind** | **string** | Type of instrument. | 
+**Id** | **string** | Unique identifier for the award. It belongs to one account and stays the same across syncs. The exception is awards the institution does not tell apart (same type, symbol, grant date and grant ID), where an ID can change when one of them is removed. | 
+**Symbol** | **string** | The formatted trading symbol of the underlying security. Omitted when the award is not tied to a security SnapTrade recognizes, such as a cash-settled or private-company plan. | 
+**RawSymbol** | **string** | The ticker or plan code the institution reports for the award. | 
 **Description** | Pointer to **NullableString** | Human-readable description of the index. | [optional] 
-**Currency** | Pointer to **NullableString** | ISO-4217 currency code the index is quoted in. | [optional] 
+**Currency** | Pointer to **string** | ISO-4217 currency code for the award. | [optional] 
 **Exchange** | Pointer to **NullableString** | Exchange MIC code or exchange code for the security. | [optional] 
 **FigiInstrument** | Pointer to [**NullableFigiInstrumentNullable**](FigiInstrumentNullable.md) |  | [optional] 
 **OptionType** | **string** | Whether the contract is a call or put. | 
-**StrikePrice** | **float64** | Strike price for the option contract. | 
-**ExpirationDate** | **string** | Expiration date of the option contract. | 
+**StrikePrice** | **float64** | Price at which the award can be exercised. Omitted when the institution does not report it. | 
+**ExpirationDate** | **string** | Date the award expires. Omitted when the institution does not report it. | 
 **Multiplier** | **NullableFloat64** | Notional multiplier for the option contract. | 
-**Underlying** | [**FutureInstrument**](FutureInstrument.md) |  | 
+**Underlying** | [**UnderlyingOptionInstrument**](UnderlyingOptionInstrument.md) |  | 
 **RootSymbol** | **string** | Root symbol for the future contract. | 
 **ExpirationCode** | **string** | Exchange expiration code for the contract. | 
 **UnderlyingInstrument** | [**UnderlyingTokenizedAssetInstrument**](UnderlyingTokenizedAssetInstrument.md) |  | 
 **Code** | **string** | ISO-4217 code of the currency. | 
+**GrantId** | Pointer to **string** | The institution&#39;s identifier for the grant. It is not always unique within an account. | [optional] 
+**GrantDate** | Pointer to **string** | Date the award was granted. | [optional] 
+**TaxQualification** | Pointer to **string** | US tax treatment of the option. Omitted when the institution does not report it. | [optional] 
 
 ## Methods
 
 ### NewInstrumentNullable
 
-`func NewInstrumentNullable(kind string, id string, symbol string, rawSymbol string, optionType string, strikePrice float64, expirationDate string, multiplier NullableFloat64, underlying FutureInstrument, rootSymbol string, expirationCode string, underlyingInstrument UnderlyingTokenizedAssetInstrument, code string, ) *InstrumentNullable`
+`func NewInstrumentNullable(kind string, id string, symbol string, rawSymbol string, optionType string, strikePrice float64, expirationDate string, multiplier NullableFloat64, underlying UnderlyingOptionInstrument, rootSymbol string, expirationCode string, underlyingInstrument UnderlyingTokenizedAssetInstrument, code string, ) *InstrumentNullable`
 
 NewInstrumentNullable instantiates a new InstrumentNullable object
 This constructor will assign default values to properties that have it defined,
@@ -181,16 +184,6 @@ SetCurrency sets Currency field to given value.
 
 HasCurrency returns a boolean if a field has been set.
 
-### SetCurrencyNil
-
-`func (o *InstrumentNullable) SetCurrencyNil(b bool)`
-
- SetCurrencyNil sets the value for Currency to be an explicit nil
-
-### UnsetCurrency
-`func (o *InstrumentNullable) UnsetCurrency()`
-
-UnsetCurrency ensures that no value is present for Currency, not even an explicit nil
 ### GetExchange
 
 `func (o *InstrumentNullable) GetExchange() string`
@@ -353,20 +346,20 @@ SetMultiplier sets Multiplier field to given value.
 UnsetMultiplier ensures that no value is present for Multiplier, not even an explicit nil
 ### GetUnderlying
 
-`func (o *InstrumentNullable) GetUnderlying() FutureInstrument`
+`func (o *InstrumentNullable) GetUnderlying() UnderlyingOptionInstrument`
 
 GetUnderlying returns the Underlying field if non-nil, zero value otherwise.
 
 ### GetUnderlyingOk
 
-`func (o *InstrumentNullable) GetUnderlyingOk() (*FutureInstrument, bool)`
+`func (o *InstrumentNullable) GetUnderlyingOk() (*UnderlyingOptionInstrument, bool)`
 
 GetUnderlyingOk returns a tuple with the Underlying field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetUnderlying
 
-`func (o *InstrumentNullable) SetUnderlying(v FutureInstrument)`
+`func (o *InstrumentNullable) SetUnderlying(v UnderlyingOptionInstrument)`
 
 SetUnderlying sets Underlying field to given value.
 
@@ -450,6 +443,81 @@ and a boolean to check if the value has been set.
 
 SetCode sets Code field to given value.
 
+
+### GetGrantId
+
+`func (o *InstrumentNullable) GetGrantId() string`
+
+GetGrantId returns the GrantId field if non-nil, zero value otherwise.
+
+### GetGrantIdOk
+
+`func (o *InstrumentNullable) GetGrantIdOk() (*string, bool)`
+
+GetGrantIdOk returns a tuple with the GrantId field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetGrantId
+
+`func (o *InstrumentNullable) SetGrantId(v string)`
+
+SetGrantId sets GrantId field to given value.
+
+### HasGrantId
+
+`func (o *InstrumentNullable) HasGrantId() bool`
+
+HasGrantId returns a boolean if a field has been set.
+
+### GetGrantDate
+
+`func (o *InstrumentNullable) GetGrantDate() string`
+
+GetGrantDate returns the GrantDate field if non-nil, zero value otherwise.
+
+### GetGrantDateOk
+
+`func (o *InstrumentNullable) GetGrantDateOk() (*string, bool)`
+
+GetGrantDateOk returns a tuple with the GrantDate field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetGrantDate
+
+`func (o *InstrumentNullable) SetGrantDate(v string)`
+
+SetGrantDate sets GrantDate field to given value.
+
+### HasGrantDate
+
+`func (o *InstrumentNullable) HasGrantDate() bool`
+
+HasGrantDate returns a boolean if a field has been set.
+
+### GetTaxQualification
+
+`func (o *InstrumentNullable) GetTaxQualification() string`
+
+GetTaxQualification returns the TaxQualification field if non-nil, zero value otherwise.
+
+### GetTaxQualificationOk
+
+`func (o *InstrumentNullable) GetTaxQualificationOk() (*string, bool)`
+
+GetTaxQualificationOk returns a tuple with the TaxQualification field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetTaxQualification
+
+`func (o *InstrumentNullable) SetTaxQualification(v string)`
+
+SetTaxQualification sets TaxQualification field to given value.
+
+### HasTaxQualification
+
+`func (o *InstrumentNullable) HasTaxQualification() bool`
+
+HasTaxQualification returns a boolean if a field has been set.
 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

@@ -5,11 +5,14 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Instrument** | [**Instrument**](Instrument.md) |  | 
-**Units** | Pointer to **NullableFloat64** | The number of units held in the position. Positive numbers indicate long positions and negative numbers indicate short positions. | [optional] 
-**Price** | Pointer to **NullableFloat64** | Last known market price _per share_. The freshness of this price depends on the brokerage. Some brokerages provide real-time prices, while others provide delayed prices. It is recommended that you rely on your own third-party market data provider for most up to date prices. | [optional] 
+**Units** | Pointer to **NullableFloat64** | The number of units held in the position. Positive numbers indicate long positions and negative numbers indicate short positions. For equity awards, the units still in the award, vested and unvested. | [optional] 
+**Price** | Pointer to **NullableFloat64** | Last known market price _per share_. The freshness of this price depends on the brokerage. Some brokerages provide real-time prices, while others provide delayed prices. It is recommended that you rely on your own third-party market data provider for most up to date prices. For equity awards, the value of one unit implied by the institution&#39;s own figures; for employee stock options and stock appreciation rights that is the intrinsic value of one option, not the share price. | [optional] 
 **CostBasis** | Pointer to **NullableFloat64** | Book price or average purchase price for the position. For options, this is per-share. | [optional] 
 **Currency** | Pointer to **NullableString** | ISO-4217 currency code for the position &#x60;price&#x60; and &#x60;cost_basis&#x60;. | [optional] 
 **CashEquivalent** | Pointer to **bool** | Present for mutual fund positions and for other instrument kinds when true. A true value means the position is also counted in cash balance or buying power. | [optional] 
+**GrantedUnits** | Pointer to **float64** | Equity award positions only. The original size of the grant, when the institution reports it. | [optional] 
+**VestedUnits** | Pointer to **float64** | Equity award positions only. The part of &#x60;units&#x60; that has vested and is still in the award: shares awaiting delivery, or options and rights that can be exercised. | [optional] 
+**VestingSchedule** | Pointer to [**[]VestingScheduleEntry**](VestingScheduleEntry.md) | Equity award positions only. The award&#39;s vesting tranches or vesting rows, as the institution reports them. | [optional] 
 **TaxLots** | Pointer to [**[]TaxLot**](TaxLot.md) | List of tax lots for the given position. Disabled by default; enable via the Customer Dashboard Add-ons page. When enabled, this field is included for security positions (&#x60;stock&#x60;, &#x60;preferred_stock&#x60;, &#x60;adr&#x60;, &#x60;etf&#x60;, &#x60;mutualfund&#x60;, &#x60;cef&#x60;, &#x60;crypto&#x60;, &#x60;bond&#x60;, and &#x60;other&#x60;). For these positions, an empty list means no tax lot data is available. Availability varies by brokerage and position. This field is omitted for options, futures, future options, CFDs, tokenized assets, and cash, or when the feature is disabled. | [optional] 
 
 ## Methods
@@ -215,6 +218,81 @@ SetCashEquivalent sets CashEquivalent field to given value.
 `func (o *AccountPosition) HasCashEquivalent() bool`
 
 HasCashEquivalent returns a boolean if a field has been set.
+
+### GetGrantedUnits
+
+`func (o *AccountPosition) GetGrantedUnits() float64`
+
+GetGrantedUnits returns the GrantedUnits field if non-nil, zero value otherwise.
+
+### GetGrantedUnitsOk
+
+`func (o *AccountPosition) GetGrantedUnitsOk() (*float64, bool)`
+
+GetGrantedUnitsOk returns a tuple with the GrantedUnits field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetGrantedUnits
+
+`func (o *AccountPosition) SetGrantedUnits(v float64)`
+
+SetGrantedUnits sets GrantedUnits field to given value.
+
+### HasGrantedUnits
+
+`func (o *AccountPosition) HasGrantedUnits() bool`
+
+HasGrantedUnits returns a boolean if a field has been set.
+
+### GetVestedUnits
+
+`func (o *AccountPosition) GetVestedUnits() float64`
+
+GetVestedUnits returns the VestedUnits field if non-nil, zero value otherwise.
+
+### GetVestedUnitsOk
+
+`func (o *AccountPosition) GetVestedUnitsOk() (*float64, bool)`
+
+GetVestedUnitsOk returns a tuple with the VestedUnits field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetVestedUnits
+
+`func (o *AccountPosition) SetVestedUnits(v float64)`
+
+SetVestedUnits sets VestedUnits field to given value.
+
+### HasVestedUnits
+
+`func (o *AccountPosition) HasVestedUnits() bool`
+
+HasVestedUnits returns a boolean if a field has been set.
+
+### GetVestingSchedule
+
+`func (o *AccountPosition) GetVestingSchedule() []VestingScheduleEntry`
+
+GetVestingSchedule returns the VestingSchedule field if non-nil, zero value otherwise.
+
+### GetVestingScheduleOk
+
+`func (o *AccountPosition) GetVestingScheduleOk() (*[]VestingScheduleEntry, bool)`
+
+GetVestingScheduleOk returns a tuple with the VestingSchedule field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetVestingSchedule
+
+`func (o *AccountPosition) SetVestingSchedule(v []VestingScheduleEntry)`
+
+SetVestingSchedule sets VestingSchedule field to given value.
+
+### HasVestingSchedule
+
+`func (o *AccountPosition) HasVestingSchedule() bool`
+
+HasVestingSchedule returns a boolean if a field has been set.
 
 ### GetTaxLots
 

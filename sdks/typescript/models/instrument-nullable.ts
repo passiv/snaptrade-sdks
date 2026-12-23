@@ -72,6 +72,8 @@ import { CashInstrument } from './cash-instrument';
 import { CefInstrument } from './cef-instrument';
 import { CfdInstrument } from './cfd-instrument';
 import { CryptoInstrument } from './crypto-instrument';
+import { EmployeeStockOptionInstrument } from './employee-stock-option-instrument';
+import { EquityAwardInstrument } from './equity-award-instrument';
 import { EtfInstrument } from './etf-instrument';
 import { FigiInstrumentNullable } from './figi-instrument-nullable';
 import { FutureInstrument } from './future-instrument';
@@ -80,15 +82,20 @@ import { IndexInstrument } from './index-instrument';
 import { MutualFundInstrument } from './mutual-fund-instrument';
 import { OptionInstrument } from './option-instrument';
 import { OtherInstrument } from './other-instrument';
+import { PerformanceAwardInstrument } from './performance-award-instrument';
 import { PreferredStockInstrument } from './preferred-stock-instrument';
+import { RestrictedStockAwardInstrument } from './restricted-stock-award-instrument';
+import { RestrictedStockUnitInstrument } from './restricted-stock-unit-instrument';
+import { StockAppreciationRightInstrument } from './stock-appreciation-right-instrument';
 import { StockInstrument } from './stock-instrument';
 import { TokenizedAssetInstrument } from './tokenized-asset-instrument';
+import { UnderlyingOptionInstrument } from './underlying-option-instrument';
 import { UnderlyingTokenizedAssetInstrument } from './underlying-tokenized-asset-instrument';
 
 /**
  * @type InstrumentNullable
  * Instrument metadata for a V2 position. Use `kind` to determine which schema is present.
  */
-export type InstrumentNullable = { kind: 'adr' } & AdrInstrument | { kind: 'bond' } & OtherInstrument | { kind: 'cash' } & CashInstrument | { kind: 'cef' } & CefInstrument | { kind: 'cfd' } & CfdInstrument | { kind: 'crypto' } & CryptoInstrument | { kind: 'etf' } & EtfInstrument | { kind: 'future' } & FutureInstrument | { kind: 'future_option' } & FutureOptionInstrument | { kind: 'index' } & IndexInstrument | { kind: 'mutualfund' } & MutualFundInstrument | { kind: 'option' } & OptionInstrument | { kind: 'other' } & OtherInstrument | { kind: 'preferred_stock' } & PreferredStockInstrument | { kind: 'stock' } & StockInstrument | { kind: 'tokenized_asset' } & TokenizedAssetInstrument;
+export type InstrumentNullable = { kind: 'adr' } & AdrInstrument | { kind: 'bond' } & OtherInstrument | { kind: 'cash' } & CashInstrument | { kind: 'cef' } & CefInstrument | { kind: 'cfd' } & CfdInstrument | { kind: 'crypto' } & CryptoInstrument | { kind: 'employee_stock_option' } & EmployeeStockOptionInstrument | { kind: 'equity_award' } & EquityAwardInstrument | { kind: 'etf' } & EtfInstrument | { kind: 'future' } & FutureInstrument | { kind: 'future_option' } & FutureOptionInstrument | { kind: 'index' } & IndexInstrument | { kind: 'mutualfund' } & MutualFundInstrument | { kind: 'option' } & OptionInstrument | { kind: 'other' } & OtherInstrument | { kind: 'performance_award' } & PerformanceAwardInstrument | { kind: 'preferred_stock' } & PreferredStockInstrument | { kind: 'restricted_stock_award' } & RestrictedStockAwardInstrument | { kind: 'restricted_stock_unit' } & RestrictedStockUnitInstrument | { kind: 'stock' } & StockInstrument | { kind: 'stock_appreciation_right' } & StockAppreciationRightInstrument | { kind: 'tokenized_asset' } & TokenizedAssetInstrument;
 
 

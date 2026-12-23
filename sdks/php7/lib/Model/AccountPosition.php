@@ -57,6 +57,9 @@ class AccountPosition implements ModelInterface, ArrayAccess, \JsonSerializable
         'cost_basis' => 'float',
         'currency' => 'string',
         'cash_equivalent' => 'bool',
+        'granted_units' => 'float',
+        'vested_units' => 'float',
+        'vesting_schedule' => '\SnapTrade\Model\VestingScheduleEntry[]',
         'tax_lots' => '\SnapTrade\Model\TaxLot[]'
     ];
 
@@ -74,6 +77,9 @@ class AccountPosition implements ModelInterface, ArrayAccess, \JsonSerializable
         'cost_basis' => 'decimal',
         'currency' => null,
         'cash_equivalent' => null,
+        'granted_units' => 'decimal',
+        'vested_units' => 'decimal',
+        'vesting_schedule' => null,
         'tax_lots' => null
     ];
 
@@ -89,6 +95,9 @@ class AccountPosition implements ModelInterface, ArrayAccess, \JsonSerializable
 		'cost_basis' => true,
 		'currency' => true,
 		'cash_equivalent' => false,
+		'granted_units' => false,
+		'vested_units' => false,
+		'vesting_schedule' => false,
 		'tax_lots' => false
     ];
 
@@ -184,6 +193,9 @@ class AccountPosition implements ModelInterface, ArrayAccess, \JsonSerializable
         'cost_basis' => 'cost_basis',
         'currency' => 'currency',
         'cash_equivalent' => 'cash_equivalent',
+        'granted_units' => 'granted_units',
+        'vested_units' => 'vested_units',
+        'vesting_schedule' => 'vesting_schedule',
         'tax_lots' => 'tax_lots'
     ];
 
@@ -199,6 +211,9 @@ class AccountPosition implements ModelInterface, ArrayAccess, \JsonSerializable
         'cost_basis' => 'setCostBasis',
         'currency' => 'setCurrency',
         'cash_equivalent' => 'setCashEquivalent',
+        'granted_units' => 'setGrantedUnits',
+        'vested_units' => 'setVestedUnits',
+        'vesting_schedule' => 'setVestingSchedule',
         'tax_lots' => 'setTaxLots'
     ];
 
@@ -214,6 +229,9 @@ class AccountPosition implements ModelInterface, ArrayAccess, \JsonSerializable
         'cost_basis' => 'getCostBasis',
         'currency' => 'getCurrency',
         'cash_equivalent' => 'getCashEquivalent',
+        'granted_units' => 'getGrantedUnits',
+        'vested_units' => 'getVestedUnits',
+        'vesting_schedule' => 'getVestingSchedule',
         'tax_lots' => 'getTaxLots'
     ];
 
@@ -280,6 +298,9 @@ class AccountPosition implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('cost_basis', $data ?? [], null);
         $this->setIfExists('currency', $data ?? [], null);
         $this->setIfExists('cash_equivalent', $data ?? [], null);
+        $this->setIfExists('granted_units', $data ?? [], null);
+        $this->setIfExists('vested_units', $data ?? [], null);
+        $this->setIfExists('vesting_schedule', $data ?? [], null);
         $this->setIfExists('tax_lots', $data ?? [], null);
     }
 
@@ -370,7 +391,7 @@ class AccountPosition implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets units
      *
-     * @param float|null $units The number of units held in the position. Positive numbers indicate long positions and negative numbers indicate short positions.
+     * @param float|null $units The number of units held in the position. Positive numbers indicate long positions and negative numbers indicate short positions. For equity awards, the units still in the award, vested and unvested.
      *
      * @return self
      */
@@ -406,7 +427,7 @@ class AccountPosition implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets price
      *
-     * @param float|null $price Last known market price _per share_. The freshness of this price depends on the brokerage. Some brokerages provide real-time prices, while others provide delayed prices. It is recommended that you rely on your own third-party market data provider for most up to date prices.
+     * @param float|null $price Last known market price _per share_. The freshness of this price depends on the brokerage. Some brokerages provide real-time prices, while others provide delayed prices. It is recommended that you rely on your own third-party market data provider for most up to date prices. For equity awards, the value of one unit implied by the institution's own figures; for employee stock options and stock appreciation rights that is the intrinsic value of one option, not the share price.
      *
      * @return self
      */
@@ -526,6 +547,93 @@ class AccountPosition implements ModelInterface, ArrayAccess, \JsonSerializable
         }
 
         $this->container['cash_equivalent'] = $cash_equivalent;
+
+        return $this;
+    }
+
+    /**
+     * Gets granted_units
+     *
+     * @return float|null
+     */
+    public function getGrantedUnits()
+    {
+        return $this->container['granted_units'];
+    }
+
+    /**
+     * Sets granted_units
+     *
+     * @param float|null $granted_units Equity award positions only. The original size of the grant, when the institution reports it.
+     *
+     * @return self
+     */
+    public function setGrantedUnits($granted_units)
+    {
+
+        if (is_null($granted_units)) {
+            throw new \InvalidArgumentException('non-nullable granted_units cannot be null');
+        }
+
+        $this->container['granted_units'] = $granted_units;
+
+        return $this;
+    }
+
+    /**
+     * Gets vested_units
+     *
+     * @return float|null
+     */
+    public function getVestedUnits()
+    {
+        return $this->container['vested_units'];
+    }
+
+    /**
+     * Sets vested_units
+     *
+     * @param float|null $vested_units Equity award positions only. The part of `units` that has vested and is still in the award: shares awaiting delivery, or options and rights that can be exercised.
+     *
+     * @return self
+     */
+    public function setVestedUnits($vested_units)
+    {
+
+        if (is_null($vested_units)) {
+            throw new \InvalidArgumentException('non-nullable vested_units cannot be null');
+        }
+
+        $this->container['vested_units'] = $vested_units;
+
+        return $this;
+    }
+
+    /**
+     * Gets vesting_schedule
+     *
+     * @return \SnapTrade\Model\VestingScheduleEntry[]|null
+     */
+    public function getVestingSchedule()
+    {
+        return $this->container['vesting_schedule'];
+    }
+
+    /**
+     * Sets vesting_schedule
+     *
+     * @param \SnapTrade\Model\VestingScheduleEntry[]|null $vesting_schedule Equity award positions only. The award's vesting tranches or vesting rows, as the institution reports them.
+     *
+     * @return self
+     */
+    public function setVestingSchedule($vesting_schedule)
+    {
+
+        if (is_null($vesting_schedule)) {
+            throw new \InvalidArgumentException('non-nullable vesting_schedule cannot be null');
+        }
+
+        $this->container['vesting_schedule'] = $vesting_schedule;
 
         return $this;
     }

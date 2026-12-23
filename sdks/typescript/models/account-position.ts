@@ -69,6 +69,7 @@ import type * as buffer from "buffer"
 
 import { Instrument } from './instrument';
 import { TaxLot } from './tax-lot';
+import { VestingScheduleEntry } from './vesting-schedule-entry';
 
 /**
  * Describes a single position.
@@ -85,13 +86,13 @@ export interface AccountPosition {
      */
     'instrument': Instrument;
     /**
-     * The number of units held in the position. Positive numbers indicate long positions and negative numbers indicate short positions.
+     * The number of units held in the position. Positive numbers indicate long positions and negative numbers indicate short positions. For equity awards, the units still in the award, vested and unvested.
      * @type {string}
      * @memberof AccountPosition
      */
     'units'?: string | null;
     /**
-     * Last known market price _per share_. The freshness of this price depends on the brokerage. Some brokerages provide real-time prices, while others provide delayed prices. It is recommended that you rely on your own third-party market data provider for most up to date prices.
+     * Last known market price _per share_. The freshness of this price depends on the brokerage. Some brokerages provide real-time prices, while others provide delayed prices. It is recommended that you rely on your own third-party market data provider for most up to date prices. For equity awards, the value of one unit implied by the institution\'s own figures; for employee stock options and stock appreciation rights that is the intrinsic value of one option, not the share price.
      * @type {string}
      * @memberof AccountPosition
      */
@@ -114,6 +115,24 @@ export interface AccountPosition {
      * @memberof AccountPosition
      */
     'cash_equivalent'?: boolean;
+    /**
+     * Equity award positions only. The original size of the grant, when the institution reports it.
+     * @type {string}
+     * @memberof AccountPosition
+     */
+    'granted_units'?: string;
+    /**
+     * Equity award positions only. The part of `units` that has vested and is still in the award: shares awaiting delivery, or options and rights that can be exercised.
+     * @type {string}
+     * @memberof AccountPosition
+     */
+    'vested_units'?: string;
+    /**
+     * Equity award positions only. The award\'s vesting tranches or vesting rows, as the institution reports them.
+     * @type {Array<VestingScheduleEntry>}
+     * @memberof AccountPosition
+     */
+    'vesting_schedule'?: Array<VestingScheduleEntry>;
     /**
      * List of tax lots for the given position. Disabled by default; enable via the Customer Dashboard Add-ons page. When enabled, this field is included for security positions (`stock`, `preferred_stock`, `adr`, `etf`, `mutualfund`, `cef`, `crypto`, `bond`, and `other`). For these positions, an empty list means no tax lot data is available. Availability varies by brokerage and position. This field is omitted for options, futures, future options, CFDs, tokenized assets, and cash, or when the feature is disabled.
      * @type {Array<TaxLot>}
