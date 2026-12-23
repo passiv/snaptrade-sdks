@@ -314,7 +314,7 @@ generators:
         - pnpm typecheck
         - pnpm test
         - pnpm build
-    version: 13.5.6
+    version: 13.5.7
     outputDirectory: sdks/typescript
     clientState:
       - consumerKey
