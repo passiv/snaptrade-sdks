@@ -10925,7 +10925,12 @@ components:
                 `CONNECTION_LOCK`, `BROKERAGE_MAINTENANCE`, `MOBILE_VERIFICATION_NOT_SUPPORTED`,
                 `BROKERAGE_SERVER_EXCEPTION`, `BROKERAGE_ACCOUNT_LOCKED`, `BROKERAGE_ACCOUNT_NOT_SUPPORTED`,
                 `BROKERAGE_RATE_LIMIT`, `BROKERAGE_SCRAPER_TIMEOUT`, `BROKERAGE_CAPTCHA_FAIL`,
-                `BROKERAGE_BOT_DETECTION`, `USER_INTERVENTION_REQUIRED`, `MFA_NOT_SUPPORTED`.
+                `BROKERAGE_BOT_DETECTION`, `USER_INTERVENTION_REQUIRED`, `MFA_NOT_SUPPORTED`, `ABANDONED`.
+
+
+                `ABANDONED` means the user started connecting and then left the Connection Portal, or did not
+                finish within a few minutes. It is not final: if the user finishes later, another
+                `CONNECTION_ATTEMPTED` webhook with the same `details.sessionId` carries the actual result.
               type: string
               example: SUCCESS
             brokerageAuthorizationId:
