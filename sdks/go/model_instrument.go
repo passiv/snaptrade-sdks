@@ -23,6 +23,8 @@ type Instrument struct {
 	CefInstrument *CefInstrument
 	CfdInstrument *CfdInstrument
 	CryptoInstrument *CryptoInstrument
+	EmployeeStockOptionInstrument *EmployeeStockOptionInstrument
+	EquityAwardInstrument *EquityAwardInstrument
 	EtfInstrument *EtfInstrument
 	FutureInstrument *FutureInstrument
 	FutureOptionInstrument *FutureOptionInstrument
@@ -30,7 +32,11 @@ type Instrument struct {
 	MutualFundInstrument *MutualFundInstrument
 	OptionInstrument *OptionInstrument
 	OtherInstrument *OtherInstrument
+	PerformanceAwardInstrument *PerformanceAwardInstrument
 	PreferredStockInstrument *PreferredStockInstrument
+	RestrictedStockAwardInstrument *RestrictedStockAwardInstrument
+	RestrictedStockUnitInstrument *RestrictedStockUnitInstrument
+	StockAppreciationRightInstrument *StockAppreciationRightInstrument
 	StockInstrument *StockInstrument
 	TokenizedAssetInstrument *TokenizedAssetInstrument
 }
@@ -67,6 +73,20 @@ func CfdInstrumentAsInstrument(v *CfdInstrument) Instrument {
 func CryptoInstrumentAsInstrument(v *CryptoInstrument) Instrument {
 	return Instrument{
 		CryptoInstrument: v,
+	}
+}
+
+// EmployeeStockOptionInstrumentAsInstrument is a convenience function that returns EmployeeStockOptionInstrument wrapped in Instrument
+func EmployeeStockOptionInstrumentAsInstrument(v *EmployeeStockOptionInstrument) Instrument {
+	return Instrument{
+		EmployeeStockOptionInstrument: v,
+	}
+}
+
+// EquityAwardInstrumentAsInstrument is a convenience function that returns EquityAwardInstrument wrapped in Instrument
+func EquityAwardInstrumentAsInstrument(v *EquityAwardInstrument) Instrument {
+	return Instrument{
+		EquityAwardInstrument: v,
 	}
 }
 
@@ -119,10 +139,38 @@ func OtherInstrumentAsInstrument(v *OtherInstrument) Instrument {
 	}
 }
 
+// PerformanceAwardInstrumentAsInstrument is a convenience function that returns PerformanceAwardInstrument wrapped in Instrument
+func PerformanceAwardInstrumentAsInstrument(v *PerformanceAwardInstrument) Instrument {
+	return Instrument{
+		PerformanceAwardInstrument: v,
+	}
+}
+
 // PreferredStockInstrumentAsInstrument is a convenience function that returns PreferredStockInstrument wrapped in Instrument
 func PreferredStockInstrumentAsInstrument(v *PreferredStockInstrument) Instrument {
 	return Instrument{
 		PreferredStockInstrument: v,
+	}
+}
+
+// RestrictedStockAwardInstrumentAsInstrument is a convenience function that returns RestrictedStockAwardInstrument wrapped in Instrument
+func RestrictedStockAwardInstrumentAsInstrument(v *RestrictedStockAwardInstrument) Instrument {
+	return Instrument{
+		RestrictedStockAwardInstrument: v,
+	}
+}
+
+// RestrictedStockUnitInstrumentAsInstrument is a convenience function that returns RestrictedStockUnitInstrument wrapped in Instrument
+func RestrictedStockUnitInstrumentAsInstrument(v *RestrictedStockUnitInstrument) Instrument {
+	return Instrument{
+		RestrictedStockUnitInstrument: v,
+	}
+}
+
+// StockAppreciationRightInstrumentAsInstrument is a convenience function that returns StockAppreciationRightInstrument wrapped in Instrument
+func StockAppreciationRightInstrumentAsInstrument(v *StockAppreciationRightInstrument) Instrument {
+	return Instrument{
+		StockAppreciationRightInstrument: v,
 	}
 }
 
@@ -201,6 +249,18 @@ func (dst *Instrument) UnmarshalJSON(data []byte) error {
 			return fmt.Errorf("failed to unmarshal Instrument as CryptoInstrument: %w", err)
 		}
 		dst.CryptoInstrument = &value
+	case "employee_stock_option":
+		var value EmployeeStockOptionInstrument
+		if err := json.Unmarshal(data, &value); err != nil {
+			return fmt.Errorf("failed to unmarshal Instrument as EmployeeStockOptionInstrument: %w", err)
+		}
+		dst.EmployeeStockOptionInstrument = &value
+	case "equity_award":
+		var value EquityAwardInstrument
+		if err := json.Unmarshal(data, &value); err != nil {
+			return fmt.Errorf("failed to unmarshal Instrument as EquityAwardInstrument: %w", err)
+		}
+		dst.EquityAwardInstrument = &value
 	case "etf":
 		var value EtfInstrument
 		if err := json.Unmarshal(data, &value); err != nil {
@@ -243,18 +303,42 @@ func (dst *Instrument) UnmarshalJSON(data []byte) error {
 			return fmt.Errorf("failed to unmarshal Instrument as OtherInstrument: %w", err)
 		}
 		dst.OtherInstrument = &value
+	case "performance_award":
+		var value PerformanceAwardInstrument
+		if err := json.Unmarshal(data, &value); err != nil {
+			return fmt.Errorf("failed to unmarshal Instrument as PerformanceAwardInstrument: %w", err)
+		}
+		dst.PerformanceAwardInstrument = &value
 	case "preferred_stock":
 		var value PreferredStockInstrument
 		if err := json.Unmarshal(data, &value); err != nil {
 			return fmt.Errorf("failed to unmarshal Instrument as PreferredStockInstrument: %w", err)
 		}
 		dst.PreferredStockInstrument = &value
+	case "restricted_stock_award":
+		var value RestrictedStockAwardInstrument
+		if err := json.Unmarshal(data, &value); err != nil {
+			return fmt.Errorf("failed to unmarshal Instrument as RestrictedStockAwardInstrument: %w", err)
+		}
+		dst.RestrictedStockAwardInstrument = &value
+	case "restricted_stock_unit":
+		var value RestrictedStockUnitInstrument
+		if err := json.Unmarshal(data, &value); err != nil {
+			return fmt.Errorf("failed to unmarshal Instrument as RestrictedStockUnitInstrument: %w", err)
+		}
+		dst.RestrictedStockUnitInstrument = &value
 	case "stock":
 		var value StockInstrument
 		if err := json.Unmarshal(data, &value); err != nil {
 			return fmt.Errorf("failed to unmarshal Instrument as StockInstrument: %w", err)
 		}
 		dst.StockInstrument = &value
+	case "stock_appreciation_right":
+		var value StockAppreciationRightInstrument
+		if err := json.Unmarshal(data, &value); err != nil {
+			return fmt.Errorf("failed to unmarshal Instrument as StockAppreciationRightInstrument: %w", err)
+		}
+		dst.StockAppreciationRightInstrument = &value
 	case "tokenized_asset":
 		var value TokenizedAssetInstrument
 		if err := json.Unmarshal(data, &value); err != nil {
@@ -289,6 +373,14 @@ func (src Instrument) MarshalJSON() ([]byte, error) {
 		return json.Marshal(&src.CryptoInstrument)
 	}
 
+	if src.EmployeeStockOptionInstrument != nil {
+		return json.Marshal(&src.EmployeeStockOptionInstrument)
+	}
+
+	if src.EquityAwardInstrument != nil {
+		return json.Marshal(&src.EquityAwardInstrument)
+	}
+
 	if src.EtfInstrument != nil {
 		return json.Marshal(&src.EtfInstrument)
 	}
@@ -317,8 +409,24 @@ func (src Instrument) MarshalJSON() ([]byte, error) {
 		return json.Marshal(&src.OtherInstrument)
 	}
 
+	if src.PerformanceAwardInstrument != nil {
+		return json.Marshal(&src.PerformanceAwardInstrument)
+	}
+
 	if src.PreferredStockInstrument != nil {
 		return json.Marshal(&src.PreferredStockInstrument)
+	}
+
+	if src.RestrictedStockAwardInstrument != nil {
+		return json.Marshal(&src.RestrictedStockAwardInstrument)
+	}
+
+	if src.RestrictedStockUnitInstrument != nil {
+		return json.Marshal(&src.RestrictedStockUnitInstrument)
+	}
+
+	if src.StockAppreciationRightInstrument != nil {
+		return json.Marshal(&src.StockAppreciationRightInstrument)
 	}
 
 	if src.StockInstrument != nil {
@@ -357,6 +465,14 @@ func (obj *Instrument) GetActualInstance() (interface{}) {
 		return obj.CryptoInstrument
 	}
 
+	if obj.EmployeeStockOptionInstrument != nil {
+		return obj.EmployeeStockOptionInstrument
+	}
+
+	if obj.EquityAwardInstrument != nil {
+		return obj.EquityAwardInstrument
+	}
+
 	if obj.EtfInstrument != nil {
 		return obj.EtfInstrument
 	}
@@ -385,8 +501,24 @@ func (obj *Instrument) GetActualInstance() (interface{}) {
 		return obj.OtherInstrument
 	}
 
+	if obj.PerformanceAwardInstrument != nil {
+		return obj.PerformanceAwardInstrument
+	}
+
 	if obj.PreferredStockInstrument != nil {
 		return obj.PreferredStockInstrument
+	}
+
+	if obj.RestrictedStockAwardInstrument != nil {
+		return obj.RestrictedStockAwardInstrument
+	}
+
+	if obj.RestrictedStockUnitInstrument != nil {
+		return obj.RestrictedStockUnitInstrument
+	}
+
+	if obj.StockAppreciationRightInstrument != nil {
+		return obj.StockAppreciationRightInstrument
 	}
 
 	if obj.StockInstrument != nil {

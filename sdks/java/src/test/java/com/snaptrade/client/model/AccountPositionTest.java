@@ -18,6 +18,7 @@ import com.google.gson.annotations.SerializedName;
 import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
 import com.snaptrade.client.model.TaxLot;
+import com.snaptrade.client.model.VestingScheduleEntry;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
@@ -88,6 +89,30 @@ public class AccountPositionTest {
     @Test
     public void cashEquivalentTest() {
         // TODO: test cashEquivalent
+    }
+
+    /**
+     * Test the property 'grantedUnits'
+     */
+    @Test
+    public void grantedUnitsTest() {
+        // TODO: test grantedUnits
+    }
+
+    /**
+     * Test the property 'vestedUnits'
+     */
+    @Test
+    public void vestedUnitsTest() {
+        // TODO: test vestedUnits
+    }
+
+    /**
+     * Test the property 'vestingSchedule'
+     */
+    @Test
+    public void vestingScheduleTest() {
+        // TODO: test vestingSchedule
     }
 
     /**

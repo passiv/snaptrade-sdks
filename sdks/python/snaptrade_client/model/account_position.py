@@ -137,6 +137,34 @@ class AccountPosition(
                         _configuration=_configuration,
                     )
             cash_equivalent = schemas.BoolSchema
+            granted_units = schemas.StrSchema
+            vested_units = schemas.StrSchema
+            
+            
+            class vesting_schedule(
+                schemas.ListSchema
+            ):
+            
+            
+                class MetaOapg:
+                    
+                    @staticmethod
+                    def items() -> typing.Type['VestingScheduleEntry']:
+                        return VestingScheduleEntry
+            
+                def __new__(
+                    cls,
+                    arg: typing.Union[typing.Tuple['VestingScheduleEntry'], typing.List['VestingScheduleEntry']],
+                    _configuration: typing.Optional[schemas.Configuration] = None,
+                ) -> 'vesting_schedule':
+                    return super().__new__(
+                        cls,
+                        arg,
+                        _configuration=_configuration,
+                    )
+            
+                def __getitem__(self, i: int) -> 'VestingScheduleEntry':
+                    return super().__getitem__(i)
             
             
             class tax_lots(
@@ -170,6 +198,9 @@ class AccountPosition(
                 "cost_basis": cost_basis,
                 "currency": currency,
                 "cash_equivalent": cash_equivalent,
+                "granted_units": granted_units,
+                "vested_units": vested_units,
+                "vesting_schedule": vesting_schedule,
                 "tax_lots": tax_lots,
             }
         additional_properties = schemas.AnyTypeSchema
@@ -195,12 +226,21 @@ class AccountPosition(
     def __getitem__(self, name: typing_extensions.Literal["cash_equivalent"]) -> MetaOapg.properties.cash_equivalent: ...
     
     @typing.overload
+    def __getitem__(self, name: typing_extensions.Literal["granted_units"]) -> MetaOapg.properties.granted_units: ...
+    
+    @typing.overload
+    def __getitem__(self, name: typing_extensions.Literal["vested_units"]) -> MetaOapg.properties.vested_units: ...
+    
+    @typing.overload
+    def __getitem__(self, name: typing_extensions.Literal["vesting_schedule"]) -> MetaOapg.properties.vesting_schedule: ...
+    
+    @typing.overload
     def __getitem__(self, name: typing_extensions.Literal["tax_lots"]) -> MetaOapg.properties.tax_lots: ...
     
     @typing.overload
     def __getitem__(self, name: str) -> MetaOapg.additional_properties: ...
     
-    def __getitem__(self, name: typing.Union[typing_extensions.Literal["instrument"], typing_extensions.Literal["units"], typing_extensions.Literal["price"], typing_extensions.Literal["cost_basis"], typing_extensions.Literal["currency"], typing_extensions.Literal["cash_equivalent"], typing_extensions.Literal["tax_lots"], str, ]):
+    def __getitem__(self, name: typing.Union[typing_extensions.Literal["instrument"], typing_extensions.Literal["units"], typing_extensions.Literal["price"], typing_extensions.Literal["cost_basis"], typing_extensions.Literal["currency"], typing_extensions.Literal["cash_equivalent"], typing_extensions.Literal["granted_units"], typing_extensions.Literal["vested_units"], typing_extensions.Literal["vesting_schedule"], typing_extensions.Literal["tax_lots"], str, ]):
         # dict_instance[name] accessor
         return super().__getitem__(name)
     
@@ -223,12 +263,21 @@ class AccountPosition(
     def get_item_oapg(self, name: typing_extensions.Literal["cash_equivalent"]) -> typing.Union[MetaOapg.properties.cash_equivalent, schemas.Unset]: ...
     
     @typing.overload
+    def get_item_oapg(self, name: typing_extensions.Literal["granted_units"]) -> typing.Union[MetaOapg.properties.granted_units, schemas.Unset]: ...
+    
+    @typing.overload
+    def get_item_oapg(self, name: typing_extensions.Literal["vested_units"]) -> typing.Union[MetaOapg.properties.vested_units, schemas.Unset]: ...
+    
+    @typing.overload
+    def get_item_oapg(self, name: typing_extensions.Literal["vesting_schedule"]) -> typing.Union[MetaOapg.properties.vesting_schedule, schemas.Unset]: ...
+    
+    @typing.overload
     def get_item_oapg(self, name: typing_extensions.Literal["tax_lots"]) -> typing.Union[MetaOapg.properties.tax_lots, schemas.Unset]: ...
     
     @typing.overload
     def get_item_oapg(self, name: str) -> typing.Union[MetaOapg.additional_properties, schemas.Unset]: ...
     
-    def get_item_oapg(self, name: typing.Union[typing_extensions.Literal["instrument"], typing_extensions.Literal["units"], typing_extensions.Literal["price"], typing_extensions.Literal["cost_basis"], typing_extensions.Literal["currency"], typing_extensions.Literal["cash_equivalent"], typing_extensions.Literal["tax_lots"], str, ]):
+    def get_item_oapg(self, name: typing.Union[typing_extensions.Literal["instrument"], typing_extensions.Literal["units"], typing_extensions.Literal["price"], typing_extensions.Literal["cost_basis"], typing_extensions.Literal["currency"], typing_extensions.Literal["cash_equivalent"], typing_extensions.Literal["granted_units"], typing_extensions.Literal["vested_units"], typing_extensions.Literal["vesting_schedule"], typing_extensions.Literal["tax_lots"], str, ]):
         return super().get_item_oapg(name)
 
     def __new__(
@@ -240,6 +289,9 @@ class AccountPosition(
         cost_basis: typing.Union[MetaOapg.properties.cost_basis, None, str, schemas.Unset] = schemas.unset,
         currency: typing.Union[MetaOapg.properties.currency, None, str, schemas.Unset] = schemas.unset,
         cash_equivalent: typing.Union[MetaOapg.properties.cash_equivalent, bool, schemas.Unset] = schemas.unset,
+        granted_units: typing.Union[MetaOapg.properties.granted_units, str, schemas.Unset] = schemas.unset,
+        vested_units: typing.Union[MetaOapg.properties.vested_units, str, schemas.Unset] = schemas.unset,
+        vesting_schedule: typing.Union[MetaOapg.properties.vesting_schedule, list, tuple, schemas.Unset] = schemas.unset,
         tax_lots: typing.Union[MetaOapg.properties.tax_lots, list, tuple, schemas.Unset] = schemas.unset,
         _configuration: typing.Optional[schemas.Configuration] = None,
         **kwargs: typing.Union[MetaOapg.additional_properties, dict, frozendict.frozendict, str, date, datetime, uuid.UUID, int, float, decimal.Decimal, bool, None, list, tuple, bytes, io.FileIO, io.BufferedReader, ],
@@ -253,6 +305,9 @@ class AccountPosition(
             cost_basis=cost_basis,
             currency=currency,
             cash_equivalent=cash_equivalent,
+            granted_units=granted_units,
+            vested_units=vested_units,
+            vesting_schedule=vesting_schedule,
             tax_lots=tax_lots,
             _configuration=_configuration,
             **kwargs,
@@ -260,3 +315,4 @@ class AccountPosition(
 
 from snaptrade_client.model.instrument import Instrument
 from snaptrade_client.model.tax_lot import TaxLot
+from snaptrade_client.model.vesting_schedule_entry import VestingScheduleEntry

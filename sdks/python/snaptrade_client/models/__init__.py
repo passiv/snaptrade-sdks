@@ -122,8 +122,10 @@ from snaptrade_client.model.deposit_account import DepositAccount
 from snaptrade_client.model.deposit_account_net_value import DepositAccountNetValue
 from snaptrade_client.model.deposit_account_sync_status import DepositAccountSyncStatus
 from snaptrade_client.model.dividend_at_date import DividendAtDate
+from snaptrade_client.model.employee_stock_option_instrument import EmployeeStockOptionInstrument
 from snaptrade_client.model.encrypted_response import EncryptedResponse
 from snaptrade_client.model.encrypted_response_encrypted_message_data import EncryptedResponseEncryptedMessageData
+from snaptrade_client.model.equity_award_instrument import EquityAwardInstrument
 from snaptrade_client.model.etf_instrument import EtfInstrument
 from snaptrade_client.model.exchange import Exchange
 from snaptrade_client.model.exchange_id import ExchangeID
@@ -234,6 +236,7 @@ from snaptrade_client.model.pagination_details import PaginationDetails
 from snaptrade_client.model.partner_data import PartnerData
 from snaptrade_client.model.partner_stats import PartnerStats
 from snaptrade_client.model.past_value import PastValue
+from snaptrade_client.model.performance_award_instrument import PerformanceAwardInstrument
 from snaptrade_client.model.performance_custom import PerformanceCustom
 from snaptrade_client.model.performance_custom_bad_tickers import PerformanceCustomBadTickers
 from snaptrade_client.model.portfolio_group_id import PortfolioGroupID
@@ -248,6 +251,8 @@ from snaptrade_client.model.rate_of_return_response import RateOfReturnResponse
 from snaptrade_client.model.recent_orders_response import RecentOrdersResponse
 from snaptrade_client.model.reporting_date import ReportingDate
 from snaptrade_client.model.reporting_frequency import ReportingFrequency
+from snaptrade_client.model.restricted_stock_award_instrument import RestrictedStockAwardInstrument
+from snaptrade_client.model.restricted_stock_unit_instrument import RestrictedStockUnitInstrument
 from snaptrade_client.model.security_type import SecurityType
 from snaptrade_client.model.security_type_id import SecurityTypeID
 from snaptrade_client.model.session_event import SessionEvent
@@ -263,6 +268,7 @@ from snaptrade_client.model.snap_trade_holdings_total_value import SnapTradeHold
 from snaptrade_client.model.snap_trade_login_user_request_body import SnapTradeLoginUserRequestBody
 from snaptrade_client.model.snap_trade_register_user_request_body import SnapTradeRegisterUserRequestBody
 from snaptrade_client.model.status import Status
+from snaptrade_client.model.stock_appreciation_right_instrument import StockAppreciationRightInstrument
 from snaptrade_client.model.stock_instrument import StockInstrument
 from snaptrade_client.model.stock_plan_account import StockPlanAccount
 from snaptrade_client.model.stock_plan_account_net_value import StockPlanAccountNetValue
@@ -315,3 +321,4 @@ from snaptrade_client.model.user_i_dand_secret import UserIDandSecret
 from snaptrade_client.model.user_list import UserList
 from snaptrade_client.model.user_secret import UserSecret
 from snaptrade_client.model.validated_trade_body import ValidatedTradeBody
+from snaptrade_client.model.vesting_schedule_entry import VestingScheduleEntry

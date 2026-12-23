@@ -224,6 +224,78 @@ namespace SnapTrade.Net.Model
             this.ActualInstance = actualInstance;
         }
 
+        /// <summary>
+        /// Initializes a new instance of the <see cref="InstrumentNullable" /> class
+        /// with the <see cref="RestrictedStockUnitInstrument" /> class
+        /// </summary>
+        /// <param name="actualInstance">An instance of RestrictedStockUnitInstrument.</param>
+        public InstrumentNullable(RestrictedStockUnitInstrument actualInstance)
+        {
+            this.IsNullable = true;
+            this.SchemaType= "oneOf";
+            this.ActualInstance = actualInstance;
+        }
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="InstrumentNullable" /> class
+        /// with the <see cref="EmployeeStockOptionInstrument" /> class
+        /// </summary>
+        /// <param name="actualInstance">An instance of EmployeeStockOptionInstrument.</param>
+        public InstrumentNullable(EmployeeStockOptionInstrument actualInstance)
+        {
+            this.IsNullable = true;
+            this.SchemaType= "oneOf";
+            this.ActualInstance = actualInstance;
+        }
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="InstrumentNullable" /> class
+        /// with the <see cref="StockAppreciationRightInstrument" /> class
+        /// </summary>
+        /// <param name="actualInstance">An instance of StockAppreciationRightInstrument.</param>
+        public InstrumentNullable(StockAppreciationRightInstrument actualInstance)
+        {
+            this.IsNullable = true;
+            this.SchemaType= "oneOf";
+            this.ActualInstance = actualInstance;
+        }
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="InstrumentNullable" /> class
+        /// with the <see cref="RestrictedStockAwardInstrument" /> class
+        /// </summary>
+        /// <param name="actualInstance">An instance of RestrictedStockAwardInstrument.</param>
+        public InstrumentNullable(RestrictedStockAwardInstrument actualInstance)
+        {
+            this.IsNullable = true;
+            this.SchemaType= "oneOf";
+            this.ActualInstance = actualInstance;
+        }
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="InstrumentNullable" /> class
+        /// with the <see cref="PerformanceAwardInstrument" /> class
+        /// </summary>
+        /// <param name="actualInstance">An instance of PerformanceAwardInstrument.</param>
+        public InstrumentNullable(PerformanceAwardInstrument actualInstance)
+        {
+            this.IsNullable = true;
+            this.SchemaType= "oneOf";
+            this.ActualInstance = actualInstance;
+        }
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="InstrumentNullable" /> class
+        /// with the <see cref="EquityAwardInstrument" /> class
+        /// </summary>
+        /// <param name="actualInstance">An instance of EquityAwardInstrument.</param>
+        public InstrumentNullable(EquityAwardInstrument actualInstance)
+        {
+            this.IsNullable = true;
+            this.SchemaType= "oneOf";
+            this.ActualInstance = actualInstance;
+        }
+
 
         private Object _actualInstance;
 
@@ -258,6 +330,14 @@ namespace SnapTrade.Net.Model
                 {
                     this._actualInstance = value;
                 }
+                else if (value.GetType() == typeof(EmployeeStockOptionInstrument))
+                {
+                    this._actualInstance = value;
+                }
+                else if (value.GetType() == typeof(EquityAwardInstrument))
+                {
+                    this._actualInstance = value;
+                }
                 else if (value.GetType() == typeof(EtfInstrument))
                 {
                     this._actualInstance = value;
@@ -286,7 +366,23 @@ namespace SnapTrade.Net.Model
                 {
                     this._actualInstance = value;
                 }
+                else if (value.GetType() == typeof(PerformanceAwardInstrument))
+                {
+                    this._actualInstance = value;
+                }
                 else if (value.GetType() == typeof(PreferredStockInstrument))
+                {
+                    this._actualInstance = value;
+                }
+                else if (value.GetType() == typeof(RestrictedStockAwardInstrument))
+                {
+                    this._actualInstance = value;
+                }
+                else if (value.GetType() == typeof(RestrictedStockUnitInstrument))
+                {
+                    this._actualInstance = value;
+                }
+                else if (value.GetType() == typeof(StockAppreciationRightInstrument))
                 {
                     this._actualInstance = value;
                 }
@@ -300,7 +396,7 @@ namespace SnapTrade.Net.Model
                 }
                 else
                 {
-                    throw new ArgumentException("Invalid instance found. Must be the following types: AdrInstrument, CashInstrument, CefInstrument, CfdInstrument, CryptoInstrument, EtfInstrument, FutureInstrument, FutureOptionInstrument, IndexInstrument, MutualFundInstrument, OptionInstrument, OtherInstrument, PreferredStockInstrument, StockInstrument, TokenizedAssetInstrument");
+                    throw new ArgumentException("Invalid instance found. Must be the following types: AdrInstrument, CashInstrument, CefInstrument, CfdInstrument, CryptoInstrument, EmployeeStockOptionInstrument, EquityAwardInstrument, EtfInstrument, FutureInstrument, FutureOptionInstrument, IndexInstrument, MutualFundInstrument, OptionInstrument, OtherInstrument, PerformanceAwardInstrument, PreferredStockInstrument, RestrictedStockAwardInstrument, RestrictedStockUnitInstrument, StockAppreciationRightInstrument, StockInstrument, TokenizedAssetInstrument");
                 }
             }
         }
@@ -456,6 +552,66 @@ namespace SnapTrade.Net.Model
         }
 
         /// <summary>
+        /// Get the actual instance of `RestrictedStockUnitInstrument`. If the actual instance is not `RestrictedStockUnitInstrument`,
+        /// the InvalidClassException will be thrown
+        /// </summary>
+        /// <returns>An instance of RestrictedStockUnitInstrument</returns>
+        public RestrictedStockUnitInstrument GetRestrictedStockUnitInstrument()
+        {
+            return (RestrictedStockUnitInstrument)this.ActualInstance;
+        }
+
+        /// <summary>
+        /// Get the actual instance of `EmployeeStockOptionInstrument`. If the actual instance is not `EmployeeStockOptionInstrument`,
+        /// the InvalidClassException will be thrown
+        /// </summary>
+        /// <returns>An instance of EmployeeStockOptionInstrument</returns>
+        public EmployeeStockOptionInstrument GetEmployeeStockOptionInstrument()
+        {
+            return (EmployeeStockOptionInstrument)this.ActualInstance;
+        }
+
+        /// <summary>
+        /// Get the actual instance of `StockAppreciationRightInstrument`. If the actual instance is not `StockAppreciationRightInstrument`,
+        /// the InvalidClassException will be thrown
+        /// </summary>
+        /// <returns>An instance of StockAppreciationRightInstrument</returns>
+        public StockAppreciationRightInstrument GetStockAppreciationRightInstrument()
+        {
+            return (StockAppreciationRightInstrument)this.ActualInstance;
+        }
+
+        /// <summary>
+        /// Get the actual instance of `RestrictedStockAwardInstrument`. If the actual instance is not `RestrictedStockAwardInstrument`,
+        /// the InvalidClassException will be thrown
+        /// </summary>
+        /// <returns>An instance of RestrictedStockAwardInstrument</returns>
+        public RestrictedStockAwardInstrument GetRestrictedStockAwardInstrument()
+        {
+            return (RestrictedStockAwardInstrument)this.ActualInstance;
+        }
+
+        /// <summary>
+        /// Get the actual instance of `PerformanceAwardInstrument`. If the actual instance is not `PerformanceAwardInstrument`,
+        /// the InvalidClassException will be thrown
+        /// </summary>
+        /// <returns>An instance of PerformanceAwardInstrument</returns>
+        public PerformanceAwardInstrument GetPerformanceAwardInstrument()
+        {
+            return (PerformanceAwardInstrument)this.ActualInstance;
+        }
+
+        /// <summary>
+        /// Get the actual instance of `EquityAwardInstrument`. If the actual instance is not `EquityAwardInstrument`,
+        /// the InvalidClassException will be thrown
+        /// </summary>
+        /// <returns>An instance of EquityAwardInstrument</returns>
+        public EquityAwardInstrument GetEquityAwardInstrument()
+        {
+            return (EquityAwardInstrument)this.ActualInstance;
+        }
+
+        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -591,6 +747,46 @@ namespace SnapTrade.Net.Model
             {
                 // deserialization failed, try the next one
                 System.Diagnostics.Debug.WriteLine(string.Format("Failed to deserialize `{0}` into CryptoInstrument: {1}", jsonString, exception.ToString()));
+            }
+
+            try
+            {
+                // if it does not contains "AdditionalProperties", use SerializerSettings to deserialize
+                if (typeof(EmployeeStockOptionInstrument).GetProperty("AdditionalProperties") == null)
+                {
+                    newInstrumentNullable = new InstrumentNullable(JsonConvert.DeserializeObject<EmployeeStockOptionInstrument>(jsonString, InstrumentNullable.SerializerSettings));
+                }
+                else
+                {
+                    newInstrumentNullable = new InstrumentNullable(JsonConvert.DeserializeObject<EmployeeStockOptionInstrument>(jsonString, InstrumentNullable.AdditionalPropertiesSerializerSettings));
+                }
+                matchedTypes.Add("EmployeeStockOptionInstrument");
+                match++;
+            }
+            catch (Exception exception)
+            {
+                // deserialization failed, try the next one
+                System.Diagnostics.Debug.WriteLine(string.Format("Failed to deserialize `{0}` into EmployeeStockOptionInstrument: {1}", jsonString, exception.ToString()));
+            }
+
+            try
+            {
+                // if it does not contains "AdditionalProperties", use SerializerSettings to deserialize
+                if (typeof(EquityAwardInstrument).GetProperty("AdditionalProperties") == null)
+                {
+                    newInstrumentNullable = new InstrumentNullable(JsonConvert.DeserializeObject<EquityAwardInstrument>(jsonString, InstrumentNullable.SerializerSettings));
+                }
+                else
+                {
+                    newInstrumentNullable = new InstrumentNullable(JsonConvert.DeserializeObject<EquityAwardInstrument>(jsonString, InstrumentNullable.AdditionalPropertiesSerializerSettings));
+                }
+                matchedTypes.Add("EquityAwardInstrument");
+                match++;
+            }
+            catch (Exception exception)
+            {
+                // deserialization failed, try the next one
+                System.Diagnostics.Debug.WriteLine(string.Format("Failed to deserialize `{0}` into EquityAwardInstrument: {1}", jsonString, exception.ToString()));
             }
 
             try
@@ -736,6 +932,26 @@ namespace SnapTrade.Net.Model
             try
             {
                 // if it does not contains "AdditionalProperties", use SerializerSettings to deserialize
+                if (typeof(PerformanceAwardInstrument).GetProperty("AdditionalProperties") == null)
+                {
+                    newInstrumentNullable = new InstrumentNullable(JsonConvert.DeserializeObject<PerformanceAwardInstrument>(jsonString, InstrumentNullable.SerializerSettings));
+                }
+                else
+                {
+                    newInstrumentNullable = new InstrumentNullable(JsonConvert.DeserializeObject<PerformanceAwardInstrument>(jsonString, InstrumentNullable.AdditionalPropertiesSerializerSettings));
+                }
+                matchedTypes.Add("PerformanceAwardInstrument");
+                match++;
+            }
+            catch (Exception exception)
+            {
+                // deserialization failed, try the next one
+                System.Diagnostics.Debug.WriteLine(string.Format("Failed to deserialize `{0}` into PerformanceAwardInstrument: {1}", jsonString, exception.ToString()));
+            }
+
+            try
+            {
+                // if it does not contains "AdditionalProperties", use SerializerSettings to deserialize
                 if (typeof(PreferredStockInstrument).GetProperty("AdditionalProperties") == null)
                 {
                     newInstrumentNullable = new InstrumentNullable(JsonConvert.DeserializeObject<PreferredStockInstrument>(jsonString, InstrumentNullable.SerializerSettings));
@@ -751,6 +967,66 @@ namespace SnapTrade.Net.Model
             {
                 // deserialization failed, try the next one
                 System.Diagnostics.Debug.WriteLine(string.Format("Failed to deserialize `{0}` into PreferredStockInstrument: {1}", jsonString, exception.ToString()));
+            }
+
+            try
+            {
+                // if it does not contains "AdditionalProperties", use SerializerSettings to deserialize
+                if (typeof(RestrictedStockAwardInstrument).GetProperty("AdditionalProperties") == null)
+                {
+                    newInstrumentNullable = new InstrumentNullable(JsonConvert.DeserializeObject<RestrictedStockAwardInstrument>(jsonString, InstrumentNullable.SerializerSettings));
+                }
+                else
+                {
+                    newInstrumentNullable = new InstrumentNullable(JsonConvert.DeserializeObject<RestrictedStockAwardInstrument>(jsonString, InstrumentNullable.AdditionalPropertiesSerializerSettings));
+                }
+                matchedTypes.Add("RestrictedStockAwardInstrument");
+                match++;
+            }
+            catch (Exception exception)
+            {
+                // deserialization failed, try the next one
+                System.Diagnostics.Debug.WriteLine(string.Format("Failed to deserialize `{0}` into RestrictedStockAwardInstrument: {1}", jsonString, exception.ToString()));
+            }
+
+            try
+            {
+                // if it does not contains "AdditionalProperties", use SerializerSettings to deserialize
+                if (typeof(RestrictedStockUnitInstrument).GetProperty("AdditionalProperties") == null)
+                {
+                    newInstrumentNullable = new InstrumentNullable(JsonConvert.DeserializeObject<RestrictedStockUnitInstrument>(jsonString, InstrumentNullable.SerializerSettings));
+                }
+                else
+                {
+                    newInstrumentNullable = new InstrumentNullable(JsonConvert.DeserializeObject<RestrictedStockUnitInstrument>(jsonString, InstrumentNullable.AdditionalPropertiesSerializerSettings));
+                }
+                matchedTypes.Add("RestrictedStockUnitInstrument");
+                match++;
+            }
+            catch (Exception exception)
+            {
+                // deserialization failed, try the next one
+                System.Diagnostics.Debug.WriteLine(string.Format("Failed to deserialize `{0}` into RestrictedStockUnitInstrument: {1}", jsonString, exception.ToString()));
+            }
+
+            try
+            {
+                // if it does not contains "AdditionalProperties", use SerializerSettings to deserialize
+                if (typeof(StockAppreciationRightInstrument).GetProperty("AdditionalProperties") == null)
+                {
+                    newInstrumentNullable = new InstrumentNullable(JsonConvert.DeserializeObject<StockAppreciationRightInstrument>(jsonString, InstrumentNullable.SerializerSettings));
+                }
+                else
+                {
+                    newInstrumentNullable = new InstrumentNullable(JsonConvert.DeserializeObject<StockAppreciationRightInstrument>(jsonString, InstrumentNullable.AdditionalPropertiesSerializerSettings));
+                }
+                matchedTypes.Add("StockAppreciationRightInstrument");
+                match++;
+            }
+            catch (Exception exception)
+            {
+                // deserialization failed, try the next one
+                System.Diagnostics.Debug.WriteLine(string.Format("Failed to deserialize `{0}` into StockAppreciationRightInstrument: {1}", jsonString, exception.ToString()));
             }
 
             try

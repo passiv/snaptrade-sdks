@@ -19,9 +19,9 @@ import (
 // AccountPosition Describes a single position.
 type AccountPosition struct {
 	Instrument Instrument `json:"instrument"`
-	// The number of units held in the position. Positive numbers indicate long positions and negative numbers indicate short positions.
+	// The number of units held in the position. Positive numbers indicate long positions and negative numbers indicate short positions. For equity awards, the units still in the award, vested and unvested.
 	Units NullableFloat64 `json:"units,omitempty"`
-	// Last known market price _per share_. The freshness of this price depends on the brokerage. Some brokerages provide real-time prices, while others provide delayed prices. It is recommended that you rely on your own third-party market data provider for most up to date prices.
+	// Last known market price _per share_. The freshness of this price depends on the brokerage. Some brokerages provide real-time prices, while others provide delayed prices. It is recommended that you rely on your own third-party market data provider for most up to date prices. For equity awards, the value of one unit implied by the institution's own figures; for employee stock options and stock appreciation rights that is the intrinsic value of one option, not the share price.
 	Price NullableFloat64 `json:"price,omitempty"`
 	// Book price or average purchase price for the position. For options, this is per-share.
 	CostBasis NullableFloat64 `json:"cost_basis,omitempty"`
@@ -29,6 +29,12 @@ type AccountPosition struct {
 	Currency NullableString `json:"currency,omitempty"`
 	// Present for mutual fund positions and for other instrument kinds when true. A true value means the position is also counted in cash balance or buying power.
 	CashEquivalent *bool `json:"cash_equivalent,omitempty"`
+	// Equity award positions only. The original size of the grant, when the institution reports it.
+	GrantedUnits *float64 `json:"granted_units,omitempty"`
+	// Equity award positions only. The part of `units` that has vested and is still in the award: shares awaiting delivery, or options and rights that can be exercised.
+	VestedUnits *float64 `json:"vested_units,omitempty"`
+	// Equity award positions only. The award's vesting tranches or vesting rows, as the institution reports them.
+	VestingSchedule []VestingScheduleEntry `json:"vesting_schedule,omitempty"`
 	// List of tax lots for the given position. Disabled by default; enable via the Customer Dashboard Add-ons page. When enabled, this field is included for security positions (`stock`, `preferred_stock`, `adr`, `etf`, `mutualfund`, `cef`, `crypto`, `bond`, and `other`). For these positions, an empty list means no tax lot data is available. Availability varies by brokerage and position. This field is omitted for options, futures, future options, CFDs, tokenized assets, and cash, or when the feature is disabled.
 	TaxLots []TaxLot `json:"tax_lots,omitempty"`
 	AdditionalProperties map[string]interface{}
@@ -278,6 +284,102 @@ func (o *AccountPosition) SetCashEquivalent(v bool) {
 	o.CashEquivalent = &v
 }
 
+// GetGrantedUnits returns the GrantedUnits field value if set, zero value otherwise.
+func (o *AccountPosition) GetGrantedUnits() float64 {
+	if o == nil || isNil(o.GrantedUnits) {
+		var ret float64
+		return ret
+	}
+	return *o.GrantedUnits
+}
+
+// GetGrantedUnitsOk returns a tuple with the GrantedUnits field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *AccountPosition) GetGrantedUnitsOk() (*float64, bool) {
+	if o == nil || isNil(o.GrantedUnits) {
+    return nil, false
+	}
+	return o.GrantedUnits, true
+}
+
+// HasGrantedUnits returns a boolean if a field has been set.
+func (o *AccountPosition) HasGrantedUnits() bool {
+	if o != nil && !isNil(o.GrantedUnits) {
+		return true
+	}
+
+	return false
+}
+
+// SetGrantedUnits gets a reference to the given float64 and assigns it to the GrantedUnits field.
+func (o *AccountPosition) SetGrantedUnits(v float64) {
+	o.GrantedUnits = &v
+}
+
+// GetVestedUnits returns the VestedUnits field value if set, zero value otherwise.
+func (o *AccountPosition) GetVestedUnits() float64 {
+	if o == nil || isNil(o.VestedUnits) {
+		var ret float64
+		return ret
+	}
+	return *o.VestedUnits
+}
+
+// GetVestedUnitsOk returns a tuple with the VestedUnits field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *AccountPosition) GetVestedUnitsOk() (*float64, bool) {
+	if o == nil || isNil(o.VestedUnits) {
+    return nil, false
+	}
+	return o.VestedUnits, true
+}
+
+// HasVestedUnits returns a boolean if a field has been set.
+func (o *AccountPosition) HasVestedUnits() bool {
+	if o != nil && !isNil(o.VestedUnits) {
+		return true
+	}
+
+	return false
+}
+
+// SetVestedUnits gets a reference to the given float64 and assigns it to the VestedUnits field.
+func (o *AccountPosition) SetVestedUnits(v float64) {
+	o.VestedUnits = &v
+}
+
+// GetVestingSchedule returns the VestingSchedule field value if set, zero value otherwise.
+func (o *AccountPosition) GetVestingSchedule() []VestingScheduleEntry {
+	if o == nil || isNil(o.VestingSchedule) {
+		var ret []VestingScheduleEntry
+		return ret
+	}
+	return o.VestingSchedule
+}
+
+// GetVestingScheduleOk returns a tuple with the VestingSchedule field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *AccountPosition) GetVestingScheduleOk() ([]VestingScheduleEntry, bool) {
+	if o == nil || isNil(o.VestingSchedule) {
+    return nil, false
+	}
+	return o.VestingSchedule, true
+}
+
+// HasVestingSchedule returns a boolean if a field has been set.
+func (o *AccountPosition) HasVestingSchedule() bool {
+	if o != nil && !isNil(o.VestingSchedule) {
+		return true
+	}
+
+	return false
+}
+
+// SetVestingSchedule gets a reference to the given []VestingScheduleEntry and assigns it to the VestingSchedule field.
+func (o *AccountPosition) SetVestingSchedule(v []VestingScheduleEntry) {
+	o.VestingSchedule = v
+}
+
 // GetTaxLots returns the TaxLots field value if set, zero value otherwise.
 func (o *AccountPosition) GetTaxLots() []TaxLot {
 	if o == nil || isNil(o.TaxLots) {
@@ -330,6 +432,15 @@ func (o AccountPosition) MarshalJSON() ([]byte, error) {
 	if !isNil(o.CashEquivalent) {
 		toSerialize["cash_equivalent"] = o.CashEquivalent
 	}
+	if !isNil(o.GrantedUnits) {
+		toSerialize["granted_units"] = o.GrantedUnits
+	}
+	if !isNil(o.VestedUnits) {
+		toSerialize["vested_units"] = o.VestedUnits
+	}
+	if !isNil(o.VestingSchedule) {
+		toSerialize["vesting_schedule"] = o.VestingSchedule
+	}
 	if !isNil(o.TaxLots) {
 		toSerialize["tax_lots"] = o.TaxLots
 	}
@@ -349,7 +460,7 @@ func (o *AccountPosition) UnmarshalJSON(bytes []byte) error {
 	if err := json.Unmarshal(bytes, &decimalFields); err != nil {
 		return err
 	}
-	for _, name := range []string{ "units", "price", "cost_basis",  } {
+	for _, name := range []string{ "units", "price", "cost_basis", "granted_units", "vested_units",  } {
 		raw, present := decimalFields[name]
 		if !present {
 			continue
@@ -385,6 +496,9 @@ func (o *AccountPosition) UnmarshalJSON(bytes []byte) error {
 	delete(additionalProperties, "cost_basis")
 	delete(additionalProperties, "currency")
 	delete(additionalProperties, "cash_equivalent")
+	delete(additionalProperties, "granted_units")
+	delete(additionalProperties, "vested_units")
+	delete(additionalProperties, "vesting_schedule")
 	delete(additionalProperties, "tax_lots")
 	decoded.AdditionalProperties = additionalProperties
 	// Commit the complete result only after typed fields and additional properties
