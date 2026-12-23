@@ -3992,26 +3992,6 @@ webhooks:
           description: Return a 200 status to acknowledge the webhook
         "201":
           description: Return a 201 status to acknowledge the webhook
-  connectionFailed:
-    post:
-      tags:
-        - Webhooks
-      operationId: Webhooks_connectionFailed
-      security:
-        - PartnerSignature: []
-          PartnerClientId: []
-          PartnerTimestamp: []
-      description: A webhook that is sent whenever a user's attempt to add a connection fails.
-      requestBody:
-        content:
-          application/json:
-            schema:
-              $ref: "#/components/schemas/ConnectionFailedWebhook"
-      responses:
-        "200":
-          description: Return a 200 status to acknowledge the webhook
-        "201":
-          description: Return a 201 status to acknowledge the webhook
   connectionAttempted:
     post:
       tags:
@@ -10576,25 +10556,6 @@ components:
               type: string
               format: uuid
               example: 87b24961-b51e-4db8-9226-f198f6518a89
-    ConnectionFailedWebhook:
-      description: Sent when a user's attempt to connect a brokerage through the connection portal fails.
-      allOf:
-        - $ref: "#/components/schemas/ApiKeyWebhookPayload"
-        - type: object
-          description: Fields specific to the `CONNECTION_FAILED` event.
-          required:
-            - eventType
-            - userId
-          properties:
-            eventType:
-              description: The type of event. Always `CONNECTION_FAILED` for this webhook.
-              type: string
-              enum:
-                - CONNECTION_FAILED
-            userId:
-              description: The ID of the user, as registered with SnapTrade.
-              type: string
-              example: snaptrade-user-123
     ConnectionAttemptedWebhook:
       description: Sent after each attempt to connect a brokerage, successful or not.
       allOf:
