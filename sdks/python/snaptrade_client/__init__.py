@@ -12,7 +12,7 @@
     Created by: https://snaptrade.com/
 """
 
-__version__ = "13.5.7"
+__version__ = "13.5.8"
 
 # import ApiClient
 from snaptrade_client.api_client import ApiClient
