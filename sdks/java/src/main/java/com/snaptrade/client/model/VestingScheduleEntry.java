@@ -72,6 +72,10 @@ public class VestingScheduleEntry {
   @SerializedName(SERIALIZED_NAME_STRIKE_PRICE)
   private BigDecimal strikePrice;
 
+  public static final String SERIALIZED_NAME_EXPIRATION_DATE = "expiration_date";
+  @SerializedName(SERIALIZED_NAME_EXPIRATION_DATE)
+  private LocalDate expirationDate;
+
   public VestingScheduleEntry() {
   }
 
@@ -219,6 +223,35 @@ public class VestingScheduleEntry {
     this.strikePrice = strikePrice;
   }
 
+
+  public VestingScheduleEntry expirationDate(LocalDate expirationDate) {
+    
+    
+    
+    
+    this.expirationDate = expirationDate;
+    return this;
+  }
+
+   /**
+   * Last day the options or rights of this tranche can be exercised, when it is reported per tranche. An expiry that applies to the whole award is on the instrument instead.
+   * @return expirationDate
+  **/
+  @javax.annotation.Nullable
+  @ApiModelProperty(example = "2034-02-15", value = "Last day the options or rights of this tranche can be exercised, when it is reported per tranche. An expiry that applies to the whole award is on the instrument instead.")
+
+  public LocalDate getExpirationDate() {
+    return expirationDate;
+  }
+
+
+  public void setExpirationDate(LocalDate expirationDate) {
+    
+    
+    
+    this.expirationDate = expirationDate;
+  }
+
   /**
    * A container for additional, undeclared properties.
    * This is a holder for any undeclared properties as specified with
@@ -278,13 +311,14 @@ public class VestingScheduleEntry {
         Objects.equals(this.status, vestingScheduleEntry.status) &&
         Objects.equals(this.vestedUnits, vestingScheduleEntry.vestedUnits) &&
         Objects.equals(this.unvestedUnits, vestingScheduleEntry.unvestedUnits) &&
-        Objects.equals(this.strikePrice, vestingScheduleEntry.strikePrice)&&
+        Objects.equals(this.strikePrice, vestingScheduleEntry.strikePrice) &&
+        Objects.equals(this.expirationDate, vestingScheduleEntry.expirationDate)&&
         Objects.equals(this.additionalProperties, vestingScheduleEntry.additionalProperties);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(date, status, vestedUnits, unvestedUnits, strikePrice, additionalProperties);
+    return Objects.hash(date, status, vestedUnits, unvestedUnits, strikePrice, expirationDate, additionalProperties);
   }
 
   @Override
@@ -296,6 +330,7 @@ public class VestingScheduleEntry {
     sb.append("    vestedUnits: ").append(toIndentedString(vestedUnits)).append("\n");
     sb.append("    unvestedUnits: ").append(toIndentedString(unvestedUnits)).append("\n");
     sb.append("    strikePrice: ").append(toIndentedString(strikePrice)).append("\n");
+    sb.append("    expirationDate: ").append(toIndentedString(expirationDate)).append("\n");
     sb.append("    additionalProperties: ").append(toIndentedString(additionalProperties)).append("\n");
     sb.append("}");
     return sb.toString();
@@ -325,6 +360,7 @@ public class VestingScheduleEntry {
     openapiFields.add("vested_units");
     openapiFields.add("unvested_units");
     openapiFields.add("strike_price");
+    openapiFields.add("expiration_date");
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>();

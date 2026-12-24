@@ -28,6 +28,8 @@ type VestingScheduleEntry struct {
 	UnvestedUnits *float64 `json:"unvested_units,omitempty"`
 	// Exercise price of this tranche, when it is reported per tranche.
 	StrikePrice *float64 `json:"strike_price,omitempty"`
+	// Last day the options or rights of this tranche can be exercised, when it is reported per tranche. An expiry that applies to the whole award is on the instrument instead.
+	ExpirationDate *string `json:"expiration_date,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -210,6 +212,38 @@ func (o *VestingScheduleEntry) SetStrikePrice(v float64) {
 	o.StrikePrice = &v
 }
 
+// GetExpirationDate returns the ExpirationDate field value if set, zero value otherwise.
+func (o *VestingScheduleEntry) GetExpirationDate() string {
+	if o == nil || isNil(o.ExpirationDate) {
+		var ret string
+		return ret
+	}
+	return *o.ExpirationDate
+}
+
+// GetExpirationDateOk returns a tuple with the ExpirationDate field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *VestingScheduleEntry) GetExpirationDateOk() (*string, bool) {
+	if o == nil || isNil(o.ExpirationDate) {
+    return nil, false
+	}
+	return o.ExpirationDate, true
+}
+
+// HasExpirationDate returns a boolean if a field has been set.
+func (o *VestingScheduleEntry) HasExpirationDate() bool {
+	if o != nil && !isNil(o.ExpirationDate) {
+		return true
+	}
+
+	return false
+}
+
+// SetExpirationDate gets a reference to the given string and assigns it to the ExpirationDate field.
+func (o *VestingScheduleEntry) SetExpirationDate(v string) {
+	o.ExpirationDate = &v
+}
+
 func (o VestingScheduleEntry) MarshalJSON() ([]byte, error) {
 	toSerialize := map[string]interface{}{}
 	if !isNil(o.Date) {
@@ -226,6 +260,9 @@ func (o VestingScheduleEntry) MarshalJSON() ([]byte, error) {
 	}
 	if !isNil(o.StrikePrice) {
 		toSerialize["strike_price"] = o.StrikePrice
+	}
+	if !isNil(o.ExpirationDate) {
+		toSerialize["expiration_date"] = o.ExpirationDate
 	}
 
 	for key, value := range o.AdditionalProperties {
@@ -278,6 +315,7 @@ func (o *VestingScheduleEntry) UnmarshalJSON(bytes []byte) error {
 	delete(additionalProperties, "vested_units")
 	delete(additionalProperties, "unvested_units")
 	delete(additionalProperties, "strike_price")
+	delete(additionalProperties, "expiration_date")
 	decoded.AdditionalProperties = additionalProperties
 	// Commit the complete result only after typed fields and additional properties
 	// succeed; a failed decode must not partially replace an existing value.

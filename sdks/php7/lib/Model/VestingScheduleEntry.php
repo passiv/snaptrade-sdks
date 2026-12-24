@@ -55,7 +55,8 @@ class VestingScheduleEntry implements ModelInterface, ArrayAccess, \JsonSerializ
         'status' => 'string',
         'vested_units' => 'float',
         'unvested_units' => 'float',
-        'strike_price' => 'float'
+        'strike_price' => 'float',
+        'expiration_date' => '\DateTime'
     ];
 
     /**
@@ -70,7 +71,8 @@ class VestingScheduleEntry implements ModelInterface, ArrayAccess, \JsonSerializ
         'status' => null,
         'vested_units' => 'decimal',
         'unvested_units' => 'decimal',
-        'strike_price' => 'decimal'
+        'strike_price' => 'decimal',
+        'expiration_date' => 'date'
     ];
 
     /**
@@ -83,7 +85,8 @@ class VestingScheduleEntry implements ModelInterface, ArrayAccess, \JsonSerializ
 		'status' => false,
 		'vested_units' => false,
 		'unvested_units' => false,
-		'strike_price' => false
+		'strike_price' => false,
+		'expiration_date' => false
     ];
 
     /**
@@ -176,7 +179,8 @@ class VestingScheduleEntry implements ModelInterface, ArrayAccess, \JsonSerializ
         'status' => 'status',
         'vested_units' => 'vested_units',
         'unvested_units' => 'unvested_units',
-        'strike_price' => 'strike_price'
+        'strike_price' => 'strike_price',
+        'expiration_date' => 'expiration_date'
     ];
 
     /**
@@ -189,7 +193,8 @@ class VestingScheduleEntry implements ModelInterface, ArrayAccess, \JsonSerializ
         'status' => 'setStatus',
         'vested_units' => 'setVestedUnits',
         'unvested_units' => 'setUnvestedUnits',
-        'strike_price' => 'setStrikePrice'
+        'strike_price' => 'setStrikePrice',
+        'expiration_date' => 'setExpirationDate'
     ];
 
     /**
@@ -202,7 +207,8 @@ class VestingScheduleEntry implements ModelInterface, ArrayAccess, \JsonSerializ
         'status' => 'getStatus',
         'vested_units' => 'getVestedUnits',
         'unvested_units' => 'getUnvestedUnits',
-        'strike_price' => 'getStrikePrice'
+        'strike_price' => 'getStrikePrice',
+        'expiration_date' => 'getExpirationDate'
     ];
 
     /**
@@ -267,6 +273,7 @@ class VestingScheduleEntry implements ModelInterface, ArrayAccess, \JsonSerializ
         $this->setIfExists('vested_units', $data ?? [], null);
         $this->setIfExists('unvested_units', $data ?? [], null);
         $this->setIfExists('strike_price', $data ?? [], null);
+        $this->setIfExists('expiration_date', $data ?? [], null);
     }
 
     /**
@@ -452,6 +459,35 @@ class VestingScheduleEntry implements ModelInterface, ArrayAccess, \JsonSerializ
         }
 
         $this->container['strike_price'] = $strike_price;
+
+        return $this;
+    }
+
+    /**
+     * Gets expiration_date
+     *
+     * @return \DateTime|null
+     */
+    public function getExpirationDate()
+    {
+        return $this->container['expiration_date'];
+    }
+
+    /**
+     * Sets expiration_date
+     *
+     * @param \DateTime|null $expiration_date Last day the options or rights of this tranche can be exercised, when it is reported per tranche. An expiry that applies to the whole award is on the instrument instead.
+     *
+     * @return self
+     */
+    public function setExpirationDate($expiration_date)
+    {
+
+        if (is_null($expiration_date)) {
+            throw new \InvalidArgumentException('non-nullable expiration_date cannot be null');
+        }
+
+        $this->container['expiration_date'] = $expiration_date;
 
         return $this;
     }

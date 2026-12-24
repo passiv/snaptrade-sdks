@@ -106,5 +106,11 @@ export interface VestingScheduleEntry {
      * @memberof VestingScheduleEntry
      */
     'strike_price'?: string;
+    /**
+     * Last day the options or rights of this tranche can be exercised, when it is reported per tranche. An expiry that applies to the whole award is on the instrument instead.
+     * @type {string}
+     * @memberof VestingScheduleEntry
+     */
+    'expiration_date'?: string;
 }
 

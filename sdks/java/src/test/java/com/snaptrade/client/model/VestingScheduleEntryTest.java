@@ -79,4 +79,12 @@ public class VestingScheduleEntryTest {
         // TODO: test strikePrice
     }
 
+    /**
+     * Test the property 'expirationDate'
+     */
+    @Test
+    public void expirationDateTest() {
+        // TODO: test expirationDate
+    }
+
 }

@@ -116,4 +116,13 @@ class VestingScheduleEntryTest extends TestCase
         // TODO: implement
         $this->markTestIncomplete('Not implemented');
     }
+
+    /**
+     * Test attribute "expiration_date"
+     */
+    public function testPropertyExpirationDate()
+    {
+        // TODO: implement
+        $this->markTestIncomplete('Not implemented');
+    }
 }
