@@ -143,11 +143,11 @@ public class VestingScheduleEntry {
   }
 
    /**
-   * Vested units, as the institution reports them. Usually the vested units of this tranche. Some institutions instead report the award&#39;s running total as of &#x60;date&#x60;.
+   * Vested units, as the institution reports them. Usually the vested units of this tranche. Some institutions instead report the award&#39;s running total as of &#x60;date&#x60;. Left out when the institution reports zero for a tranche and gives no status or unvested units to explain it.
    * @return vestedUnits
   **/
   @javax.annotation.Nullable
-  @ApiModelProperty(example = "264", value = "Vested units, as the institution reports them. Usually the vested units of this tranche. Some institutions instead report the award's running total as of `date`.")
+  @ApiModelProperty(example = "264", value = "Vested units, as the institution reports them. Usually the vested units of this tranche. Some institutions instead report the award's running total as of `date`. Left out when the institution reports zero for a tranche and gives no status or unvested units to explain it.")
 
   public BigDecimal getVestedUnits() {
     return vestedUnits;

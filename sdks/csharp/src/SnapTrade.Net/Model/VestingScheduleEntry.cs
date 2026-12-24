@@ -37,7 +37,7 @@ namespace SnapTrade.Net.Model
         /// </summary>
         /// <param name="date">The vesting date..</param>
         /// <param name="status">State of the tranche.   - unvested   - vested   - exercisable   - exercised   - cancelled   - distributed .</param>
-        /// <param name="vestedUnits">Vested units, as the institution reports them. Usually the vested units of this tranche. Some institutions instead report the award&#39;s running total as of &#x60;date&#x60;..</param>
+        /// <param name="vestedUnits">Vested units, as the institution reports them. Usually the vested units of this tranche. Some institutions instead report the award&#39;s running total as of &#x60;date&#x60;. Left out when the institution reports zero for a tranche and gives no status or unvested units to explain it..</param>
         /// <param name="unvestedUnits">Unvested units, as the institution reports them. Some institutions report the award&#39;s remaining total as of &#x60;date&#x60;..</param>
         /// <param name="strikePrice">Exercise price of this tranche, when it is reported per tranche..</param>
         public VestingScheduleEntry(DateTime date = default(DateTime), string status = default(string), decimal vestedUnits = default(decimal), decimal unvestedUnits = default(decimal), decimal strikePrice = default(decimal))
@@ -66,9 +66,9 @@ namespace SnapTrade.Net.Model
         public string Status { get; set; }
 
         /// <summary>
-        /// Vested units, as the institution reports them. Usually the vested units of this tranche. Some institutions instead report the award&#39;s running total as of &#x60;date&#x60;.
+        /// Vested units, as the institution reports them. Usually the vested units of this tranche. Some institutions instead report the award&#39;s running total as of &#x60;date&#x60;. Left out when the institution reports zero for a tranche and gives no status or unvested units to explain it.
         /// </summary>
-        /// <value>Vested units, as the institution reports them. Usually the vested units of this tranche. Some institutions instead report the award&#39;s running total as of &#x60;date&#x60;.</value>
+        /// <value>Vested units, as the institution reports them. Usually the vested units of this tranche. Some institutions instead report the award&#39;s running total as of &#x60;date&#x60;. Left out when the institution reports zero for a tranche and gives no status or unvested units to explain it.</value>
         [DataMember(Name = "vested_units", EmitDefaultValue = false)]
         [JsonConverter(typeof(SnapTrade.Net.Client.DecimalStringJsonConverter))]
         public decimal VestedUnits { get; set; }

@@ -19,7 +19,7 @@ module SnapTrade
     # State of the tranche.   - unvested   - vested   - exercisable   - exercised   - cancelled   - distributed 
     attr_accessor :status
 
-    # Vested units, as the institution reports them. Usually the vested units of this tranche. Some institutions instead report the award's running total as of `date`.
+    # Vested units, as the institution reports them. Usually the vested units of this tranche. Some institutions instead report the award's running total as of `date`. Left out when the institution reports zero for a tranche and gives no status or unvested units to explain it.
     attr_accessor :vested_units
 
     # Unvested units, as the institution reports them. Some institutions report the award's remaining total as of `date`.

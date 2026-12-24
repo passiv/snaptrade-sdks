@@ -6,7 +6,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Date** | Pointer to **string** | The vesting date. | [optional] 
 **Status** | Pointer to **string** | State of the tranche.   - unvested   - vested   - exercisable   - exercised   - cancelled   - distributed  | [optional] 
-**VestedUnits** | Pointer to **float64** | Vested units, as the institution reports them. Usually the vested units of this tranche. Some institutions instead report the award&#39;s running total as of &#x60;date&#x60;. | [optional] 
+**VestedUnits** | Pointer to **float64** | Vested units, as the institution reports them. Usually the vested units of this tranche. Some institutions instead report the award&#39;s running total as of &#x60;date&#x60;. Left out when the institution reports zero for a tranche and gives no status or unvested units to explain it. | [optional] 
 **UnvestedUnits** | Pointer to **float64** | Unvested units, as the institution reports them. Some institutions report the award&#39;s remaining total as of &#x60;date&#x60;. | [optional] 
 **StrikePrice** | Pointer to **float64** | Exercise price of this tranche, when it is reported per tranche. | [optional] 
 
