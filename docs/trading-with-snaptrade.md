@@ -138,7 +138,7 @@ All string values in the request are lower snake_case and case-sensitive, and pr
     {
       "instrument": {
         "kind": "future",
-        "symbol": "/ESZ6"
+        "symbol": "{{brokerage_contract_symbol}}"
       },
       "action": "buy",
       "units": "1"
@@ -147,7 +147,7 @@ All string values in the request are lower snake_case and case-sensitive, and pr
 }
 ```
 
-This example buys one E-mini S&P 500 December 2026 contract on tastytrade once the price reaches `6000.00`, with a limit of `6000.25`.
+Replace the placeholder with the exact contract symbol returned by :api[ReferenceData_listAllBrokerageInstruments] for the selected brokerage, preserving prefixes and spaces. This example illustrates request shape, not a live contract or its availability. The `stop_price` and `limit_price` values are placeholders, not current market prices.
 
 ### Legs, Actions, and Quantities
 
@@ -161,7 +161,7 @@ A single order cannot mix futures or futures options legs with equity or equity 
 
 ### Futures Symbols
 
-Futures symbols are not normalized between brokerages. Pass the symbol in the brokerage's own format, exactly as written, including any prefix and spaces:
+Futures symbols are not normalized between brokerages. Pass the symbol in the brokerage's own format, exactly as written, including any prefix and spaces. The examples in this table are historical: they use December 2026 contracts, which have expired, and the `6000` strike is a placeholder.
 
 | Brokerage | Futures | Futures options |
 | --- | --- | --- |

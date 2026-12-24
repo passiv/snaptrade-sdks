@@ -51,7 +51,9 @@ For stocks, ETFs, and mutual funds, SnapTrade largely follows the [Yahoo Finance
 
 #### Options
 
-For options, `symbol` is always the [OCC option symbol](https://en.wikipedia.org/wiki/Option_symbol#The_OCC_Option_Symbol). For example, `SPY   220819P00200000` represents a put option on `SPY` with a strike price of `200` expiring on August 19, 2022.
+For equity options, `symbol` is always the [OCC option symbol](https://en.wikipedia.org/wiki/Option_symbol#The_OCC_Option_Symbol). For example, `SPY   220819P00200000` represents a put option on `SPY` with a strike price of `200` expiring on August 19, 2022.
+
+This guidance does not cover futures options. To place a futures option order, pass the symbol in the brokerage's own format, described in [Futures Symbols](https://docs.snaptrade.com/docs/trading-with-snaptrade#trading-with-snaptrade-futures-symbols).
 
 #### Futures
 
@@ -76,7 +78,7 @@ Common `option_symbol` fields include:
 - `expiration_date`: the expiration date.
 - `underlying_symbol`: the underlying `universal_symbol`.
 
-When placing option trades with :api[Trading_placeMlegOrder], use the OCC option symbol in `legs[].instrument.symbol`.
+When placing equity option trades with :api[Trading_placeMlegOrder], use the OCC option symbol in `legs[].instrument.symbol`.
 
 ### Brokerage instrument
 
@@ -115,7 +117,8 @@ For detailed information and recommendations around trading, see [Trading with S
 
 - Use `instrument` for newer account-data responses and `universal_symbol` where the endpoint still returns or requires it.
 - Use `symbol` for display, user input, and standard equity order placement.
-- Use an OCC option symbol for option quotes and option order legs.
+- Use an OCC option symbol for equity option order legs. For market quotes, use your market data provider.
+- For futures option order legs, use the brokerage's own symbol format, listed under [Futures Symbols](https://docs.snaptrade.com/docs/trading-with-snaptrade#trading-with-snaptrade-futures-symbols).
 - Store SnapTrade IDs when available, but keep `symbol`, `exchange`, `currency`, and FIGI fields for reconciliation and debugging.
 - Prefer FIGI for matching against external systems. Use `figi_code` for listing-level matching and `figi_share_class` for share-class aggregation.
 - Treat `tradeable` and `fractionable` as brokerage-level, nullable fields. `null` means unknown.
