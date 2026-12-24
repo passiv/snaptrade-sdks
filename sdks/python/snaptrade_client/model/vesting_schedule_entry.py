@@ -42,12 +42,14 @@ class VestingScheduleEntry(
             vested_units = schemas.StrSchema
             unvested_units = schemas.StrSchema
             strike_price = schemas.StrSchema
+            expiration_date = schemas.DateSchema
             __annotations__ = {
                 "date": date,
                 "status": status,
                 "vested_units": vested_units,
                 "unvested_units": unvested_units,
                 "strike_price": strike_price,
+                "expiration_date": expiration_date,
             }
         additional_properties = schemas.AnyTypeSchema
     
@@ -67,9 +69,12 @@ class VestingScheduleEntry(
     def __getitem__(self, name: typing_extensions.Literal["strike_price"]) -> MetaOapg.properties.strike_price: ...
     
     @typing.overload
+    def __getitem__(self, name: typing_extensions.Literal["expiration_date"]) -> MetaOapg.properties.expiration_date: ...
+    
+    @typing.overload
     def __getitem__(self, name: str) -> MetaOapg.additional_properties: ...
     
-    def __getitem__(self, name: typing.Union[typing_extensions.Literal["date"], typing_extensions.Literal["status"], typing_extensions.Literal["vested_units"], typing_extensions.Literal["unvested_units"], typing_extensions.Literal["strike_price"], str, ]):
+    def __getitem__(self, name: typing.Union[typing_extensions.Literal["date"], typing_extensions.Literal["status"], typing_extensions.Literal["vested_units"], typing_extensions.Literal["unvested_units"], typing_extensions.Literal["strike_price"], typing_extensions.Literal["expiration_date"], str, ]):
         # dict_instance[name] accessor
         return super().__getitem__(name)
     
@@ -89,9 +94,12 @@ class VestingScheduleEntry(
     def get_item_oapg(self, name: typing_extensions.Literal["strike_price"]) -> typing.Union[MetaOapg.properties.strike_price, schemas.Unset]: ...
     
     @typing.overload
+    def get_item_oapg(self, name: typing_extensions.Literal["expiration_date"]) -> typing.Union[MetaOapg.properties.expiration_date, schemas.Unset]: ...
+    
+    @typing.overload
     def get_item_oapg(self, name: str) -> typing.Union[MetaOapg.additional_properties, schemas.Unset]: ...
     
-    def get_item_oapg(self, name: typing.Union[typing_extensions.Literal["date"], typing_extensions.Literal["status"], typing_extensions.Literal["vested_units"], typing_extensions.Literal["unvested_units"], typing_extensions.Literal["strike_price"], str, ]):
+    def get_item_oapg(self, name: typing.Union[typing_extensions.Literal["date"], typing_extensions.Literal["status"], typing_extensions.Literal["vested_units"], typing_extensions.Literal["unvested_units"], typing_extensions.Literal["strike_price"], typing_extensions.Literal["expiration_date"], str, ]):
         return super().get_item_oapg(name)
 
     def __new__(
@@ -102,6 +110,7 @@ class VestingScheduleEntry(
         vested_units: typing.Union[MetaOapg.properties.vested_units, str, schemas.Unset] = schemas.unset,
         unvested_units: typing.Union[MetaOapg.properties.unvested_units, str, schemas.Unset] = schemas.unset,
         strike_price: typing.Union[MetaOapg.properties.strike_price, str, schemas.Unset] = schemas.unset,
+        expiration_date: typing.Union[MetaOapg.properties.expiration_date, str, date, schemas.Unset] = schemas.unset,
         _configuration: typing.Optional[schemas.Configuration] = None,
         **kwargs: typing.Union[MetaOapg.additional_properties, dict, frozendict.frozendict, str, date, datetime, uuid.UUID, int, float, decimal.Decimal, bool, None, list, tuple, bytes, io.FileIO, io.BufferedReader, ],
     ) -> 'VestingScheduleEntry':
@@ -113,6 +122,7 @@ class VestingScheduleEntry(
             vested_units=vested_units,
             unvested_units=unvested_units,
             strike_price=strike_price,
+            expiration_date=expiration_date,
             _configuration=_configuration,
             **kwargs,
         )

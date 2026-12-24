@@ -28,6 +28,9 @@ module SnapTrade
     # Exercise price of this tranche, when it is reported per tranche.
     attr_accessor :strike_price
 
+    # Last day the options or rights of this tranche can be exercised, when it is reported per tranche. An expiry that applies to the whole award is on the instrument instead.
+    attr_accessor :expiration_date
+
     # Attribute mapping from ruby-style variable name to JSON key.
     def self.attribute_map
       {
@@ -35,7 +38,8 @@ module SnapTrade
         :'status' => :'status',
         :'vested_units' => :'vested_units',
         :'unvested_units' => :'unvested_units',
-        :'strike_price' => :'strike_price'
+        :'strike_price' => :'strike_price',
+        :'expiration_date' => :'expiration_date'
       }
     end
 
@@ -51,7 +55,8 @@ module SnapTrade
         :'status' => :'String',
         :'vested_units' => :'Float',
         :'unvested_units' => :'Float',
-        :'strike_price' => :'Float'
+        :'strike_price' => :'Float',
+        :'expiration_date' => :'Date'
       }
     end
 
@@ -95,6 +100,10 @@ module SnapTrade
       if attributes.key?(:'strike_price')
         self.strike_price = attributes[:'strike_price']
       end
+
+      if attributes.key?(:'expiration_date')
+        self.expiration_date = attributes[:'expiration_date']
+      end
     end
 
     # Show invalid properties with the reasons. Usually used together with valid?
@@ -119,7 +128,8 @@ module SnapTrade
           status == o.status &&
           vested_units == o.vested_units &&
           unvested_units == o.unvested_units &&
-          strike_price == o.strike_price
+          strike_price == o.strike_price &&
+          expiration_date == o.expiration_date
     end
 
     # @see the `==` method
@@ -131,7 +141,7 @@ module SnapTrade
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [date, status, vested_units, unvested_units, strike_price].hash
+      [date, status, vested_units, unvested_units, strike_price, expiration_date].hash
     end
 
     # Builds the object from hash

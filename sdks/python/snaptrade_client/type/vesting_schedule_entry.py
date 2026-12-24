@@ -35,5 +35,8 @@ class OptionalVestingScheduleEntry(TypedDict, total=False):
     # Exercise price of this tranche, when it is reported per tranche.
     strike_price: str
 
+    # Last day the options or rights of this tranche can be exercised, when it is reported per tranche. An expiry that applies to the whole award is on the instrument instead.
+    expiration_date: date
+
 class VestingScheduleEntry(RequiredVestingScheduleEntry, OptionalVestingScheduleEntry):
     pass

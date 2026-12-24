@@ -40,13 +40,15 @@ namespace SnapTrade.Net.Model
         /// <param name="vestedUnits">Vested units, as the institution reports them. Usually the vested units of this tranche. Some institutions instead report the award&#39;s running total as of &#x60;date&#x60;. Left out when the institution reports zero for a tranche and gives no status or unvested units to explain it..</param>
         /// <param name="unvestedUnits">Unvested units, as the institution reports them. Some institutions report the award&#39;s remaining total as of &#x60;date&#x60;..</param>
         /// <param name="strikePrice">Exercise price of this tranche, when it is reported per tranche..</param>
-        public VestingScheduleEntry(DateTime date = default(DateTime), string status = default(string), decimal vestedUnits = default(decimal), decimal unvestedUnits = default(decimal), decimal strikePrice = default(decimal))
+        /// <param name="expirationDate">Last day the options or rights of this tranche can be exercised, when it is reported per tranche. An expiry that applies to the whole award is on the instrument instead..</param>
+        public VestingScheduleEntry(DateTime date = default(DateTime), string status = default(string), decimal vestedUnits = default(decimal), decimal unvestedUnits = default(decimal), decimal strikePrice = default(decimal), DateTime expirationDate = default(DateTime))
         {
             this.Date = date;
             this.Status = status;
             this.VestedUnits = vestedUnits;
             this.UnvestedUnits = unvestedUnits;
             this.StrikePrice = strikePrice;
+            this.ExpirationDate = expirationDate;
             this.AdditionalProperties = new Dictionary<string, object>();
         }
 
@@ -90,6 +92,14 @@ namespace SnapTrade.Net.Model
         public decimal StrikePrice { get; set; }
 
         /// <summary>
+        /// Last day the options or rights of this tranche can be exercised, when it is reported per tranche. An expiry that applies to the whole award is on the instrument instead.
+        /// </summary>
+        /// <value>Last day the options or rights of this tranche can be exercised, when it is reported per tranche. An expiry that applies to the whole award is on the instrument instead.</value>
+        [DataMember(Name = "expiration_date", EmitDefaultValue = false)]
+        [JsonConverter(typeof(OpenAPIDateConverter))]
+        public DateTime ExpirationDate { get; set; }
+
+        /// <summary>
         /// Gets or Sets additional properties
         /// </summary>
         [JsonExtensionData]
@@ -108,6 +118,7 @@ namespace SnapTrade.Net.Model
             sb.Append("  VestedUnits: ").Append(VestedUnits).Append("\n");
             sb.Append("  UnvestedUnits: ").Append(UnvestedUnits).Append("\n");
             sb.Append("  StrikePrice: ").Append(StrikePrice).Append("\n");
+            sb.Append("  ExpirationDate: ").Append(ExpirationDate).Append("\n");
             sb.Append("  AdditionalProperties: ").Append(AdditionalProperties).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
@@ -165,6 +176,11 @@ namespace SnapTrade.Net.Model
                 (
                     this.StrikePrice == input.StrikePrice ||
                     this.StrikePrice.Equals(input.StrikePrice)
+                ) && 
+                (
+                    this.ExpirationDate == input.ExpirationDate ||
+                    (this.ExpirationDate != null &&
+                    this.ExpirationDate.Equals(input.ExpirationDate))
                 )
                 && (this.AdditionalProperties.Count == input.AdditionalProperties.Count && !this.AdditionalProperties.Except(input.AdditionalProperties).Any());
         }
@@ -189,6 +205,10 @@ namespace SnapTrade.Net.Model
                 hashCode = (hashCode * 59) + this.VestedUnits.GetHashCode();
                 hashCode = (hashCode * 59) + this.UnvestedUnits.GetHashCode();
                 hashCode = (hashCode * 59) + this.StrikePrice.GetHashCode();
+                if (this.ExpirationDate != null)
+                {
+                    hashCode = (hashCode * 59) + this.ExpirationDate.GetHashCode();
+                }
                 return hashCode;
             }
         }

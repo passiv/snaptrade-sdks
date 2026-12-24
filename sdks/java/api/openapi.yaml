@@ -11880,11 +11880,13 @@ components:
             vested_units: "264"
             unvested_units: "263"
             strike_price: "157.92"
+            expiration_date: 2034-02-15
           - date: 2026-02-15
             status: exercisable
             vested_units: "264"
             unvested_units: "263"
             strike_price: "157.92"
+            expiration_date: 2034-02-15
           tax_lots:
           - original_purchase_date: 2022-01-15T10:30:00Z
             quantity: "10"
@@ -11914,11 +11916,13 @@ components:
             vested_units: "264"
             unvested_units: "263"
             strike_price: "157.92"
+            expiration_date: 2034-02-15
           - date: 2026-02-15
             status: exercisable
             vested_units: "264"
             unvested_units: "263"
             strike_price: "157.92"
+            expiration_date: 2034-02-15
           tax_lots:
           - original_purchase_date: 2022-01-15T10:30:00Z
             quantity: "10"
@@ -11968,11 +11972,13 @@ components:
           vested_units: "264"
           unvested_units: "263"
           strike_price: "157.92"
+          expiration_date: 2034-02-15
         - date: 2026-02-15
           status: exercisable
           vested_units: "264"
           unvested_units: "263"
           strike_price: "157.92"
+          expiration_date: 2034-02-15
         tax_lots:
         - original_purchase_date: 2022-01-15T10:30:00Z
           quantity: "10"
@@ -13425,6 +13431,7 @@ components:
         vested_units: "264"
         unvested_units: "263"
         strike_price: "157.92"
+        expiration_date: 2034-02-15
       properties:
         date:
           description: The vesting date.
@@ -13471,6 +13478,15 @@ components:
           type: string
           x-konfig-original-example: "157.92"
           x-konfig-generated-schema: konfig-generated-schema-components-schemas-VestingScheduleEntry-properties-strike_price
+        expiration_date:
+          description: "Last day the options or rights of this tranche can be exercised,\
+            \ when it is reported per tranche. An expiry that applies to the whole\
+            \ award is on the instrument instead."
+          example: 2034-02-15
+          format: date
+          type: string
+          x-konfig-original-example: 2034-02-15
+          x-konfig-generated-schema: konfig-generated-schema-components-schemas-VestingScheduleEntry-properties-expiration_date
       type: object
     SnapTradeRegisterUserRequestBody:
       description: Data required to register a user via SnapTrade Partner
@@ -21375,6 +21391,10 @@ components:
       x-do-not-generate: true
     konfig-generated-schema-components-schemas-VestingScheduleEntry-properties-strike_price:
       example: "157.92"
+      type: string
+      x-do-not-generate: true
+    konfig-generated-schema-components-schemas-VestingScheduleEntry-properties-expiration_date:
+      example: 2034-02-15
       type: string
       x-do-not-generate: true
     konfig-generated-schema-components-schemas-SnapTradeLoginUserRequestBody-properties-broker:

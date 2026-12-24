@@ -9,6 +9,7 @@ Name | Type | Description | Notes
 **VestedUnits** | Pointer to **float64** | Vested units, as the institution reports them. Usually the vested units of this tranche. Some institutions instead report the award&#39;s running total as of &#x60;date&#x60;. Left out when the institution reports zero for a tranche and gives no status or unvested units to explain it. | [optional] 
 **UnvestedUnits** | Pointer to **float64** | Unvested units, as the institution reports them. Some institutions report the award&#39;s remaining total as of &#x60;date&#x60;. | [optional] 
 **StrikePrice** | Pointer to **float64** | Exercise price of this tranche, when it is reported per tranche. | [optional] 
+**ExpirationDate** | Pointer to **string** | Last day the options or rights of this tranche can be exercised, when it is reported per tranche. An expiry that applies to the whole award is on the instrument instead. | [optional] 
 
 ## Methods
 
@@ -153,6 +154,31 @@ SetStrikePrice sets StrikePrice field to given value.
 `func (o *VestingScheduleEntry) HasStrikePrice() bool`
 
 HasStrikePrice returns a boolean if a field has been set.
+
+### GetExpirationDate
+
+`func (o *VestingScheduleEntry) GetExpirationDate() string`
+
+GetExpirationDate returns the ExpirationDate field if non-nil, zero value otherwise.
+
+### GetExpirationDateOk
+
+`func (o *VestingScheduleEntry) GetExpirationDateOk() (*string, bool)`
+
+GetExpirationDateOk returns a tuple with the ExpirationDate field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetExpirationDate
+
+`func (o *VestingScheduleEntry) SetExpirationDate(v string)`
+
+SetExpirationDate sets ExpirationDate field to given value.
+
+### HasExpirationDate
+
+`func (o *VestingScheduleEntry) HasExpirationDate() bool`
+
+HasExpirationDate returns a boolean if a field has been set.
 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
