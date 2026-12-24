@@ -382,7 +382,7 @@ class VestingScheduleEntry implements ModelInterface, ArrayAccess, \JsonSerializ
     /**
      * Sets vested_units
      *
-     * @param float|null $vested_units Vested units, as the institution reports them. Usually the vested units of this tranche. Some institutions instead report the award's running total as of `date`.
+     * @param float|null $vested_units Vested units, as the institution reports them. Usually the vested units of this tranche. Some institutions instead report the award's running total as of `date`. Left out when the institution reports zero for a tranche and gives no status or unvested units to explain it.
      *
      * @return self
      */

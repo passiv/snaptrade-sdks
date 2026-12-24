@@ -89,7 +89,7 @@ export interface VestingScheduleEntry {
      */
     'status'?: string;
     /**
-     * Vested units, as the institution reports them. Usually the vested units of this tranche. Some institutions instead report the award\'s running total as of `date`.
+     * Vested units, as the institution reports them. Usually the vested units of this tranche. Some institutions instead report the award\'s running total as of `date`. Left out when the institution reports zero for a tranche and gives no status or unvested units to explain it.
      * @type {string}
      * @memberof VestingScheduleEntry
      */
