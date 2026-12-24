@@ -179,8 +179,6 @@ portal:
   hideSecurity:
     - name: PartnerSignature
     - name: PartnerTimestamp
-filterTags:
-  - Webhooks
 filterModels:
   - SnapTradePartnerAPICredential
   - WebhookBase
