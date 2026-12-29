@@ -40,7 +40,7 @@ print(redirect_uri.body)
 input("Open the link in your browser. When done logging in, press Enter to continue...")
 
 # 5) Get a list of connections
-connections = snaptrade.connections.list(
+connections = snaptrade.connections.list_brokerage_authorizations(
     user_id=user_id,
     user_secret=user_secret,
 )
