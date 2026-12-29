@@ -644,7 +644,7 @@ func main() {
     validatedTradeBody.SetWaitToConfirm(true)
     
     request := client.TradingApi.PlaceOrder(
-        "139e307a-82f7-4402-b39e-4da7baa87758",
+        "f6796a8b-de78-4e06-b62e-054b71727756",
         "snaptrade-user-123",
         "adf2aa34-8219-40f7-a6b3-60156985cc61",
     )

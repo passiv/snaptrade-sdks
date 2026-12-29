@@ -1143,7 +1143,7 @@ namespace Example
             client.SetClientId(System.Environment.GetEnvironmentVariable("SNAPTRADE_CLIENT_ID"));
             client.SetConsumerKey(System.Environment.GetEnvironmentVariable("SNAPTRADE_CONSUMER_KEY"));
 
-            var tradeId = "139e307a-82f7-4402-b39e-4da7baa87758"; // Obtained from calling the [check order impact endpoint](/reference/Trading/Trading_getOrderImpact)
+            var tradeId = "f6796a8b-de78-4e06-b62e-054b71727756"; // Obtained from calling the [check order impact endpoint](/reference/Trading/Trading_getOrderImpact)
             var userId = "snaptrade-user-123";
             var userSecret = "adf2aa34-8219-40f7-a6b3-60156985cc61";
             var waitToConfirm = true; // Optional, defaults to true. Determines if a wait is performed to check on order status. If false, latency will be reduced but orders returned will be more likely to be of status `PENDING` as we will not wait to check on the status before responding to the request.

@@ -4791,7 +4791,7 @@ It's recommended to trigger a manual refresh of the account after placing an ord
 
 ```typescript
 const placeOrderResponse = await commercialApiKeyClient.trading.placeOrder({
-  tradeId: "139e307a-82f7-4402-b39e-4da7baa87758",
+  tradeId: "f6796a8b-de78-4e06-b62e-054b71727756",
   wait_to_confirm: true,
   userId: "snaptrade-user-123",
   userSecret: "adf2aa34-8219-40f7-a6b3-60156985cc61",
@@ -4808,7 +4808,7 @@ Required credentials for this mode:
 
 ```typescript
 const placeOrderResponse = await personalApiKeyClient.trading.placeOrder({
-  tradeId: "139e307a-82f7-4402-b39e-4da7baa87758",
+  tradeId: "f6796a8b-de78-4e06-b62e-054b71727756",
   wait_to_confirm: true,
 });
 ```
@@ -4819,7 +4819,7 @@ The client identifies the user in this mode. Do not pass `userId` `userSecret` t
 
 ```typescript
 const placeOrderResponse = await oauthClient.trading.placeOrder({
-  tradeId: "139e307a-82f7-4402-b39e-4da7baa87758",
+  tradeId: "f6796a8b-de78-4e06-b62e-054b71727756",
   wait_to_confirm: true,
 });
 ```
