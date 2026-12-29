@@ -11725,7 +11725,7 @@ components:
       additionalProperties: {}
       description: "Balances for a single account, fetched together as one snapshot."
       example:
-        account_id: 378eb9a5-448b-4fbc-ab61-29d2bcf0ec09
+        account_id: 911c0df0-64d3-4f83-9305-f4f5e14c9aae
         cash_or_margin: margin
         net_value:
           amount: "520692.19"
@@ -11804,7 +11804,7 @@ components:
       - net_value
       type: object
       x-konfig-original-example:
-        account_id: 378eb9a5-448b-4fbc-ab61-29d2bcf0ec09
+        account_id: 911c0df0-64d3-4f83-9305-f4f5e14c9aae
         cash_or_margin: margin
         net_value:
           amount: "520692.19"
@@ -20870,7 +20870,7 @@ components:
     konfig-generated-schema-components-schemas-AccountBalancesV2Response:
       additionalProperties: {}
       example:
-        account_id: 378eb9a5-448b-4fbc-ab61-29d2bcf0ec09
+        account_id: 911c0df0-64d3-4f83-9305-f4f5e14c9aae
         cash_or_margin: margin
         net_value:
           amount: "520692.19"
@@ -20892,7 +20892,7 @@ components:
           as_of: 2026-10-15T11:03:35Z
       properties:
         account_id:
-          example: 378eb9a5-448b-4fbc-ab61-29d2bcf0ec09
+          example: 911c0df0-64d3-4f83-9305-f4f5e14c9aae
           type: string
         cash_or_margin:
           example: margin
