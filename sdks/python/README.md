@@ -4854,7 +4854,7 @@ It's recommended to trigger a manual refresh of the account after placing an ord
 
 ```python
 place_order_response = commercial_api_key_client.trading.place_order(
-    trade_id="139e307a-82f7-4402-b39e-4da7baa87758",
+    trade_id="f6796a8b-de78-4e06-b62e-054b71727756",
     wait_to_confirm=True,
     user_id="snaptrade-user-123",
     user_secret="adf2aa34-8219-40f7-a6b3-60156985cc61",
@@ -4871,7 +4871,7 @@ Required credentials for this mode:
 
 ```python
 place_order_response = personal_api_key_client.trading.place_order(
-    trade_id="139e307a-82f7-4402-b39e-4da7baa87758",
+    trade_id="f6796a8b-de78-4e06-b62e-054b71727756",
     wait_to_confirm=True,
 )
 ```
@@ -4882,7 +4882,7 @@ The client identifies the user in this mode. Do not pass `user_id` `user_secret`
 
 ```python
 place_order_response = oauth_client.trading.place_order(
-    trade_id="139e307a-82f7-4402-b39e-4da7baa87758",
+    trade_id="f6796a8b-de78-4e06-b62e-054b71727756",
     wait_to_confirm=True,
 )
 ```

@@ -3017,7 +3017,7 @@ It's recommended to trigger a manual refresh of the account after placing an ord
 
 ```ruby
 result = snaptrade.trading.place_order(
-  trade_id: "139e307a-82f7-4402-b39e-4da7baa87758",
+  trade_id: "f6796a8b-de78-4e06-b62e-054b71727756",
   user_id: "snaptrade-user-123",
   user_secret: "adf2aa34-8219-40f7-a6b3-60156985cc61",
   wait_to_confirm: true,

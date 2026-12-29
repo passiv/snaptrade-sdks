@@ -14757,10 +14757,10 @@ components:
       x-konfig-generated-schema: konfig-generated-schema-components-schemas-BrokerageOrderID
     TradeID:
       description: Unique identifier for the submitted order through SnapTrade.
-      example: 139e307a-82f7-4402-b39e-4da7baa87758
+      example: f6796a8b-de78-4e06-b62e-054b71727756
       format: uuid
       type: string
-      x-konfig-original-example: 139e307a-82f7-4402-b39e-4da7baa87758
+      x-konfig-original-example: f6796a8b-de78-4e06-b62e-054b71727756
       x-konfig-generated-schema: konfig-generated-schema-components-schemas-TradeID
     UniversalSymbolID:
       description: Unique identifier for the symbol within SnapTrade. This is the
@@ -14953,7 +14953,7 @@ components:
       additionalProperties: true
       description: Contains the details of a submitted order.
       example:
-        id: 139e307a-82f7-4402-b39e-4da7baa87758
+        id: f6796a8b-de78-4e06-b62e-054b71727756
         account: 917c8734-8470-4a3e-a18f-57c3f2ee6631
         order_type: Market
         time_in_force: Day
@@ -14973,10 +14973,10 @@ components:
       properties:
         id:
           description: Unique identifier for the submitted order through SnapTrade.
-          example: 139e307a-82f7-4402-b39e-4da7baa87758
+          example: f6796a8b-de78-4e06-b62e-054b71727756
           format: uuid
           type: string
-          x-konfig-original-example: 139e307a-82f7-4402-b39e-4da7baa87758
+          x-konfig-original-example: f6796a8b-de78-4e06-b62e-054b71727756
           x-konfig-generated-schema: konfig-generated-schema-components-schemas-TradeID
         account:
           description: Unique identifier for the connected brokerage account. This
@@ -15158,7 +15158,7 @@ components:
       additionalProperties: {}
       example:
         trade:
-          id: 139e307a-82f7-4402-b39e-4da7baa87758
+          id: f6796a8b-de78-4e06-b62e-054b71727756
           account: 917c8734-8470-4a3e-a18f-57c3f2ee6631
           order_type: Market
           time_in_force: Day
@@ -22024,7 +22024,7 @@ components:
       type: string
       x-do-not-generate: true
     konfig-generated-schema-components-schemas-TradeID:
-      example: 139e307a-82f7-4402-b39e-4da7baa87758
+      example: f6796a8b-de78-4e06-b62e-054b71727756
       type: string
       x-do-not-generate: true
     konfig-generated-schema-components-schemas-UniversalSymbolID:

@@ -105,7 +105,7 @@ public class ManualTrade {
    * @return id
   **/
   @javax.annotation.Nullable
-  @ApiModelProperty(example = "139e307a-82f7-4402-b39e-4da7baa87758", value = "Unique identifier for the submitted order through SnapTrade.")
+  @ApiModelProperty(example = "f6796a8b-de78-4e06-b62e-054b71727756", value = "Unique identifier for the submitted order through SnapTrade.")
 
   public UUID getId() {
     return id;
