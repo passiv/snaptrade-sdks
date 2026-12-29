@@ -7159,7 +7159,7 @@ components:
               description: The time the returned data was fetched from the institution.
               example: 2026-10-15T11:03:35Z
       example:
-        account_id: 378eb9a5-448b-4fbc-ab61-29d2bcf0ec09
+        account_id: 911c0df0-64d3-4f83-9305-f4f5e14c9aae
         cash_or_margin: margin
         net_value:
           amount: "520692.19"
